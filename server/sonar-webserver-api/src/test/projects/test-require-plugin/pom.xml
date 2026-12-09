@@ -9,6 +9,16 @@
   <name>Test Require Plugin</name>
   <description>This fake plugin depends on test-base-plugin</description>
 
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.thoughtworks.xstream</groupId>
+        <artifactId>xstream</artifactId>
+        <version>1.4.21</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
   <dependencies>
     <dependency>
       <groupId>org.codehaus.sonar</groupId>

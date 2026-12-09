@@ -9,6 +9,16 @@
   <name>Fake Views Plugin</name>
   <description>Fake Views Plugin</description>
 
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.thoughtworks.xstream</groupId>
+        <artifactId>xstream</artifactId>
+        <version>1.4.21</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
   <dependencies>
     <dependency>
       <groupId>org.codehaus.sonar</groupId>
