@@ -52,7 +52,7 @@ public class GsonEmailsTest {
   }
 
   @Test
-  public void test_extractPrimaryEmail() {
+  public void testExtractPrimaryEmail() {
     String json = "{" +
       "\"pagelen\": 10," +
       "\"values\": [" +
@@ -87,7 +87,7 @@ public class GsonEmailsTest {
   }
 
   @Test
-  public void test_extractPrimaryEmail_not_found() {
+  public void testExtractPrimaryEmailNotFound() {
     String json = "{" +
       "\"pagelen\": 10," +
       "\"values\": [" +

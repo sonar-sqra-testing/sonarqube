@@ -86,7 +86,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void should_throw_IllegalArgumentException_when_token_is_revoked() {
+  public void shouldThrowIllegalArgumentExceptionWhenTokenIsRevoked() {
     MockResponse response = new MockResponse()
       .setResponseCode(401)
       .setBody("{\"error\":\"invalid_token\",\"error_description\":\"Token was revoked. You have to re-authorize from the user.\"}");
@@ -98,7 +98,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void should_throw_IllegalArgumentException_when_token_insufficient_scope() {
+  public void shouldThrowIllegalArgumentExceptionWhenTokenInsufficientScope() {
     MockResponse response = new MockResponse()
       .setResponseCode(403)
       .setBody("{\"error\":\"insufficient_scope\"," +
@@ -112,7 +112,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void should_throw_IllegalArgumentException_when_invalide_json_in_401_response() {
+  public void shouldThrowIllegalArgumentExceptionWhenInvalidJsonIn401Response() {
     MockResponse response = new MockResponse()
       .setResponseCode(401)
       .setBody("error in pat");
@@ -124,7 +124,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void should_throw_IllegalArgumentException_when_redirected() {
+  public void shouldThrowIllegalArgumentExceptionWhenRedirected() {
     MockResponse response = new MockResponse()
       .setResponseCode(308);
     server.enqueue(response);
@@ -135,7 +135,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void get_project() {
+  public void getProject() {
     MockResponse response = new MockResponse()
       .setResponseCode(200)
       .setBody("""
@@ -158,7 +158,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void get_project_whenNoDefaultBranch_returnsNull() {
+  public void getProjectWhenNoDefaultBranchReturnsNull() {
     MockResponse response = new MockResponse()
       .setResponseCode(200)
       .setBody("""
@@ -174,7 +174,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void get_project_fail_if_non_json_payload() {
+  public void getProjectFailIfNonJsonPayload() {
     MockResponse response = new MockResponse()
       .setResponseCode(200)
       .setBody("non json payload");
@@ -186,7 +186,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void search_projects() throws InterruptedException {
+  public void searchProjects() throws InterruptedException {
     MockResponse projects = new MockResponse()
       .setResponseCode(200)
       .setBody("""
@@ -244,7 +244,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void search_projects_dont_fail_if_no_x_total() throws InterruptedException {
+  public void searchProjectsDontFailIfNoXTotal() throws InterruptedException {
     MockResponse projects = new MockResponse()
       .setResponseCode(200)
       .setBody("""
@@ -281,7 +281,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void search_projects_with_case_insensitive_pagination_headers() throws InterruptedException {
+  public void searchProjectsWithCaseInsensitivePaginationHeaders() throws InterruptedException {
     MockResponse projects1 = new MockResponse()
       .setResponseCode(200)
       .setBody("""
@@ -319,7 +319,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void search_projects_projectName_param_should_be_encoded() throws InterruptedException {
+  public void searchProjectsProjectNameParamShouldBeEncoded() throws InterruptedException {
     MockResponse projects = new MockResponse()
       .setResponseCode(200)
       .setBody("[]");
@@ -340,7 +340,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void search_projects_projectName_param_null_should_not_include_search_param() throws InterruptedException {
+  public void searchProjectsProjectNameParamNullShouldNotIncludeSearchParam() throws InterruptedException {
     MockResponse projects = new MockResponse()
       .setResponseCode(200)
       .setBody("[]");
@@ -360,7 +360,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void get_project_details() throws InterruptedException {
+  public void getProjectDetails() throws InterruptedException {
     MockResponse projectResponse = new MockResponse()
       .setResponseCode(200)
       .setBody("""
@@ -388,7 +388,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void create_project_access_token() throws InterruptedException {
+  public void createProjectAccessToken() throws InterruptedException {
     MockResponse tokenResponse = new MockResponse()
       .setResponseCode(201)
       .setBody("""
@@ -420,7 +420,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void create_project_access_token_fails_when_response_is_not_json() {
+  public void createProjectAccessTokenFailsWhenResponseIsNotJson() {
     MockResponse response = new MockResponse()
       .setResponseCode(200)
       .setBody("not json");
@@ -434,7 +434,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void create_project_access_token_fails_when_insufficient_permissions() {
+  public void createProjectAccessTokenFailsWhenInsufficientPermissions() {
     MockResponse response = new MockResponse()
       .setResponseCode(403)
       .setBody("{\"message\":\"403 Forbidden\"}");
@@ -448,7 +448,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void get_reporter_level_access_project() throws InterruptedException {
+  public void getReporterLevelAccessProject() throws InterruptedException {
     MockResponse projectResponse = new MockResponse()
       .setResponseCode(200)
       .setBody("[{"
@@ -475,7 +475,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void search_projects_fail_if_could_not_parse_pagination_number() {
+  public void searchProjectsFailIfCouldNotParsePaginationNumber() {
     MockResponse projects = new MockResponse()
       .setResponseCode(200)
       .setBody("[ ]");
@@ -490,7 +490,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void search_projects_fail_if_pagination_data_not_returned() {
+  public void searchProjectsFailIfPaginationDataNotReturned() {
     MockResponse projects = new MockResponse()
       .setResponseCode(200)
       .setBody("[ ]");
@@ -502,7 +502,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void throws_ISE_when_get_projects_not_http_200() {
+  public void throwsIseWhenGetProjectsNotHttp200() {
     MockResponse projects = new MockResponse()
       .setResponseCode(500)
       .setBody("test");
@@ -514,7 +514,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void throws_when_get_projects_returns_403_forbidden_without_insufficient_scope() {
+  public void throwsWhenGetProjectsReturns403ForbiddenWithoutInsufficientScope() {
     MockResponse projects = new MockResponse()
       .setResponseCode(403)
       .setBody("{\"message\":\"403 Forbidden\"}");
@@ -526,7 +526,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void throws_when_get_projects_returns_403_with_insufficient_scope() {
+  public void throwsWhenGetProjectsReturns403WithInsufficientScope() {
     MockResponse projects = new MockResponse()
       .setResponseCode(403)
       .setBody("{\"error\":\"insufficient_scope\"}");
@@ -538,7 +538,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void throws_when_get_projects_returns_429_too_many_requests() {
+  public void throwsWhenGetProjectsReturns429TooManyRequests() {
     MockResponse projects = new MockResponse()
       .setResponseCode(429)
       .setBody("{\"message\":\"429 Too Many Requests\"}");
@@ -550,7 +550,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void fail_check_read_permission_with_unexpected_io_exception_with_detailed_log() throws IOException {
+  public void failCheckReadPermissionWithUnexpectedIoExceptionWithDetailedLog() throws IOException {
     server.shutdown();
 
     assertThatThrownBy(() -> underTest.checkReadPermission(gitlabUrl, "token"))
@@ -563,7 +563,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void fail_check_token_with_unexpected_io_exception_with_detailed_log() throws IOException {
+  public void failCheckTokenWithUnexpectedIoExceptionWithDetailedLog() throws IOException {
     server.shutdown();
 
     assertThatThrownBy(() -> underTest.checkToken(gitlabUrl, "token"))
@@ -576,7 +576,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void checkToken_whenTokenBelongsToBotUser_returnsGsonUserWithBotTrue() {
+  public void checkTokenWhenTokenBelongsToBotUserReturnsGsonUserWithBotTrue() {
     MockResponse response = new MockResponse()
       .setResponseCode(200)
       .setBody("{\"id\":42,\"username\":\"project_123_bot_4ffca233d8298ea1\",\"bot\":true}");
@@ -589,7 +589,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void checkToken_whenTokenBelongsToHumanUser_returnsGsonUserWithBotFalse() {
+  public void checkTokenWhenTokenBelongsToHumanUserReturnsGsonUserWithBotFalse() {
     MockResponse response = new MockResponse()
       .setResponseCode(200)
       .setBody("{\"id\":42,\"username\":\"jane-doe\"}");
@@ -602,7 +602,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getPersonalAccessTokenInfo_whenTokenHasApiScope_returnsScopes() {
+  public void getPersonalAccessTokenInfoWhenTokenHasApiScopeReturnsScopes() {
     MockResponse response = new MockResponse()
       .setResponseCode(200)
       .setBody("{\"id\":1,\"scopes\":[\"api\"]}");
@@ -614,7 +614,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getPersonalAccessTokenInfo_whenTokenHasOnlyReadApiScope_returnsScopesWithoutApi() {
+  public void getPersonalAccessTokenInfoWhenTokenHasOnlyReadApiScopeReturnsScopesWithoutApi() {
     MockResponse response = new MockResponse()
       .setResponseCode(200)
       .setBody("{\"id\":2,\"scopes\":[\"read_api\"]}");
@@ -626,7 +626,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void fail_check_personal_access_token_info_with_unexpected_io_exception_with_detailed_log() throws IOException {
+  public void failCheckPersonalAccessTokenInfoWithUnexpectedIoExceptionWithDetailedLog() throws IOException {
     server.shutdown();
 
     assertThatThrownBy(() -> underTest.getPersonalAccessTokenInfo(gitlabUrl, "token"))
@@ -639,7 +639,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void fail_check_write_permission_with_unexpected_io_exception_with_detailed_log() throws IOException {
+  public void failCheckWritePermissionWithUnexpectedIoExceptionWithDetailedLog() throws IOException {
     server.shutdown();
 
     assertThatThrownBy(() -> underTest.checkWritePermission(gitlabUrl, "token"))
@@ -652,7 +652,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void fail_get_project_with_unexpected_io_exception_with_detailed_log() throws IOException {
+  public void failGetProjectWithUnexpectedIoExceptionWithDetailedLog() throws IOException {
     server.shutdown();
 
     assertThatThrownBy(() -> underTest.getProject(gitlabUrl, "token", 0L))
@@ -665,7 +665,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void fail_search_projects_with_unexpected_io_exception_with_detailed_log() throws IOException {
+  public void failSearchProjectsWithUnexpectedIoExceptionWithDetailedLog() throws IOException {
     server.shutdown();
 
     assertThatThrownBy(() -> underTest.searchProjects(gitlabUrl, "token", null, 1, 1))
@@ -680,7 +680,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getGroups_whenCallIsInError_rethrows() throws IOException {
+  public void getGroupsWhenCallIsInErrorRethrows() throws IOException {
     String token = "token-toto";
     GitlabToken gitlabToken = new GitlabToken(token);
     when(gitlabPaginatedHttpClient.get(eq(gitlabUrl), eq(gitlabToken), eq("/groups"), any())).thenThrow(new IllegalStateException("exception"));
@@ -691,7 +691,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getGroups_whenCallIsSuccessful_deserializesAndReturnsCorrectlyGroups() throws IOException {
+  public void getGroupsWhenCallIsSuccessfulDeserializesAndReturnsCorrectlyGroups() throws IOException {
     ArgumentCaptor<Function<String, List<GsonGroup>>> deserializerCaptor = ArgumentCaptor.forClass(Function.class);
 
     String token = "token-toto";
@@ -722,7 +722,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getDirectGroupMembers_whenCallIsInError_rethrows() {
+  public void getDirectGroupMembersWhenCallIsInErrorRethrows() {
     String token = "token-toto";
     GitlabToken gitlabToken = new GitlabToken(token);
     when(gitlabPaginatedHttpClient.get(eq(gitlabUrl), eq(gitlabToken), eq("/groups/42/members"), any())).thenThrow(new IllegalStateException("exception"));
@@ -733,7 +733,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getDirectGroupMembers_whenCallIsSuccessful_deserializesAndReturnsCorrectlyGroupMembers() throws IOException {
+  public void getDirectGroupMembersWhenCallIsSuccessfulDeserializesAndReturnsCorrectlyGroupMembers() throws IOException {
     ArgumentCaptor<Function<String, List<GsonUser>>> deserializerCaptor = ArgumentCaptor.forClass(Function.class);
 
     String token = "token-toto";
@@ -751,7 +751,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getDirectGroupMembersWithInheritedMembers_whenCallIsInError_rethrows() {
+  public void getDirectGroupMembersWithInheritedMembersWhenCallIsInErrorRethrows() {
     String token = "token-toto";
     GitlabToken gitlabToken = new GitlabToken(token);
     when(gitlabPaginatedHttpClient.get(eq(gitlabUrl), eq(gitlabToken), eq("/groups/42/members/all"), any())).thenThrow(new IllegalStateException("exception"));
@@ -762,7 +762,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getAllGroupMembers_whenCallIsSuccessful_deserializesAndReturnsCorrectlyGroupMembers() throws IOException {
+  public void getAllGroupMembersWhenCallIsSuccessfulDeserializesAndReturnsCorrectlyGroupMembers() throws IOException {
     ArgumentCaptor<Function<String, List<GsonUser>>> deserializerCaptor = ArgumentCaptor.forClass(Function.class);
 
     String token = "token-toto";
@@ -796,7 +796,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getAllProjectMembers_whenCallIsSuccesfull_deserializesAndReturnsCorrectlyProjectsMembers() throws IOException {
+  public void getAllProjectMembersWhenCallIsSuccesfullDeserializesAndReturnsCorrectlyProjectsMembers() throws IOException {
     ArgumentCaptor<Function<String, List<GsonProjectMember>>> deserializerCaptor = ArgumentCaptor.forClass(Function.class);
 
     String token = "token-toto";
@@ -815,7 +815,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void getAllProjectMembers_whenCallIsInError_rethrows() {
+  public void getAllProjectMembersWhenCallIsInErrorRethrows() {
     String token = "token-toto";
     GitlabToken gitlabToken = new GitlabToken(token);
     when(gitlabPaginatedHttpClient.get(eq(gitlabUrl), eq(gitlabToken), eq("/projects/42/members/all"), any())).thenThrow(new IllegalStateException("exception"));
@@ -841,7 +841,7 @@ public class GitlabApplicationClientTest {
   }
 
   @Test
-  public void constructor_derives_client_from_injected_okHttpClient_preserving_proxy_config() {
+  public void constructorDerivesClientFromInjectedOkHttpClientPreservingProxyConfig() {
     Authenticator proxyAuthenticator = mock(Authenticator.class);
     Interceptor interceptor = chain -> chain.proceed(chain.request());
     OkHttpClient sharedClient = new OkHttpClient.Builder()
