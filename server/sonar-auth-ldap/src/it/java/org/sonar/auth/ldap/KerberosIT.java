@@ -64,13 +64,13 @@ public class KerberosIT {
   }
 
   @Test
-  public void test_wrong_password() {
+  public void testWrongPassword() {
     LdapAuthenticator.Context wrongPasswordContext = new LdapAuthenticator.Context("Godin@EXAMPLE.ORG", "wrong_user_password", Mockito.mock(HttpRequest.class));
     assertThat(authenticator.doAuthenticate(wrongPasswordContext).isSuccess()).isFalse();
   }
 
   @Test
-  public void test_correct_password() {
+  public void testCorrectPassword() {
 
     LdapAuthenticator.Context correctPasswordContext = new LdapAuthenticator.Context("Godin@EXAMPLE.ORG", "user_password", Mockito.mock(HttpRequest.class));
     assertThat(authenticator.doAuthenticate(correctPasswordContext).isSuccess()).isTrue();
@@ -78,7 +78,7 @@ public class KerberosIT {
   }
 
   @Test
-  public void test_default_realm() {
+  public void testDefaultRealm() {
 
     // Using default realm from krb5.conf:
     LdapAuthenticator.Context defaultRealmContext = new LdapAuthenticator.Context("Godin", "user_password", Mockito.mock(HttpRequest.class));
@@ -86,7 +86,7 @@ public class KerberosIT {
   }
 
   @Test
-  public void test_groups() {
+  public void testGroups() {
     LdapGroupsProvider groupsProvider = ldapRealm.getGroupsProvider();
     LdapGroupsProvider.Context groupsContext = new LdapGroupsProvider.Context("default", "godin", Mockito.mock(HttpRequest.class));
     assertThat(groupsProvider.doGetGroups(groupsContext))
@@ -94,7 +94,7 @@ public class KerberosIT {
   }
 
   @Test
-  public void wrong_bind_password() {
+  public void wrongBindPassword() {
     MapSettings settings = configure()
       .setProperty("ldap.bindPassword", "wrong_bind_password");
 
