@@ -87,28 +87,28 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_fails_if_endpoint_does_not_start_with_slash() {
+  public void getFailsIfEndpointDoesNotStartWithSlash() {
     assertThatThrownBy(() -> underTest.get(appUrl, accessToken, "api/foo/bar"))
       .hasMessage("endpoint must start with '/' or 'http'")
       .isInstanceOf(IllegalArgumentException.class);
   }
 
   @Test
-  public void get_fails_if_endpoint_does_not_start_with_http() {
+  public void getFailsIfEndpointDoesNotStartWithHttp() {
     assertThatThrownBy(() -> underTest.get(appUrl, accessToken, "ttp://api/foo/bar"))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("endpoint must start with '/' or 'http'");
   }
 
   @Test
-  public void get_fails_if_github_endpoint_is_invalid() {
+  public void getFailsIfGithubEndpointIsInvalid() {
     assertThatThrownBy(() -> underTest.get("invalidUrl", accessToken, "/endpoint"))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("invalidUrl/endpoint is not a valid url");
   }
 
   @Test
-  public void getSilent_no_log_if_code_is_not_200() throws IOException {
+  public void getSilentNoLogIfCodeIsNot200() throws IOException {
     server.enqueue(new MockResponse().setResponseCode(403));
 
     GetResponse response = underTest.getSilent(appUrl, accessToken, randomEndPoint);
@@ -119,7 +119,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_log_if_code_is_not_200() throws IOException {
+  public void getLogIfCodeIsNot200() throws IOException {
     server.enqueue(new MockResponse().setResponseCode(403));
 
     GetResponse response = underTest.get(appUrl, accessToken, randomEndPoint);
@@ -130,7 +130,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_adds_authentication_header_with_Bearer_type_and_Accept_header() throws IOException, InterruptedException {
+  public void getAddsAuthenticationHeaderWithBearerTypeAndAcceptHeader() throws IOException, InterruptedException {
     server.enqueue(new MockResponse());
 
     GetResponse response = underTest.get(appUrl, accessToken, randomEndPoint);
@@ -144,7 +144,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_returns_body_as_response_if_code_is_200() throws IOException {
+  public void getReturnsBodyAsResponseIfCodeIs200() throws IOException {
     server.enqueue(new MockResponse().setResponseCode(200).setBody(randomBody));
 
     GetResponse response = underTest.get(appUrl, accessToken, randomEndPoint);
@@ -153,7 +153,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_timeout() {
+  public void getTimeout() {
     TestApplicationHttpClient client = new TestApplicationHttpClient(new GithubHeaders(), new ConstantTimeoutConfiguration(500), new okhttp3.OkHttpClient());
     server.enqueue(new MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE));
 
@@ -167,7 +167,7 @@ public class GenericApplicationHttpClientTest {
 
   @Test
   @UseDataProvider("someHttpCodesWithContentBut200")
-  public void get_empty_response_if_code_is_not_200(int code) throws IOException {
+  public void getEmptyResponseIfCodeIsNot200(int code) throws IOException {
     server.enqueue(new MockResponse().setResponseCode(code).setBody(randomBody));
 
     GetResponse response = underTest.get(appUrl, accessToken, randomEndPoint);
@@ -176,7 +176,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_returns_empty_endPoint_when_no_link_header() throws IOException {
+  public void getReturnsEmptyEndPointWhenNoLinkHeader() throws IOException {
     server.enqueue(new MockResponse().setBody(randomBody));
 
     GetResponse response = underTest.get(appUrl, accessToken, randomEndPoint);
@@ -185,7 +185,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_returns_empty_endPoint_when_link_header_does_not_have_next_rel() throws IOException {
+  public void getReturnsEmptyEndPointWhenLinkHeaderDoesNotHaveNextRel() throws IOException {
     server.enqueue(new MockResponse().setBody(randomBody)
       .setHeader("link", "<https://api.github.com/installation/repositories?per_page=5&page=4>; rel=\"prev\", " +
         "<https://api.github.com/installation/repositories?per_page=5&page=1>; rel=\"first\""));
@@ -197,7 +197,7 @@ public class GenericApplicationHttpClientTest {
 
   @Test
   @UseDataProvider("linkHeadersWithNextRel")
-  public void get_returns_endPoint_when_link_header_has_next_rel(String linkHeader) throws IOException {
+  public void getReturnsEndPointWhenLinkHeaderHasNextRel(String linkHeader) throws IOException {
     server.enqueue(new MockResponse().setBody(randomBody)
       .setHeader("link", linkHeader));
 
@@ -207,7 +207,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_returns_endPoint_when_link_header_has_next_rel_different_case() throws IOException {
+  public void getReturnsEndPointWhenLinkHeaderHasNextRelDifferentCase() throws IOException {
     String linkHeader = "<https://api.github.com/installation/repositories?per_page=5&page=2>; rel=\"next\"";
     server.enqueue(new MockResponse().setBody(randomBody)
       .setHeader("Link", linkHeader));
@@ -218,7 +218,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_returns_endPoint_when_link_header_is_from_gitlab() throws IOException {
+  public void getReturnsEndPointWhenLinkHeaderIsFromGitlab() throws IOException {
     String linkHeader = "<https://gitlab.com/api/v4/groups?all_available=false&order_by=name&owned=false&page=2&per_page=2&sort=asc&statistics=false&with_custom_attributes=false" +
       ">; rel=\"next\", <https://gitlab.com/api/v4/groups?all_available=false&order_by=name&owned=false&page=1&per_page=2&sort=asc&statistics=false&with_custom_attributes=false" +
       ">; rel=\"first\", <https://gitlab.com/api/v4/groups?all_available=false&order_by=name&owned=false&page=8&per_page=2&sort=asc&statistics=false&with_custom_attributes=false" +
@@ -259,28 +259,28 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void post_fails_if_endpoint_does_not_start_with_slash() {
+  public void postFailsIfEndpointDoesNotStartWithSlash() {
     assertThatThrownBy(() -> underTest.post(appUrl, accessToken, "api/foo/bar"))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("endpoint must start with '/' or 'http'");
   }
 
   @Test
-  public void post_fails_if_endpoint_does_not_start_with_http() {
+  public void postFailsIfEndpointDoesNotStartWithHttp() {
     assertThatThrownBy(() -> underTest.post(appUrl, accessToken, "ttp://api/foo/bar"))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("endpoint must start with '/' or 'http'");
   }
 
   @Test
-  public void post_fails_if_github_endpoint_is_invalid() {
+  public void postFailsIfGithubEndpointIsInvalid() {
     assertThatThrownBy(() -> underTest.post("invalidUrl", accessToken, "/endpoint"))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("invalidUrl/endpoint is not a valid url");
   }
 
   @Test
-  public void post_adds_authentication_header_with_Bearer_type_and_Accept_header() throws IOException, InterruptedException {
+  public void postAddsAuthenticationHeaderWithBearerTypeAndAcceptHeader() throws IOException, InterruptedException {
     server.enqueue(new MockResponse());
 
     Response response = underTest.post(appUrl, accessToken, randomEndPoint);
@@ -295,7 +295,7 @@ public class GenericApplicationHttpClientTest {
 
   @Test
   @DataProvider({"200", "201", "202"})
-  public void post_returns_body_as_response_if_success(int code) throws IOException {
+  public void postReturnsBodyAsResponseIfSuccess(int code) throws IOException {
     server.enqueue(new MockResponse().setResponseCode(code).setBody(randomBody));
 
     Response response = underTest.post(appUrl, accessToken, randomEndPoint);
@@ -304,7 +304,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void post_returns_empty_response_if_code_is_204() throws IOException {
+  public void postReturnsEmptyResponseIfCodeIs204() throws IOException {
     server.enqueue(new MockResponse().setResponseCode(204));
 
     Response response = underTest.post(appUrl, accessToken, randomEndPoint);
@@ -313,8 +313,8 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  @UseDataProvider("httpCodesBut200_201And204")
-  public void post_has_json_error_in_body_if_code_is_neither_200_201_nor_204(int code) throws IOException {
+  @UseDataProvider("httpCodesBut200201And204")
+  public void postHasJsonErrorInBodyIfCodeIsNeither200201Nor204(int code) throws IOException {
     server.enqueue(new MockResponse().setResponseCode(code).setBody(randomBody));
 
     Response response = underTest.post(appUrl, accessToken, randomEndPoint);
@@ -323,7 +323,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @DataProvider
-  public static Object[][] httpCodesBut200_201And204() {
+  public static Object[][] httpCodesBut200201And204() {
     return new Object[][]{
       {202},
       {203},
@@ -336,7 +336,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void post_with_json_body_adds_json_to_body_request() throws IOException, InterruptedException {
+  public void postWithJsonBodyAddsJsonToBodyRequest() throws IOException, InterruptedException {
     server.enqueue(new MockResponse());
     String jsonBody = "{\"foo\": \"bar\"}";
     Response response = underTest.post(appUrl, accessToken, randomEndPoint, jsonBody);
@@ -347,7 +347,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void patch_with_json_body_adds_json_to_body_request() throws IOException, InterruptedException {
+  public void patchWithJsonBodyAddsJsonToBodyRequest() throws IOException, InterruptedException {
     server.enqueue(new MockResponse());
     String jsonBody = "{\"foo\": \"bar\"}";
 
@@ -359,7 +359,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void patch_returns_body_as_response_if_code_is_200() throws IOException {
+  public void patchReturnsBodyAsResponseIfCodeIs200() throws IOException {
     server.enqueue(new MockResponse().setResponseCode(200).setBody(randomBody));
 
     Response response = underTest.patch(appUrl, accessToken, randomEndPoint, "{}");
@@ -368,7 +368,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void patch_returns_empty_response_if_code_is_204() throws IOException {
+  public void patchReturnsEmptyResponseIfCodeIs204() throws IOException {
     server.enqueue(new MockResponse().setResponseCode(204));
 
     Response response = underTest.patch(appUrl, accessToken, randomEndPoint, "{}");
@@ -377,7 +377,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void delete_returns_empty_response_if_code_is_204() throws IOException {
+  public void deleteReturnsEmptyResponseIfCodeIs204() throws IOException {
     server.enqueue(new MockResponse().setResponseCode(204));
 
     Response response = underTest.delete(appUrl, accessToken, randomEndPoint);
@@ -402,7 +402,7 @@ public class GenericApplicationHttpClientTest {
 
   @Test
   @UseDataProvider("httpCodesBut204")
-  public void delete_returns_response_if_code_is_not_204(int code) throws IOException {
+  public void deleteReturnsResponseIfCodeIsNot204(int code) throws IOException {
     server.enqueue(new MockResponse().setResponseCode(code).setBody(randomBody));
 
     Response response = underTest.delete(appUrl, accessToken, randomEndPoint);
@@ -426,7 +426,7 @@ public class GenericApplicationHttpClientTest {
 
   @Test
   @UseDataProvider("httpCodesBut200And204")
-  public void patch_has_json_error_in_body_if_code_is_neither_200_nor_204(int code) throws IOException {
+  public void patchHasJsonErrorInBodyIfCodeIsNeither200Nor204(int code) throws IOException {
     server.enqueue(new MockResponse().setResponseCode(code).setBody(randomBody));
 
     Response response = underTest.patch(appUrl, accessToken, randomEndPoint, "{}");
@@ -435,12 +435,12 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_whenRateLimitHeadersArePresent_returnsRateLimit() throws Exception {
+  public void getWhenRateLimitHeadersArePresentReturnsRateLimit() throws Exception {
     testRateLimitHeader(() -> underTest.get(appUrl, accessToken, randomEndPoint), false);
   }
 
   @Test
-  public void get_whenRateLimitHeadersArePresentAndUppercased_returnsRateLimit() throws Exception {
+  public void getWhenRateLimitHeadersArePresentAndUppercasedReturnsRateLimit() throws Exception {
     testRateLimitHeader(() -> underTest.get(appUrl, accessToken, randomEndPoint), true);
   }
 
@@ -457,7 +457,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void get_whenRateLimitHeadersAreMissing_returnsNull() throws Exception {
+  public void getWhenRateLimitHeadersAreMissingReturnsNull() throws Exception {
 
     testMissingRateLimitHeader(() -> underTest.get(appUrl, accessToken, randomEndPoint));
 
@@ -472,39 +472,39 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void delete_whenRateLimitHeadersArePresent_returnsRateLimit() throws Exception {
+  public void deleteWhenRateLimitHeadersArePresentReturnsRateLimit() throws Exception {
     testRateLimitHeader(() -> underTest.delete(appUrl, accessToken, randomEndPoint), false);
 
   }
 
   @Test
-  public void delete_whenRateLimitHeadersAreMissing_returnsNull() throws Exception {
+  public void deleteWhenRateLimitHeadersAreMissingReturnsNull() throws Exception {
     testMissingRateLimitHeader(() -> underTest.delete(appUrl, accessToken, randomEndPoint));
 
   }
 
   @Test
-  public void patch_whenRateLimitHeadersArePresent_returnsRateLimit() throws Exception {
+  public void patchWhenRateLimitHeadersArePresentReturnsRateLimit() throws Exception {
     testRateLimitHeader(() -> underTest.patch(appUrl, accessToken, randomEndPoint, "body"), false);
   }
 
   @Test
-  public void patch_whenRateLimitHeadersAreMissing_returnsNull() throws Exception {
+  public void patchWhenRateLimitHeadersAreMissingReturnsNull() throws Exception {
     testMissingRateLimitHeader(() -> underTest.patch(appUrl, accessToken, randomEndPoint, "body"));
   }
 
   @Test
-  public void post_whenRateLimitHeadersArePresent_returnsRateLimit() throws Exception {
+  public void postWhenRateLimitHeadersArePresentReturnsRateLimit() throws Exception {
     testRateLimitHeader(() -> underTest.post(appUrl, accessToken, randomEndPoint), false);
   }
 
   @Test
-  public void post_whenRateLimitHeadersAreMissing_returnsNull() throws Exception {
+  public void postWhenRateLimitHeadersAreMissingReturnsNull() throws Exception {
     testMissingRateLimitHeader(() -> underTest.post(appUrl, accessToken, randomEndPoint));
   }
 
   @Test
-  public void constructor_should_accept_okhttpclient() {
+  public void constructorShouldAcceptOkhttpclient() {
     okhttp3.OkHttpClient customClient = new okhttp3.OkHttpClient();
     TestApplicationHttpClient client = new TestApplicationHttpClient(new GithubHeaders(), new ConstantTimeoutConfiguration(500), customClient);
 
@@ -512,7 +512,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void constructor_should_apply_custom_timeout_configuration() {
+  public void constructorShouldApplyCustomTimeoutConfiguration() {
     TimeoutConfiguration customTimeout = new ConstantTimeoutConfiguration(10000);
     TestApplicationHttpClient client = new TestApplicationHttpClient(new GithubHeaders(), customTimeout, new okhttp3.OkHttpClient());
 
@@ -520,7 +520,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void post_with_extra_headers_adds_them_to_request() throws IOException, InterruptedException {
+  public void postWithExtraHeadersAddsThemToRequest() throws IOException, InterruptedException {
     server.enqueue(new MockResponse());
 
     underTest.post(appUrl, accessToken, randomEndPoint, Map.of("X-Custom-Header", "custom-value"));
@@ -532,7 +532,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void post_with_json_body_and_extra_headers_adds_them_to_request() throws IOException, InterruptedException {
+  public void postWithJsonBodyAndExtraHeadersAddsThemToRequest() throws IOException, InterruptedException {
     server.enqueue(new MockResponse());
     String jsonBody = "{\"foo\": \"bar\"}";
 
@@ -546,7 +546,7 @@ public class GenericApplicationHttpClientTest {
   }
 
   @Test
-  public void client_should_not_follow_redirects() throws IOException {
+  public void clientShouldNotFollowRedirects() throws IOException {
     TestApplicationHttpClient client = new TestApplicationHttpClient(new GithubHeaders(), new ConstantTimeoutConfiguration(TIMEOUT_MS), new okhttp3.OkHttpClient());
 
     // Enqueue a redirect response - followRedirects(false) means it won't be automatically followed
