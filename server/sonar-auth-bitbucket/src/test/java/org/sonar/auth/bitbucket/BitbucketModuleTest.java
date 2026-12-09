@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class BitbucketModuleTest {
 
   @Test
-  public void verify_count_of_added_components() {
+  public void verifyCountOfAddedComponents() {
     ListContainer container = new ListContainer();
     new BitbucketModule().configure(container);
     assertThat(container.getAddedObjects()).hasSize(9);
