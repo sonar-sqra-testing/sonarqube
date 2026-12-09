@@ -51,7 +51,7 @@ public class GitHubSettingsIT {
   private final GitHubSettings underTest = new GitHubSettings(settings.asConfig(), internalProperties, db.getDbClient());
 
   @Test
-  public void is_enabled() {
+  public void isEnabled() {
     enableGithubAuthentication();
 
     assertThat(underTest.isEnabled()).isTrue();
@@ -61,7 +61,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void is_enabled_always_return_false_when_client_id_is_null() {
+  public void isEnabledAlwaysReturnFalseWhenClientIdIsNull() {
     settings.setProperty("sonar.auth.github.enabled", true);
     settings.setProperty("sonar.auth.github.clientId.secured", (String) null);
     settings.setProperty("sonar.auth.github.clientSecret.secured", "secret");
@@ -70,7 +70,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void is_enabled_always_return_false_when_client_secret_is_null() {
+  public void isEnabledAlwaysReturnFalseWhenClientSecretIsNull() {
     settings.setProperty("sonar.auth.github.enabled", true);
     settings.setProperty("sonar.auth.github.clientId.secured", "id");
     settings.setProperty("sonar.auth.github.clientSecret.secured", (String) null);
@@ -79,62 +79,62 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void isProvisioningEnabled_returnsFalseByDefault() {
+  public void isProvisioningEnabledReturnsFalseByDefault() {
     enableGithubAuthentication();
     when(internalProperties.read(GitHubSettings.GITHUB_PROVISIONING)).thenReturn(Optional.empty());
     assertThat(underTest.isProvisioningEnabled()).isFalse();
   }
 
   @Test
-  public void isProvisioningEnabled_ifProvisioningEnabledButGithubAuthNotSet_returnsFalse() {
+  public void isProvisioningEnabledIfProvisioningEnabledButGithubAuthNotSetReturnsFalse() {
     enableGithubAuthentication();
     when(internalProperties.read(GitHubSettings.GITHUB_PROVISIONING)).thenReturn(Optional.of(Boolean.FALSE.toString()));
     assertThat(underTest.isProvisioningEnabled()).isFalse();
   }
 
   @Test
-  public void isProvisioningEnabled_ifProvisioningEnabledButGithubAuthDisabled_returnsFalse() {
+  public void isProvisioningEnabledIfProvisioningEnabledButGithubAuthDisabledReturnsFalse() {
     when(internalProperties.read(GitHubSettings.GITHUB_PROVISIONING)).thenReturn(Optional.of(Boolean.TRUE.toString()));
     assertThat(underTest.isProvisioningEnabled()).isFalse();
   }
 
   @Test
-  public void isProvisioningEnabled_ifProvisioningEnabledAndGithubAuthEnabled_returnsTrue() {
+  public void isProvisioningEnabledIfProvisioningEnabledAndGithubAuthEnabledReturnsTrue() {
     enableGithubAuthenticationWithGithubApp();
     when(internalProperties.read(GitHubSettings.GITHUB_PROVISIONING)).thenReturn(Optional.of(Boolean.TRUE.toString()));
     assertThat(underTest.isProvisioningEnabled()).isTrue();
   }
 
   @Test
-  public void isUserConsentRequiredAfterUpgrade_returnsFalseByDefault() {
+  public void isUserConsentRequiredAfterUpgradeReturnsFalseByDefault() {
     assertThat(underTest.isUserConsentRequiredAfterUpgrade()).isFalse();
   }
 
   @Test
-  public void isUserConsentRequiredAfterUpgrade_returnsTrueIfPropertyPresent() {
+  public void isUserConsentRequiredAfterUpgradeReturnsTrueIfPropertyPresent() {
     settings.setProperty(GITHUB_USER_CONSENT_FOR_PERMISSIONS_REQUIRED_AFTER_UPGRADE, "");
     assertThat(underTest.isUserConsentRequiredAfterUpgrade()).isTrue();
   }
 
   @Test
-  public void isProjectVisibilitySynchronizationActivated_whenPropertyNotSet_returnsTrueByDefault() {
+  public void isProjectVisibilitySynchronizationActivatedWhenPropertyNotSetReturnsTrueByDefault() {
     assertThat(underTest.isProjectVisibilitySynchronizationActivated()).isTrue();
   }
 
   @Test
-  public void isProjectVisibilitySynchronizationActivated_whenPropertyIsSetToFalse_returnsFalse() {
+  public void isProjectVisibilitySynchronizationActivatedWhenPropertyIsSetToFalseReturnsFalse() {
     settings.setProperty(GITHUB_PROVISION_PROJECT_VISIBILITY, "false");
     assertThat(underTest.isProjectVisibilitySynchronizationActivated()).isFalse();
   }
 
   @Test
-  public void isProjectVisibilitySynchronizationActivated_whenPropertyIsSetToTrue_returnsTrue() {
+  public void isProjectVisibilitySynchronizationActivatedWhenPropertyIsSetToTrueReturnsTrue() {
     settings.setProperty(GITHUB_PROVISION_PROJECT_VISIBILITY, "true");
     assertThat(underTest.isProjectVisibilitySynchronizationActivated()).isTrue();
   }
 
   @Test
-  public void setProvisioning_whenGitHubAuthDisabled_shouldThrow() {
+  public void setProvisioningWhenGitHubAuthDisabledShouldThrow() {
     assertThatIllegalStateException()
       .isThrownBy(() -> underTest.setProvisioning(true))
       .withMessage("GitHub authentication must be enabled to enable GitHub provisioning.");
@@ -142,7 +142,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void setProvisioning_whenPrivateKeyMissing_shouldThrow() {
+  public void setProvisioningWhenPrivateKeyMissingShouldThrow() {
     enableGithubAuthenticationWithGithubApp();
     settings.setProperty("sonar.auth.github.privateKey.secured", "");
 
@@ -153,7 +153,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void setProvisioning_whenAppIdMissing_shouldThrow() {
+  public void setProvisioningWhenAppIdMissingShouldThrow() {
     enableGithubAuthenticationWithGithubApp();
     settings.setProperty("sonar.auth.github.appId", "");
 
@@ -164,14 +164,14 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void setProvisioning_whenPassedTrue_delegatesToInternalPropertiesWrite() {
+  public void setProvisioningWhenPassedTrueDelegatesToInternalPropertiesWrite() {
     enableGithubAuthenticationWithGithubApp();
     underTest.setProvisioning(true);
     verify(internalProperties).write(GitHubSettings.GITHUB_PROVISIONING, Boolean.TRUE.toString());
   }
 
   @Test
-  public void setProvisioning_whenPassedFalse_delegatesToInternalPropertiesWriteAndCleansUpExternalGroups() {
+  public void setProvisioningWhenPassedFalseDelegatesToInternalPropertiesWriteAndCleansUpExternalGroups() {
     createGithubManagedGroup();
     createGitHubOrganizationGroup();
 
@@ -194,31 +194,31 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void return_client_id() {
+  public void returnClientId() {
     settings.setProperty("sonar.auth.github.clientId.secured", "id");
     assertThat(underTest.clientId()).isEqualTo("id");
   }
 
   @Test
-  public void return_client_secret() {
+  public void returnClientSecret() {
     settings.setProperty("sonar.auth.github.clientSecret.secured", "secret");
     assertThat(underTest.clientSecret()).isEqualTo("secret");
   }
 
   @Test
-  public void return_app_id() {
+  public void returnAppId() {
     settings.setProperty("sonar.auth.github.appId", "secret");
     assertThat(underTest.appId()).isEqualTo("secret");
   }
 
   @Test
-  public void return_private_key() {
+  public void returnPrivateKey() {
     settings.setProperty("sonar.auth.github.privateKey.secured", "secret");
     assertThat(underTest.privateKey()).isEqualTo("secret");
   }
 
   @Test
-  public void allow_users_to_sign_up() {
+  public void allowUsersToSignUp() {
     settings.setProperty("sonar.auth.github.allowUsersToSignUp", "true");
     assertThat(underTest.allowUsersToSignUp()).isTrue();
 
@@ -231,7 +231,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void sync_groups() {
+  public void syncGroups() {
     settings.setProperty("sonar.auth.github.groupsSync", "true");
     assertThat(underTest.syncGroups()).isTrue();
 
@@ -244,7 +244,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void apiUrl_must_have_ending_slash() {
+  public void apiUrlMustHaveEndingSlash() {
     settings.setProperty("sonar.auth.github.apiUrl", "https://github.com");
     assertThat(underTest.apiURL()).isEqualTo("https://github.com/");
 
@@ -253,7 +253,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void webUrl_must_have_ending_slash() {
+  public void webUrlMustHaveEndingSlash() {
     settings.setProperty("sonar.auth.github.webUrl", "https://github.com");
     assertThat(underTest.webURL()).isEqualTo("https://github.com/");
 
@@ -262,7 +262,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void return_organizations_single() {
+  public void returnOrganizationsSingle() {
     String setting = "example";
     settings.setProperty("sonar.auth.github.organizations", setting);
     Set<String> actual = underTest.getOrganizations();
@@ -270,7 +270,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void return_organizations_multiple() {
+  public void returnOrganizationsMultiple() {
     String setting = "example0,example1";
     settings.setProperty("sonar.auth.github.organizations", setting);
     Set<String> actual = underTest.getOrganizations();
@@ -278,7 +278,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void return_organizations_empty_list() {
+  public void returnOrganizationsEmptyList() {
     String[] setting = null;
     settings.setProperty("sonar.auth.github.organizations", setting);
     Set<String> actual = underTest.getOrganizations();
@@ -316,7 +316,7 @@ public class GitHubSettingsIT {
   }
 
   @Test
-  public void getProjectsPermissionsProvisioningTaskName_returnsCorrectTaskName() {
+  public void getProjectsPermissionsProvisioningTaskNameReturnsCorrectTaskName() {
     assertThat(underTest.getProjectsPermissionsProvisioningTaskName()).isEqualTo(GITHUB_PROJECT_PERMISSIONS_PROVISIONING);
   }
 

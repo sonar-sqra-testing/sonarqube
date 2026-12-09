@@ -60,7 +60,7 @@ public class OAuthRestClientTest {
   }
 
   @Test
-  public void execute_request() throws IOException {
+  public void shouldExecuteRequest() throws IOException {
     String body = secure().nextAlphanumeric(10);
     mockWebServer.enqueue(new MockResponse().setBody(body));
 
@@ -70,7 +70,7 @@ public class OAuthRestClientTest {
   }
 
   @Test
-  public void fail_to_execute_request() throws IOException {
+  public void failToExecuteRequest() throws IOException {
     mockWebServer.enqueue(new MockResponse().setResponseCode(404).setBody("Error!"));
 
     assertThatThrownBy(() -> executeRequest(serverUrl + "/test", oAuth20Service, auth2AccessToken))
@@ -79,7 +79,7 @@ public class OAuthRestClientTest {
   }
 
   @Test
-  public void execute_paginated_request() {
+  public void shouldExecutePaginatedRequest() {
     mockWebServer.enqueue(new MockResponse()
       .setHeader("Link", "<" + serverUrl + "/test?per_page=100&page=2>; rel=\"next\", <" + serverUrl + "/test?per_page=100&page=2>; rel=\"last\"")
       .setBody("A"));
@@ -93,7 +93,7 @@ public class OAuthRestClientTest {
   }
 
   @Test
-  public void execute_paginated_request_with_query_parameter() throws InterruptedException {
+  public void executePaginatedRequestWithQueryParameter() throws InterruptedException {
     mockWebServer.enqueue(new MockResponse()
       .setHeader("Link", "<" + serverUrl + "/test?param=value&per_page=100&page=2>; rel=\"next\", <" + serverUrl + "/test?param=value&per_page=100&page=2>; rel=\"last\"")
       .setBody("A"));
@@ -110,7 +110,7 @@ public class OAuthRestClientTest {
   }
 
   @Test
-  public void execute_paginated_request_case_insensitive_headers() {
+  public void executePaginatedRequestCaseInsensitiveHeaders() {
     mockWebServer.enqueue(new MockResponse()
       .setHeader("link", "<" + serverUrl + "/test?per_page=100&page=2>; rel=\"next\", <" + serverUrl + "/test?per_page=100&page=2>; rel=\"last\"")
       .setBody("A"));
@@ -124,7 +124,7 @@ public class OAuthRestClientTest {
   }
 
   @Test
-  public void fail_to_executed_paginated_request() {
+  public void failToExecutedPaginatedRequest() {
     mockWebServer.enqueue(new MockResponse()
       .setHeader("Link", "<" + serverUrl + "/test?per_page=100&page=2>; rel=\"next\", <" + serverUrl + "/test?per_page=100&page=2>; rel=\"last\"")
       .setBody("A"));

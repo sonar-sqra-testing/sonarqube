@@ -38,7 +38,7 @@ public class GithubAppConfigurationTest {
 
   @Test
   @UseDataProvider("incompleteConfigurationParametersSonarQube")
-  public void isComplete_returns_false_if_configuration_is_incomplete_on_SonarQube(@Nullable Long applicationId, @Nullable String privateKey, @Nullable String apiEndpoint) {
+  public void isCompleteReturnsFalseIfConfigurationIsIncompleteOnSonarQube(@Nullable Long applicationId, @Nullable String privateKey, @Nullable String apiEndpoint) {
     GithubAppConfiguration underTest = new GithubAppConfiguration(applicationId, privateKey, apiEndpoint);
 
     assertThat(underTest.isComplete()).isFalse();
@@ -46,7 +46,7 @@ public class GithubAppConfigurationTest {
 
   @Test
   @UseDataProvider("incompleteConfigurationParametersSonarQube")
-  public void getId_throws_ISE_if_config_is_incomplete(@Nullable Long applicationId, @Nullable String privateKey, @Nullable String apiEndpoint) {
+  public void getIdThrowsIseIfConfigIsIncomplete(@Nullable Long applicationId, @Nullable String privateKey, @Nullable String apiEndpoint) {
     GithubAppConfiguration underTest = new GithubAppConfiguration(applicationId, privateKey, apiEndpoint);
 
     assertThatThrownBy(underTest::getId)
@@ -55,7 +55,7 @@ public class GithubAppConfigurationTest {
   }
 
   @Test
-  public void getId_returns_applicationId_if_configuration_is_valid() {
+  public void getIdReturnsApplicationIdIfConfigurationIsValid() {
     long applicationId = new Random().nextLong();
     GithubAppConfiguration underTest = newValidConfiguration(applicationId);
 
@@ -64,7 +64,7 @@ public class GithubAppConfigurationTest {
 
   @Test
   @UseDataProvider("incompleteConfigurationParametersSonarQube")
-  public void getPrivateKeyFile_throws_ISE_if_config_is_incomplete(@Nullable Long applicationId, @Nullable String privateKey, @Nullable String apiEndpoint) {
+  public void getPrivateKeyFileThrowsIseIfConfigIsIncomplete(@Nullable Long applicationId, @Nullable String privateKey, @Nullable String apiEndpoint) {
     GithubAppConfiguration underTest = new GithubAppConfiguration(applicationId, privateKey, apiEndpoint);
 
     assertThatThrownBy(underTest::getPrivateKey)
@@ -86,7 +86,7 @@ public class GithubAppConfigurationTest {
   }
 
   @Test
-  public void toString_displays_complete_configuration() {
+  public void toStringDisplaysCompleteConfiguration() {
     long id = 34;
     String privateKey = secure().nextAlphabetic(3);
     String apiEndpoint = secure().nextAlphabetic(7);
@@ -98,7 +98,7 @@ public class GithubAppConfigurationTest {
   }
 
   @Test
-  public void toString_displays_incomplete_configuration() {
+  public void toStringDisplaysIncompleteConfiguration() {
     GithubAppConfiguration underTest = new GithubAppConfiguration(null, null, null);
 
     assertThat(underTest)
@@ -106,7 +106,7 @@ public class GithubAppConfigurationTest {
   }
 
   @Test
-  public void toString_displays_privateKey_as_stars() {
+  public void toStringDisplaysPrivateKeyAsStars() {
     GithubAppConfiguration underTest = new GithubAppConfiguration(null, secure().nextAlphabetic(555), null);
 
     assertThat(underTest)
@@ -115,7 +115,7 @@ public class GithubAppConfigurationTest {
   }
 
   @Test
-  public void equals_is_not_implemented() {
+  public void equalsIsNotImplemented() {
     long applicationId = new Random().nextLong();
     String privateKey = secure().nextAlphabetic(8);
     String apiEndpoint = secure().nextAlphabetic(7);
@@ -128,7 +128,7 @@ public class GithubAppConfigurationTest {
   }
 
   @Test
-  public void hashcode_is_based_on_all_fields() {
+  public void hashcodeIsBasedOnAllFields() {
     long applicationId = new Random().nextLong();
     String privateKey = secure().nextAlphabetic(8);
     String apiEndpoint = secure().nextAlphabetic(7);
