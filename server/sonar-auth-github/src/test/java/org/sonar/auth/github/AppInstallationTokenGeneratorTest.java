@@ -48,7 +48,7 @@ public class AppInstallationTokenGeneratorTest {
   private AppInstallationTokenGenerator appInstallationTokenGenerator;
 
   @Test
-  public void getAppInstallationToken_whenTokenGeneratedByGithubApp_returnsIt() {
+  public void getAppInstallationTokenWhenTokenGeneratedByGithubAppReturnsIt() {
     ExpiringAppInstallationToken appInstallationToken = mock();
     mockTokenCreation(appInstallationToken);
 
@@ -58,7 +58,7 @@ public class AppInstallationTokenGeneratorTest {
   }
 
   @Test
-  public void getAppInstallationToken_whenTokenNotGeneratedByGithubApp_throws() {
+  public void getAppInstallationTokenWhenTokenNotGeneratedByGithubAppThrows() {
     mockTokenCreation(null);
 
     assertThatExceptionOfType(IllegalStateException.class)

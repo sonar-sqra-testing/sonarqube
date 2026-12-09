@@ -27,36 +27,36 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GithubTeamConverterTest {
 
   @Test
-  public void toGroupName_withGsonTeam_returnsCorrectGroupName() {
+  public void toGroupNameWithGsonTeamReturnsCorrectGroupName() {
     GsonTeam team = new GsonTeam("team-1", new GsonTeam.GsonOrganization("Org1"));
     assertThat(GithubTeamConverter.toGroupName(team)).isEqualTo("Org1/team-1");
   }
 
   @Test
-  public void toGroupName_withGroupAndName_returnsCorrectGroupName() {
+  public void toGroupNameWithGroupAndNameReturnsCorrectGroupName() {
     assertThat(GithubTeamConverter.toGroupName("Org1", "team-1")).isEqualTo("Org1/team-1");
   }
 
   @Test
-  public void extractOrganizationName_whenNameIsCorrect_extractsOrganizationName() {
+  public void extractOrganizationNameWhenNameIsCorrectExtractsOrganizationName() {
     assertThat(GithubTeamConverter.extractOrganizationName("Org1/team1")).isEqualTo(Optional.of("Org1"));
     assertThat(GithubTeamConverter.extractOrganizationName("Org1/team1/team2")).isEqualTo(Optional.of("Org1"));
   }
 
   @Test
-  public void extractOrganizationName_whenNameIsIncorrect_returnEmpty() {
+  public void extractOrganizationNameWhenNameIsIncorrectReturnEmpty() {
     assertThat(GithubTeamConverter.extractOrganizationName("Org1")).isEmpty();
     assertThat(GithubTeamConverter.extractOrganizationName("Org1/")).isEmpty();
   }
 
   @Test
-  public void extractTeamName_whenNameIsCorrect_extractsTeamName() {
+  public void extractTeamNameWhenNameIsCorrectExtractsTeamName() {
     assertThat(GithubTeamConverter.extractTeamName("Org1/team1")).isEqualTo(Optional.of("team1"));
     assertThat(GithubTeamConverter.extractTeamName("Org1/team1/team2")).isEqualTo(Optional.of("team1/team2"));
   }
 
   @Test
-  public void extractTeamName_whenNameIsIncorrect_returnEmpty() {
+  public void extractTeamNameWhenNameIsIncorrectReturnEmpty() {
     assertThat(GithubTeamConverter.extractTeamName("Org1")).isEmpty();
     assertThat(GithubTeamConverter.extractTeamName("Org1/")).isEmpty();
   }

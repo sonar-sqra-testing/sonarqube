@@ -40,7 +40,7 @@ class AutoRefreshableAppTokenTest {
   private GithubAppInstallation githubAppInstallation;
 
   @Test
-  void getValue_ifTokenNull_shouldCreateAndDelegate() {
+  void getValueIfTokenNullShouldCreateAndDelegate() {
     ExpiringAppInstallationToken token = mockValidToken();
 
     AutoRefreshableAppToken autoRefreshableAppToken = new AutoRefreshableAppToken(appInstallationTokenGenerator, githubAppInstallation);
@@ -51,7 +51,7 @@ class AutoRefreshableAppTokenTest {
   }
 
   @Test
-  void getValue_shouldCacheToken() {
+  void getValueShouldCacheToken() {
     ExpiringAppInstallationToken token = mockValidToken();
 
     AutoRefreshableAppToken autoRefreshableAppToken = new AutoRefreshableAppToken(appInstallationTokenGenerator, githubAppInstallation);
@@ -64,7 +64,7 @@ class AutoRefreshableAppTokenTest {
   }
 
   @Test
-  void getValue_ifTokenExpired_shouldRenewToken() {
+  void getValueIfTokenExpiredShouldRenewToken() {
     mockExpiredToken();
 
     AutoRefreshableAppToken autoRefreshableAppToken = new AutoRefreshableAppToken(appInstallationTokenGenerator, githubAppInstallation);
@@ -76,7 +76,7 @@ class AutoRefreshableAppTokenTest {
   }
 
   @Test
-  void getAuthorizationHeaderPrefix_ifTokenNull_shouldCreateAndDelegate() {
+  void getAuthorizationHeaderPrefixIfTokenNullShouldCreateAndDelegate() {
     ExpiringAppInstallationToken token = mockValidToken();
 
     AutoRefreshableAppToken autoRefreshableAppToken = new AutoRefreshableAppToken(appInstallationTokenGenerator, githubAppInstallation);
