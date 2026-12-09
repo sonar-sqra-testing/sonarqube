@@ -39,7 +39,7 @@ public class GithubAppSecurityImplTest {
   private GithubAppSecurityImpl underTest = new GithubAppSecurityImpl(clock);
 
   @Test
-  public void createAppToken_fails_with_IAE_if_privateKey_content_is_garbage() {
+  public void createAppTokenFailsWithIaeIfPrivateKeyContentIsGarbage() {
     String garbage = secure().nextAlphanumeric(555);
     GithubAppConfiguration githubAppConfiguration = createAppConfigurationForPrivateKey(garbage);
 
@@ -50,7 +50,7 @@ public class GithubAppSecurityImplTest {
   }
 
   @Test
-  public void createAppToken_fails_with_IAE_if_privateKey_PKCS8_content_is_missing_end_comment() {
+  public void createAppTokenFailsWithIaeIfPrivateKeyPkcs8ContentIsMissingEndComment() {
     String incompletePrivateKey = """
       -----BEGIN RSA PRIVATE KEY-----
       MIIEowIBAAKCAQEA6C29ZdvrwHOu7Eewv+xvUd4inCnACTzAHukHKTSY4R16+lRI
@@ -87,7 +87,7 @@ public class GithubAppSecurityImplTest {
   }
 
   @Test
-  public void createAppToken_fails_with_IAE_if_privateKey_PKCS8_content_is_corrupted() {
+  public void createAppTokenFailsWithIaeIfPrivateKeyPkcs8ContentIsCorrupted() {
     String corruptedPrivateKey = """
       -----BEGIN RSA PRIVATE KEY-----
       //This+Key+Is+Corrupted+Gets+Decoded+But+It+Is+Invalid+pXj+QkIpC
@@ -117,14 +117,14 @@ public class GithubAppSecurityImplTest {
   }
 
   @Test
-  public void getApplicationJWTToken_throws_ISE_if_conf_is_not_complete() {
+  public void getApplicationJwtTokenThrowsIseIfConfIsNotComplete() {
     GithubAppConfiguration githubAppConfiguration = createAppConfiguration(false);
     assertThatThrownBy(() -> underTest.createAppToken(githubAppConfiguration.getId(), githubAppConfiguration.getPrivateKey()))
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  public void getApplicationJWTToken_returns_token_if_app_config_and_private_key_are_valid() {
+  public void getApplicationJwtTokenReturnsTokenIfAppConfigAndPrivateKeyAreValid() {
     GithubAppConfiguration githubAppConfiguration = createAppConfiguration(true);
 
     assertThat(underTest.createAppToken(githubAppConfiguration.getId(), githubAppConfiguration.getPrivateKey())).isNotNull();

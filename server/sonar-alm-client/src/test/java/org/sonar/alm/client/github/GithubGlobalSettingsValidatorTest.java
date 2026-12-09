@@ -56,7 +56,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void github_global_settings_validation() {
+  public void githubGlobalSettingsValidation() {
     AlmSettingDto almSettingDto = createNewGithubDto("clientId", "clientSecret", EXAMPLE_APP_ID, EXAMPLE_PRIVATE_KEY);
 
     when(encryption.isEncrypted(any())).thenReturn(false);
@@ -71,7 +71,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void github_global_settings_validation_withExplicitPermissions_checksThatMapInsteadOfTheDefault() {
+  public void githubGlobalSettingsValidationWithExplicitPermissionsChecksThatMapInsteadOfTheDefault() {
     AlmSettingDto almSettingDto = createNewGithubDto("clientId", "clientSecret", EXAMPLE_APP_ID, EXAMPLE_PRIVATE_KEY);
 
     when(encryption.isEncrypted(any())).thenReturn(false);
@@ -82,7 +82,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void validateApiEndpoint_checksTheEndpointButNoPermission() {
+  public void validateApiEndpointChecksTheEndpointButNoPermission() {
     // The remediation check runs its own, narrower permission comparison against this configuration, so the app-level
     // check must not also run here.
     AlmSettingDto almSettingDto = createNewGithubDto("clientId", "clientSecret", EXAMPLE_APP_ID, EXAMPLE_PRIVATE_KEY);
@@ -97,7 +97,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void validateApiEndpoint_decryptsThePrivateKey() {
+  public void validateApiEndpointDecryptsThePrivateKey() {
     String encryptedKey = "encrypted-key";
     AlmSettingDto almSettingDto = createNewGithubDto("clientId", "clientSecret", EXAMPLE_APP_ID, encryptedKey);
     when(encryption.isEncrypted(encryptedKey)).thenReturn(true);
@@ -107,7 +107,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void validateApiEndpoint_whenConfigurationIsIncomplete_throws() {
+  public void validateApiEndpointWhenConfigurationIsIncompleteThrows() {
     AlmSettingDto almSettingDto = createNewGithubDto(null, "clientSecret", EXAMPLE_APP_ID, EXAMPLE_PRIVATE_KEY);
 
     assertThatThrownBy(() -> underTest.validateApiEndpoint(almSettingDto))
@@ -116,7 +116,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void github_global_settings_validation_with_encrypted_key() {
+  public void githubGlobalSettingsValidationWithEncryptedKey() {
     String encryptedKey = "encrypted-key";
     String decryptedKey = "decrypted-key";
     AlmSettingDto almSettingDto = createNewGithubDto("clientId", "clientSecret", EXAMPLE_APP_ID, encryptedKey);
@@ -136,7 +136,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void github_validation_checks_invalid_appId() {
+  public void githubValidationChecksInvalidAppId() {
     AlmSettingDto almSettingDto = createNewGithubDto("clientId", "clientSecret", "abc", null);
 
     assertThatThrownBy(() -> underTest.validate(almSettingDto))
@@ -145,7 +145,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void github_validation_checks_missing_appId() {
+  public void githubValidationChecksMissingAppId() {
     AlmSettingDto almSettingDto = new AlmSettingDto();
     almSettingDto.setAppId(null);
 
@@ -155,7 +155,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void github_validation_checks_missing_clientId() {
+  public void githubValidationChecksMissingClientId() {
     AlmSettingDto almSettingDto = createNewGithubDto(null, null, EXAMPLE_APP_ID, null);
 
     assertThatThrownBy(() -> underTest.validate(almSettingDto))
@@ -164,7 +164,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void github_validation_checks_missing_clientSecret() {
+  public void githubValidationChecksMissingClientSecret() {
     AlmSettingDto almSettingDto = createNewGithubDto("clientId", null, EXAMPLE_APP_ID, null);
 
     assertThatThrownBy(() -> underTest.validate(almSettingDto))
@@ -174,7 +174,7 @@ public class GithubGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void findMissingPermissions_delegatesToClientAndReturnsResult() {
+  public void findMissingPermissionsDelegatesToClientAndReturnsResult() {
     AlmSettingDto almSettingDto = createNewGithubDto("clientId", "clientSecret", EXAMPLE_APP_ID, EXAMPLE_PRIVATE_KEY);
 
     when(encryption.isEncrypted(any())).thenReturn(false);

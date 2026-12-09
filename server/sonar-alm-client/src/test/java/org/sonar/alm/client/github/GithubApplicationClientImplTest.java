@@ -149,7 +149,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("invalidApiEndpoints")
-  public void checkApiEndpoint_Invalid(String url, String expectedMessage) {
+  public void checkApiEndpointInvalid(String url, String expectedMessage) {
     GithubAppConfiguration configuration = new GithubAppConfiguration(1L, "", url);
 
     assertThatThrownBy(() -> underTest.checkApiEndpoint(configuration))
@@ -205,7 +205,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void checkAppPermissions_IOException() throws IOException {
+  public void checkAppPermissionsIoException() throws IOException {
     AppToken appToken = mockAppToken();
 
     when(githubApplicationHttpClient.get(appUrl, appToken, "/app")).thenThrow(new IOException("OOPS"));
@@ -217,7 +217,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("checkAppPermissionsErrorCodes")
-  public void checkAppPermissions_ErrorCodes(int errorCode, String expectedMessage) throws IOException {
+  public void checkAppPermissionsWithErrorCodes(int errorCode, String expectedMessage) throws IOException {
     AppToken appToken = mockAppToken();
 
     when(githubApplicationHttpClient.get(appUrl, appToken, "/app")).thenReturn(new ErrorGetResponse(errorCode, null));
@@ -237,7 +237,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void checkAppPermissions_MissingPermissions() throws IOException {
+  public void checkAppPermissionsMissingPermissions() throws IOException {
     AppToken appToken = mockAppToken();
 
     when(githubApplicationHttpClient.get(appUrl, appToken, "/app")).thenReturn(new OkGetResponse("{}"));
@@ -248,7 +248,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void checkAppPermissions_IncorrectPermissions() throws IOException {
+  public void checkAppPermissionsIncorrectPermissions() throws IOException {
     AppToken appToken = mockAppToken();
 
     String json = """
@@ -288,7 +288,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void checkAppPermissions_withExplicitPermissions_checksThatMapInsteadOfTheDefault() throws IOException {
+  public void checkAppPermissionsWithExplicitPermissionsChecksThatMapInsteadOfTheDefault() throws IOException {
     AppToken appToken = mockAppToken();
 
     String json = """
@@ -316,7 +316,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void findMissingAppPermissions_returnsMissingKeys() throws IOException {
+  public void findMissingAppPermissionsReturnsMissingKeys() throws IOException {
     AppToken appToken = mockAppToken();
 
     String json = """
@@ -339,7 +339,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getInstallationId_returns_installation_id_of_given_account() throws IOException {
+  public void getInstallationIdReturnsInstallationIdOfGivenAccount() throws IOException {
     AppToken appToken = new AppToken(APP_JWT_TOKEN);
     when(appSecurity.createAppToken(githubAppConfiguration.getId(), githubAppConfiguration.getPrivateKey())).thenReturn(appToken);
     when(githubApplicationHttpClient.get(appUrl, appToken, "/repos/torvalds/linux/installation"))
@@ -355,7 +355,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getInstallationId_throws_IAE_if_fail_to_create_app_token() {
+  public void getInstallationIdThrowsIaeIfFailToCreateAppToken() {
     when(appSecurity.createAppToken(githubAppConfiguration.getId(), githubAppConfiguration.getPrivateKey())).thenThrow(IllegalArgumentException.class);
 
     assertThatThrownBy(() -> underTest.getInstallationId(githubAppConfiguration, "torvalds"))
@@ -363,7 +363,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getInstallationId_return_empty_if_no_installation_found_for_githubAccount() throws IOException {
+  public void getInstallationIdReturnEmptyIfNoInstallationFoundForGithubAccount() throws IOException {
     AppToken appToken = new AppToken(APP_JWT_TOKEN);
     when(appSecurity.createAppToken(githubAppConfiguration.getId(), githubAppConfiguration.getPrivateKey())).thenReturn(appToken);
     when(githubApplicationHttpClient.get(appUrl, appToken, "/repos/torvalds/linux/installation"))
@@ -374,7 +374,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("githubServers")
-  public void createUserAccessToken_returns_empty_if_access_token_cant_be_created(String apiUrl, String appUrl) throws IOException {
+  public void createUserAccessTokenReturnsEmptyIfAccessTokenCantBeCreated(String apiUrl, String appUrl) throws IOException {
     when(githubApplicationHttpClient.post(appUrl, null, "/login/oauth/access_token?client_id=clientId&client_secret=clientSecret&code=code"))
       .thenReturn(new Response(400, null));
 
@@ -385,7 +385,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("githubServers")
-  public void createUserAccessToken_fail_if_access_token_request_fails(String apiUrl, String appUrl) throws IOException {
+  public void createUserAccessTokenFailIfAccessTokenRequestFails(String apiUrl, String appUrl) throws IOException {
     when(githubApplicationHttpClient.post(appUrl, null, "/login/oauth/access_token?client_id=clientId&client_secret=clientSecret&code=code"))
       .thenThrow(new IOException("OOPS"));
 
@@ -398,7 +398,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("githubServers")
-  public void createUserAccessToken_throws_illegal_argument_exception_if_access_token_code_is_expired(String apiUrl, String appUrl) throws IOException {
+  public void createUserAccessTokenThrowsIllegalArgumentExceptionIfAccessTokenCodeIsExpired(String apiUrl, String appUrl) throws IOException {
     when(githubApplicationHttpClient.post(appUrl, null, "/login/oauth/access_token?client_id=clientId&client_secret=clientSecret&code=code"))
       .thenReturn(new OkGetResponse("error_code=100&error=expired_or_invalid"));
 
@@ -410,7 +410,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("githubServers")
-  public void createUserAccessToken_from_authorization_code_returns_access_token(String apiUrl, String appUrl) throws IOException {
+  public void createUserAccessTokenFromAuthorizationCodeReturnsAccessToken(String apiUrl, String appUrl) throws IOException {
     String token = secure().nextAlphanumeric(10);
     when(githubApplicationHttpClient.post(appUrl, null, "/login/oauth/access_token?client_id=clientId&client_secret=clientSecret&code=code"))
       .thenReturn(new OkGetResponse("access_token=" + token + "&status="));
@@ -424,7 +424,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void convertAppManifest_returns_credentials() throws IOException {
+  public void convertAppManifestReturnsCredentials() throws IOException {
     String apiEndpoint = "https://api.github.com";
     String endpoint = "/app-manifests/the-code/conversions";
     String json = """
@@ -450,7 +450,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void convertAppManifest_urlEncodesCodeInEndpoint() throws IOException {
+  public void convertAppManifestUrlEncodesCodeInEndpoint() throws IOException {
     String apiEndpoint = "https://api.github.com";
     String code = "a/b c?d";
     String endpoint = "/app-manifests/a%2Fb+c%3Fd/conversions";
@@ -462,7 +462,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void convertAppManifest_whenResponseCodeIsNotCreatedOrOk_throws() throws IOException {
+  public void convertAppManifestWhenResponseCodeIsNotCreatedOrOkThrows() throws IOException {
     String apiEndpoint = "https://api.github.com";
     String endpoint = "/app-manifests/the-code/conversions";
     when(githubApplicationHttpClient.post(apiEndpoint, null, endpoint)).thenReturn(new Response(422, "{\"message\":\"boom\"}"));
@@ -473,7 +473,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void convertAppManifest_whenResponseBodyIsEmpty_throws() throws IOException {
+  public void convertAppManifestWhenResponseBodyIsEmptyThrows() throws IOException {
     String apiEndpoint = "https://api.github.com";
     String endpoint = "/app-manifests/the-code/conversions";
     when(githubApplicationHttpClient.post(apiEndpoint, null, endpoint)).thenReturn(new Response(HTTP_CREATED, null));
@@ -484,7 +484,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void convertAppManifest_whenRequestFails_throws() throws IOException {
+  public void convertAppManifestWhenRequestFailsThrows() throws IOException {
     String apiEndpoint = "https://api.github.com";
     String endpoint = "/app-manifests/the-code/conversions";
     when(githubApplicationHttpClient.post(apiEndpoint, null, endpoint)).thenThrow(new IOException("OOPS"));
@@ -495,7 +495,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getApp_returns_id() throws IOException {
+  public void getAppReturnsId() throws IOException {
     AppToken appToken = new AppToken(APP_JWT_TOKEN);
     when(appSecurity.createAppToken(githubAppConfiguration.getId(), githubAppConfiguration.getPrivateKey())).thenReturn(appToken);
     when(githubApplicationHttpClient.get(appUrl, appToken, "/app"))
@@ -505,7 +505,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getApp_whenStatusCodeIsNotOk_shouldThrowHttpException() throws IOException {
+  public void getAppWhenStatusCodeIsNotOkShouldThrowHttpException() throws IOException {
     AppToken appToken = new AppToken(APP_JWT_TOKEN);
     when(appSecurity.createAppToken(githubAppConfiguration.getId(), githubAppConfiguration.getPrivateKey())).thenReturn(appToken);
     when(githubApplicationHttpClient.get(appUrl, appToken, "/app"))
@@ -533,7 +533,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listOrganizations_fail_on_failure() throws IOException {
+  public void listOrganizationsFailOnFailure() throws IOException {
     String appUrl = "https://github.sonarsource.com";
     AccessToken accessToken = new UserAccessToken(secure().nextAlphanumeric(10));
 
@@ -546,7 +546,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listOrganizations_fail_if_pageIndex_out_of_bounds() {
+  public void listOrganizationsFailIfPageIndexOutOfBounds() {
     UserAccessToken token = new UserAccessToken("token");
     assertThatThrownBy(() -> underTest.listOrganizations(appUrl, token, 0, 100))
       .isInstanceOf(IllegalArgumentException.class)
@@ -554,7 +554,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listOrganizations_fail_if_pageSize_out_of_bounds() {
+  public void listOrganizationsFailIfPageSizeOutOfBounds() {
     UserAccessToken token = new UserAccessToken("token");
     assertThatThrownBy(() -> underTest.listOrganizations(appUrl, token, 1, 0))
       .isInstanceOf(IllegalArgumentException.class)
@@ -565,7 +565,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listOrganizations_returns_no_installations() throws IOException {
+  public void listOrganizationsReturnsNoInstallations() throws IOException {
     String appUrl = "https://github.sonarsource.com";
     AccessToken accessToken = new UserAccessToken(secure().nextAlphanumeric(10));
     String responseJson = """
@@ -584,7 +584,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listOrganizations_returns_pages_results() throws IOException {
+  public void listOrganizationsReturnsPagesResults() throws IOException {
     String appUrl = "https://github.sonarsource.com";
     AccessToken accessToken = new UserAccessToken(secure().nextAlphanumeric(10));
     String responseJson = """
@@ -677,7 +677,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getWhitelistedGithubAppInstallations_whenWhitelistNotSpecified_doesNotFilter() throws IOException {
+  public void getWhitelistedGithubAppInstallationsWhenWhitelistNotSpecifiedDoesNotFilter() throws IOException {
     List<GithubAppInstallation> allOrgInstallations = getGithubAppInstallationsFromGithubResponse(PAYLOAD_2_ORGS);
     assertOrgDeserialization(allOrgInstallations);
   }
@@ -697,7 +697,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getWhitelistedGithubAppInstallations_whenWhitelistSpecified_filtersWhitelistedOrgs() throws IOException {
+  public void getWhitelistedGithubAppInstallationsWhenWhitelistSpecifiedFiltersWhitelistedOrgs() throws IOException {
     when(gitHubSettings.getOrganizations()).thenReturn(Set.of("org2"));
     List<GithubAppInstallation> orgInstallations = getGithubAppInstallationsFromGithubResponse(PAYLOAD_2_ORGS);
     assertThat(orgInstallations)
@@ -707,13 +707,13 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getWhitelistedGithubAppInstallations_whenEmptyResponse_shouldReturnEmpty() throws IOException {
+  public void getWhitelistedGithubAppInstallationsWhenEmptyResponseShouldReturnEmpty() throws IOException {
     List<GithubAppInstallation> allOrgInstallations = getGithubAppInstallationsFromGithubResponse("[]");
     assertThat(allOrgInstallations).isEmpty();
   }
 
   @Test
-  public void getWhitelistedGithubAppInstallations_whenNoOrganization_shouldReturnEmpty() throws IOException {
+  public void getWhitelistedGithubAppInstallationsWhenNoOrganizationShouldReturnEmpty() throws IOException {
     List<GithubAppInstallation> allOrgInstallations = getGithubAppInstallationsFromGithubResponse("""
       [
         {
@@ -744,7 +744,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getWhitelistedGithubAppInstallations_whenGithubReturnsError_shouldReThrow() {
+  public void getWhitelistedGithubAppInstallationsWhenGithubReturnsErrorShouldReThrow() {
     AppToken appToken = new AppToken(APP_JWT_TOKEN);
     when(appSecurity.createAppToken(githubAppConfiguration.getId(), githubAppConfiguration.getPrivateKey())).thenReturn(appToken);
     when(githubPaginatedHttpClient.get(any(), any(), any(), any())).thenThrow(new IllegalStateException("exception"));
@@ -755,7 +755,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getAppPermissions_returnsEveryGrantedPermission() throws IOException {
+  public void getAppPermissionsReturnsEveryGrantedPermission() throws IOException {
     AppToken appToken = mockAppToken();
     when(githubApplicationHttpClient.get(appUrl, appToken, "/app")).thenReturn(new OkGetResponse("""
       {
@@ -773,7 +773,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getAllAppInstallations_returnsOrganizationAndUserInstallations_withTheirFullPermissionMap() {
+  public void getAllAppInstallationsReturnsOrganizationAndUserInstallationsWithTheirFullPermissionMap() {
     List<GithubAppInstallationDetails> installations = getAllAppInstallationsFromGithubResponse("""
       [
         {
@@ -803,7 +803,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getAllAppInstallations_appliesNoOrganizationAllowlist() {
+  public void getAllAppInstallationsAppliesNoOrganizationAllowlist() {
     // The allowlist restricts who may authenticate; an organization outside it still has to approve permissions.
     List<GithubAppInstallationDetails> installations = getAllAppInstallationsFromGithubResponse("""
       [
@@ -816,13 +816,13 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getAllAppInstallations_whenNoInstallation_returnsEmptyList() {
+  public void getAllAppInstallationsWhenNoInstallationReturnsEmptyList() {
     assertThat(getAllAppInstallationsFromGithubResponse("[]")).isEmpty();
   }
 
   @Test
   @UseDataProvider("unusableInstallationPayloads")
-  public void getAllAppInstallations_whenPayloadCannotBeJudged_throws(String payload) {
+  public void getAllAppInstallationsWhenPayloadCannotBeJudgedThrows(String payload) {
     assertThatIllegalStateException()
       .isThrownBy(() -> getAllAppInstallationsFromGithubResponse(payload))
       .withMessageContaining("without a usable id, account or permission set");
@@ -840,7 +840,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("unrecognisedAccountTypes")
-  public void getAllAppInstallations_whenTheAccountTypeIsNotRecognised_throws(String accountTypeField) {
+  public void getAllAppInstallationsWhenTheAccountTypeIsNotRecognisedThrows(String accountTypeField) {
     // Falling through to "not an organization" would build a personal-account settings link for an installation an
     // organization may well own, so an unjudgeable type fails the verification instead.
     String payload = format("[{\"id\": 1, \"account\": {\"login\": \"org1\"%s}, \"permissions\": {\"metadata\": \"read\"}}]", accountTypeField);
@@ -852,7 +852,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("unrecognisedAccountTypes")
-  public void getRepositoryInstallation_whenTheAccountTypeIsNotRecognised_throws(String accountTypeField) throws IOException {
+  public void getRepositoryInstallationWhenTheAccountTypeIsNotRecognisedThrows(String accountTypeField) throws IOException {
     AppToken appToken = mockAppToken();
     when(githubApplicationHttpClient.get(appUrl, appToken, "/repos/torvalds/linux/installation")).thenReturn(new OkGetResponse(
       format("{\"id\": 7, \"account\": {\"login\": \"torvalds\"%s}, \"permissions\": {\"metadata\": \"read\"}}", accountTypeField)));
@@ -879,7 +879,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("recognisedAccountTypes")
-  public void getAllAppInstallations_acceptsTheTwoDocumentedAccountTypes(String accountType, boolean expectedOrganization) {
+  public void getAllAppInstallationsAcceptsTheTwoDocumentedAccountTypes(String accountType, boolean expectedOrganization) {
     String payload = format("[{\"id\": 1, \"account\": {\"login\": \"owner1\", \"type\": \"%s\"}, \"permissions\": {\"metadata\": \"read\"}}]", accountType);
 
     assertThat(getAllAppInstallationsFromGithubResponse(payload))
@@ -896,7 +896,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getAllAppInstallations_whenAPageCannotBeRead_reThrows() {
+  public void getAllAppInstallationsWhenAPageCannotBeReadReThrows() {
     AppToken appToken = mockAppToken();
     when(githubPaginatedHttpClient.getStrict(eq(appUrl), eq(appToken), eq("/app/installations"), any()))
       .thenThrow(new IllegalStateException("page 2 came back without a body"));
@@ -918,7 +918,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepositoryInstallation_returnsTheInstallationCoveringThatRepository() throws IOException {
+  public void getRepositoryInstallationReturnsTheInstallationCoveringThatRepository() throws IOException {
     AppToken appToken = mockAppToken();
     when(githubApplicationHttpClient.get(appUrl, appToken, "/repos/torvalds/linux/installation")).thenReturn(new OkGetResponse("""
       {
@@ -937,7 +937,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepositoryInstallation_whenAppNotInstalledOnRepository_throwsWithTheStatusCode() throws IOException {
+  public void getRepositoryInstallationWhenAppNotInstalledOnRepositoryThrowsWithTheStatusCode() throws IOException {
     // Unlike getInstallationId, which collapses this into Optional.empty(): a 404 means "install the app here", any
     // other failure means "the check could not be made", and the remediation UI has to tell those apart.
     AppToken appToken = mockAppToken();
@@ -949,7 +949,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepositoryInstallation_whenPayloadCannotBeJudged_throws() throws IOException {
+  public void getRepositoryInstallationWhenPayloadCannotBeJudgedThrows() throws IOException {
     AppToken appToken = mockAppToken();
     when(githubApplicationHttpClient.get(appUrl, appToken, "/repos/torvalds/linux/installation"))
       .thenReturn(new OkGetResponse("{\"id\": 7, \"account\": {\"login\": \"torvalds\"}}"));
@@ -960,7 +960,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listRepositories_fail_on_failure() throws IOException {
+  public void listRepositoriesFailOnFailure() throws IOException {
     String appUrl = "https://github.sonarsource.com";
     AccessToken accessToken = new UserAccessToken(secure().nextAlphanumeric(10));
 
@@ -973,7 +973,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listRepositories_fail_if_pageIndex_out_of_bounds() {
+  public void listRepositoriesFailIfPageIndexOutOfBounds() {
     UserAccessToken token = new UserAccessToken("token");
     assertThatThrownBy(() -> underTest.listRepositories(appUrl, token, "test", null, 0, 100))
       .isInstanceOf(IllegalArgumentException.class)
@@ -981,7 +981,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listRepositories_fail_if_pageSize_out_of_bounds() {
+  public void listRepositoriesFailIfPageSizeOutOfBounds() {
     UserAccessToken token = new UserAccessToken("token");
     assertThatThrownBy(() -> underTest.listRepositories(appUrl, token, "test", null, 1, 0))
       .isInstanceOf(IllegalArgumentException.class)
@@ -992,7 +992,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listRepositories_returns_empty_results() throws IOException {
+  public void listRepositoriesReturnsEmptyResults() throws IOException {
     String appUrl = "https://github.sonarsource.com";
     AccessToken accessToken = new UserAccessToken(secure().nextAlphanumeric(10));
     String responseJson = """
@@ -1010,7 +1010,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listRepositories_returns_pages_results() throws IOException {
+  public void listRepositoriesReturnsPagesResults() throws IOException {
     String appUrl = "https://github.sonarsource.com";
     AccessToken accessToken = new UserAccessToken(secure().nextAlphanumeric(10));
     String responseJson = """
@@ -1100,7 +1100,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void listRepositories_returns_search_results() throws IOException {
+  public void listRepositoriesReturnsSearchResults() throws IOException {
     String appUrl = "https://github.sonarsource.com";
     AccessToken accessToken = new UserAccessToken(secure().nextAlphanumeric(10));
     String responseJson = """
@@ -1177,7 +1177,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepository_returns_empty_when_repository_doesnt_exist() throws IOException {
+  public void getRepositoryReturnsEmptyWhenRepositoryDoesntExist() throws IOException {
     when(githubApplicationHttpClient.get(any(), any(), any()))
       .thenReturn(new Response(404, null));
 
@@ -1187,7 +1187,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepository_fails_on_failure() throws IOException {
+  public void getRepositoryFailsOnFailure() throws IOException {
     String repositoryKey = "octocat/Hello-World";
 
     when(githubApplicationHttpClient.get(any(), any(), any()))
@@ -1200,7 +1200,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepository_returns_repository() throws IOException {
+  public void getRepositoryReturnsRepository() throws IOException {
     String appUrl = "https://github.sonarsource.com";
     AccessToken accessToken = new UserAccessToken(secure().nextAlphanumeric(10));
     String responseJson = """
@@ -1376,7 +1376,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void createAppInstallationToken_throws_IAE_if_application_token_cant_be_created() {
+  public void createAppInstallationTokenThrowsIaeIfApplicationTokenCantBeCreated() {
     mockNoApplicationJwtToken();
 
     assertThatThrownBy(() -> underTest.createAppInstallationToken(githubAppConfiguration, INSTALLATION_ID))
@@ -1388,7 +1388,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void createAppInstallationToken_returns_empty_if_post_throws_IOE() throws IOException {
+  public void createAppInstallationTokenReturnsEmptyIfPostThrowsIoe() throws IOException {
     mockAppToken();
     Map<String, String> anyHeaders = any();
     when(githubApplicationHttpClient.post(anyString(), any(AccessToken.class), anyString(), anyHeaders)).thenThrow(IOException.class);
@@ -1399,7 +1399,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void createAppInstallationToken_returns_empty_if_access_token_cant_be_created() throws IOException {
+  public void createAppInstallationTokenReturnsEmptyIfAccessTokenCantBeCreated() throws IOException {
     AppToken appToken = mockAppToken();
     mockAccessTokenCallingGithubFailure();
 
@@ -1411,7 +1411,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void createAppInstallationToken_from_installation_id_returns_access_token() throws IOException {
+  public void createAppInstallationTokenFromInstallationIdReturnsAccessToken() throws IOException {
     AppToken appToken = mockAppToken();
     ExpiringAppInstallationToken installToken = mockCreateAccessTokenCallingGithub();
 
@@ -1423,7 +1423,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void createAppInstallationToken_withRepositoryName_scopes_the_request_body_to_that_repository() throws IOException {
+  public void createAppInstallationTokenWithRepositoryNameScopesTheRequestBodyToThatRepository() throws IOException {
     AppToken appToken = mockAppToken();
     ExpiringAppInstallationToken installToken = mockCreateAccessTokenCallingGithubWithBody();
 
@@ -1436,7 +1436,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void createAppInstallationToken_withRepositoryName_returns_empty_if_access_token_cant_be_created() throws IOException {
+  public void createAppInstallationTokenWithRepositoryNameReturnsEmptyIfAccessTokenCantBeCreated() throws IOException {
     AppToken appToken = mockAppToken();
     Response response = mock(Response.class);
     when(response.getContent()).thenReturn(Optional.empty());
@@ -1449,7 +1449,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepositoryTeams_returnsRepositoryTeams() throws IOException {
+  public void getRepositoryTeamsReturnsRepositoryTeams() throws IOException {
     ArgumentCaptor<Function<String, List<GsonRepositoryTeam>>> deserializerCaptor = ArgumentCaptor.forClass(Function.class);
 
     when(githubPaginatedHttpClient.get(eq(APP_URL), eq(appInstallationToken), eq(REPO_TEAMS_ENDPOINT), deserializerCaptor.capture())).thenReturn(expectedTeams());
@@ -1464,7 +1464,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepositoryTeams_whenGitHubCallThrowsException_shouldRethrow() {
+  public void getRepositoryTeamsWhenGitHubCallThrowsExceptionShouldRethrow() {
     when(githubPaginatedHttpClient.get(eq(APP_URL), eq(appInstallationToken), eq(REPO_TEAMS_ENDPOINT), any())).thenThrow(new IllegalStateException("error"));
 
     assertThatIllegalStateException()
@@ -1479,7 +1479,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepositoryCollaborators_returnsCollaboratorsFromGithub() throws IOException {
+  public void getRepositoryCollaboratorsReturnsCollaboratorsFromGithub() throws IOException {
     ArgumentCaptor<Function<String, List<GsonRepositoryCollaborator>>> deserializerCaptor = ArgumentCaptor.forClass(Function.class);
 
     when(githubPaginatedHttpClient.get(eq(APP_URL), eq(appInstallationToken), eq(REPO_COLLABORATORS_ENDPOINT), deserializerCaptor.capture())).thenReturn(expectedCollaborators());
@@ -1495,7 +1495,7 @@ public class GithubApplicationClientImplTest {
   }
 
   @Test
-  public void getRepositoryCollaborators_whenGitHubCallThrowsException_shouldRethrow() {
+  public void getRepositoryCollaboratorsWhenGitHubCallThrowsExceptionShouldRethrow() {
     when(githubPaginatedHttpClient.get(eq(APP_URL), eq(appInstallationToken), eq(REPO_COLLABORATORS_ENDPOINT), any())).thenThrow(new IllegalStateException("error"));
 
     assertThatIllegalStateException()
@@ -1648,7 +1648,7 @@ public class GithubApplicationClientImplTest {
 
   @Test
   @UseDataProvider("convertApiUrlToBaseUrlData")
-  public void convertApiUrlToBaseUrl_shouldConvertCorrectly(String apiUrl, String expectedBaseUrl) {
+  public void convertApiUrlToBaseUrlShouldConvertCorrectly(String apiUrl, String expectedBaseUrl) {
     String result = GithubApplicationClientImpl.convertApiUrlToBaseUrl(apiUrl);
     assertThat(result).isEqualTo(expectedBaseUrl);
   }
