@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GsonUserTest {
 
   @Test
-  public void parse_json() {
+  public void parseJson() {
     GsonUser user = GsonUser.parse("""
       {
         "login": "octocat",
@@ -41,14 +41,14 @@ public class GsonUserTest {
   }
 
   @Test
-  public void name_can_be_null() {
+  public void nameCanBeNull() {
     GsonUser underTest = GsonUser.parse("{login:octocat, email:octocat@github.com}");
     assertThat(underTest.getLogin()).isEqualTo("octocat");
     assertThat(underTest.getName()).isNull();
   }
 
   @Test
-  public void email_can_be_null() {
+  public void emailCanBeNull() {
     GsonUser underTest = GsonUser.parse("{login:octocat}");
     assertThat(underTest.getLogin()).isEqualTo("octocat");
     assertThat(underTest.getEmail()).isNull();

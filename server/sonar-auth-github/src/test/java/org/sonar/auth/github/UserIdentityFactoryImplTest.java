@@ -34,7 +34,7 @@ public class UserIdentityFactoryImplTest {
   private UserIdentityFactoryImpl underTest = new UserIdentityFactoryImpl();
 
   @Test
-  public void no_email() {
+  public void noEmail() {
     GsonUser gson = new GsonUser("ABCD", "octocat", "monalisa octocat", null);
 
     UserIdentity identity = underTest.create(gson, null, null);
@@ -45,7 +45,7 @@ public class UserIdentityFactoryImplTest {
   }
 
   @Test
-  public void empty_name_is_replaced_by_provider_login() {
+  public void emptyNameIsReplacedByProviderLogin() {
     GsonUser gson = new GsonUser("ABCD", "octocat", "", "octocat@github.com");
 
     UserIdentity identity = underTest.create(gson, null, null);
@@ -54,7 +54,7 @@ public class UserIdentityFactoryImplTest {
   }
 
   @Test
-  public void null_name_is_replaced_by_provider_login() {
+  public void nullNameIsReplacedByProviderLogin() {
     GsonUser gson = new GsonUser("ABCD", "octocat", null, "octocat@github.com");
 
     UserIdentity identity = underTest.create(gson, null, null);

@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GsonTeamTest {
 
   @Test
-  public void parse_one_team() {
+  public void parseOneTeam() {
     List<GsonTeam> underTest = GsonTeam.parse("""
       [
         {
@@ -45,7 +45,7 @@ public class GsonTeamTest {
   }
 
   @Test
-  public void parse_two_teams() {
+  public void parseTwoTeams() {
     List<GsonTeam> underTest = GsonTeam.parse("""
       [
         {
@@ -66,7 +66,7 @@ public class GsonTeamTest {
   }
 
   @Test
-  public void should_have_no_arg_constructor() {
+  public void shouldHaveNoArgConstructor() {
     assertThat(new GsonTeam().getId()).isEmpty();
     assertThat(new GsonTeam.GsonOrganization().getLogin()).isEmpty();
   }

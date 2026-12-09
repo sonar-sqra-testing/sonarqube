@@ -31,7 +31,7 @@ public class GithubAppPermissionsTest {
    * permission must be requested with at least the same access level in the manifest.
    */
   @Test
-  public void manifestPermissions_containAllRequiredPermissions() {
+  public void manifestPermissionsContainAllRequiredPermissions() {
     for (Map.Entry<String, String> required : GithubAppPermissions.REQUIRED_PERMISSIONS.entrySet()) {
       assertThat(GithubAppPermissions.MANIFEST_PERMISSIONS)
         .as("manifest must request required permission '%s'", required.getKey())
@@ -43,7 +43,7 @@ public class GithubAppPermissionsTest {
    * The token-minting check must always pass {@code checkAppPermissions} too, for the same reason.
    */
   @Test
-  public void tokenMintingPermissions_containAllRequiredPermissions() {
+  public void tokenMintingPermissionsContainAllRequiredPermissions() {
     for (Map.Entry<String, String> required : GithubAppPermissions.REQUIRED_PERMISSIONS.entrySet()) {
       assertThat(GithubAppPermissions.TOKEN_MINTING_PERMISSIONS)
         .as("token minting must require permission '%s'", required.getKey())
@@ -52,17 +52,17 @@ public class GithubAppPermissionsTest {
   }
 
   @Test
-  public void tokenMintingPermissions_requireContentsWrite() {
+  public void tokenMintingPermissionsRequireContentsWrite() {
     assertThat(GithubAppPermissions.TOKEN_MINTING_PERMISSIONS).containsEntry("contents", GithubAppPermissions.WRITE);
   }
 
   @Test
-  public void manifestPermissions_requestContentsWrite() {
+  public void manifestPermissionsRequestContentsWrite() {
     assertThat(GithubAppPermissions.MANIFEST_PERMISSIONS).containsEntry("contents", GithubAppPermissions.WRITE);
   }
 
   @Test
-  public void manifestEvents_areEmptyByDefault() {
+  public void manifestEventsAreEmptyByDefault() {
     // No webhook events are required for PR analysis or provisioning.
     assertThat(GithubAppPermissions.MANIFEST_EVENTS).isEmpty();
   }
