@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class AppTokenTest {
 
   @Test
-  public void test_value() {
+  public void testValue() {
     AppToken underTest = new AppToken("foo");
 
     assertThat(underTest.toString())
@@ -37,7 +37,7 @@ public class AppTokenTest {
   }
 
   @Test
-  public void test_equals_hashCode() {
+  public void testEqualsHashCode() {
     AppToken foo = new AppToken("foo");
 
     assertThat(foo)
