@@ -87,7 +87,7 @@ public class GithubPermissionConverterTest {
     }
 
     @Test
-    public void toGithubRepositoryPermissions_convertsCorrectly() {
+    public void toGithubRepositoryPermissionsConvertsCorrectly() {
       Set<ProjectPermission> actualPermissions = githubPermissionConverter.toSonarqubeRolesWithFallbackOnRepositoryPermissions(ALL_PERMISSIONS_MAPPING_FROM_DB, role, repositoryPermissions);
       assertThat(actualPermissions).isEqualTo(expectedSqPermissions);
     }
@@ -117,7 +117,7 @@ public class GithubPermissionConverterTest {
     }
 
     @Test
-    public void toGithubRepositoryPermissions_convertsCorrectly() {
+    public void toGithubRepositoryPermissionsConvertsCorrectly() {
       Set<ProjectPermission> actualPermissions = githubPermissionConverter.toSonarqubeRolesForDefaultRepositoryPermission(ALL_PERMISSIONS_MAPPING_FROM_DB, role);
       assertThat(actualPermissions).isEqualTo(expectedSqPermissions);
     }

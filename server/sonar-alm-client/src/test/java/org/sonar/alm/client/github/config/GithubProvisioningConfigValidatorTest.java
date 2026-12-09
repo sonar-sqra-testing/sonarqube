@@ -77,7 +77,7 @@ public class GithubProvisioningConfigValidatorTest {
   private GithubProvisioningConfigValidator configValidator;
 
   @Test
-  public void checkConfig_whenAppIdIsNull_shouldReturnFailedAppCheck() {
+  public void checkConfigWhenAppIdIsNullShouldReturnFailedAppCheck() {
     when(gitHubSettings.appId()).thenReturn(null);
 
     ConfigCheckResult checkResult = configValidator.checkConfig();
@@ -88,7 +88,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenAppIdNotValid_shouldReturnFailedAppCheck() {
+  public void checkConfigWhenAppIdNotValidShouldReturnFailedAppCheck() {
     when(gitHubSettings.appId()).thenReturn("not a number");
 
     ConfigCheckResult checkResult = configValidator.checkConfig();
@@ -99,7 +99,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenGithubAppConfigurationNotComplete_shouldReturnFailedAppCheck() {
+  public void checkConfigWhenGithubAppConfigurationNotCompleteShouldReturnFailedAppCheck() {
     when(gitHubSettings.appId()).thenReturn(APP_ID);
 
     ConfigCheckResult checkResult = configValidator.checkConfig();
@@ -110,7 +110,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenHttpExceptionWhileFetchingTheApp_shouldReturnFailedAppCheck() {
+  public void checkConfigWhenHttpExceptionWhileFetchingTheAppShouldReturnFailedAppCheck() {
     mockGithubConfiguration();
     ArgumentCaptor<GithubAppConfiguration> appConfigurationCaptor = ArgumentCaptor.forClass(GithubAppConfiguration.class);
 
@@ -127,7 +127,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenIllegalArgumentExceptionWhileFetchingTheApp_shouldReturnFailedAppCheck() {
+  public void checkConfigWhenIllegalArgumentExceptionWhileFetchingTheAppShouldReturnFailedAppCheck() {
     mockGithubConfiguration();
     ArgumentCaptor<GithubAppConfiguration> appConfigurationCaptor = ArgumentCaptor.forClass(GithubAppConfiguration.class);
 
@@ -144,7 +144,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenAppDoesntHaveAnyPermissions_shouldReturnFailedAppJitCheck() {
+  public void checkConfigWhenAppDoesntHaveAnyPermissionsShouldReturnFailedAppJitCheck() {
     mockGithubConfiguration();
     ArgumentCaptor<GithubAppConfiguration> appConfigurationCaptor = ArgumentCaptor.forClass(GithubAppConfiguration.class);
     GsonApp githubApp = mockGithubApp(appConfigurationCaptor);
@@ -167,7 +167,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenAppDoesntHaveOrgMembersPermissions_shouldReturnFailedAppAutoProvisioningCheck() {
+  public void checkConfigWhenAppDoesntHaveOrgMembersPermissionsShouldReturnFailedAppAutoProvisioningCheck() {
     mockGithubConfiguration();
     ArgumentCaptor<GithubAppConfiguration> appConfigurationCaptor = ArgumentCaptor.forClass(GithubAppConfiguration.class);
 
@@ -184,7 +184,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenNoInstallationsAreReturned_shouldReturnFailedAppAutoProvisioningCheck() {
+  public void checkConfigWhenNoInstallationsAreReturnedShouldReturnFailedAppAutoProvisioningCheck() {
     mockGithubConfiguration();
     ArgumentCaptor<GithubAppConfiguration> appConfigurationCaptor = ArgumentCaptor.forClass(GithubAppConfiguration.class);
     mockGithubAppWithValidConfig(appConfigurationCaptor);
@@ -200,7 +200,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenInstallationsDoesntHaveOrgMembersPermissions_shouldReturnFailedAppAutoProvisioningCheck() {
+  public void checkConfigWhenInstallationsDoesntHaveOrgMembersPermissionsShouldReturnFailedAppAutoProvisioningCheck() {
     mockGithubConfiguration();
     ArgumentCaptor<GithubAppConfiguration> appConfigurationCaptor = ArgumentCaptor.forClass(GithubAppConfiguration.class);
     mockGithubAppWithValidConfig(appConfigurationCaptor);
@@ -217,7 +217,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenInstallationSuspended_shouldReturnFailedInstallationAutoProvisioningCheck() {
+  public void checkConfigWhenInstallationSuspendedShouldReturnFailedInstallationAutoProvisioningCheck() {
     mockGithubConfiguration();
     ArgumentCaptor<GithubAppConfiguration> appConfigurationCaptor = ArgumentCaptor.forClass(GithubAppConfiguration.class);
     mockGithubAppWithValidConfig(appConfigurationCaptor);
@@ -234,7 +234,7 @@ public class GithubProvisioningConfigValidatorTest {
   }
 
   @Test
-  public void checkConfig_whenAllPermissionsAreCorrect_shouldReturnSuccessfulCheck() {
+  public void checkConfigWhenAllPermissionsAreCorrectShouldReturnSuccessfulCheck() {
     mockGithubConfiguration();
     ArgumentCaptor<GithubAppConfiguration> appConfigurationCaptor = ArgumentCaptor.forClass(GithubAppConfiguration.class);
     mockGithubAppWithValidConfig(appConfigurationCaptor);
