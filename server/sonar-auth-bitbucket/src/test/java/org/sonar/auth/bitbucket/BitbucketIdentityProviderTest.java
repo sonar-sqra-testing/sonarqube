@@ -39,7 +39,7 @@ public class BitbucketIdentityProviderTest {
   private final BitbucketIdentityProvider underTest = new BitbucketIdentityProvider(bitbucketSettings, userIdentityFactory, scribeApi);
 
   @Test
-  public void check_fields() {
+  public void checkFields() {
     assertThat(underTest.getKey()).isEqualTo("bitbucket");
     assertThat(underTest.getName()).isEqualTo("Bitbucket");
     assertThat(underTest.getDisplay().getIconPath()).isEqualTo("/images/alm/bitbucket.svg");
@@ -47,7 +47,7 @@ public class BitbucketIdentityProviderTest {
   }
 
   @Test
-  public void is_enabled() {
+  public void isEnabled() {
     enableBitbucketAuthentication(true);
     assertThat(underTest.isEnabled()).isTrue();
 
@@ -68,7 +68,7 @@ public class BitbucketIdentityProviderTest {
   }
 
   @Test
-  public void fail_to_init_when_disabled() {
+  public void failToInitWhenDisabled() {
     enableBitbucketAuthentication(false);
     OAuth2IdentityProvider.InitContext context = mock(OAuth2IdentityProvider.InitContext.class);
 

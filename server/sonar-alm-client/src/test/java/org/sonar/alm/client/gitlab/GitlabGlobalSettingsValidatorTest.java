@@ -59,7 +59,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void validate_success() {
+  public void validateSuccess() {
     String token = "personal-access-token";
     AlmSettingDto almSettingDto = new AlmSettingDto()
       .setUrl(GITLAB_API_URL)
@@ -75,7 +75,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void validate_success_with_encrypted_token() {
+  public void validateSuccessWithEncryptedToken() {
     AlmSettingDto almSettingDto = new AlmSettingDto()
       .setUrl(GITLAB_API_URL)
       .setPersonalAccessToken(ENCRYPTED_TOKEN);
@@ -89,7 +89,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void validate_fail_url_not_set() {
+  public void validateFailUrlNotSet() {
     AlmSettingDto almSettingDto = new AlmSettingDto()
       .setUrl(null)
       .setPersonalAccessToken("personal-access-token");
@@ -100,7 +100,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void validate_fail_pat_not_set() {
+  public void validateFailPatNotSet() {
     AlmSettingDto almSettingDto = new AlmSettingDto()
       .setUrl(GITLAB_API_URL)
       .setPersonalAccessToken(null);
@@ -111,34 +111,34 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void validate_forAuthOnlyWhenUrlIsNull_throwsException() {
+  public void validateForAuthOnlyWhenUrlIsNullThrowsException() {
     assertThatIllegalArgumentException()
       .isThrownBy(() -> underTest.validate(AUTH_ONLY, null, null))
       .withMessage("Your Gitlab global configuration is incomplete. The GitLab URL must be set.");
   }
 
   @Test
-  public void validate_forAuthOnly_onlyValidatesUrl() {
+  public void validateForAuthOnlyOnlyValidatesUrl() {
     underTest.validate(AUTH_ONLY, GITLAB_API_URL, null);
     verify(gitlabHttpClient).checkUrl(GITLAB_API_URL);
   }
 
   @Test
-  public void validate_whenCompleteMode_validatesUrl() {
+  public void validateWhenCompleteModeValidatesUrl() {
     assertThatIllegalArgumentException()
       .isThrownBy(() -> underTest.validate(COMPLETE, null, null))
       .withMessage("Your Gitlab global configuration is incomplete. The GitLab URL must be set.");
   }
 
   @Test
-  public void validate_whenCompleteMode_validatesTokenNotNull() {
+  public void validateWhenCompleteModeValidatesTokenNotNull() {
     assertThatIllegalArgumentException()
       .isThrownBy(() -> underTest.validate(COMPLETE, GITLAB_API_URL, null))
       .withMessage("Your Gitlab global configuration is incomplete. The GitLab access token must be set.");
   }
 
   @Test
-  public void validate_whenCompleteMode_validatesToken() {
+  public void validateWhenCompleteModeValidatesToken() {
     underTest.validate(COMPLETE, GITLAB_API_URL, ACCESS_TOKEN);
 
     verify(gitlabHttpClient).checkUrl(GITLAB_API_URL);
@@ -147,7 +147,7 @@ public class GitlabGlobalSettingsValidatorTest {
     verify(gitlabHttpClient).checkWritePermission(GITLAB_API_URL, ACCESS_TOKEN);
   }
   @Test
-  public void validate_whenCompleteModeAndTokenIsEncrypted_decryptAndValidatesToken() {
+  public void validateWhenCompleteModeAndTokenIsEncryptedDecryptAndValidatesToken() {
     underTest.validate(COMPLETE, GITLAB_API_URL, ENCRYPTED_TOKEN);
 
     verify(gitlabHttpClient).checkUrl(GITLAB_API_URL);
@@ -157,7 +157,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void validate_whenCompleteModeAndError_reThrowsError() {
+  public void validateWhenCompleteModeAndErrorReThrowsError() {
     IllegalStateException exception = new IllegalStateException("bla");
     doThrow(exception).when(gitlabHttpClient).checkReadPermission(GITLAB_API_URL, ACCESS_TOKEN);
 
@@ -167,7 +167,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void isBotToken_whenGitlabFlagsUserAsBot_returnsTrue() {
+  public void isBotTokenWhenGitlabFlagsUserAsBotReturnsTrue() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     GsonUser botUser = mock();
@@ -178,7 +178,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void isBotToken_whenUsernameMatchesLegacyProjectBotPattern_returnsTrue() {
+  public void isBotTokenWhenUsernameMatchesLegacyProjectBotPatternReturnsTrue() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     GsonUser botUser = mock();
@@ -190,7 +190,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void isBotToken_whenUsernameMatchesGroupBotPatternWithRandomSuffix_returnsTrue() {
+  public void isBotTokenWhenUsernameMatchesGroupBotPatternWithRandomSuffixReturnsTrue() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     GsonUser botUser = mock();
@@ -202,7 +202,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void isBotToken_whenGenuinePersonalAccessToken_returnsFalse() {
+  public void isBotTokenWhenGenuinePersonalAccessTokenReturnsFalse() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     GsonUser humanUser = mock();
@@ -214,7 +214,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void isBotToken_whenUsernameStartsWithBotButIsHumanName_returnsFalse() {
+  public void isBotTokenWhenUsernameStartsWithBotButIsHumanNameReturnsFalse() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     GsonUser humanUser = mock();
@@ -226,7 +226,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void isBotToken_whenCheckTokenReturnsNull_returnsFalse() {
+  public void isBotTokenWhenCheckTokenReturnsNullReturnsFalse() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     when(gitlabHttpClient.checkToken(GITLAB_API_URL, ACCESS_TOKEN)).thenReturn(null);
@@ -235,7 +235,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void isBotToken_whenUsernameIsNull_returnsFalse() {
+  public void isBotTokenWhenUsernameIsNullReturnsFalse() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     GsonUser userWithNullUsername = mock();
@@ -247,7 +247,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void isBotToken_whenUrlIsNull_returnsFalseWithoutCallingClient() {
+  public void isBotTokenWhenUrlIsNullReturnsFalseWithoutCallingClient() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(null).setPersonalAccessToken(ACCESS_TOKEN);
 
     assertThat(underTest.isBotToken(almSettingDto)).isFalse();
@@ -255,7 +255,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void isBotToken_whenTokenIsNull_returnsFalseWithoutCallingClient() {
+  public void isBotTokenWhenTokenIsNullReturnsFalseWithoutCallingClient() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(null);
 
     assertThat(underTest.isBotToken(almSettingDto)).isFalse();
@@ -263,7 +263,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void hasApiScope_whenTokenHasApiScope_returnsTrue() {
+  public void hasApiScopeWhenTokenHasApiScopeReturnsTrue() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     when(gitlabHttpClient.getPersonalAccessTokenInfo(GITLAB_API_URL, ACCESS_TOKEN))
@@ -273,7 +273,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void hasApiScope_whenTokenHasOnlyReadApiScope_returnsFalse() {
+  public void hasApiScopeWhenTokenHasOnlyReadApiScopeReturnsFalse() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     when(gitlabHttpClient.getPersonalAccessTokenInfo(GITLAB_API_URL, ACCESS_TOKEN))
@@ -283,7 +283,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void hasApiScope_whenTokenInfoIsNull_returnsFalse() {
+  public void hasApiScopeWhenTokenInfoIsNullReturnsFalse() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     when(gitlabHttpClient.getPersonalAccessTokenInfo(GITLAB_API_URL, ACCESS_TOKEN)).thenReturn(null);
@@ -292,7 +292,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void hasApiScope_whenScopesAreNull_returnsFalse() {
+  public void hasApiScopeWhenScopesAreNullReturnsFalse() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(ACCESS_TOKEN);
     when(encryption.isEncrypted(ACCESS_TOKEN)).thenReturn(false);
     when(gitlabHttpClient.getPersonalAccessTokenInfo(GITLAB_API_URL, ACCESS_TOKEN))
@@ -302,7 +302,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void hasApiScope_whenUrlIsNull_throwsWithoutCallingClient() {
+  public void hasApiScopeWhenUrlIsNullThrowsWithoutCallingClient() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(null).setPersonalAccessToken(ACCESS_TOKEN);
 
     assertThatIllegalArgumentException()
@@ -312,7 +312,7 @@ public class GitlabGlobalSettingsValidatorTest {
   }
 
   @Test
-  public void hasApiScope_whenTokenIsNull_throwsWithoutCallingClient() {
+  public void hasApiScopeWhenTokenIsNullThrowsWithoutCallingClient() {
     AlmSettingDto almSettingDto = new AlmSettingDto().setUrl(GITLAB_API_URL).setPersonalAccessToken(null);
 
     assertThatIllegalArgumentException()

@@ -31,7 +31,7 @@ public class BitbucketSettingsTest {
   private BitbucketSettings underTest = new BitbucketSettings(settings.asConfig());
 
   @Test
-  public void is_enabled() {
+  public void isEnabled() {
     settings.setProperty("sonar.auth.bitbucket.clientId.secured", "id");
     settings.setProperty("sonar.auth.bitbucket.clientSecret.secured", "secret");
 
@@ -43,7 +43,7 @@ public class BitbucketSettingsTest {
   }
 
   @Test
-  public void is_enabled_always_return_false_when_client_id_is_null() {
+  public void isEnabledAlwaysReturnFalseWhenClientIdIsNull() {
     settings.setProperty("sonar.auth.bitbucket.enabled", true);
     settings.setProperty("sonar.auth.bitbucket.clientId.secured", (String) null);
     settings.setProperty("sonar.auth.bitbucket.clientSecret.secured", "secret");
@@ -52,7 +52,7 @@ public class BitbucketSettingsTest {
   }
 
   @Test
-  public void is_enabled_always_return_false_when_client_secret_is_null() {
+  public void isEnabledAlwaysReturnFalseWhenClientSecretIsNull() {
     settings.setProperty("sonar.auth.bitbucket.enabled", true);
     settings.setProperty("sonar.auth.bitbucket.clientId.secured", "id");
     settings.setProperty("sonar.auth.bitbucket.clientSecret.secured", (String) null);
@@ -61,19 +61,19 @@ public class BitbucketSettingsTest {
   }
 
   @Test
-  public void return_client_id() {
+  public void returnClientId() {
     settings.setProperty("sonar.auth.bitbucket.clientId.secured", "id");
     assertThat(underTest.clientId()).isEqualTo("id");
   }
 
   @Test
-  public void return_client_secret() {
+  public void returnClientSecret() {
     settings.setProperty("sonar.auth.bitbucket.clientSecret.secured", "secret");
     assertThat(underTest.clientSecret()).isEqualTo("secret");
   }
 
   @Test
-  public void allow_users_to_sign_up() {
+  public void allowUsersToSignUp() {
     settings.setProperty("sonar.auth.bitbucket.allowUsersToSignUp", "true");
     assertThat(underTest.allowUsersToSignUp()).isTrue();
 
@@ -82,12 +82,12 @@ public class BitbucketSettingsTest {
   }
 
   @Test
-  public void default_apiUrl() {
+  public void defaultApiUrl() {
     assertThat(underTest.apiURL()).isEqualTo("https://api.bitbucket.org/");
   }
 
   @Test
-  public void default_webUrl() {
+  public void defaultWebUrl() {
     assertThat(underTest.webURL()).isEqualTo("https://bitbucket.org/");
   }
 

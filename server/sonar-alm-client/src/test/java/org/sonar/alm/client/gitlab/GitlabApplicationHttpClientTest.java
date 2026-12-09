@@ -29,7 +29,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GitlabApplicationHttpClientTest {
 
   @Test
-  public void constructor_should_initialize_with_okhttpclient() {
+  public void constructorShouldInitializeWithOkhttpclient() {
     GitlabHeaders gitlabHeaders = new GitlabHeaders();
     TimeoutConfiguration timeoutConfiguration = new ConstantTimeoutConfiguration(5000);
     OkHttpClient okHttpClient = new OkHttpClient();

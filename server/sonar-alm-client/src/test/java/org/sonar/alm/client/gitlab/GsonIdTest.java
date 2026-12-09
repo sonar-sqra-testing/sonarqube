@@ -28,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GsonIdTest {
 
   @Test
-  public void parseOne_whenSingleId_deserializesCorrectly() {
+  public void parseOneWhenSingleIdDeserializesCorrectly() {
     GsonId gsonId = GsonId.parseOne("""
       {
         "blu": "blue",
@@ -41,7 +41,7 @@ public class GsonIdTest {
   }
 
   @Test
-  public void parseCollection_whenMultipleIds_deserializeCorrectly() {
+  public void parseCollectionWhenMultipleIdsDeserializeCorrectly() {
     Collection<GsonId> gsonId = GsonId.parseCollection("""
       [
       {
