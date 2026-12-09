@@ -109,7 +109,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void test_identity_provider() {
+  void testIdentityProvider() {
     when(gitLabSettings.isEnabled()).thenReturn(true);
     when(gitLabSettings.allowUsersToSignUp()).thenReturn(true);
 
@@ -123,7 +123,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void init_whenSuccessful_redirectsToUrl() {
+  void initWhenSuccessfulRedirectsToUrl() {
     gitLabIdentityProvider.init(initContext);
 
     verify(initContext).generateCsrfState();
@@ -131,7 +131,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void init_whenErrorWhileBuildingScribe_shouldReThrow() {
+  void initWhenErrorWhileBuildingScribeShouldReThrow() {
     IllegalStateException exception = new IllegalStateException("GitLab authentication is disabled");
     when(scribeFactory.newScribe(any(), any(), any())).thenThrow(exception);
 
@@ -143,7 +143,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withGroupSyncDisabledAndNoAllowedGroups_redirectsToRequestedPage() {
+  void onCallbackWithGroupSyncDisabledAndNoAllowedGroupsRedirectsToRequestedPage() {
     GsonUser gsonUser = mockGsonUser();
 
     gitLabIdentityProvider.callback(callbackContext);
@@ -154,7 +154,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withGroupSyncDisabledAndAllowedGroups_redirectsToRequestedPage() {
+  void onCallbackWithGroupSyncDisabledAndAllowedGroupsRedirectsToRequestedPage() {
     when(gitLabSettings.syncUserGroups()).thenReturn(false);
 
     GsonUser gsonUser = mockGsonUser();
@@ -168,7 +168,7 @@ class GitLabIdentityProviderTest {
 
   @ParameterizedTest
   @MethodSource("allowedGroups")
-  void onCallback_withGroupSyncAndAllowedGroupsMatching_redirectsToRequestedPage(Set<String> allowedGroups) {
+  void onCallbackWithGroupSyncAndAllowedGroupsMatchingRedirectsToRequestedPage(Set<String> allowedGroups) {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(allowedGroups.toArray(new String[0]));
 
@@ -190,7 +190,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withTwoCharAllowedGroup_fetchesAllGroupsAndAuthenticates() {
+  void onCallbackWithTwoCharAllowedGroupFetchesAllGroupsAndAuthenticates() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"gr"});
 
@@ -207,7 +207,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withTwoCharAllowedGroupAndUserInSubgroup_fetchesAllGroupsAndAuthenticates() {
+  void onCallbackWithTwoCharAllowedGroupAndUserInSubgroupFetchesAllGroupsAndAuthenticates() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"gr"});
 
@@ -223,7 +223,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withOneCharAllowedGroup_fetchesAllGroupsAndAuthenticates() {
+  void onCallbackWithOneCharAllowedGroupFetchesAllGroupsAndAuthenticates() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"g"});
 
@@ -241,7 +241,7 @@ class GitLabIdentityProviderTest {
 
   @ParameterizedTest
   @MethodSource("notAllowedGroups")
-  void onCallback_withGroupSyncAndAllowedGroupsNotMatching_shouldThrow(Set<String> allowedGroups) {
+  void onCallbackWithGroupSyncAndAllowedGroupsNotMatchingShouldThrow(Set<String> allowedGroups) {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(allowedGroups.toArray(new String[0]));
 
@@ -261,7 +261,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_ifScribeFactoryFails_shouldThrow() {
+  void onCallbackIfScribeFactoryFailsShouldThrow() {
     IllegalStateException exception = new IllegalStateException("message");
     when(scribeFactory.newScribe(any(), any(), any())).thenThrow(exception);
 
@@ -271,7 +271,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withAllowedGroupContainingSubgroup_shouldSearchByFullGroupPath() {
+  void onCallbackWithAllowedGroupContainingSubgroupShouldSearchByFullGroupPath() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"parent/child"});
 
@@ -286,7 +286,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withMultipleAllowedGroupsSameRoot_shouldSearchOncePerGroup() {
+  void onCallbackWithMultipleAllowedGroupsSameRootShouldSearchOncePerGroup() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"company/a", "company/b"});
 
@@ -305,7 +305,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withAllowedGroupNamingSubgroup_shouldAuthenticateUserWhoIsMemberOfAncestorOnly() {
+  void onCallbackWithAllowedGroupNamingSubgroupShouldAuthenticateUserWhoIsMemberOfAncestorOnly() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"sonar-repro/child-team"});
 
@@ -326,7 +326,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withShortAncestorGroupName_fetchesAllGroupsAndAuthenticatesUserWhoIsMemberOfAncestorOnly() {
+  void onCallbackWithShortAncestorGroupNameFetchesAllGroupsAndAuthenticatesUserWhoIsMemberOfAncestorOnly() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"ab/child-team"});
 
@@ -347,7 +347,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withAllowAllGroupsFlag_fetchesAllGroupsAndAuthenticates() {
+  void onCallbackWithAllowAllGroupsFlagFetchesAllGroupsAndAuthenticates() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(gitLabSettings.allowAllGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"some/saved-group"});
@@ -364,7 +364,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withAllowAllGroupsFlagAndZeroGroups_bypassesGroupCheckAndAuthenticates() {
+  void onCallbackWithAllowAllGroupsFlagAndZeroGroupsBypassesGroupCheckAndAuthenticates() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(gitLabSettings.allowAllGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"some/saved-group"});
@@ -379,7 +379,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withUnfilteredSync_expandsDirectGroupsWithInheritedDescendants() {
+  void onCallbackWithUnfilteredSyncExpandsDirectGroupsWithInheritedDescendants() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[0]);
 
@@ -398,7 +398,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withAllowedGroupsSync_expandsMatchedGroupWithInheritedDescendants() {
+  void onCallbackWithAllowedGroupsSyncExpandsMatchedGroupWithInheritedDescendants() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[] {"sonar-repro"});
 
@@ -417,7 +417,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withOverlappingDirectAndDescendantGroups_shouldNotDuplicate() {
+  void onCallbackWithOverlappingDirectAndDescendantGroupsShouldNotDuplicate() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[0]);
 
@@ -439,7 +439,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withDirectMembershipInParentAndChild_shouldNotFetchDescendantsOfChild() {
+  void onCallbackWithDirectMembershipInParentAndChildShouldNotFetchDescendantsOfChild() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[0]);
 
@@ -458,7 +458,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_withNoDirectGroups_shouldNotFetchDescendantGroups() {
+  void onCallbackWithNoDirectGroupsShouldNotFetchDescendantGroups() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[0]);
 
@@ -471,7 +471,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void onCallback_whenUserBelongsToGroupNamedAsBuiltInAdministrators_shouldNotPassItToIdentity() {
+  void onCallbackWhenUserBelongsToGroupNamedAsBuiltInAdministratorsShouldNotPassItToIdentity() {
     when(gitLabSettings.syncUserGroups()).thenReturn(true);
     when(configuration.getStringArray("sonar.auth.gitlab.allowedGroups")).thenReturn(new String[0]);
 
@@ -533,7 +533,7 @@ class GitLabIdentityProviderTest {
   }
 
   @Test
-  void newScribe_whenGitLabAuthIsDisabled_throws() {
+  void newScribeWhenGitLabAuthIsDisabledThrows() {
     when(gitLabSettings.isEnabled()).thenReturn(false);
 
     assertThatIllegalStateException()
@@ -543,7 +543,7 @@ class GitLabIdentityProviderTest {
 
   @ParameterizedTest
   @MethodSource("groupsSyncToScope")
-  void newScribe_whenGitLabSettingsValid_shouldUseCorrectScopeDependingOnGroupSync(boolean groupSyncEnabled, String expectedScope) {
+  void newScribeWhenGitLabSettingsValidShouldUseCorrectScopeDependingOnGroupSync(boolean groupSyncEnabled, String expectedScope) {
     setupGitlabSettingsWithGroupSync(groupSyncEnabled);
 
 

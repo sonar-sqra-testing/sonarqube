@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GsonGroupTest {
 
   @Test
-  public void test_parse() {
+  public void testParse() {
     List<GsonGroup> groups = GsonGroup.parse("""
       [{
       "id": 123456789,

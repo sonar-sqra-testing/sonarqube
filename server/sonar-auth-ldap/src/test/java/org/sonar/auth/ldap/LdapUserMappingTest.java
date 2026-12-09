@@ -65,7 +65,7 @@ public class LdapUserMappingTest {
   }
 
   @Test
-  public void ldapUserMapping_shouldThrowException_whenUserBaseDnIsNotSet() {
+  public void ldapUserMappingShouldThrowExceptionWhenUserBaseDnIsNotSet() {
     Configuration config = new MapSettings()
       .setProperty("ldap.realm", "example.org")
       .setProperty("ldap.userObjectClass", "user")

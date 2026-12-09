@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class GitLabModuleTest {
   @Test
-  public void verify_count_of_added_components() {
+  public void verifyCountOfAddedComponents() {
     ListContainer container = new ListContainer();
     new GitLabModule().configure(container);
     assertThat(container.getAddedObjects()).hasSize(15);

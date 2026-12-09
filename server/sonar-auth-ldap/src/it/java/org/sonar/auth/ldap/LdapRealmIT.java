@@ -64,7 +64,7 @@ public class LdapRealmIT {
   }
 
   @Test
-  public void noConnection_ignore_ignoreStartupFailure_is_false() {
+  public void noConnectionIgnoreIgnoreStartupFailureIsFalse() {
     MapSettings settings = new MapSettings()
       .setProperty("ldap.url", "ldap://no-such-host")
       .setProperty("ldap.group.baseDn", "cn=groups,dc=example,dc=org")
@@ -79,7 +79,7 @@ public class LdapRealmIT {
   }
 
   @Test
-  public void noConnection_ignore_ignoreStartupFailure_is_true() {
+  public void noConnectionIgnoreIgnoreStartupFailureIsTrue() {
     MapSettings settings = new MapSettings()
       .setProperty("ldap.url", "ldap://no-such-host")
       .setProperty("ldap.group.baseDn", "cn=groups,dc=example,dc=org")
@@ -92,7 +92,7 @@ public class LdapRealmIT {
   }
 
   @Test
-  public void should_not_activate_ldap_if_realm_is_not_set() {
+  public void shouldNotActivateLdapIfRealmIsNotSet() {
     MapSettings settings = new MapSettings();
 
     LdapRealm realm = new LdapRealm(new LdapSettingsManager(settings.asConfig()), settings.asConfig());
@@ -100,7 +100,7 @@ public class LdapRealmIT {
   }
 
   @Test
-  public void should_not_activate_ldap_if_realm_is_not_ldap() {
+  public void shouldNotActivateLdapIfRealmIsNotLdap() {
     MapSettings settings = new MapSettings()
       .setProperty(SONAR_SECURITY_REALM.getKey(), "not_ldap");
 

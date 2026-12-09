@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GsonUserTest {
 
   @Test
-  public void test_parse() {
+  public void testParse() {
     GsonUser gsonUser = GsonUser.parse("""
       {
       "id": 4418804,
@@ -76,7 +76,7 @@ public class GsonUserTest {
   }
 
   @Test
-  public void parse_whenUserIsProjectAccessTokenBot_setsBotToTrue() {
+  public void parseWhenUserIsProjectAccessTokenBotSetsBotToTrue() {
     GsonUser gsonUser = GsonUser.parse("""
       {
       "id": 42,

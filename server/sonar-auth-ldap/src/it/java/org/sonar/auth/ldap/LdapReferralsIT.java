@@ -36,7 +36,7 @@ public class LdapReferralsIT {
   Map<String, LdapContextFactory> underTest;
 
   @Test
-  public void referral_is_set_to_follow_when_followReferrals_setting_is_set_to_true() {
+  public void referralIsSetToFollowWhenFollowReferralsSettingIsSetToTrue() {
     underTest = createFactories("ldap.followReferrals", "true");
 
     LdapContextFactory contextFactory = underTest.values().iterator().next();
@@ -44,7 +44,7 @@ public class LdapReferralsIT {
   }
 
   @Test
-  public void referral_is_set_to_ignore_when_followReferrals_setting_is_set_to_false() {
+  public void referralIsSetToIgnoreWhenFollowReferralsSettingIsSetToFalse() {
     underTest = createFactories("ldap.followReferrals", "false");
 
     LdapContextFactory contextFactory = underTest.values().iterator().next();
@@ -52,7 +52,7 @@ public class LdapReferralsIT {
   }
 
   @Test
-  public void referral_is_set_to_follow_when_no_followReferrals_setting() {
+  public void referralIsSetToFollowWhenNoFollowReferralsSetting() {
     underTest = createFactories(null, null);
 
     LdapContextFactory contextFactory = underTest.values().iterator().next();

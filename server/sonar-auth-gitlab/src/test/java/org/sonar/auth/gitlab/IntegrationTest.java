@@ -81,7 +81,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_whenAllowedUser_shouldAuthenticate() {
+  public void callbackWhenAllowedUserShouldAuthenticate() {
     OAuth2IdentityProvider.CallbackContext callbackContext = mockCallbackContext();
 
     mockAccessTokenResponse();
@@ -105,7 +105,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_whenGroupNotAllowedAndGroupSyncEnabled_shouldThrow() {
+  public void callbackWhenGroupNotAllowedAndGroupSyncEnabledShouldThrow() {
     OAuth2IdentityProvider.CallbackContext callbackContext = mockCallbackContext();
 
     mockAccessTokenResponse();
@@ -121,7 +121,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_whenGroupNotAllowedAndGroupSyncDisabled_shouldThrow() {
+  public void callbackWhenGroupNotAllowedAndGroupSyncDisabledShouldThrow() {
     mapSettings.setProperty(GITLAB_AUTH_SYNC_USER_GROUPS, "false");
     OAuth2IdentityProvider.CallbackContext callbackContext = mockCallbackContext();
 
@@ -135,7 +135,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_whenAllowedUserBySubgroupMembership_shouldAuthenticate() {
+  public void callbackWhenAllowedUserBySubgroupMembershipShouldAuthenticate() {
     OAuth2IdentityProvider.CallbackContext callbackContext = mockCallbackContext();
 
     mockAccessTokenResponse();
@@ -152,7 +152,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_shouldSynchronizeGroups() throws InterruptedException {
+  public void callbackShouldSynchronizeGroups() throws InterruptedException {
     mapSettings.setProperty(GITLAB_AUTH_SYNC_USER_GROUPS, "true");
     OAuth2IdentityProvider.CallbackContext callbackContext = mockCallbackContext();
 
@@ -192,7 +192,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_whenMultiplePagesOfGroups_shouldSynchronizeAllGroups() throws InterruptedException {
+  public void callbackWhenMultiplePagesOfGroupsShouldSynchronizeAllGroups() throws InterruptedException {
     // Clear allowedGroups so it does a full fetch with null search
     mapSettings.removeProperty(GITLAB_AUTH_ALLOWED_GROUPS);
     mapSettings.setProperty(GITLAB_AUTH_SYNC_USER_GROUPS, "true");
@@ -232,7 +232,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_whenNoAllowedGroupsConfigured_shouldFetchAllGroupsWithNullSearch() throws InterruptedException {
+  public void callbackWhenNoAllowedGroupsConfiguredShouldFetchAllGroupsWithNullSearch() throws InterruptedException {
     mapSettings.removeProperty(GITLAB_AUTH_ALLOWED_GROUPS);
     mapSettings.setProperty(GITLAB_AUTH_SYNC_USER_GROUPS, "true");
     OAuth2IdentityProvider.CallbackContext callbackContext = mockCallbackContext();
@@ -258,7 +258,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_whenNoUser_shouldThrow() {
+  public void callbackWhenNoUserShouldThrow() {
     OAuth2IdentityProvider.CallbackContext callbackContext = mockCallbackContext();
 
     mockAccessTokenResponse();

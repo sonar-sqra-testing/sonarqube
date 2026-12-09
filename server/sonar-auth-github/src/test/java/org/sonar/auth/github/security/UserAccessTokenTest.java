@@ -26,14 +26,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 class UserAccessTokenTest {
 
   @Test
-  void equals_whenSameInstance_shouldReturnTrue() {
+  void equalsWhenSameInstanceShouldReturnTrue() {
     UserAccessToken userAccessToken = new UserAccessToken("token");
 
     assertThat(userAccessToken.equals(userAccessToken)).isTrue();
   }
 
   @Test
-  void equals_whenAnotherInstanceButSameToken_shouldReturnTrue() {
+  void equalsWhenAnotherInstanceButSameTokenShouldReturnTrue() {
     UserAccessToken userAccessToken1 = new UserAccessToken("token");
     UserAccessToken userAccessToken2 = new UserAccessToken("token");
 
@@ -42,7 +42,7 @@ class UserAccessTokenTest {
   }
 
   @Test
-  void equals_whenAnotherInstanceAndDifferentToken_shouldReturnFalse() {
+  void equalsWhenAnotherInstanceAndDifferentTokenShouldReturnFalse() {
     UserAccessToken userAccessToken1 = new UserAccessToken("token1");
     UserAccessToken userAccessToken2 = new UserAccessToken("token2");
 
