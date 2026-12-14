@@ -76,7 +76,7 @@ public class ReferenceBranchComponentUuidsIT {
   }
 
   @Test
-  public void should_support_db_key_when_looking_for_reference_component() {
+  public void shouldSupportDbKeyWhenLookingForReferenceComponent() {
     when(branch.getReferenceBranchUuid()).thenReturn(branch1.uuid());
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getTargetBranchName()).thenReturn("notAnalyzedBranch");
@@ -87,7 +87,7 @@ public class ReferenceBranchComponentUuidsIT {
   }
 
   @Test
-  public void should_support_key_when_looking_for_reference_component() {
+  public void shouldSupportKeyWhenLookingForReferenceComponent() {
     when(branch.getReferenceBranchUuid()).thenReturn(branch1.uuid());
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getTargetBranchName()).thenReturn("notAnalyzedBranch");
@@ -96,7 +96,7 @@ public class ReferenceBranchComponentUuidsIT {
   }
 
   @Test
-  public void return_null_if_file_doesnt_exist() {
+  public void returnNullIfFileDoesntExist() {
     when(branch.getReferenceBranchUuid()).thenReturn(branch1.uuid());
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getTargetBranchName()).thenReturn("notAnalyzedBranch");
@@ -105,7 +105,7 @@ public class ReferenceBranchComponentUuidsIT {
   }
 
   @Test
-  public void skip_init_if_no_reference_branch_analysis() {
+  public void skipInitIfNoReferenceBranchAnalysis() {
     when(branch.getReferenceBranchUuid()).thenReturn(branch1.uuid());
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getTargetBranchName()).thenReturn("notAnalyzedBranch");

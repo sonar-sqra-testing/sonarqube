@@ -116,7 +116,7 @@ public class SiblingComponentsWithOpenIssuesIT {
   }
 
   @Test
-  public void should_find_sibling_components_with_open_issues_for_branch1() {
+  public void shouldFindSiblingComponentsWithOpenIssuesForBranch1() {
     setRoot(branch1);
     setBranch(BranchType.BRANCH);
 
@@ -132,7 +132,7 @@ public class SiblingComponentsWithOpenIssuesIT {
   }
 
   @Test
-  public void should_find_sibling_components_with_open_issues_for_pr1() {
+  public void shouldFindSiblingComponentsWithOpenIssuesForPr1() {
     setRoot(branch1pr1);
     setBranch(BranchType.PULL_REQUEST, branch1.uuid());
 
@@ -145,7 +145,7 @@ public class SiblingComponentsWithOpenIssuesIT {
   }
 
   @Test
-  public void should_find_sibling_components_with_open_issues_for_branch2() {
+  public void shouldFindSiblingComponentsWithOpenIssuesForBranch2() {
     setRoot(branch2);
     setBranch(BranchType.BRANCH);
 
@@ -157,7 +157,7 @@ public class SiblingComponentsWithOpenIssuesIT {
   }
 
   @Test
-  public void should_find_sibling_components_with_open_issues_from_pullrequest() {
+  public void shouldFindSiblingComponentsWithOpenIssuesFromPullrequest() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     setRoot(project);
     setBranch(BranchType.BRANCH);
@@ -176,7 +176,7 @@ public class SiblingComponentsWithOpenIssuesIT {
   }
 
   @Test
-  public void should_not_find_sibling_components_on_derived_branch() {
+  public void shouldNotFindSiblingComponentsOnDerivedBranch() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     setRoot(project);
     setBranch(BranchType.BRANCH);

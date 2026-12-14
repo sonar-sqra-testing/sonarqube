@@ -56,7 +56,7 @@ public class AdHocRuleCreatorIT {
   private DbSession dbSession = db.getSession();
 
   @Test
-  public void create_ad_hoc_rule_from_issue() {
+  public void createAdHocRuleFromIssue() {
     NewAdHocRule addHocRule = new NewAdHocRule(ScannerReport.ExternalIssue.newBuilder().setEngineId("eslint").setRuleId("no-cond-assign").build());
 
     RuleDto rule = underTest.persistAndIndex(dbSession, addHocRule);
@@ -80,7 +80,7 @@ public class AdHocRuleCreatorIT {
   }
 
   @Test
-  public void create_ad_hoc_rule_from_scanner_report() {
+  public void createAdHocRuleFromScannerReport() {
     NewAdHocRule addHocRule = new NewAdHocRule(ScannerReport.AdHocRule.newBuilder()
       .setEngineId("eslint")
       .setRuleId("no-cond-assign")
@@ -114,7 +114,7 @@ public class AdHocRuleCreatorIT {
   }
 
   @Test
-  public void truncate_metadata_name_and_desc_if_longer_than_max_value() {
+  public void truncateMetadataNameAndDescIfLongerThanMaxValue() {
     NewAdHocRule addHocRule = new NewAdHocRule(ScannerReport.AdHocRule.newBuilder()
       .setEngineId("eslint")
       .setRuleId("no-cond-assign")
@@ -131,7 +131,7 @@ public class AdHocRuleCreatorIT {
   }
 
   @Test
-  public void update_metadata_only() {
+  public void updateMetadataOnly() {
     NewAdHocRule addHocRule = new NewAdHocRule(ScannerReport.AdHocRule.newBuilder()
       .setEngineId("eslint")
       .setRuleId("no-cond-assign")
@@ -171,7 +171,7 @@ public class AdHocRuleCreatorIT {
   }
 
   @Test
-  public void does_not_update_rule_when_no_change() {
+  public void doesNotUpdateRuleWhenNoChange() {
     RuleDto rule = db.rules().insert(r -> r.setRepositoryKey("external_eslint").setIsExternal(true).setIsAdHoc(true));
 
     RuleDto ruleUpdated = underTest.persistAndIndex(dbSession, new NewAdHocRule(ScannerReport.AdHocRule.newBuilder()

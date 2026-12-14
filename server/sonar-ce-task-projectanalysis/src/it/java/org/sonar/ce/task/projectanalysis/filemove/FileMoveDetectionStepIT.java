@@ -240,12 +240,12 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void getDescription_returns_description() {
+  public void getDescriptionReturnsDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Detect file moves");
   }
 
   @Test
-  public void execute_detects_no_move_if_in_pull_request_scope() {
+  public void executeDetectsNoMoveIfInPullRequestScope() {
     prepareAnalysis(PULL_REQUEST, ANALYSIS);
 
     TestComputationStepContext context = new TestComputationStepContext();
@@ -256,7 +256,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_on_first_analysis() {
+  public void executeDetectsNoMoveOnFirstAnalysis() {
     prepareAnalysis(BRANCH, null);
 
     TestComputationStepContext context = new TestComputationStepContext();
@@ -267,7 +267,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_baseSnapshot_has_no_file_and_report_has_no_file() {
+  public void executeDetectsNoMoveIfBaseSnapshotHasNoFileAndReportHasNoFile() {
     prepareBranchAnalysis(ANALYSIS);
 
     TestComputationStepContext context = new TestComputationStepContext();
@@ -278,7 +278,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_baseSnapshot_has_no_file() {
+  public void executeDetectsNoMoveIfBaseSnapshotHasNoFile() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, null);
@@ -292,7 +292,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_there_is_no_file_in_report() {
+  public void executeDetectsNoMoveIfThereIsNoFileInReport() {
     prepareBranchAnalysis(ANALYSIS);
     insertFiles( /* no components */);
     setFilesInReport();
@@ -305,7 +305,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_file_key_exists_in_both_DB_and_report() {
+  public void executeDetectsNoMoveIfFileKeyExistsInBothDbAndReport() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, null);
@@ -322,7 +322,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_move_if_content_of_file_is_same_in_DB_and_report() {
+  public void executeDetectsMoveIfContentOfFileIsSameInDbAndReport() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, CONTENT1);
@@ -341,7 +341,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_content_of_file_is_not_similar_enough() {
+  public void executeDetectsNoMoveIfContentOfFileIsNotSimilarEnough() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, LESS_CONTENT1);
@@ -360,7 +360,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_content_of_file_is_empty_in_DB() {
+  public void executeDetectsNoMoveIfContentOfFileIsEmptyInDb() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, CONTENT1);
@@ -377,7 +377,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_content_of_file_has_no_path_in_DB() {
+  public void executeDetectsNoMoveIfContentOfFileHasNoPathInDb() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, CONTENT1);
@@ -394,7 +394,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_content_of_file_is_empty_in_report() {
+  public void executeDetectsNoMoveIfContentOfFileIsEmptyInReport() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, CONTENT_EMPTY);
@@ -412,7 +412,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_two_added_files_have_same_content_as_the_one_in_db() {
+  public void executeDetectsNoMoveIfTwoAddedFilesHaveSameContentAsTheOneInDb() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, CONTENT1);
@@ -430,7 +430,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_two_deleted_files_have_same_content_as_the_one_added() {
+  public void executeDetectsNoMoveIfTwoDeletedFilesHaveSameContentAsTheOneAdded() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, null);
@@ -449,7 +449,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_two_files_are_empty_in_DB() {
+  public void executeDetectsNoMoveIfTwoFilesAreEmptyInDb() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, null);
@@ -467,7 +467,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_several_moves() {
+  public void executeDetectsSeveralMoves() {
     // testing:
     // - file1 renamed to file3
     // - file2 deleted
@@ -502,7 +502,7 @@ public class FileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_does_not_compute_any_distance_if_all_files_sizes_are_all_too_different() {
+  public void executeDoesNotComputeAnyDistanceIfAllFilesSizesAreAllTooDifferent() {
     prepareBranchAnalysis(ANALYSIS);
     Component file1 = fileComponent(FILE_1_REF, null);
     Component file2 = fileComponent(FILE_2_REF, null);
@@ -532,7 +532,7 @@ public class FileMoveDetectionStepIT {
    * JH: A bug was encountered in the algorithm and I didn't manage to forge a simpler test case.
    */
   @Test
-  public void real_life_use_case() throws Exception {
+  public void realLifeUseCase() throws Exception {
     prepareBranchAnalysis(ANALYSIS);
     for (File f : FileUtils.listFiles(new File("src/it/resources/org/sonar/ce/task/projectanalysis/filemove/FileMoveDetectionStepIT/v1"), null, false)) {
       insertFiles("uuid_" + f.getName().hashCode());

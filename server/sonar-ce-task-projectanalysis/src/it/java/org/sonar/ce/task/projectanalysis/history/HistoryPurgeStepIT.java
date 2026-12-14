@@ -83,7 +83,7 @@ public class HistoryPurgeStepIT {
   private final HistoryPurgeStep underTest = new HistoryPurgeStep(historyPurgeService, dbClient, CLOCK);
 
   @Test
-  public void execute_deletes_history_on_or_before_configured_threshold_and_preserves_newer_history() {
+  public void executeDeletesHistoryOnOrBeforeConfiguredThresholdAndPreservesNewerHistory() {
     dbClient.propertiesDao().saveProperty(new PropertyDto()
       .setKey(DAYS_BEFORE_DELETING_HISTORY)
       .setValue("100"));

@@ -42,7 +42,7 @@ public class ComponentUuidFactoryImplIT {
   public DbTester db = DbTester.create(System2.INSTANCE);
 
   @Test
-  public void getOrCreateForKey_when_existingComponentsInDbForMainBranch_should_load() {
+  public void getOrCreateForKeyWhenExistingComponentsInDbForMainBranchShouldLoad() {
     ComponentDto project = db.components().insertPrivateProject().getMainBranchComponent();
 
     ComponentUuidFactory underTest = new ComponentUuidFactoryImpl(db.getDbClient(), db.getSession(), project.getKey(), mainBranch);
@@ -51,7 +51,7 @@ public class ComponentUuidFactoryImplIT {
   }
 
   @Test
-  public void getOrCreateForKey_when_existingComponentsInDbForNonMainBranch_should_load() {
+  public void getOrCreateForKeyWhenExistingComponentsInDbForNonMainBranchShouldLoad() {
     ComponentDto project = db.components().insertPrivateProject().getMainBranchComponent();
     ComponentDto branch = db.components().insertProjectBranch(project, b -> b.setKey("b1"));
     when(mockedBranch.getType()).thenReturn(BranchType.BRANCH);
@@ -64,7 +64,7 @@ public class ComponentUuidFactoryImplIT {
   }
 
   @Test
-  public void getOrCreateForKey_when_existingComponentsInDbForPr_should_load() {
+  public void getOrCreateForKeyWhenExistingComponentsInDbForPrShouldLoad() {
     ComponentDto project = db.components().insertPrivateProject().getMainBranchComponent();
     ComponentDto pr = db.components().insertProjectBranch(project, b -> b.setBranchType(BranchType.PULL_REQUEST).setKey("pr1"));
     when(mockedBranch.getType()).thenReturn(BranchType.PULL_REQUEST);
@@ -77,7 +77,7 @@ public class ComponentUuidFactoryImplIT {
   }
 
   @Test
-  public void getOrCreateForKey_when_componentsNotInDb_should_generate() {
+  public void getOrCreateForKeyWhenComponentsNotInDbShouldGenerate() {
     ComponentUuidFactory underTest = new ComponentUuidFactoryImpl(db.getDbClient(), db.getSession(), "theProjectKey", mainBranch);
 
     String generatedKey = underTest.getOrCreateForKey("foo");
@@ -88,7 +88,7 @@ public class ComponentUuidFactoryImplIT {
   }
 
   @Test
-  public void getOrCreateForKey_whenExistingComponentsInDbForPortfolioAndSubPortfolio_shouldLoadUuidsFromComponentTable() {
+  public void getOrCreateForKeyWhenExistingComponentsInDbForPortfolioAndSubPortfolioShouldLoadUuidsFromComponentTable() {
     ComponentDto portfolioDto = db.components().insertPublicPortfolio("pft1", p -> p.setKey("root_portfolio"));
     ComponentDto subView = db.components().insertSubView(portfolioDto, s -> s.setKey("sub_portfolio").setUuid("subPtf1"));
     ComponentUuidFactory underTest = new ComponentUuidFactoryImpl(db.getDbClient(), db.getSession(), portfolioDto.getKey(), mockedBranch);
@@ -98,7 +98,7 @@ public class ComponentUuidFactoryImplIT {
   }
 
   @Test
-  public void getOrCreateForKey_whenNoExistingComponentsInDbForPortfolioAndSubPortfolio_shouldLoadUuidFromPortfolioTable() {
+  public void getOrCreateForKeyWhenNoExistingComponentsInDbForPortfolioAndSubPortfolioShouldLoadUuidFromPortfolioTable() {
     PortfolioDto portfolioDto = ComponentTesting.newPortfolioDto("uuid_ptf1", "ptf1", "Portfolio1", null);
     db.getDbClient().portfolioDao().insertWithAudit(db.getSession(), portfolioDto);
     PortfolioDto subPortfolio = ComponentTesting.newPortfolioDto("subPtf1", "sub_ptf_1", "portfolio", portfolioDto);

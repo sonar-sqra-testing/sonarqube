@@ -62,7 +62,7 @@ public class ProjectPersisterIT {
   }
 
   @Test
-  public void skip_portfolios() {
+  public void skipPortfolios() {
     Component root = ViewsComponent.builder(VIEW, 1).build();
     TreeRootHolder treeRootHolder = mock(TreeRootHolder.class);
     when(treeRootHolder.getRoot()).thenReturn(root);
@@ -73,7 +73,7 @@ public class ProjectPersisterIT {
   }
 
   @Test
-  public void update_description() {
+  public void updateDescription() {
     ProjectDto p1 = dbTester.components().insertPublicProject("PROJECT_UUID",
       p -> p.setKey(ROOT.getKey()).setName(ROOT.getName()).setDescription("OLD_DESC")).getProjectDto();
 
@@ -83,7 +83,7 @@ public class ProjectPersisterIT {
   }
 
   @Test
-  public void update_name() {
+  public void updateName() {
     ProjectDto p1 = dbTester.components().insertPublicProject("PROJECT_UUID",
       p -> p.setKey(ROOT.getKey()).setName("OLD_NAME").setDescription(ROOT.getDescription())).getProjectDto();
 
@@ -93,7 +93,7 @@ public class ProjectPersisterIT {
   }
 
   @Test
-  public void dont_update() {
+  public void dontUpdate() {
     ProjectDto p1 = dbTester.components().insertPublicProject(
       c -> c.setUuid("PROJECT_UUID").setKey(ROOT.getKey()).setName(ROOT.getName()).setDescription(ROOT.getDescription())).getProjectDto();
 
