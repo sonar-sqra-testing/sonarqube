@@ -73,7 +73,7 @@ public class BranchPersisterImplIT {
   private final BranchPersister underTest = new BranchPersisterImpl(dbTester.getDbClient(), treeRootHolder, analysisMetadataHolder, configurationRepository);
 
   @Test
-  public void persist_fails_with_ISE_if_no_component_for_main_branches() {
+  public void persistFailsWithIseIfNoComponentForMainBranches() {
     analysisMetadataHolder.setBranch(createBranch(BRANCH, true, "master"));
     analysisMetadataHolder.setProject(PROJECT);
     treeRootHolder.setRoot(MAIN);
@@ -83,7 +83,7 @@ public class BranchPersisterImplIT {
   }
 
   @Test
-  public void persist_fails_with_ISE_if_no_component_for_branches() {
+  public void persistFailsWithIseIfNoComponentForBranches() {
     analysisMetadataHolder.setBranch(createBranch(BRANCH, false, "foo"));
     analysisMetadataHolder.setProject(PROJECT);
 
@@ -94,7 +94,7 @@ public class BranchPersisterImplIT {
   }
 
   @Test
-  public void persist_fails_with_ISE_if_no_component_for_pull_request() {
+  public void persistFailsWithIseIfNoComponentForPullRequest() {
     analysisMetadataHolder.setBranch(createBranch(BranchType.PULL_REQUEST, false, "12"));
     analysisMetadataHolder.setProject(PROJECT);
 
@@ -106,7 +106,7 @@ public class BranchPersisterImplIT {
 
   @Test
   @UseDataProvider("nullOrNotNullString")
-  public void persist_creates_row_in_PROJECTS_BRANCHES_for_branch(@Nullable String mergeBranchUuid) {
+  public void persistCreatesRowInProjectsBranchesForBranch(@Nullable String mergeBranchUuid) {
     String branchName = "branch";
 
     // add project and branch in table PROJECTS
@@ -134,7 +134,7 @@ public class BranchPersisterImplIT {
   }
 
   @Test
-  public void main_branch_is_excluded_from_branch_purge_by_default() {
+  public void mainBranchIsExcludedFromBranchPurgeByDefault() {
     analysisMetadataHolder.setBranch(createBranch(BRANCH, true, "master"));
     analysisMetadataHolder.setProject(PROJECT);
     treeRootHolder.setRoot(MAIN);
@@ -149,7 +149,7 @@ public class BranchPersisterImplIT {
   }
 
   @Test
-  public void non_main_branch_is_excluded_from_branch_purge_if_matches_sonar_dbcleaner_keepFromPurge_property() {
+  public void nonMainBranchIsExcludedFromBranchPurgeIfMatchesSonarDbcleanerKeepFromPurgeProperty() {
     settings.setProperty(BRANCHES_TO_KEEP_WHEN_INACTIVE, "BRANCH.*");
     analysisMetadataHolder.setProject(PROJECT);
     analysisMetadataHolder.setBranch(createBranch(BRANCH, false, "BRANCH_KEY"));
@@ -168,7 +168,7 @@ public class BranchPersisterImplIT {
   }
 
   @Test
-  public void branch_is_excluded_from_purge_when_it_matches_setting() {
+  public void branchIsExcludedFromPurgeWhenItMatchesSetting() {
     analysisMetadataHolder.setProject(PROJECT);
     analysisMetadataHolder.setBranch(createBranch(BRANCH, false, "BRANCH_KEY"));
     treeRootHolder.setRoot(BRANCH1);
@@ -187,7 +187,7 @@ public class BranchPersisterImplIT {
   }
 
   @Test
-  public void branch_is_not_excluded_from_purge_when_it_does_not_match_setting() {
+  public void branchIsNotExcludedFromPurgeWhenItDoesNotMatchSetting() {
     analysisMetadataHolder.setProject(PROJECT);
     analysisMetadataHolder.setBranch(createBranch(BRANCH, false, "BRANCH_KEY"));
     treeRootHolder.setRoot(BRANCH1);
@@ -207,7 +207,7 @@ public class BranchPersisterImplIT {
   }
 
   @Test
-  public void pull_request_is_never_excluded_from_branch_purge_even_if_its_source_branch_name_matches_sonar_dbcleaner_keepFromPurge_property() {
+  public void pullRequestIsNeverExcludedFromBranchPurgeEvenIfItsSourceBranchNameMatchesSonarDbcleanerKeepFromPurgeProperty() {
     settings.setProperty(BRANCHES_TO_KEEP_WHEN_INACTIVE, "develop");
     analysisMetadataHolder.setBranch(createPullRequest(PR1.getKey(), MAIN.getUuid()));
     analysisMetadataHolder.setProject(PROJECT);
@@ -232,7 +232,7 @@ public class BranchPersisterImplIT {
   }
 
   @Test
-  public void non_main_branch_is_included_in_branch_purge_if_branch_name_does_not_match_sonar_dbcleaner_keepFromPurge_property() {
+  public void nonMainBranchIsIncludedInBranchPurgeIfBranchNameDoesNotMatchSonarDbcleanerKeepFromPurgeProperty() {
     settings.setProperty(BRANCHES_TO_KEEP_WHEN_INACTIVE, "foobar-.*");
     analysisMetadataHolder.setProject(PROJECT);
     analysisMetadataHolder.setBranch(createBranch(BRANCH, false, "BRANCH_KEY"));
@@ -259,7 +259,7 @@ public class BranchPersisterImplIT {
   }
 
   @Test
-  public void persist_creates_row_in_PROJECTS_BRANCHES_for_pull_request() {
+  public void persistCreatesRowInProjectsBranchesForPullRequest() {
     String pullRequestId = "pr-123";
 
     // add project and branch in table PROJECTS

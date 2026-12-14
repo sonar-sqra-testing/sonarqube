@@ -44,7 +44,7 @@ public class ClosedIssuesInputFactoryIT {
   private ClosedIssuesInputFactory underTest = new ClosedIssuesInputFactory(issuesLoader, dbClient, movedFilesRepository);
 
   @Test
-  public void underTest_returns_inputFactory_loading_closed_issues_only_when_getIssues_is_called() {
+  public void underTestReturnsInputFactoryLoadingClosedIssuesOnlyWhenGetIssuesIsCalled() {
     String componentUuid = secure().nextAlphanumeric(12);
     ReportComponent component = ReportComponent.builder(Component.Type.FILE, 1).setUuid(componentUuid).build();
     when(movedFilesRepository.getOriginalFile(component)).thenReturn(Optional.empty());
@@ -60,7 +60,7 @@ public class ClosedIssuesInputFactoryIT {
   }
 
   @Test
-  public void underTest_returns_inputFactory_loading_closed_issues_from_moved_component_when_present() {
+  public void underTestReturnsInputFactoryLoadingClosedIssuesFromMovedComponentWhenPresent() {
     String componentUuid = secure().nextAlphanumeric(12);
     String originalComponentUuid = secure().nextAlphanumeric(12);
     ReportComponent component = ReportComponent.builder(Component.Type.FILE, 1).setUuid(componentUuid).build();
@@ -78,7 +78,7 @@ public class ClosedIssuesInputFactoryIT {
   }
 
   @Test
-  public void underTest_returns_inputFactory_which_caches_loaded_issues() {
+  public void underTestReturnsInputFactoryWhichCachesLoadedIssues() {
     String componentUuid = secure().nextAlphanumeric(12);
     ReportComponent component = ReportComponent.builder(Component.Type.FILE, 1).setUuid(componentUuid).build();
     when(movedFilesRepository.getOriginalFile(component)).thenReturn(Optional.empty());

@@ -80,7 +80,7 @@ public class CeQueueImplIT {
   private CeQueue underTest = new CeQueueImpl(system2, db.getDbClient(), uuidFactory, nodeInformation);
 
   @Test
-  public void submit_returns_task_populated_from_CeTaskSubmit_and_creates_CeQueue_row() {
+  public void submitReturnsTaskPopulatedFromCeTaskSubmitAndCreatesCeQueueRow() {
     String componentUuid = secure().nextAlphabetic(3);
     String mainComponentUuid = secure().nextAlphabetic(4);
     CeTaskSubmit taskSubmit = createTaskSubmit(CeTaskTypes.REPORT, new Component(componentUuid, mainComponentUuid), "submitter uuid");
@@ -93,7 +93,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_populates_component_name_and_key_of_CeTask_if_component_exists() {
+  public void submitPopulatesComponentNameAndKeyOfCeTaskIfComponentExists() {
     ProjectData projectData = db.components().insertPrivateProject("PROJECT_1");
     CeTaskSubmit taskSubmit = createTaskSubmit(CeTaskTypes.REPORT, Component.fromDto(projectData.getMainBranchDto()), null);
 
@@ -103,7 +103,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_returns_task_without_component_info_when_submit_has_none() {
+  public void submitReturnsTaskWithoutComponentInfoWhenSubmitHasNone() {
     CeTaskSubmit taskSubmit = createTaskSubmit("not cpt related");
 
     CeTask task = underTest.submit(taskSubmit);
@@ -112,7 +112,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_populates_submitter_login_of_CeTask_if_submitter_exists() {
+  public void submitPopulatesSubmitterLoginOfCeTaskIfSubmitterExists() {
     UserDto userDto = insertUser(UserTesting.newUserDto());
     CeTaskSubmit taskSubmit = createTaskSubmit(CeTaskTypes.REPORT, null, userDto.getUuid());
 
@@ -122,7 +122,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_with_UNIQUE_QUEUE_PER_MAIN_COMPONENT_creates_task_without_component_when_there_is_a_pending_task_without_component() {
+  public void submitWithUniqueQueuePerMainComponentCreatesTaskWithoutComponentWhenThereIsAPendingTaskWithoutComponent() {
     CeTaskSubmit taskSubmit = createTaskSubmit("no_component");
     CeQueueDto dto = insertPendingInQueue(null);
 
@@ -135,7 +135,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_with_UNIQUE_QUEUE_PER_MAIN_COMPONENT_creates_task_when_there_is_a_pending_task_for_another_main_component() {
+  public void submitWithUniqueQueuePerMainComponentCreatesTaskWhenThereIsAPendingTaskForAnotherMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     String otherMainComponentUuid = secure().nextAlphabetic(6);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
@@ -150,7 +150,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_with_UNIQUE_QUEUE_PER_MAIN_COMPONENT_does_not_create_task_when_there_is_one_pending_task_for_same_main_component() {
+  public void submitWithUniqueQueuePerMainComponentDoesNotCreateTaskWhenThereIsOnePendingTaskForSameMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
     CeQueueDto dto = insertPendingInQueue(newComponent(mainComponentUuid));
@@ -164,7 +164,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_with_UNIQUE_QUEUE_PER_MAIN_COMPONENT_does_not_create_task_when_there_is_many_pending_task_for_same_main_component() {
+  public void submitWithUniqueQueuePerMainComponentDoesNotCreateTaskWhenThereIsManyPendingTaskForSameMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
     String[] uuids = IntStream.range(0, 2 + new Random().nextInt(5))
@@ -181,7 +181,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_without_UNIQUE_QUEUE_PER_MAIN_COMPONENT_creates_task_when_there_is_one_pending_task_for_same_main_component() {
+  public void submitWithoutUniqueQueuePerMainComponentCreatesTaskWhenThereIsOnePendingTaskForSameMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
     CeQueueDto dto = insertPendingInQueue(newComponent(mainComponentUuid));
@@ -194,7 +194,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_without_UNIQUE_QUEUE_PER_MAIN_COMPONENT_creates_task_when_there_is_many_pending_task_for_same_main_component() {
+  public void submitWithoutUniqueQueuePerMainComponentCreatesTaskWhenThereIsManyPendingTaskForSameMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
     String[] uuids = IntStream.range(0, 2 + new Random().nextInt(5))
@@ -212,7 +212,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void submit_with_UNIQUE_QUEUE_PER_TASK_TYPE_does_not_create_task_when_there_is_a_task_with_the_same_type() {
+  public void submitWithUniqueQueuePerTaskTypeDoesNotCreateTaskWhenThereIsATaskWithTheSameType() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     CeTaskSubmit taskSubmit = createTaskSubmit("some type", newComponent(mainComponentUuid), null);
     String[] uuids = IntStream.range(0, 2 + new Random().nextInt(5))
@@ -228,7 +228,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_returns_tasks_for_each_CeTaskSubmit_populated_from_CeTaskSubmit_and_creates_CeQueue_row_for_each() {
+  public void massSubmitReturnsTasksForEachCeTaskSubmitPopulatedFromCeTaskSubmitAndCreatesCeQueueRowForEach() {
     String mainComponentUuid = secure().nextAlphabetic(10);
     CeTaskSubmit taskSubmit1 = createTaskSubmit(CeTaskTypes.REPORT, newComponent(mainComponentUuid), "submitter uuid");
     CeTaskSubmit taskSubmit2 = createTaskSubmit("some type");
@@ -244,7 +244,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_populates_component_name_and_key_of_CeTask_if_project_exists() {
+  public void massSubmitPopulatesComponentNameAndKeyOfCeTaskIfProjectExists() {
     ProjectData projectData = db.components().insertPrivateProject("PROJECT_1");
     CeTaskSubmit taskSubmit1 = createTaskSubmit(CeTaskTypes.REPORT, Component.fromDto(projectData.getMainBranchDto()), null);
     CeTaskSubmit taskSubmit2 = createTaskSubmit("something", newComponent(secure().nextAlphabetic(12)), null);
@@ -257,7 +257,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_populates_component_name_and_key_of_CeTask_if_project_and_branch_exists() {
+  public void massSubmitPopulatesComponentNameAndKeyOfCeTaskIfProjectAndBranchExists() {
     ProjectDto project = db.components().insertPublicProject(p -> p.setUuid("PROJECT_1").setBranchUuid("PROJECT_1")).getProjectDto();
     BranchDto branch1 = db.components().insertProjectBranch(project);
     BranchDto branch2 = db.components().insertProjectBranch(project);
@@ -272,7 +272,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_with_UNIQUE_QUEUE_PER_MAIN_COMPONENT_creates_task_without_component_when_there_is_a_pending_task_without_component() {
+  public void massSubmitWithUniqueQueuePerMainComponentCreatesTaskWithoutComponentWhenThereIsAPendingTaskWithoutComponent() {
     CeTaskSubmit taskSubmit = createTaskSubmit("no_component");
     CeQueueDto dto = insertPendingInQueue(null);
 
@@ -285,7 +285,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_with_UNIQUE_QUEUE_PER_MAIN_COMPONENT_creates_task_when_there_is_a_pending_task_for_another_main_component() {
+  public void massSubmitWithUniqueQueuePerMainComponentCreatesTaskWhenThereIsAPendingTaskForAnotherMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     String otherMainComponentUuid = secure().nextAlphabetic(6);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
@@ -300,7 +300,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_with_UNIQUE_QUEUE_PER_MAIN_COMPONENT_does_not_create_task_when_there_is_one_pending_task_for_same_main_component() {
+  public void massSubmitWithUniqueQueuePerMainComponentDoesNotCreateTaskWhenThereIsOnePendingTaskForSameMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
     CeQueueDto dto = insertPendingInQueue(newComponent(mainComponentUuid));
@@ -314,7 +314,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_with_UNIQUE_QUEUE_PER_MAIN_COMPONENT_does_not_create_task_when_there_is_many_pending_task_for_same_main_component() {
+  public void massSubmitWithUniqueQueuePerMainComponentDoesNotCreateTaskWhenThereIsManyPendingTaskForSameMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
     String[] uuids = IntStream.range(0, 7)
@@ -331,7 +331,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_without_UNIQUE_QUEUE_PER_MAIN_COMPONENT_creates_task_when_there_is_one_pending_task_for_other_main_component() {
+  public void massSubmitWithoutUniqueQueuePerMainComponentCreatesTaskWhenThereIsOnePendingTaskForOtherMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
     CeQueueDto dto = insertPendingInQueue(newComponent(mainComponentUuid));
@@ -345,7 +345,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_without_UNIQUE_QUEUE_PER_MAIN_COMPONENT_creates_task_when_there_is_many_pending_task_for_other_main_component() {
+  public void massSubmitWithoutUniqueQueuePerMainComponentCreatesTaskWhenThereIsManyPendingTaskForOtherMainComponent() {
     String mainComponentUuid = secure().nextAlphabetic(5);
     CeTaskSubmit taskSubmit = createTaskSubmit("with_component", newComponent(mainComponentUuid), null);
     String[] uuids = IntStream.range(0, 2 + new Random().nextInt(5))
@@ -364,7 +364,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_with_UNIQUE_QUEUE_PER_MAIN_COMPONENT_creates_tasks_depending_on_whether_there_is_pending_task_for_same_main_component() {
+  public void massSubmitWithUniqueQueuePerMainComponentCreatesTasksDependingOnWhetherThereIsPendingTaskForSameMainComponent() {
     String mainComponentUuid1 = secure().nextAlphabetic(5);
     String mainComponentUuid2 = secure().nextAlphabetic(6);
     String mainComponentUuid3 = secure().nextAlphabetic(7);
@@ -401,7 +401,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void cancel_pending() {
+  public void cancelPending() {
     CeTask task = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     CeQueueDto queueDto = db.getDbClient().ceQueueDao().selectByUuid(db.getSession(), task.getUuid()).get();
 
@@ -413,7 +413,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void cancel_pending_whenNodeNameProvided_setItInCeActivity() {
+  public void cancelPendingWhenNodeNameProvidedSetItInCeActivity() {
     when(nodeInformation.getNodeName()).thenReturn(Optional.of(NODE_NAME));
     CeTask task = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     CeQueueDto queueDto = db.getDbClient().ceQueueDao().selectByUuid(db.getSession(), task.getUuid()).get();
@@ -426,7 +426,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void cancel_pending_whenNodeNameNOtProvided_setNulInCeActivity() {
+  public void cancelPendingWhenNodeNameNOtProvidedSetNulInCeActivity() {
     when(nodeInformation.getNodeName()).thenReturn(Optional.empty());
     CeTask task = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     CeQueueDto queueDto = db.getDbClient().ceQueueDao().selectByUuid(db.getSession(), task.getUuid()).get();
@@ -439,7 +439,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void fail_to_cancel_if_in_progress() {
+  public void failToCancelIfInProgress() {
     CeTask task = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(11)));
     CeQueueDto ceQueueDto = db.getDbClient().ceQueueDao().tryToPeek(session, task.getUuid(), WORKER_UUID).get();
 
@@ -449,7 +449,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void cancelAll_pendings_but_not_in_progress() {
+  public void cancelAllPendingsButNotInProgress() {
     CeTask inProgressTask = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     CeTask pendingTask1 = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     CeTask pendingTask2 = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
@@ -468,7 +468,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void pauseWorkers_marks_workers_as_paused_if_zero_tasks_in_progress() {
+  public void pauseWorkersMarksWorkersAsPausedIfZeroTasksInProgress() {
     submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     // task is pending
 
@@ -479,7 +479,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void pauseWorkers_marks_workers_as_pausing_if_some_tasks_in_progress() {
+  public void pauseWorkersMarksWorkersAsPausingIfSomeTasksInProgress() {
     CeTask task = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     db.getDbClient().ceQueueDao().tryToPeek(session, task.getUuid(), WORKER_UUID);
     // task is in-progress
@@ -491,7 +491,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void resumeWorkers_does_nothing_if_not_paused() {
+  public void resumeWorkersDoesNothingIfNotPaused() {
     assertThat(underTest.getWorkersPauseStatus()).isEqualTo(CeQueue.WorkersPauseStatus.RESUMED);
 
     underTest.resumeWorkers();
@@ -500,7 +500,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void resumeWorkers_resumes_pausing_workers() {
+  public void resumeWorkersResumesPausingWorkers() {
     CeTask task = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     db.getDbClient().ceQueueDao().tryToPeek(session, task.getUuid(), WORKER_UUID);
     // task is in-progress
@@ -513,7 +513,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void resumeWorkers_resumes_paused_workers() {
+  public void resumeWorkersResumesPausedWorkers() {
     underTest.pauseWorkers();
     assertThat(underTest.getWorkersPauseStatus()).isEqualTo(CeQueue.WorkersPauseStatus.PAUSED);
 
@@ -522,7 +522,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void fail_in_progress_task() {
+  public void failInProgressTask() {
     CeTask task = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     CeQueueDto queueDto = db.getDbClient().ceQueueDao().tryToPeek(db.getSession(), task.getUuid(), WORKER_UUID).get();
 
@@ -539,7 +539,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void fail_in_progress_task_whenNodeNameProvided_setsItInCeActivityDto() {
+  public void failInProgressTaskWhenNodeNameProvidedSetsItInCeActivityDto() {
     when(nodeInformation.getNodeName()).thenReturn(Optional.of(NODE_NAME));
     CeTask task = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     CeQueueDto queueDto = db.getDbClient().ceQueueDao().tryToPeek(db.getSession(), task.getUuid(), WORKER_UUID).get();
@@ -556,7 +556,7 @@ public class CeQueueImplIT {
   }
 
   @Test
-  public void fail_throws_exception_if_task_is_pending() {
+  public void failThrowsExceptionIfTaskIsPending() {
     CeTask task = submit(CeTaskTypes.REPORT, newComponent(secure().nextAlphabetic(12)));
     CeQueueDto queueDto = db.getDbClient().ceQueueDao().selectByUuid(db.getSession(), task.getUuid()).get();
 

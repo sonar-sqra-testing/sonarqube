@@ -107,12 +107,12 @@ public class PullRequestFileMoveDetectionStepIT {
   }
 
   @Test
-  public void getDescription_returns_description() {
+  public void getDescriptionReturnsDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Detect file moves in Pull Request scope");
   }
 
   @Test
-  public void execute_does_not_detect_any_files_if_not_in_pull_request_scope() {
+  public void executeDoesNotDetectAnyFilesIfNotInPullRequestScope() {
     prepareAnalysis(BRANCH, ANALYSIS);
 
     TestComputationStepContext context = new TestComputationStepContext();
@@ -123,7 +123,7 @@ public class PullRequestFileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_report_has_no_file() {
+  public void executeDetectsNoMoveIfReportHasNoFile() {
     preparePullRequestAnalysis(ANALYSIS);
 
     TestComputationStepContext context = new TestComputationStepContext();
@@ -134,7 +134,7 @@ public class PullRequestFileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_target_branch_has_no_files() {
+  public void executeDetectsNoMoveIfTargetBranchHasNoFiles() {
     preparePullRequestAnalysis(ANALYSIS);
     Set<FileReference> fileReferences = Set.of(FileReference.of(FILE_1_REF), FileReference.of(FILE_2_REF));
     initializeAnalysisReportComponents(fileReferences);
@@ -147,7 +147,7 @@ public class PullRequestFileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_there_are_no_files_in_report() {
+  public void executeDetectsNoMoveIfThereAreNoFilesInReport() {
     preparePullRequestAnalysis(ANALYSIS);
     initializeAnalysisReportComponents(Set.of());
 
@@ -159,7 +159,7 @@ public class PullRequestFileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_no_move_if_file_key_exists_in_both_database_and_report() {
+  public void executeDetectsNoMoveIfFileKeyExistsInBothDatabaseAndReport() {
     preparePullRequestAnalysis(ANALYSIS);
 
     Set<FileReference> fileReferences = Set.of(FileReference.of(FILE_1_REF), FileReference.of(FILE_2_REF));
@@ -174,7 +174,7 @@ public class PullRequestFileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_renamed_file() {
+  public void executeDetectsRenamedFile() {
     // - FILE_1_REF on target branch is renamed to FILE_2_REF on Pull Request
     preparePullRequestAnalysis(ANALYSIS);
 
@@ -193,7 +193,7 @@ public class PullRequestFileMoveDetectionStepIT {
   }
 
   @Test
-  public void execute_detects_several_renamed_file() {
+  public void executeDetectsSeveralRenamedFile() {
     // - FILE_1_REF has been renamed to FILE_3_REF on Pull Request
     // - FILE_2_REF has been deleted on Pull Request
     // - FILE_4_REF has been left untouched
