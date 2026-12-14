@@ -40,38 +40,38 @@ public class SamlSettingsTest {
   private SamlSettings underTest = new SamlSettings(settings.asConfig());
 
   @Test
-  public void return_application_id() {
+  public void returnApplicationId() {
     settings.setProperty("sonar.auth.saml.applicationId", "MyApp");
 
     assertThat(underTest.getApplicationId()).isEqualTo("MyApp");
   }
 
   @Test
-  public void return_default_value_of_application_id() {
+  public void returnDefaultValueOfApplicationId() {
     assertThat(underTest.getApplicationId()).isEqualTo("sonarqube");
   }
 
   @Test
-  public void return_provider_name() {
+  public void returnProviderName() {
     settings.setProperty("sonar.auth.saml.providerName", "MyProviderName");
 
     assertThat(underTest.getProviderName()).isEqualTo("MyProviderName");
   }
 
   @Test
-  public void return_default_value_of_application_name() {
+  public void returnDefaultValueOfApplicationName() {
     assertThat(underTest.getProviderName()).isEqualTo("SAML");
   }
 
   @Test
-  public void return_provider_id() {
+  public void returnProviderId() {
     settings.setProperty("sonar.auth.saml.applicationId", "http://localhost:8080/auth/realms/sonarqube");
 
     assertThat(underTest.getApplicationId()).isEqualTo("http://localhost:8080/auth/realms/sonarqube");
   }
 
   @Test
-  public void return_login_url() {
+  public void returnLoginUrl() {
     settings.setProperty("sonar.auth.saml.loginUrl", "http://localhost:8080/");
     assertThat(underTest.getLoginUrl()).isEqualTo("http://localhost:8080/");
 
@@ -80,14 +80,14 @@ public class SamlSettingsTest {
   }
 
   @Test
-  public void return_certificate() {
+  public void returnCertificate() {
     settings.setProperty("sonar.auth.saml.certificate.secured", "ABCDEFG");
 
     assertThat(underTest.getCertificate()).isEqualTo("ABCDEFG");
   }
 
   @Test
-  public void is_sign_requests_enabled() {
+  public void isSignRequestsEnabled() {
     settings.setProperty("sonar.auth.saml.signature.enabled", true);
     assertThat(underTest.isSignRequestsEnabled()).isTrue();
 
@@ -96,59 +96,59 @@ public class SamlSettingsTest {
   }
 
   @Test
-  public void return_service_provider_certificate() {
+  public void returnServiceProviderCertificate() {
     settings.setProperty("sonar.auth.saml.sp.certificate.secured", "my_certificate");
 
     assertThat(underTest.getServiceProviderCertificate()).isEqualTo("my_certificate");
   }
 
   @Test
-  public void return_service_provider_private_key() {
+  public void returnServiceProviderPrivateKey() {
     settings.setProperty("sonar.auth.saml.sp.privateKey.secured", "my_private_secret_private_key");
 
     assertThat(underTest.getServiceProviderPrivateKey()).hasValue("my_private_secret_private_key");
   }
 
   @Test
-  public void return_user_login_attribute() {
+  public void returnUserLoginAttribute() {
     settings.setProperty("sonar.auth.saml.user.login", "userLogin");
 
     assertThat(underTest.getUserLogin()).isEqualTo("userLogin");
   }
 
   @Test
-  public void return_user_name_attribute() {
+  public void returnUserNameAttribute() {
     settings.setProperty("sonar.auth.saml.user.name", "userName");
 
     assertThat(underTest.getUserName()).isEqualTo("userName");
   }
 
   @Test
-  public void return_user_email_attribute() {
+  public void returnUserEmailAttribute() {
     settings.setProperty("sonar.auth.saml.user.email", "userEmail");
 
     assertThat(underTest.getUserEmail()).contains("userEmail");
   }
 
   @Test
-  public void return_empty_user_email_when_no_setting() {
+  public void returnEmptyUserEmailWhenNoSetting() {
     assertThat(underTest.getUserEmail()).isNotPresent();
   }
 
   @Test
-  public void return_group_name_attribute() {
+  public void returnGroupNameAttribute() {
     settings.setProperty("sonar.auth.saml.group.name", "groupName");
 
     assertThat(underTest.getGroupName()).contains("groupName");
   }
 
   @Test
-  public void return_empty_group_name_when_no_setting() {
+  public void returnEmptyGroupNameWhenNoSetting() {
     assertThat(underTest.getGroupName()).isNotPresent();
   }
 
   @Test
-  public void is_enabled() {
+  public void isEnabledWhenAllSettingsPresent() {
     settings.setProperty("sonar.auth.saml.applicationId", "MyApp");
     settings.setProperty("sonar.auth.saml.providerId", "http://localhost:8080/auth/realms/sonarqube");
     settings.setProperty("sonar.auth.saml.loginUrl", "http://localhost:8080/auth/realms/sonarqube/protocol/saml");
@@ -164,7 +164,7 @@ public class SamlSettingsTest {
   }
 
   @Test
-  public void is_enabled_using_default_values() {
+  public void isEnabledUsingDefaultValues() {
     settings.setProperty("sonar.auth.saml.providerId", "http://localhost:8080/auth/realms/sonarqube");
     settings.setProperty("sonar.auth.saml.loginUrl", "http://localhost:8080/auth/realms/sonarqube/protocol/saml");
     settings.setProperty("sonar.auth.saml.certificate.secured", "ABCDEFG");
@@ -188,7 +188,7 @@ public class SamlSettingsTest {
 
   @Test
   @UseDataProvider("settingsRequiredToEnablePlugin")
-  public void is_enabled_return_false_when_one_required_setting_is_missing(String setting) {
+  public void isEnabledReturnFalseWhenOneRequiredSettingIsMissing(String setting) {
     initAllSettings();
     settings.setProperty(setting, (String) null);
 
@@ -196,35 +196,35 @@ public class SamlSettingsTest {
   }
 
   @Test
-  public void fail_to_get_provider_id_when_null() {
+  public void failToGetProviderIdWhenNull() {
     assertThatThrownBy(() -> underTest.getProviderId())
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Provider ID is missing");
   }
 
   @Test
-  public void fail_to_get_login_url_when_null() {
+  public void failToGetLoginUrlWhenNull() {
     assertThatThrownBy(() -> underTest.getLoginUrl())
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Login URL is missing");
   }
 
   @Test
-  public void fail_to_get_certificate_when_null() {
+  public void failToGetCertificateWhenNull() {
     assertThatThrownBy(() -> underTest.getCertificate())
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Identity provider certificate is missing");
   }
 
   @Test
-  public void fail_to_get_user_login_attribute_when_null() {
+  public void failToGetUserLoginAttributeWhenNull() {
     assertThatThrownBy(() -> underTest.getUserLogin())
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("User login attribute is missing");
   }
 
   @Test
-  public void fail_to_get_user_name_attribute_when_null() {
+  public void failToGetUserNameAttributeWhenNull() {
     assertThatThrownBy(() -> underTest.getUserName())
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("User name attribute is missing");

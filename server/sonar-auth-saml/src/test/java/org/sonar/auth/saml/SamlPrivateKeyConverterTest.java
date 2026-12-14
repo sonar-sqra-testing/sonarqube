@@ -93,13 +93,13 @@ class SamlPrivateKeyConverterTest {
 
   @ParameterizedTest
   @ValueSource(strings = {VALID_PRIVATE_KEY, VALID_PRIVATE_KEY_WITHOUT_COMMENTS})
-  void toPrivateKey_whenPrivateKeyIsValid_succeeds(String privateKeyString) {
+  void toPrivateKeyWhenPrivateKeyIsValidSucceeds(String privateKeyString) {
     PrivateKey privateKey = samlPrivateKeyConverter.toPrivateKey(privateKeyString);
     assertThat(privateKey).isNotNull();
   }
 
   @Test
-  void toPrivateKey_whenPrivateKeyIsInvalid_throwsException() {
+  void toPrivateKeyWhenPrivateKeyIsInvalidThrowsException() {
     assertThatIllegalArgumentException()
       .isThrownBy(() -> samlPrivateKeyConverter.toPrivateKey("invalidKey"))
       .withMessage("Error while loading PKCS8 private key, please check the format");

@@ -71,7 +71,7 @@ public class SamlAuthenticatorTest {
   private JakartaHttpResponse response;
 
   @Test
-  void initLogin_generatesUrlAndSendsRedirect() throws IOException {
+  void initLoginGeneratesUrlAndSendsRedirect() throws IOException {
     when(redirectToUrlProvider.getRedirectToUrl(request, CALLBACK_URL, RELAY_STATE)).thenReturn(REDIRECT_URL);
 
     samlAuthenticator.initLogin(CALLBACK_URL, RELAY_STATE, request, response);
@@ -80,7 +80,7 @@ public class SamlAuthenticatorTest {
   }
 
   @Test
-  void initLogin_whenIoException_convertsToRuntimeException() throws IOException {
+  void initLoginWhenIoExceptionConvertsToRuntimeException() throws IOException {
     when(redirectToUrlProvider.getRedirectToUrl(request, CALLBACK_URL, RELAY_STATE)).thenReturn(REDIRECT_URL);
 
     IOException ioException = new IOException();
@@ -93,7 +93,7 @@ public class SamlAuthenticatorTest {
   }
 
   @Test
-  void onCallback_verifiesCsrfStateAndAuthenticates() {
+  void onCallbackVerifiesCsrfStateAndAuthenticates() {
     OAuth2IdentityProvider.CallbackContext context = mock();
     when(context.getCallbackUrl()).thenReturn(CALLBACK_URL);
 
@@ -111,7 +111,7 @@ public class SamlAuthenticatorTest {
   }
 
   @Test
-  void getAuthenticationStatusPage_returnsHtml() {
+  void getAuthenticationStatusPageReturnsHtml() {
     String samlResponse = "samlResponse";
     when(request.getRequestURL()).thenReturn("url");
     when(request.getParameter("SAMLResponse")).thenReturn(samlResponse);
@@ -128,7 +128,7 @@ public class SamlAuthenticatorTest {
   }
 
   @Test
-  void getAuthenticationStatusPage_whenSaml2AuthenticationException_returnsHtml() {
+  void getAuthenticationStatusPageWhenSaml2AuthenticationExceptionReturnsHtml() {
     when(request.getRequestURL()).thenReturn("url");
 
     String errorMessage = "error";
@@ -143,7 +143,7 @@ public class SamlAuthenticatorTest {
   }
 
   @Test
-  void getAuthenticationStatusPage_whenIllegalStateException_returnsHtml() {
+  void getAuthenticationStatusPageWhenIllegalStateExceptionReturnsHtml() {
     when(request.getRequestURL()).thenReturn("url");
 
     RuntimeException runtimeException = new RuntimeException("error");

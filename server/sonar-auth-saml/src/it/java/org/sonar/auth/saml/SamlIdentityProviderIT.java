@@ -136,7 +136,7 @@ public class SamlIdentityProviderIT {
 
 
   @Test
-  public void check_fields() {
+  public void checkFields() {
     setSettings(true);
     assertThat(underTest.getKey()).isEqualTo("saml");
     assertThat(underTest.getName()).isEqualTo("SAML");
@@ -146,7 +146,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void provider_name_is_provided_by_setting() {
+  public void providerNameIsProvidedBySetting() {
     // Default value
     assertThat(underTest.getName()).isEqualTo("SAML");
 
@@ -155,7 +155,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void is_enabled() {
+  public void isEnabled() {
     setSettings(true);
     assertThat(underTest.isEnabled()).isTrue();
 
@@ -175,7 +175,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void fail_to_init_when_login_url_is_invalid() {
+  public void failToInitWhenLoginUrlIsInvalid() {
     setSettings(true);
     settings.setProperty("sonar.auth.saml.loginUrl", "invalid");
     DumbInitContext context = new DumbInitContext();
@@ -198,7 +198,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void callback_on_full_response() {
+  public void callbackOnFullResponse() {
     setSettings(true);
     DumbCallbackContext callbackContext = new DumbCallbackContext(request, response, "encoded_full_response.txt", SQ_CALLBACK_URL);
 
@@ -211,7 +211,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void callback_on_encrypted_response() {
+  public void callbackOnEncryptedResponse() {
     setInstanceTime("2025-01-08T08:30:35.438Z");
 
     setSettingsForEncryptedTest();
@@ -241,7 +241,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void callback_on_signed_request() throws IOException {
+  public void callbackOnSignedRequest() throws IOException {
     setSettings(true);
     settings.setProperty("sonar.auth.saml.signature.enabled", true);
     DumbInitContext context = new DumbInitContext();
@@ -258,7 +258,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void callback_on_minimal_response() {
+  public void callbackOnMinimalResponse() {
     setSettings(true);
     setInstanceTime("2020-06-05T23:02:28.438Z");
     DumbCallbackContext callbackContext = new DumbCallbackContext(request, response, "encoded_minimal_response.txt", SQ_CALLBACK_URL);
@@ -272,7 +272,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void callback_givenPrivateKeyIsNotPkcs8_ShouldThrowlog_clear_error_when_private_key_is_not_pkcs8() {
+  public void callbackShouldThrowClearErrorWhenPrivateKeyIsNotPkcs8() {
     String wrongFormatPrivateKey = "MIIEpAIBAAKCAQEA0haE9+9QtP5JWbj4LymxiLZJk2n+QsHjVy/Lt/PXffGjl0aQ0O5mk13Vf1vlXC/L1FoPMhup5/AkcMHmJxkzXZ/VAHYYJJ78UHt6atxMDicpbOBaYqumE4fg0H4mVEIs4xYwzq/xhuTtpTb00ZCOF2Y/151o0alWcLbYgObZtbCpLxncjkJY8J+CY2v1WyE3VfBgErpseugYpf8GpkrKiM5tkY7DjhkrH+VY2FD8A6G6bkn/o+Ay7Vo3pv/byMyNsHBN9LgvCwQIDtyQJSEvTUK3IY0vcYTCUaITqIrWkj5qrDsuw9gR9Ie11+kzYL/1mE5AWOHmT2qNz7C9gOgJoQIDAQABAoIBAQCY9dRyQEfev5XgQZBRpmWgSDhhoDaDnG9Nt3r3wA4RoLGfHr2poSoF+bfMNrhT2mjpf3i43vNh77JYdpR/uxVvAUQwRctmPmsunfiPfT3SwCilIOQuGxOb/L5ujqqRhmzwGeQHWIrd0ChGtjChtEIAP24UKoN6w3QwNLCFiY7RfTC7+yyO05tKoIhzirCNDBARZPmaIm4ClmIf3Z3xg0Vsgtz7qntd63UoXjSWFA0f9EDJHfxCTaS1r9OrpPsPMNpVOEYDek4le+mWVCBmQABxYDBCycrILQUwpDkGOa6D7tezpjGYyn8Z4HiHzcneNqt/0+g5lG28DWHz9h0TKIjBAoGBAOklXNZmeMpMrQvTOta2cE/ts17SSrnUFWtKqU7ZH9Gs50ZpwzrnNWy+3sCiCCKfa+RylbXjukioKR5qz/qpr28GdD8+dWYNDHraEpk/ZtOfff7TlNpOjiNPXb0OF2t3HDeQs5etUPx5DHgCA58vDK4RlQcIWpZROCeH5vzo7lStAoGBAOauiFYKmbX3FdWsyBerjhbem5X59eNs68KtHxd/Y6INn/uI12gSsOi+Gj9B7yC/N1AKxqaWGN9fPeGy2+mC+BI0tiTWwATNlZyaSXeKBqKThONhgmZWUaX++dczqbWADdtzRUroy5X2lHzG8q6iG0RQtgwnczU1OdBk+UgF1/NFAoGBAJcr0Lx8CQozGWk3d0lNVhmdaNasyCMh7xl4ebtUcZtE31j6rsn8rNlsEYcaCOhaMl0YJxafKGSAFNlSLLS9XbFBoBJ57ylSgKsPx0tynrvNCKc4jaXXlbYzefZhsrHNs5Ab1Tcd/AsYegs+UxbeLPyZDeZXdlVNKHoJVq7aYd6pAoGAC7M2fwaynSQXG2tUCr9MyaQoyAaRjiNsIceeGBcB+qouPxfFtSWdi3B47FRvyH1qVMj3ImPihxHRlaz4snNOGb5KrrulqZizyemZaFK722sYBmBfuMkQAxdXnK6mIOqJyWOjVBVSnhyPk3STwn++WkytrxghI8W7VPKKIjkJpvECgYBBnvWXa8Ez/azEN+Y2Lc1PnU9OpNa/QRPUPApq15dB8Cu9e2Vm6F+CdGKBY8WQvDw7DJd6eOjCfN6ymy1O9vLiooNQJGaO/znncU1r3s42dfpQ8owthILl24GNXnEgth2yYfYPr/EVLoVsbgO0WKFvdsVbSo/upeLzGnVT+DMqfA==";
     setSettings(true);
     setInstanceTime("2020-06-05T23:02:28.438Z");
@@ -286,7 +286,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void callback_does_not_sync_group_when_group_setting_is_not_set() {
+  public void callbackDoesNotSyncGroupWhenGroupSettingIsNotSet() {
     setSettings(true);
     settings.setProperty("sonar.auth.saml.group.name", (String) null);
     DumbCallbackContext callbackContext = new DumbCallbackContext(request, response, "encoded_full_response.txt", SQ_CALLBACK_URL);
@@ -299,7 +299,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void fail_to_callback_when_login_is_missing() {
+  public void failToCallbackWhenLoginIsMissing() {
     setSettings(true);
     DumbCallbackContext callbackContext = new DumbCallbackContext(request, response, "encoded_response_without_login.txt", SQ_CALLBACK_URL);
 
@@ -310,7 +310,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void fail_to_callback_when_name_is_missing() {
+  public void failToCallbackWhenNameIsMissing() {
     setSettings(true);
     DumbCallbackContext callbackContext = new DumbCallbackContext(request, response, "encoded_response_without_name.txt", SQ_CALLBACK_URL);
 
@@ -320,7 +320,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void fail_to_callback_when_certificate_is_invalid() {
+  public void failToCallbackWhenCertificateIsInvalid() {
     setSettings(true);
     settings.setProperty("sonar.auth.saml.certificate.secured", "invalid");
     DumbCallbackContext callbackContext = new DumbCallbackContext(request, response, "encoded_full_response.txt", SQ_CALLBACK_URL);
@@ -331,7 +331,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void fail_to_callback_when_using_wrong_certificate() {
+  public void failToCallbackWhenUsingWrongCertificate() {
     setSettings(true);
     settings.setProperty("sonar.auth.saml.certificate.secured", """
       -----BEGIN CERTIFICATE-----
@@ -368,7 +368,7 @@ public class SamlIdentityProviderIT {
   }
 
   @Test
-  public void fail_callback_when_message_was_already_sent() {
+  public void failCallbackWhenMessageWasAlreadySent() {
     setSettings(true);
     setInstanceTime("2020-06-05T23:02:28.438Z");
     DumbCallbackContext callbackContext = new DumbCallbackContext(request, response, "encoded_minimal_response.txt", SQ_CALLBACK_URL);

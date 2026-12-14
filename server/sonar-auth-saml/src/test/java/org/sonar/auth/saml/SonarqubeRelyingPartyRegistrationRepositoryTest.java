@@ -56,7 +56,7 @@ class SonarqubeRelyingPartyRegistrationRepositoryTest {
   private SamlPrivateKeyConverter samlPrivateKeyConverter;
 
   @Test
-  void findByRegistrationId_whenSignRequestsIsDisabledAndAllFieldSet_succeeds() {
+  void findByRegistrationIdWhenSignRequestsIsDisabledAndAllFieldSetSucceeds() {
     when(samlSettings.getApplicationId()).thenReturn(APPLICATION_ID);
     when(samlSettings.getProviderId()).thenReturn(PROVIDER_ID);
     when(samlSettings.getLoginUrl()).thenReturn(SSO_URL);
@@ -76,7 +76,7 @@ class SonarqubeRelyingPartyRegistrationRepositoryTest {
   }
 
   @Test
-  void findByRegistrationId_whenSignRequestIsDisabledAndPrivateKeyEmptyButSPCertificatePresent_doesNotThrow() {
+  void findByRegistrationIdWhenSignRequestIsDisabledAndPrivateKeyEmptyButSPCertificatePresentDoesNotThrow() {
     when(samlSettings.getApplicationId()).thenReturn(APPLICATION_ID);
     when(samlSettings.getProviderId()).thenReturn(PROVIDER_ID);
     when(samlSettings.getLoginUrl()).thenReturn(SSO_URL);
@@ -93,7 +93,7 @@ class SonarqubeRelyingPartyRegistrationRepositoryTest {
   }
 
   @Test
-  void findByRegistrationId_whenSignRequestIsDisabledAndPrivateKeyPresentButSPCertificateNull_doesNotThrow() {
+  void findByRegistrationIdWhenSignRequestIsDisabledAndPrivateKeyPresentButSPCertificateNullDoesNotThrow() {
     when(samlSettings.getApplicationId()).thenReturn(APPLICATION_ID);
     when(samlSettings.getProviderId()).thenReturn(PROVIDER_ID);
     when(samlSettings.getLoginUrl()).thenReturn(SSO_URL);
@@ -110,7 +110,7 @@ class SonarqubeRelyingPartyRegistrationRepositoryTest {
   }
 
   @Test
-  void findByRegistrationId_whenCallbackUrlIsNull_succeeds() {
+  void findByRegistrationIdWhenCallbackUrlIsNullSucceeds() {
     when(samlSettings.getApplicationId()).thenReturn(APPLICATION_ID);
     when(samlSettings.getProviderId()).thenReturn(PROVIDER_ID);
     when(samlSettings.getLoginUrl()).thenReturn(SSO_URL);
@@ -124,7 +124,7 @@ class SonarqubeRelyingPartyRegistrationRepositoryTest {
   }
 
   @Test
-  void findByRegistrationId_whenSignRequestIsEnabledAndAllFieldSet_succeeds() {
+  void findByRegistrationIdWhenSignRequestIsEnabledAndAllFieldSetSucceeds() {
     when(samlSettings.getApplicationId()).thenReturn(APPLICATION_ID);
     when(samlSettings.getProviderId()).thenReturn(PROVIDER_ID);
     when(samlSettings.getLoginUrl()).thenReturn(SSO_URL);
@@ -147,7 +147,7 @@ class SonarqubeRelyingPartyRegistrationRepositoryTest {
   }
 
   @Test
-  void findByRegistrationId_whenSignRequestIsEnabledAndPrivateKeyEmpty_throws() {
+  void findByRegistrationIdWhenSignRequestIsEnabledAndPrivateKeyEmptyThrows() {
     when(samlSettings.getApplicationId()).thenReturn(APPLICATION_ID);
     when(samlSettings.getProviderId()).thenReturn(PROVIDER_ID);
     when(samlSettings.getLoginUrl()).thenReturn(SSO_URL);
@@ -162,7 +162,7 @@ class SonarqubeRelyingPartyRegistrationRepositoryTest {
   }
 
   @Test
-  void findByRegistrationId_whenInvalidUrl_throws() {
+  void findByRegistrationIdWhenInvalidUrlThrows() {
     when(samlSettings.getApplicationId()).thenReturn(APPLICATION_ID);
     when(samlSettings.getProviderId()).thenReturn(PROVIDER_ID);
     when(samlSettings.getLoginUrl()).thenReturn("invalid");

@@ -43,7 +43,7 @@ public class SamlAuthStatusPageGeneratorTest {
 
 
   @Test
-  public void getSamlAuthStatusHtml_whenCalled_shouldGeneratePageWithData() {
+  public void getSamlAuthStatusHtmlWhenCalledShouldGeneratePageWithData() {
     SamlAuthenticationStatus samlAuthenticationStatus = mock(SamlAuthenticationStatus.class);
     HttpRequest request = mock(HttpRequest.class);
 

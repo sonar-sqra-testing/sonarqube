@@ -74,13 +74,13 @@ class SamlCertificateConverterTest {
 
   @ParameterizedTest
   @ValueSource(strings = {VALID_CERTIFICATE_STRING, VALID_CERTIFICATE_STRING_WITHOUT_COMMENTS})
-  void toX509Certificate_whenStringIsValid_succeeds(String certificate) {
+  void toX509CertificateWhenStringIsValidSucceeds(String certificate) {
     X509Certificate x509Certificate = samlCertificateConverter.toX509Certificate(certificate);
     assertThat(x509Certificate).isNotNull();
   }
 
   @Test
-  void toX509Certificate_whenStringIsInvalid_throwsException() {
+  void toX509CertificateWhenStringIsInvalidThrowsException() {
     String invalidCertificateString = "invalid";
     assertThatRuntimeException().isThrownBy(() -> samlCertificateConverter.toX509Certificate(invalidCertificateString));
   }
