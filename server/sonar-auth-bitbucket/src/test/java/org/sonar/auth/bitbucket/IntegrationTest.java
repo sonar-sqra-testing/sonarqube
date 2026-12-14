@@ -77,7 +77,7 @@ public class IntegrationTest {
    * minimal access rights ("scope") to get user profile.
    */
   @Test
-  public void redirect_browser_to_bitbucket_authentication_form() throws Exception {
+  public void redirectBrowserToBitbucketAuthenticationForm() throws Exception {
     DumbInitContext context = new DumbInitContext("the-csrf-state");
     underTest.init(context);
     assertThat(context.redirectedTo)
@@ -95,7 +95,7 @@ public class IntegrationTest {
    * </ul>
    */
   @Test
-  public void authenticate_successfully() throws Exception {
+  public void authenticateSuccessfully() throws Exception {
     bitbucket.enqueue(newSuccessfulAccessTokenResponse());
     bitbucket.enqueue(newUserResponse("john", "John", "john-uuid"));
     bitbucket.enqueue(newPrimaryEmailResponse("john@bitbucket.org"));
@@ -121,7 +121,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_throws_ISE_if_error_when_requesting_user_profile() {
+  public void callbackThrowsIseIfErrorWhenRequestingUserProfile() {
     bitbucket.enqueue(newSuccessfulAccessTokenResponse());
     // https://api.bitbucket.org/2.0/user fails
     bitbucket.enqueue(new MockResponse().setResponseCode(500).setBody("{error}"));
@@ -138,7 +138,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void allow_authentication_if_user_is_member_of_one_restricted_workspace() {
+  public void allowAuthenticationIfUserIsMemberOfOneRestrictedWorkspace() {
     settings.setProperty("sonar.auth.bitbucket.workspaces", new String[] {"workspace1", "workspace2"});
 
     bitbucket.enqueue(newSuccessfulAccessTokenResponse());
@@ -157,7 +157,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void forbid_authentication_if_user_is_not_member_of_one_restricted_workspace() {
+  public void forbidAuthenticationIfUserIsNotMemberOfOneRestrictedWorkspace() {
     settings.setProperty("sonar.auth.bitbucket.workspaces", new String[] {"workspace1", "workspace2"});
 
     bitbucket.enqueue(newSuccessfulAccessTokenResponse());
@@ -172,7 +172,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void forbid_authentication_if_user_is_not_member_of_any_workspace() {
+  public void forbidAuthenticationIfUserIsNotMemberOfAnyWorkspace() {
     settings.setProperty("sonar.auth.bitbucket.workspaces", new String[] {"workspace1", "workspace2"});
 
     bitbucket.enqueue(newSuccessfulAccessTokenResponse());
@@ -186,7 +186,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void allow_authentication_if_user_workspace_name_matches_allowlist() {
+  public void allowAuthenticationIfUserWorkspaceNameMatchesAllowlist() {
     // Allowlist uses the workspace name, not the slug
     settings.setProperty("sonar.auth.bitbucket.workspaces", new String[] {"Workspace One"});
 
@@ -206,7 +206,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void forbid_authentication_if_neither_slug_nor_name_matches_allowlist() {
+  public void forbidAuthenticationIfNeitherSlugNorNameMatchesAllowlist() {
     settings.setProperty("sonar.auth.bitbucket.workspaces", new String[] {"workspace1", "Workspace One"});
 
     bitbucket.enqueue(newSuccessfulAccessTokenResponse());
@@ -223,7 +223,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void does_not_call_workspace_names_endpoint_when_slug_already_matches() {
+  public void doesNotCallWorkspaceNamesEndpointWhenSlugAlreadyMatches() {
     settings.setProperty("sonar.auth.bitbucket.workspaces", new String[] {"Workspace One", "workspace2"});
 
     bitbucket.enqueue(newSuccessfulAccessTokenResponse());

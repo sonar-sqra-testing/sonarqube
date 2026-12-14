@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GsonUserTest {
 
   @Test
-  public void parse_from_json() {
+  public void parseFromJson() {
     GsonUser underTest = GsonUser.parse("{\"username\":\"john\", \"display_name\":\"John\", \"uuid\":\"ABCD\"}");
 
     assertThat(underTest.getUsername()).isEqualTo("john");

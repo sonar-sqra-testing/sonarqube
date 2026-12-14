@@ -29,7 +29,7 @@ public class UserIdentityFactoryTest {
   private UserIdentityFactory underTest = new UserIdentityFactory();
 
   @Test
-  public void create_login() {
+  public void createLogin() {
     GsonUser gson = new GsonUser("john", "John", "ABCD");
     UserIdentity identity = underTest.create(gson, null);
     assertThat(identity.getName()).isEqualTo("John");
@@ -38,7 +38,7 @@ public class UserIdentityFactoryTest {
   }
 
   @Test
-  public void empty_name_is_replaced_by_provider_login() {
+  public void emptyNameIsReplacedByProviderLogin() {
     GsonUser gson = new GsonUser("john", "", "ABCD");
 
     UserIdentity identity = underTest.create(gson, null);
@@ -46,7 +46,7 @@ public class UserIdentityFactoryTest {
   }
 
   @Test
-  public void null_name_is_replaced_by_provider_login() {
+  public void nullNameIsReplacedByProviderLogin() {
     GsonUser gson = new GsonUser("john", null, "ABCD");
 
     UserIdentity identity = underTest.create(gson, null);
