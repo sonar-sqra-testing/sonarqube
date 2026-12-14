@@ -51,7 +51,7 @@ public class TrackerSourceBranchInputFactoryIT {
   }
 
   @Test
-  public void gets_issues_and_hashes_in_matching_component() {
+  public void getsIssuesAndHashesInMatchingComponent() {
     DefaultIssue issue1 = new DefaultIssue();
     when(sourceBranchComponentUuids.getSourceBranchComponentUuid(COMPONENT_KEY)).thenReturn(COMPONENT_UUID);
     when(componentIssuesLoader.loadOpenScannerIssuesWithChanges(COMPONENT_UUID)).thenReturn(Collections.singletonList(issue1));
@@ -68,7 +68,7 @@ public class TrackerSourceBranchInputFactoryIT {
   }
 
   @Test
-  public void get_issues_without_line_hashes() {
+  public void getIssuesWithoutLineHashes() {
     DefaultIssue issue1 = new DefaultIssue();
     when(sourceBranchComponentUuids.getSourceBranchComponentUuid(COMPONENT_KEY)).thenReturn(COMPONENT_UUID);
     when(componentIssuesLoader.loadOpenScannerIssuesWithChanges(COMPONENT_UUID)).thenReturn(Collections.singletonList(issue1));
@@ -85,7 +85,7 @@ public class TrackerSourceBranchInputFactoryIT {
   }
 
   @Test
-  public void gets_nothing_when_there_is_no_matching_component() {
+  public void getsNothingWhenThereIsNoMatchingComponent() {
     Component component = mock(Component.class);
     when(component.getKey()).thenReturn(COMPONENT_KEY);
     when(component.getType()).thenReturn(Component.Type.FILE);
@@ -96,14 +96,14 @@ public class TrackerSourceBranchInputFactoryIT {
   }
 
   @Test
-  public void hasSourceBranchAnalysis_returns_true_if_source_branch_of_pr_was_analysed() {
+  public void hasSourceBranchAnalysisReturnsTrueIfSourceBranchOfPrWasAnalysed() {
     when(sourceBranchComponentUuids.hasSourceBranchAnalysis()).thenReturn(true);
 
     assertThat(underTest.hasSourceBranchAnalysis()).isTrue();
   }
 
   @Test
-  public void hasSourceBranchAnalysis_returns_false_if_no_source_branch_analysis() {
+  public void hasSourceBranchAnalysisReturnsFalseIfNoSourceBranchAnalysis() {
     when(sourceBranchComponentUuids.hasSourceBranchAnalysis()).thenReturn(false);
 
     assertThat(underTest.hasSourceBranchAnalysis()).isFalse();

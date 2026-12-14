@@ -126,7 +126,7 @@ public class SiblingsIssueMergerIT {
   }
 
   @Test
-  public void do_nothing_if_no_match() {
+  public void doNothingIfNoMatch() {
     DefaultIssue i = createIssue("issue1", rule.getKey(), Issue.STATUS_CONFIRMED, new Date(NOW));
     copier.tryMerge(FILE_1, Collections.singleton(i));
 
@@ -134,7 +134,7 @@ public class SiblingsIssueMergerIT {
   }
 
   @Test
-  public void do_nothing_if_no_new_issue() {
+  public void doNothingIfNoNewIssue() {
     db.issues().insert(IssueTesting.newIssue(rule, branch1Dto, fileOnBranch1Dto).setKee("issue1").setStatus(Issue.STATUS_CONFIRMED).setLine(1).setChecksum("checksum"));
     copier.tryMerge(FILE_1, Collections.emptyList());
 
@@ -142,7 +142,7 @@ public class SiblingsIssueMergerIT {
   }
 
   @Test
-  public void merge_confirmed_issues() {
+  public void mergeConfirmedIssues() {
     db.issues().insert(IssueTesting.newIssue(rule, branch1Dto, fileOnBranch1Dto).setKee("issue1").setStatus(Issue.STATUS_CONFIRMED).setLine(1).setChecksum("checksum"));
     DefaultIssue newIssue = createIssue("issue2", rule.getKey(), Issue.STATUS_OPEN, new Date(NOW));
 
@@ -155,7 +155,7 @@ public class SiblingsIssueMergerIT {
   }
 
   @Test
-  public void prefer_more_recently_updated_issues() {
+  public void preferMoreRecentlyUpdatedIssues() {
     Instant now = Instant.ofEpochMilli(1_704_067_200_000L);
     db.issues().insert(IssueTesting.newIssue(rule, branch1Dto, fileOnBranch1Dto).setKee("issue1").setStatus(Issue.STATUS_REOPENED).setLine(1).setChecksum("checksum")
       .setIssueUpdateDate(Date.from(now.plus(2, ChronoUnit.SECONDS))));
@@ -174,7 +174,7 @@ public class SiblingsIssueMergerIT {
   }
 
   @Test
-  public void lazy_load_changes() {
+  public void lazyLoadChanges() {
     UserDto user = db.users().insertUser();
     IssueDto issue = db.issues()
       .insert(IssueTesting.newIssue(rule, branch2Dto, fileOnBranch2Dto).setKee("issue").setStatus(Issue.STATUS_CONFIRMED).setLine(1).setChecksum("checksum"));

@@ -47,7 +47,7 @@ public class ScmAccountToUserLoaderIT {
 
 
   @Test
-  public void load_login_for_scm_account() {
+  public void loadLoginForScmAccount() {
     UserDto user = db.users().insertUser(u -> u.setScmAccounts(asList("charlie", "jesuis@charlie.com")));
 
     ScmAccountToUserLoader underTest = new ScmAccountToUserLoader(db.getDbClient());
@@ -60,7 +60,7 @@ public class ScmAccountToUserLoaderIT {
   }
 
   @Test
-  public void warn_if_multiple_users_share_the_same_scm_account() {
+  public void warnIfMultipleUsersShareTheSameScmAccount() {
     db.users().insertUser(u -> u.setLogin("charlie").setScmAccounts(asList("charlie", "jesuis@charlie.com")));
     db.users().insertUser(u -> u.setLogin("another.charlie").setScmAccounts(asList("charlie")));
 
@@ -71,7 +71,7 @@ public class ScmAccountToUserLoaderIT {
   }
 
   @Test
-  public void load_by_multiple_scm_accounts_is_not_supported_yet() {
+  public void loadByMultipleScmAccountsIsNotSupportedYet() {
     ScmAccountToUserLoader underTest = new ScmAccountToUserLoader(db.getDbClient());
     try {
       underTest.loadAll(emptyList());

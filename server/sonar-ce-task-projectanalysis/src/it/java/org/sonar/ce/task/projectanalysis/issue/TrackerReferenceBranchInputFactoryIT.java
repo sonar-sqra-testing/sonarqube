@@ -52,7 +52,7 @@ class TrackerReferenceBranchInputFactoryIT {
   }
 
   @Test
-  void gets_issues_and_hashes_in_matching_component() {
+  void getsIssuesAndHashesInMatchingComponent() {
     DefaultIssue issue1 = new DefaultIssue();
     when(referenceBranchComponentUuids.getComponentUuid(COMPONENT_KEY)).thenReturn(COMPONENT_UUID);
     when(componentIssuesLoader.loadOpenScannerIssuesWithChanges(COMPONENT_UUID)).thenReturn(Collections.singletonList(issue1));
@@ -69,7 +69,7 @@ class TrackerReferenceBranchInputFactoryIT {
   }
 
   @Test
-  void gets_nothing_when_there_is_no_matching_component() {
+  void getsNothingWhenThereIsNoMatchingComponent() {
     Component component = mock(Component.class);
     when(component.getKey()).thenReturn(COMPONENT_KEY);
     when(component.getType()).thenReturn(Component.Type.FILE);

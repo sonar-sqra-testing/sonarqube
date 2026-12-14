@@ -62,7 +62,7 @@ class IssueResolutionVisitorIT {
   }
 
   @Test
-  void enabled_appliesIssueResolutionFromScannerReport() {
+  void enabledAppliesIssueResolutionFromScannerReport() {
     putDefaultIssueResolution();
     Component component = createComponent(1);
 
@@ -78,7 +78,7 @@ class IssueResolutionVisitorIT {
   }
 
   @Test
-  void disabled_doesNotApplyIssueResolutionData() {
+  void disabledDoesNotApplyIssueResolutionData() {
     underTest = createVisitor(false);
     putDefaultIssueResolution();
     Component component = createComponent(1);
@@ -94,7 +94,7 @@ class IssueResolutionVisitorIT {
   }
 
   @Test
-  void disabled_reopensAlreadyTaggedIssue() {
+  void disabledReopensAlreadyTaggedIssue() {
     underTest = createVisitor(false);
     putDefaultIssueResolution();
     Component component = createComponent(1);

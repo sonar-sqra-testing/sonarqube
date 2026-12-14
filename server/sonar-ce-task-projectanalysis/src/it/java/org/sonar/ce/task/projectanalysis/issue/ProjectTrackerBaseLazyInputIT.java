@@ -74,7 +74,7 @@ public class ProjectTrackerBaseLazyInputIT {
   }
 
   @Test
-  public void return_only_open_project_issues_if_no_folders() {
+  public void returnOnlyOpenProjectIssuesIfNoFolders() {
     ComponentDto file = dbTester.components().insertComponent(newFileDto(rootProjectDto));
     IssueDto openIssueOnProject = dbTester.issues().insert(rule, rootProjectDto, rootProjectDto, i -> i.setStatus("OPEN").setResolution(null));
     IssueDto closedIssueOnProject = dbTester.issues().insert(rule, rootProjectDto, rootProjectDto, i -> i.setStatus("CLOSED").setResolution("FIXED"));
@@ -84,7 +84,7 @@ public class ProjectTrackerBaseLazyInputIT {
   }
 
   @Test
-  public void excludes_hunter_agent_issues_from_base_tracking_input() {
+  public void excludesHunterAgentIssuesFromBaseTrackingInput() {
     IssueDto scannerIssue = dbTester.issues().insert(rule, rootProjectDto, rootProjectDto, i -> i.setStatus("OPEN").setResolution(null));
     dbTester.issues().insert(rule, rootProjectDto, rootProjectDto,
       i -> i.setStatus("OPEN").setResolution(null).setIssueProducer(IssueProducer.HUNTER_AGENT));

@@ -74,7 +74,7 @@ public class TargetBranchComponentUuidsIT {
   }
 
   @Test
-  public void should_support_db_key_when_looking_for_target_branch_component() {
+  public void shouldSupportDbKeyWhenLookingForTargetBranchComponent() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn("prBranch");
     when(branch.getTargetBranchName()).thenReturn(BRANCH_KEY);
@@ -87,7 +87,7 @@ public class TargetBranchComponentUuidsIT {
   }
 
   @Test
-  public void should_support_key_when_looking_for_target_branch_component() {
+  public void shouldSupportKeyWhenLookingForTargetBranchComponent() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn("prBranch");
     when(branch.getTargetBranchName()).thenReturn(BRANCH_KEY);
@@ -98,7 +98,7 @@ public class TargetBranchComponentUuidsIT {
   }
 
   @Test
-  public void return_null_if_file_doesnt_exist() {
+  public void returnNullIfFileDoesntExist() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn("prBranch");
     when(branch.getTargetBranchName()).thenReturn(BRANCH_KEY);
@@ -109,7 +109,7 @@ public class TargetBranchComponentUuidsIT {
   }
 
   @Test
-  public void skip_init_if_not_a_pull_request() {
+  public void skipInitIfNotAPullRequest() {
     when(branch.getType()).thenReturn(BranchType.BRANCH);
     when(branch.getName()).thenReturn("prBranch");
     when(branch.getTargetBranchName()).thenReturn(BRANCH_KEY);
@@ -118,7 +118,7 @@ public class TargetBranchComponentUuidsIT {
   }
 
   @Test
-  public void skip_init_if_no_target_branch_analysis() {
+  public void skipInitIfNoTargetBranchAnalysis() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn("prBranch");
     when(branch.getTargetBranchName()).thenReturn(BRANCH_KEY);
@@ -127,7 +127,7 @@ public class TargetBranchComponentUuidsIT {
   }
 
   @Test
-  public void get_target_branch_uuid_returns_uuid_even_if_target_branch_has_no_analysis() {
+  public void getTargetBranchUuidReturnsUuidEvenIfTargetBranchHasNoAnalysis() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn("prBranch");
     when(branch.getTargetBranchName()).thenReturn(BRANCH_KEY);
@@ -138,7 +138,7 @@ public class TargetBranchComponentUuidsIT {
   }
 
   @Test
-  public void get_target_branch_uuid_returns_null_if_target_branch_key_is_unknown() {
+  public void getTargetBranchUuidReturnsNullIfTargetBranchKeyIsUnknown() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn("prBranch");
     when(branch.getTargetBranchName()).thenReturn("unknown-branch");
@@ -148,7 +148,7 @@ public class TargetBranchComponentUuidsIT {
   }
 
   @Test
-  public void get_target_branch_uuid_returns_null_if_not_a_pull_request() {
+  public void getTargetBranchUuidReturnsNullIfNotAPullRequest() {
     when(branch.getType()).thenReturn(BranchType.BRANCH);
     when(branch.getName()).thenReturn("prBranch");
     when(branch.getTargetBranchName()).thenReturn(BRANCH_KEY);

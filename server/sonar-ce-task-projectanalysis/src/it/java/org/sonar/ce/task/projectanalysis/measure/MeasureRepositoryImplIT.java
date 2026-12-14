@@ -421,7 +421,7 @@ class MeasureRepositoryImplIT {
   }
 
   @Test
-  void should_filter_ncloc_from_test_files_in_scanner_report() {
+  void shouldFilterNclocFromTestFilesInScannerReport() {
     String nclocKey = "ncloc";
     String testsKey = "tests";
     MetricDto nclocMetric = dbTester.measures().insertMetric(t -> t.setKey(nclocKey).setValueType(org.sonar.api.measures.Metric.ValueType.INT.name()));
@@ -452,7 +452,7 @@ class MeasureRepositoryImplIT {
   }
 
   @Test
-  void should_load_ncloc_from_main_files_in_scanner_report() {
+  void shouldLoadNclocFromMainFilesInScannerReport() {
     String nclocKey = "ncloc";
     MetricDto nclocMetric = dbTester.measures().insertMetric(t -> t.setKey(nclocKey).setValueType(org.sonar.api.measures.Metric.ValueType.INT.name()));
 
@@ -476,7 +476,7 @@ class MeasureRepositoryImplIT {
   }
 
   @Test
-  void should_not_filter_lines_from_test_files_in_scanner_report() {
+  void shouldNotFilterLinesFromTestFilesInScannerReport() {
     String linesKey = "lines";
     String nclocKey = "ncloc";
     MetricDto linesMetric = dbTester.measures().insertMetric(t -> t.setKey(linesKey).setValueType(org.sonar.api.measures.Metric.ValueType.INT.name()));

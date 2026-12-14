@@ -75,7 +75,7 @@ public class SourceBranchComponentUuidsIT {
   }
 
   @Test
-  public void should_support_db_key_when_looking_for_source_branch_component() {
+  public void shouldSupportDbKeyWhenLookingForSourceBranchComponent() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn(BRANCH_KEY);
     when(branch.getPullRequestKey()).thenReturn(PR_KEY);
@@ -86,7 +86,7 @@ public class SourceBranchComponentUuidsIT {
   }
 
   @Test
-  public void should_support_key_when_looking_for_source_branch_component() {
+  public void shouldSupportKeyWhenLookingForSourceBranchComponent() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn(BRANCH_KEY);
     when(branch.getPullRequestKey()).thenReturn(PR_KEY);
@@ -96,7 +96,7 @@ public class SourceBranchComponentUuidsIT {
   }
 
   @Test
-  public void return_null_if_file_doesnt_exist() {
+  public void returnNullIfFileDoesntExist() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn(BRANCH_KEY);
     when(branch.getPullRequestKey()).thenReturn(PR_KEY);
@@ -106,7 +106,7 @@ public class SourceBranchComponentUuidsIT {
   }
 
   @Test
-  public void skip_init_if_not_a_pull_request() {
+  public void skipInitIfNotAPullRequest() {
     when(branch.getType()).thenReturn(BranchType.BRANCH);
     when(branch.getName()).thenReturn(BRANCH_KEY);
 
@@ -114,7 +114,7 @@ public class SourceBranchComponentUuidsIT {
   }
 
   @Test
-  public void skip_init_if_no_source_branch_analysis() {
+  public void skipInitIfNoSourceBranchAnalysis() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(branch.getName()).thenReturn(BRANCH_KEY);
 

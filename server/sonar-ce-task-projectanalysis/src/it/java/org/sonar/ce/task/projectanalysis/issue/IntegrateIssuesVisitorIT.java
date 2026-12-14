@@ -196,7 +196,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void process_new_issue() {
+  void processNewIssue() {
     // Active rule has severity major
     ruleRepositoryRule.add(RuleTesting.XOO_X1);
     when(analysisMetadataHolder.isBranch()).thenReturn(true);
@@ -214,7 +214,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void process_new_issue_with_overridden_severity() {
+  void processNewIssueWithOverriddenSeverity() {
     // Active rule has severity major
     ruleRepositoryRule.add(RuleTesting.XOO_X1);
     when(analysisMetadataHolder.isBranch()).thenReturn(true);
@@ -231,7 +231,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void process_existing_issue() {
+  void processExistingIssue() {
     // Active rule has severity major
     RuleKey ruleKey = RuleTesting.XOO_X1;
     // Issue from db has severity minor
@@ -249,7 +249,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void execute_issue_visitors() {
+  void executeIssueVisitors() {
     ruleRepositoryRule.add(RuleTesting.XOO_X1);
     ScannerReport.Issue reportIssue = getReportIssue(RuleTesting.XOO_X1);
     reportReader.putIssues(FILE_REF, singletonList(reportIssue));
@@ -264,7 +264,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void visitAny_whenIsPullRequest_shouldCallExpectedVisitorsRawIssues() {
+  void visitAnyWhenIsPullRequestShouldCallExpectedVisitorsRawIssues() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(true);
     when(targetBranchComponentUuids.hasTargetBranchAnalysis()).thenReturn(true);
 
@@ -286,7 +286,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void close_unmatched_base_issue() {
+  void closeUnmatchedBaseIssue() {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     addBaseIssue(ruleKey);
 
@@ -307,7 +307,7 @@ class IntegrateIssuesVisitorIT {
     "CONFIRMED,NULL",
     "RESOLVED,WONTFIX"
   }, nullValues = "NULL")
-  void migrated_hotspot_is_tracked_by_next_analysis(String status, String resolution) {
+  void migratedHotspotIsTrackedByNextAnalysis(String status, String resolution) {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     addMigratedBaseIssue(ruleKey, status, resolution);
     reportReader.putIssues(FILE_REF, singletonList(getReportIssue(ruleKey)));
@@ -323,7 +323,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void migrated_hotspot_in_closed_status_is_not_tracked_and_is_recreated_as_new_issue() {
+  void migratedHotspotInClosedStatusIsNotTrackedAndIsRecreatedAsNewIssue() {
     // Documents why Reviewed/Safe must not be migrated to CLOSED: closed base issues are excluded from tracking, so the
     // raw issue of the same rule on the same code becomes a brand new open issue (USER-2694, step 4).
     RuleKey ruleKey = RuleTesting.XOO_X1;
@@ -340,7 +340,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void migrated_hotspot_is_closed_and_replaced_when_the_analysis_reports_a_different_rule_key() {
+  void migratedHotspotIsClosedAndReplacedWhenTheAnalysisReportsADifferentRuleKey() {
     // Signature of "all previous issues closed, new ones created": the migrated row keeps the old rule, the analyzer now
     // reports another rule key for the same code. Tracking matches on rule key, so nothing can match.
     addMigratedBaseIssue(RuleTesting.XOO_X2, Issue.STATUS_OPEN, null);
@@ -359,7 +359,7 @@ class IntegrateIssuesVisitorIT {
   /** USER-2694: a repaired row is tracked when no analysis ran between the migration and the repair. */
   @ParameterizedTest
   @ValueSource(ints = {0, 3})
-  void repaired_row_is_tracked_when_the_file_is_analysed_after_the_repair(int linesAddedAbove) {
+  void repairedRowIsTrackedWhenTheFileIsAnalysedAfterTheRepair(int linesAddedAbove) {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     insertBaseFile(fileHashes(0));
     insertMigratedBaseIssue(ruleKey, "REPAIRED", Issue.STATUS_RESOLVED, Issue.RESOLUTION_WONT_FIX, FINDING_LINE);
@@ -377,7 +377,7 @@ class IntegrateIssuesVisitorIT {
   /** With an Open duplicate on the current line, tracking keeps the duplicate and closes the repaired row. */
   @ParameterizedTest
   @ValueSource(ints = {0, 3})
-  void when_an_open_duplicate_exists_the_duplicate_is_kept_and_the_repaired_row_is_closed(int linesAddedAbove) {
+  void whenAnOpenDuplicateExistsTheDuplicateIsKeptAndTheRepairedRowIsClosed(int linesAddedAbove) {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     // The file as of the analysis that created the duplicate: 3 lines were added above the finding, so it moved from
     // line 24 to line 27, and line 24 now holds other code.
@@ -407,7 +407,7 @@ class IntegrateIssuesVisitorIT {
     "REVIEWED,SAFE,RESOLVED,WONTFIX,ACCEPTED",
     "REVIEWED,FIXED,RESOLVED,WONTFIX,ACCEPTED"
   }, nullValues = "NULL")
-  void closed_former_hotspot_whose_code_comes_back_is_restored_by_the_real_workflow(String statusBeforeClosing, String resolutionBeforeClosing,
+  void closedFormerHotspotWhoseCodeComesBackIsRestoredByTheRealWorkflow(String statusBeforeClosing, String resolutionBeforeClosing,
     String expectedStatus, String expectedResolution, IssueStatus expectedIssueStatus) {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     insertBaseFile(fileHashes(0));
@@ -426,7 +426,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void closed_former_hotspot_whose_code_comes_back_on_another_line_is_reported_as_a_new_issue() {
+  void closedFormerHotspotWhoseCodeComesBackOnAnotherLineIsReportedAsANewIssue() {
     // Closed issues are only recovered when rule, line, line hash and message all match, which holds for every closed
     // issue, not only former hotspots: when lines were added above, the finding is reported as a new open issue, so it
     // is never hidden. The closed row simply stays closed.
@@ -442,7 +442,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void closed_former_hotspot_is_restored_even_when_the_migration_added_its_own_change_after_closing() {
+  void closedFormerHotspotIsRestoredEvenWhenTheMigrationAddedItsOwnChangeAfterClosing() {
     // The migration writes one change (type, tags, ...) dated after the closing; it has no status diff, so the closing
     // must remain the change the workflow reads.
     RuleKey ruleKey = RuleTesting.XOO_X1;
@@ -457,7 +457,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void closed_former_hotspot_with_an_unknown_review_stays_closed_and_no_new_issue_is_created() {
+  void closedFormerHotspotWithAnUnknownReviewStaysClosedAndNoNewIssueIsCreated() {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     insertBaseFile(fileHashes(0));
     insertClosedFormerHotspot(ruleKey, "CLOSED_HS", "REVIEWED", "SOMETHING_ELSE", "REMOVED");
@@ -471,7 +471,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void accepted_former_hotspot_is_not_reopened_when_still_detected() {
+  void acceptedFormerHotspotIsNotReopenedWhenStillDetected() {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     insertBaseFile(fileHashes(0));
     insertMigratedBaseIssue(ruleKey, "ACCEPTED_HS", Issue.STATUS_RESOLVED, Issue.RESOLUTION_WONT_FIX, FINDING_LINE);
@@ -485,7 +485,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void accepted_former_hotspot_is_closed_when_it_is_no_longer_detected() {
+  void acceptedFormerHotspotIsClosedWhenItIsNoLongerDetected() {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     insertBaseFile(fileHashes(0));
     insertMigratedBaseIssue(ruleKey, "ACCEPTED_HS", Issue.STATUS_RESOLVED, Issue.RESOLUTION_WONT_FIX, FINDING_LINE);
@@ -500,7 +500,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void reuse_issues_when_data_unchanged() {
+  void reuseIssuesWhenDataUnchanged() {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     addBaseIssue(ruleKey);
 
@@ -522,7 +522,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void copy_issues_when_creating_new_non_main_branch() {
+  void copyIssuesWhenCreatingNewNonMainBranch() {
     when(mergeBranchComponentsUuids.getComponentUuid(FILE_KEY)).thenReturn(FILE_UUID_ON_BRANCH);
     when(referenceBranchComponentUuids.getReferenceBranchName()).thenReturn("master");
 
@@ -554,7 +554,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void visitAny_whenCacheFileNotFound_shouldThrowException() {
+  void visitAnyWhenCacheFileNotFoundShouldThrowException() {
     tempDirectory.delete();
 
     assertThatThrownBy(() -> underTest.visitAny(FILE))
@@ -563,7 +563,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void visitAny_whenPluginChangedSinceLastAnalysis_shouldNotExecuteIncrementalAnalysis() {
+  void visitAnyWhenPluginChangedSinceLastAnalysisShouldNotExecuteIncrementalAnalysis() {
     RuleKey ruleKey = RuleTesting.XOO_X1;
     addBaseIssue(ruleKey);
     when(fileStatuses.isDataUnchanged(FILE)).thenReturn(true);
@@ -579,7 +579,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void visitAny_whenHunterAgentIssueExists_shouldDispatchToMeasureVisitorOnly() {
+  void visitAnyWhenHunterAgentIssueExistsShouldDispatchToMeasureVisitorOnly() {
     addHunterAgentIssue();
 
     underTest.visitAny(FILE);
@@ -590,7 +590,7 @@ class IntegrateIssuesVisitorIT {
   }
 
   @Test
-  void visitAny_whenHunterAgentIssueExists_shouldNotAppendToCache() {
+  void visitAnyWhenHunterAgentIssueExistsShouldNotAppendToCache() {
     addHunterAgentIssue();
 
     underTest.visitAny(FILE);
