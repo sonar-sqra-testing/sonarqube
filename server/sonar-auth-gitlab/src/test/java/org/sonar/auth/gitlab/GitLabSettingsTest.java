@@ -56,7 +56,7 @@ class GitLabSettingsTest {
   }
 
   @Test
-  void test_settings() {
+  void testSettings() {
     assertThat(config.url()).isEqualTo("https://gitlab.com");
     assertThat(config.apiUrl()).isEqualTo("https://gitlab.com/api/v4");
 
@@ -99,72 +99,72 @@ class GitLabSettingsTest {
   }
 
   @Test
-  void isProvisioningEnabled_whenNotSet_returnsFalse() {
+  void isProvisioningEnabledWhenNotSetReturnsFalse() {
     enableGitlabAuthentication();
     assertThat(config.isProvisioningEnabled()).isFalse();
   }
 
   @Test
-  void isProvisioningEnabled_ifProvisioningDisabled_returnsFalse() {
+  void isProvisioningEnabledIfProvisioningDisabledReturnsFalse() {
     enableGitlabAuthentication();
     settings.setProperty(GITLAB_AUTH_PROVISIONING_ENABLED, false);
     assertThat(config.isProvisioningEnabled()).isFalse();
   }
 
   @Test
-  void isProvisioningEnabled_ifProvisioningEnabledButGithubAuthDisabled_returnsFalse() {
+  void isProvisioningEnabledIfProvisioningEnabledButGithubAuthDisabledReturnsFalse() {
     settings.setProperty(GITLAB_AUTH_PROVISIONING_ENABLED, true);
     assertThat(config.isProvisioningEnabled()).isFalse();
   }
 
   @Test
-  void isProvisioningEnabled_ifProvisioningEnabledAndGithubAuthEnabled_returnsTrue() {
+  void isProvisioningEnabledIfProvisioningEnabledAndGithubAuthEnabledReturnsTrue() {
     enableGitlabAuthentication();
     settings.setProperty(GITLAB_AUTH_PROVISIONING_ENABLED, true);
     assertThat(config.isProvisioningEnabled()).isTrue();
   }
 
   @Test
-  void isProjectVisibilitySynchronizationActivated_alwaysReturnsTrue() {
+  void isProjectVisibilitySynchronizationActivatedAlwaysReturnsTrue() {
     assertThat(config.isProjectVisibilitySynchronizationActivated()).isTrue();
   }
 
   @Test
-  void isUserConsentRequiredForPermissionProvisioning_returnsFalseByDefault() {
+  void isUserConsentRequiredForPermissionProvisioningReturnsFalseByDefault() {
     assertThat(config.isUserConsentRequiredAfterUpgrade()).isFalse();
   }
 
   @Test
-  void isUserConsentRequiredForPermissionProvisioning_returnsTrueWhenPropertyPresent() {
+  void isUserConsentRequiredForPermissionProvisioningReturnsTrueWhenPropertyPresent() {
     settings.setProperty(GITLAB_USER_CONSENT_FOR_PERMISSION_PROVISIONING_REQUIRED, "");
     assertThat(config.isUserConsentRequiredAfterUpgrade()).isTrue();
   }
 
   @Test
-  void getProjectsPermissionsProvisioningTaskName_returnsCorrectTaskName() {
+  void getProjectsPermissionsProvisioningTaskNameReturnsCorrectTaskName() {
     assertThat(config.getProjectsPermissionsProvisioningTaskName()).isEqualTo(GITLAB_PROJECT_PERMISSIONS_PROVISIONING);
   }
 
   @Test
-  void allowAllGroups_defaultsToFalse() {
+  void allowAllGroupsDefaultsToFalse() {
     assertThat(config.allowAllGroups()).isFalse();
   }
 
   @Test
-  void allowAllGroups_returnsConfiguredValue() {
+  void allowAllGroupsReturnsConfiguredValue() {
     enableAutoProvisioningOnSelfManaged();
     settings.setProperty(GITLAB_AUTH_ALLOW_ALL_GROUPS, true);
     assertThat(config.allowAllGroups()).isTrue();
   }
 
   @Test
-  void allowAllGroups_whenProvisioningDisabled_returnsFalseEvenIfPropertyIsTrue() {
+  void allowAllGroupsWhenProvisioningDisabledReturnsFalseEvenIfPropertyIsTrue() {
     settings.setProperty(GITLAB_AUTH_ALLOW_ALL_GROUPS, true);
     assertThat(config.allowAllGroups()).isFalse();
   }
 
   @Test
-  void allowAllGroups_whenGitlabCloud_returnsFalseEvenIfPropertyIsTrue() {
+  void allowAllGroupsWhenGitlabCloudReturnsFalseEvenIfPropertyIsTrue() {
     enableAutoProvisioning();
     settings.setProperty(GITLAB_AUTH_URL, "https://gitlab.com");
     settings.setProperty(GITLAB_AUTH_ALLOW_ALL_GROUPS, true);
@@ -173,7 +173,7 @@ class GitLabSettingsTest {
   }
 
   @Test
-  void isAllowedGroup_whenAllowAllGroupsIsTrue_returnsTrueRegardlessOfAllowedGroupsContent() {
+  void isAllowedGroupWhenAllowAllGroupsIsTrueReturnsTrueRegardlessOfAllowedGroupsContent() {
     enableAutoProvisioningOnSelfManaged();
     settings.setProperty(GITLAB_AUTH_ALLOW_ALL_GROUPS, true);
     settings.setProperty(GITLAB_AUTH_ALLOWED_GROUPS, new String[] {"team-a"});
@@ -184,7 +184,7 @@ class GitLabSettingsTest {
   }
 
   @Test
-  void isAllowedGroup_whenAllowAllGroupsIsTrueAndAllowedGroupsEmpty_returnsTrue() {
+  void isAllowedGroupWhenAllowAllGroupsIsTrueAndAllowedGroupsEmptyReturnsTrue() {
     enableAutoProvisioningOnSelfManaged();
     settings.setProperty(GITLAB_AUTH_ALLOW_ALL_GROUPS, true);
 
@@ -203,7 +203,7 @@ class GitLabSettingsTest {
     "gitlab.com/api/v4",
     "gitlab.com:8080"
   })
-  void isGitlabCloudUrl_whenUrlMatches_returnsTrue(String url) {
+  void isGitlabCloudUrlWhenUrlMatchesReturnsTrue(String url) {
     assertThat(isGitlabCloudUrl(url)).isTrue();
   }
 
@@ -218,12 +218,12 @@ class GitLabSettingsTest {
     "not a url",
     "://broken"
   })
-  void isGitlabCloudUrl_whenUrlDoesNotMatch_returnsFalse(String url) {
+  void isGitlabCloudUrlWhenUrlDoesNotMatchReturnsFalse(String url) {
     assertThat(isGitlabCloudUrl(url)).isFalse();
   }
 
   @Test
-  void isAllowedGroup_whenAllowAllGroupsIsFalse_appliesAllowedGroupsFilter() {
+  void isAllowedGroupWhenAllowAllGroupsIsFalseAppliesAllowedGroupsFilter() {
     settings.setProperty(GITLAB_AUTH_ALLOW_ALL_GROUPS, false);
     settings.setProperty(GITLAB_AUTH_ALLOWED_GROUPS, new String[] {"team-a"});
 

@@ -46,7 +46,7 @@ public class DefaultLdapGroupsProviderIT {
   public static LdapServer infosupportServer = new LdapServer(USERS_INFOSUPPORT_COM_LDIF, "infosupport.com", "dc=infosupport,dc=com");
 
   @Test
-  public void doGetGroups_when_single_server_without_key() {
+  public void doGetGroupsWhenSingleServerWithoutKey() {
     MapSettings settings = LdapSettingsFactory.generateSimpleAnonymousAccessSettings(exampleServer, null);
 
     LdapSettingsManager settingsManager = new LdapSettingsManager(settings.asConfig());
@@ -64,7 +64,7 @@ public class DefaultLdapGroupsProviderIT {
   }
 
   @Test
-  public void doGetGroups_when_two_ldap_servers() {
+  public void doGetGroupsWhenTwoLdapServers() {
     MapSettings settings = LdapSettingsFactory.generateSimpleAnonymousAccessSettings(exampleServer, infosupportServer);
 
     LdapSettingsManager settingsManager = new LdapSettingsManager(settings.asConfig());
@@ -88,7 +88,7 @@ public class DefaultLdapGroupsProviderIT {
   }
 
   @Test
-  public void doGetGroups_when_two_ldap_servers_with_same_username_resolves_groups_from_right_server() {
+  public void doGetGroupsWhenTwoLdapServersWithSameUsernameResolvesGroupsFromRightServer() {
     MapSettings settings = LdapSettingsFactory.generateSimpleAnonymousAccessSettings(exampleServer, infosupportServer);
 
     LdapSettingsManager settingsManager = new LdapSettingsManager(settings.asConfig());

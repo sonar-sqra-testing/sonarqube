@@ -43,7 +43,7 @@ public class LdapGroupMappingTest {
   }
 
   @Test
-  public void custom_request() {
+  public void customRequest() {
     MapSettings settings = new MapSettings()
       .setProperty("ldap.group.request", "(&(|(objectClass=posixGroup)(objectClass=groupOfUniqueNames))(|(memberUid={uid})(uniqueMember={dn})))");
     LdapGroupMapping groupMapping = new LdapGroupMapping(settings.asConfig(), "ldap");

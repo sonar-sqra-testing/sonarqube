@@ -54,7 +54,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getProjectsDetails_shouldReturnProjectDetails() {
+  public void getProjectsDetailsShouldReturnProjectDetails() {
     enqueueProjectsResponse(
       projectNode("gid://gitlab/Project/1", "project-1", "private"),
       projectNode("gid://gitlab/Project/2", "project-2", "public"));
@@ -72,7 +72,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getProjectsDetails_withPagination_shouldFetchAllPages() {
+  public void getProjectsDetailsWithPaginationShouldFetchAllPages() {
     enqueueProjectsResponseWithNextPage("cursor1",
       projectNode("gid://gitlab/Project/1", "project-1", "private"));
     enqueueProjectsResponse(
@@ -87,7 +87,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getProjectsDetails_withMoreThan100Ids_shouldSplitIntoBatches() throws InterruptedException {
+  public void getProjectsDetailsWithMoreThan100IdsShouldSplitIntoBatches() throws InterruptedException {
     List<String> ids = IntStream.rangeClosed(1, 101)
       .mapToObj(i -> "gid://gitlab/Project/" + i)
       .toList();
@@ -120,7 +120,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getProjectsDetails_withExactly100Ids_shouldMakeSingleRequest() {
+  public void getProjectsDetailsWithExactly100IdsShouldMakeSingleRequest() {
     List<String> ids = IntStream.rangeClosed(1, 100)
       .mapToObj(i -> "gid://gitlab/Project/" + i)
       .toList();
@@ -137,7 +137,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getProjectsDetails_withEmptyList_shouldReturnEmpty() {
+  public void getProjectsDetailsWithEmptyListShouldReturnEmpty() {
     List<GitLabGraphQlClient.ProjectsData.ProjectNode> result = underTest.getProjectsDetails("token", List.of());
 
     assertThat(result).isEmpty();
@@ -145,7 +145,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getDescendantGroups_shouldReturnDescendantGroups() {
+  public void getDescendantGroupsShouldReturnDescendantGroups() {
     enqueueDescendantGroupsResponse(groupNode("sonar-repro/child-team"), groupNode("sonar-repro/other-team"));
 
     List<GsonGroup> result = underTest.getDescendantGroups("token", "sonar-repro");
@@ -155,7 +155,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getDescendantGroups_withPagination_shouldFetchAllPages() {
+  public void getDescendantGroupsWithPaginationShouldFetchAllPages() {
     enqueueDescendantGroupsResponseWithNextPage("cursor1", groupNode("sonar-repro/child-team"));
     enqueueDescendantGroupsResponse(groupNode("sonar-repro/other-team"));
 
@@ -166,7 +166,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getDescendantGroups_withNoDescendants_shouldReturnEmpty() {
+  public void getDescendantGroupsWithNoDescendantsShouldReturnEmpty() {
     enqueueDescendantGroupsResponse();
 
     List<GsonGroup> result = underTest.getDescendantGroups("token", "sonar-repro");
@@ -175,7 +175,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getDescendantGroups_shouldSendGroupFullPathAsVariable() throws InterruptedException {
+  public void getDescendantGroupsShouldSendGroupFullPathAsVariable() throws InterruptedException {
     enqueueDescendantGroupsResponse(groupNode("sonar-repro/child-team"));
 
     underTest.getDescendantGroups("token", "sonar-repro");
@@ -185,7 +185,7 @@ public class GitLabGraphQlClientTest {
   }
 
   @Test
-  public void getDescendantGroups_whenGitlabReturnsNullGroup_shouldReturnEmptyInsteadOfThrowing() {
+  public void getDescendantGroupsWhenGitlabReturnsNullGroupShouldReturnEmptyInsteadOfThrowing() {
     enqueueDescendantGroupsResponseWithNullGroup();
 
     List<GsonGroup> result = underTest.getDescendantGroups("token", "sonar-repro");

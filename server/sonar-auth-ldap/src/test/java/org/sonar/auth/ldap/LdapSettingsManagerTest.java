@@ -71,7 +71,7 @@ public class LdapSettingsManagerTest {
   }
 
   @Test
-  public void getUserMappings_shouldCreateUserMappings_whenMultipleLdapConfig() {
+  public void getUserMappingsShouldCreateUserMappingsWhenMultipleLdapConfig() {
     Configuration configuration = generateMultipleLdapSettingsWithUserAndGroupMapping().asConfig();
     LdapSettingsManager settingsManager = new LdapSettingsManager(configuration);
 
@@ -83,7 +83,7 @@ public class LdapSettingsManagerTest {
   }
 
   @Test
-  public void getGroupMappings_shouldCreateGroupMappings_whenMultipleLdapConfig() {
+  public void getGroupMappingsShouldCreateGroupMappingsWhenMultipleLdapConfig() {
     Configuration configuration = generateMultipleLdapSettingsWithUserAndGroupMapping().asConfig();
     LdapSettingsManager settingsManager = new LdapSettingsManager(configuration);
 
@@ -108,7 +108,7 @@ public class LdapSettingsManagerTest {
   }
 
   @Test
-  public void getUserMappings_shouldCreateUserMappings_whenSingleLdapConfig() {
+  public void getUserMappingsShouldCreateUserMappingsWhenSingleLdapConfig() {
     Configuration configuration = generateSingleLdapSettingsWithUserAndGroupMapping().asConfig();
     LdapSettingsManager settingsManager = new LdapSettingsManager(configuration);
 
@@ -119,7 +119,7 @@ public class LdapSettingsManagerTest {
   }
 
   @Test
-  public void getGroupMappings_shouldCreateGroupMappings_whenSingleLdapConfig() {
+  public void getGroupMappingsShouldCreateGroupMappingsWhenSingleLdapConfig() {
     Configuration configuration = generateSingleLdapSettingsWithUserAndGroupMapping().asConfig();
     LdapSettingsManager settingsManager = new LdapSettingsManager(configuration);
 
