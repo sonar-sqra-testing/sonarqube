@@ -118,7 +118,7 @@ public class ExportMeasuresStepIT {
   }
 
   @Test
-  public void export_zero_measures() {
+  public void exportZeroMeasures() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(dumpWriter.getWrittenMessagesOf(DumpElement.MEASURES)).isEmpty();
@@ -127,7 +127,7 @@ public class ExportMeasuresStepIT {
   }
 
   @Test
-  public void export_measures() {
+  public void exportMeasures() {
     // Only one snapshot per root component may have isLast=true (uniq_snapshots_root_comp_uuid_islast).
     SnapshotDto firstAnalysis = insertSnapshot("U_1", PROJECT, STATUS_PROCESSED, false);
     insertMeasure(firstAnalysis, PROJECT, new ProjectMeasureDto().setValue(100.0).setMetricUuid(NCLOC.getUuid()));
@@ -148,7 +148,7 @@ public class ExportMeasuresStepIT {
   }
 
   @Test
-  public void do_not_export_measures_on_unprocessed_snapshots() {
+  public void doNotExportMeasuresOnUnprocessedSnapshots() {
     SnapshotDto firstAnalysis = insertSnapshot("U_1", PROJECT, STATUS_UNPROCESSED);
     insertMeasure(firstAnalysis, PROJECT, new ProjectMeasureDto().setValue(100.0).setMetricUuid(NCLOC.getUuid()));
     dbTester.commit();
@@ -160,7 +160,7 @@ public class ExportMeasuresStepIT {
   }
 
   @Test
-  public void do_not_export_measures_on_disabled_metrics() {
+  public void doNotExportMeasuresOnDisabledMetrics() {
     SnapshotDto firstAnalysis = insertSnapshot("U_1", PROJECT, STATUS_PROCESSED);
     insertMeasure(firstAnalysis, PROJECT, new ProjectMeasureDto().setValue(100.0).setMetricUuid(DISABLED_METRIC.getUuid()));
     dbTester.commit();
@@ -172,7 +172,7 @@ public class ExportMeasuresStepIT {
   }
 
   @Test
-  public void test_exported_fields() {
+  public void testExportedFields() {
     SnapshotDto analysis = insertSnapshot("U_1", PROJECT, STATUS_PROCESSED);
     ProjectMeasureDto dto = new ProjectMeasureDto()
       .setMetricUuid(NCLOC.getUuid())
@@ -197,7 +197,7 @@ public class ExportMeasuresStepIT {
   }
 
   @Test
-  public void test_exported_fields_new_metric() {
+  public void testExportedFieldsNewMetric() {
     SnapshotDto analysis = insertSnapshot("U_1", PROJECT, STATUS_PROCESSED);
     ProjectMeasureDto dto = new ProjectMeasureDto()
       .setMetricUuid(NEW_NCLOC.getUuid())
@@ -222,7 +222,7 @@ public class ExportMeasuresStepIT {
   }
 
   @Test
-  public void test_null_exported_fields() {
+  public void testNullExportedFields() {
     SnapshotDto analysis = insertSnapshot("U_1", PROJECT, STATUS_PROCESSED);
     insertMeasure(analysis, PROJECT, new ProjectMeasureDto().setMetricUuid(NCLOC.getUuid()));
     dbTester.commit();
@@ -238,7 +238,7 @@ public class ExportMeasuresStepIT {
   }
 
   @Test
-  public void test_getDescription() {
+  public void testGetDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Export measures");
   }
 

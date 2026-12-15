@@ -45,14 +45,14 @@ public class LoadProjectStepIT {
   private final LoadProjectStep underTest = new LoadProjectStep(descriptor, definitionHolder, dbTester.getDbClient());
 
   @Test
-  public void fails_if_project_does_not_exist() {
+  public void failsIfProjectDoesNotExist() {
     assertThatThrownBy(() -> underTest.execute(new TestComputationStepContext()))
       .isInstanceOf(MessageException.class)
       .hasMessage("Project with key [project_key] does not exist");
   }
 
   @Test
-  public void fails_if_component_is_not_a_project() {
+  public void failsIfComponentIsNotAProject() {
     // insert a module, but not a project
     dbTester.executeInsert("projects",
       "kee", PROJECT_KEY,
@@ -69,14 +69,14 @@ public class LoadProjectStepIT {
   }
 
   @Test
-  public void registers_project_if_valid() {
+  public void registersProjectIfValid() {
     ComponentDto project = dbTester.components().insertPublicProject(c -> c.setKey(PROJECT_KEY)).getMainBranchComponent();
     underTest.execute(new TestComputationStepContext());
     assertThat(definitionHolder.projectDto().getKey()).isEqualTo(project.getKey());
   }
 
   @Test
-  public void getDescription_is_defined() {
+  public void getDescriptionIsDefined() {
     assertThat(underTest.getDescription()).isNotEmpty();
   }
 }

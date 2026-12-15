@@ -66,14 +66,14 @@ public class ExportMetricsStepIT {
   }
 
   @Test
-  public void export_zero_metrics() {
+  public void exportZeroMetrics() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(logTester.logs(Level.DEBUG)).contains("0 metrics exported");
   }
 
   @Test
-  public void export_metrics() {
+  public void exportMetrics() {
     metricsHolder.add(NCLOC.getUuid());
     metricsHolder.add(COVERAGE.getUuid());
 
@@ -94,7 +94,7 @@ public class ExportMetricsStepIT {
   }
 
   @Test
-  public void throw_ISE_if_error() {
+  public void throwIseIfError() {
     metricsHolder.add(NCLOC.getUuid());
     dumpWriter.failIfMoreThan(0, DumpElement.METRICS);
 
@@ -104,7 +104,7 @@ public class ExportMetricsStepIT {
   }
 
   @Test
-  public void test_getDescription() {
+  public void testGetDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Export metrics");
   }
 }

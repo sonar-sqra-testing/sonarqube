@@ -64,7 +64,7 @@ public class ExportLinksStepIT {
   }
 
   @Test
-  public void export_zero_links() {
+  public void exportZeroLinks() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(logTester.logs(Level.DEBUG)).contains("0 links exported");
@@ -72,7 +72,7 @@ public class ExportLinksStepIT {
   }
 
   @Test
-  public void export_links() {
+  public void exportLinks() {
     ProjectLinkDto link1 = db.projectLinks().insertCustomLink(projectDto);
     ProjectLinkDto link2 = db.projectLinks().insertProvidedLink(projectDto);
     db.projectLinks().insertCustomLink(db.components().insertPrivateProject().getProjectDto());
@@ -88,7 +88,7 @@ public class ExportLinksStepIT {
   }
 
   @Test
-  public void throws_ISE_if_error() {
+  public void throwsISEIfError() {
     db.projectLinks().insertCustomLink(projectDto);
     db.projectLinks().insertProvidedLink(projectDto);
     db.projectLinks().insertProvidedLink(projectDto);
@@ -102,7 +102,7 @@ public class ExportLinksStepIT {
   }
 
   @Test
-  public void test_all_fields() {
+  public void testAllFields() {
     ProjectLinkDto link = db.projectLinks().insertCustomLink(projectDto, l -> l.setName("name").setHref("href").setType("type"));
 
     underTest.execute(new TestComputationStepContext());
@@ -115,7 +115,7 @@ public class ExportLinksStepIT {
   }
 
   @Test
-  public void getDescription_is_defined() {
+  public void getDescriptionIsDefined() {
     assertThat(underTest.getDescription()).isEqualTo("Export links");
   }
 

@@ -61,7 +61,7 @@ public class ExportLiveMeasuresStepIT {
   }
 
   @Test
-  public void export_zero_measures() {
+  public void exportZeroMeasures() {
     when(projectHolder.branches()).thenReturn(newArrayList());
     when(projectHolder.projectDto()).thenReturn(new ProjectDto().setUuid("does not exist"));
 
@@ -72,7 +72,7 @@ public class ExportLiveMeasuresStepIT {
   }
 
   @Test
-  public void export_measures() {
+  public void exportMeasures() {
     ComponentDto project = createProject(true);
     componentRepository.register(1, project.uuid(), false);
     MetricDto metric = dbTester.measures().insertMetric(m -> m.setKey("metric1").setValueType(INT.name()));
@@ -95,7 +95,7 @@ public class ExportLiveMeasuresStepIT {
   }
 
   @Test
-  public void do_not_export_measures_on_disabled_projects() {
+  public void doNotExportMeasuresOnDisabledProjects() {
     ComponentDto project = createProject(false);
     componentRepository.register(1, project.uuid(), false);
     MetricDto metric = dbTester.measures().insertMetric(m -> m.setValueType(INT.name()));
@@ -114,7 +114,7 @@ public class ExportLiveMeasuresStepIT {
   }
 
   @Test
-  public void test_exported_fields() {
+  public void testExportedFields() {
     ComponentDto project = createProject(true);
     componentRepository.register(1, project.uuid(), false);
     MetricDto metric = dbTester.measures().insertMetric(m -> m.setKey("new_metric").setValueType(INT.name()));
@@ -141,7 +141,7 @@ public class ExportLiveMeasuresStepIT {
   }
 
   @Test
-  public void test_null_exported_fields() {
+  public void testNullExportedFields() {
     ComponentDto project = createProject(true);
     componentRepository.register(1, project.uuid(), false);
     MetricDto metric = dbTester.measures().insertMetric(m -> m.setValueType(INT.name()));
@@ -165,7 +165,7 @@ public class ExportLiveMeasuresStepIT {
   }
 
   @Test
-  public void test_getDescription() {
+  public void testGetDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Export live measures");
   }
 

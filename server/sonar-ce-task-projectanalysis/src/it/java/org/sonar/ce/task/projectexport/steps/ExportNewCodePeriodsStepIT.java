@@ -96,7 +96,7 @@ public class ExportNewCodePeriodsStepIT {
   }
 
   @Test
-  public void export_zero_new_code_periods() {
+  public void exportZeroNewCodePeriods() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(dumpWriter.getWrittenMessagesOf(DumpElement.NEW_CODE_PERIODS)).isEmpty();
@@ -104,7 +104,7 @@ public class ExportNewCodePeriodsStepIT {
   }
 
   @Test
-  public void export_only_project_new_code_periods_on_branches_excluded_from_purge() {
+  public void exportOnlyProjectNewCodePeriodsOnBranchesExcludedFromPurge() {
     NewCodePeriodDto newCodePeriod1 = newDto("uuid1", project.getUuid(), null, SPECIFIC_ANALYSIS, "analysis-uuid");
     NewCodePeriodDto newCodePeriod2 = newDto("uuid2", project.getUuid(), "branch-uuid-1", SPECIFIC_ANALYSIS, "analysis-uuid");
     // the following new code periods are not exported
@@ -122,7 +122,7 @@ public class ExportNewCodePeriodsStepIT {
   }
 
   @Test
-  public void test_exported_fields() {
+  public void testExportedFields() {
     NewCodePeriodDto dto = newDto("uuid1", project.getUuid(), "branch-uuid-1", SPECIFIC_ANALYSIS, "analysis-uuid");
     insertNewCodePeriods(dto);
 
@@ -137,7 +137,7 @@ public class ExportNewCodePeriodsStepIT {
   }
 
   @Test
-  public void throws_ISE_if_error() {
+  public void throwsISEIfError() {
     dumpWriter.failIfMoreThan(1, DumpElement.NEW_CODE_PERIODS);
     insertNewCodePeriods(
       newDto("uuid1", project.getUuid(), null, SPECIFIC_ANALYSIS, "analysis-uuid"),
@@ -149,7 +149,7 @@ public class ExportNewCodePeriodsStepIT {
   }
 
   @Test
-  public void test_getDescription() {
+  public void testGetDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Export new code periods");
   }
 

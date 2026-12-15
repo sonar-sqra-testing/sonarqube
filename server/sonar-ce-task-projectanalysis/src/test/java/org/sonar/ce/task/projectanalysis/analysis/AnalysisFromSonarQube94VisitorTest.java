@@ -55,7 +55,7 @@ public class AnalysisFromSonarQube94VisitorTest {
   }
 
   @Test
-  public void visitProject_createMeasureForMetric() {
+  public void visitProjectCreateMeasureForMetric() {
     Component project = builder(FILE).setUuid("uuid")
       .setKey("dbKey")
       .setName("name")
@@ -73,7 +73,7 @@ public class AnalysisFromSonarQube94VisitorTest {
   }
 
   @Test
-  public void analysisFromSonarQube94StackFactoryCreateForAny_shouldAlwaysReturnAnalysisFromSonarQube94() {
+  public void analysisFromSonarQube94StackFactoryCreateForAnyShouldAlwaysReturnAnalysisFromSonarQube94() {
     AnalysisFromSonarQube94StackFactory factory = new AnalysisFromSonarQube94StackFactory();
 
     AnalysisFromSonarQube94 analysisFromSonarQube94 = factory.createForAny(mock(Component.class));

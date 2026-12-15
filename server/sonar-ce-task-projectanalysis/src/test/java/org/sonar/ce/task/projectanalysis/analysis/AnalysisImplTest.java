@@ -31,7 +31,7 @@ public class AnalysisImplTest {
   private static final long CREATED_AT = 123456789L;
 
   @Test
-  public void build_snapshot() {
+  public void buildSnapshot() {
     Analysis analysis = new Analysis.Builder()
       .setUuid(UUID)
       .setCreatedAt(CREATED_AT)
@@ -42,21 +42,21 @@ public class AnalysisImplTest {
   }
 
   @Test
-  public void fail_with_NPE_when_building_snapshot_without_uuid() {
+  public void failWithNpeWhenBuildingSnapshotWithoutUuid() {
     assertThatThrownBy(() -> new Analysis.Builder().setCreatedAt(CREATED_AT).build())
       .isInstanceOf(NullPointerException.class)
       .hasMessage("uuid cannot be null");
   }
 
   @Test
-  public void fail_with_NPE_when_building_snapshot_without_created_at() {
+  public void failWithNpeWhenBuildingSnapshotWithoutCreatedAt() {
     assertThatThrownBy(() -> new Analysis.Builder().setUuid(UUID).build())
       .isInstanceOf(NullPointerException.class)
       .hasMessage("createdAt cannot be null");
   }
 
   @Test
-  public void test_toString() {
+  public void testToString() {
     assertThat(new Analysis.Builder()
       .setUuid(UUID)
       .setCreatedAt(CREATED_AT)
@@ -64,7 +64,7 @@ public class AnalysisImplTest {
   }
 
   @Test
-  public void test_equals_and_hascode() {
+  public void testEqualsAndHashcode() {
     Analysis analysis = new Analysis.Builder()
       .setUuid(UUID)
       .setCreatedAt(CREATED_AT)
