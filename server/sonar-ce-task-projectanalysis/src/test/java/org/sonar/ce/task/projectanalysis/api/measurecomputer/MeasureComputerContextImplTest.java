@@ -95,13 +95,13 @@ public class MeasureComputerContextImplTest {
   ConfigurationRepository settingsRepository = mock(ConfigurationRepository.class);
 
   @Test
-  public void get_component() {
+  public void getComponent() {
     MeasureComputerContextImpl underTest = newContext(FILE_1_REF);
     assertThat(underTest.getComponent().getType()).isEqualTo(Component.Type.FILE);
   }
 
   @Test
-  public void get_string_settings() {
+  public void getStringSettings() {
     MapSettings serverSettings = new MapSettings();
     serverSettings.setProperty("prop", "value");
     when(settingsRepository.getConfiguration()).thenReturn(serverSettings.asConfig());
@@ -112,7 +112,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void get_string_array_settings() {
+  public void getStringArraySettings() {
     MapSettings serverSettings = new MapSettings();
     serverSettings.setProperty("prop", "1,3.4,8,50");
     when(settingsRepository.getConfiguration()).thenReturn(serverSettings.asConfig());
@@ -123,7 +123,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void get_measure() {
+  public void getMeasure() {
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(10));
 
     MeasureComputerContextImpl underTest = newContext(FILE_1_REF, NCLOC_KEY, COMMENT_LINES_KEY);
@@ -131,7 +131,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void fail_with_IAE_when_get_measure_is_called_on_metric_not_in_input_list() {
+  public void failWithIaeWhenGetMeasureIsCalledOnMetricNotInInputList() {
     assertThatThrownBy(() -> {
       MeasureComputerContextImpl underTest = newContext(PROJECT_REF, "another metric", "debt");
       underTest.getMeasure(NCLOC_KEY);
@@ -141,7 +141,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void get_children_measures() {
+  public void getChildrenMeasures() {
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, NCLOC_KEY, newMeasureBuilder().create(12));
 
@@ -151,7 +151,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void get_children_measures_when_one_child_has_no_value() {
+  public void getChildrenMeasuresWhenOneChildHasNoValue() {
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(10));
     // No data on file 2
 
@@ -160,7 +160,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void not_fail_to_get_children_measures_on_output_metric() {
+  public void notFailToGetChildrenMeasuresOnOutputMetric() {
     measureRepository.addRawMeasure(FILE_1_REF, INT_METRIC_KEY, newMeasureBuilder().create(10));
 
     MeasureComputerContextImpl underTest = newContext(PROJECT_REF, NCLOC_KEY, INT_METRIC_KEY);
@@ -169,7 +169,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void fail_with_IAE_when_get_children_measures_is_called_on_metric_not_in_input_list() {
+  public void failWithIaeWhenGetChildrenMeasuresIsCalledOnMetricNotInInputList() {
     assertThatThrownBy(() -> {
       MeasureComputerContextImpl underTest = newContext(PROJECT_REF, "another metric", "debt");
       underTest.getChildrenMeasures(NCLOC_KEY);
@@ -179,7 +179,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void add_int_measure_create_measure_of_type_int_with_right_value() {
+  public void addIntMeasureCreateMeasureOfTypeIntWithRightValue() {
     MeasureComputerContextImpl underTest = newContext(PROJECT_REF, NCLOC_KEY, INT_METRIC_KEY);
     underTest.addMeasure(INT_METRIC_KEY, 10);
 
@@ -189,7 +189,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void add_double_measure_create_measure_of_type_double_with_right_value() {
+  public void addDoubleMeasureCreateMeasureOfTypeDoubleWithRightValue() {
     MeasureComputerContextImpl underTest = newContext(PROJECT_REF, NCLOC_KEY, DOUBLE_METRIC_KEY);
     underTest.addMeasure(DOUBLE_METRIC_KEY, 10d);
 
@@ -199,7 +199,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void add_long_measure_create_measure_of_type_long_with_right_value() {
+  public void addLongMeasureCreateMeasureOfTypeLongWithRightValue() {
     MeasureComputerContextImpl underTest = newContext(PROJECT_REF, NCLOC_KEY, LONG_METRIC_KEY);
     underTest.addMeasure(LONG_METRIC_KEY, 10L);
 
@@ -209,7 +209,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void add_string_measure_create_measure_of_type_string_with_right_value() {
+  public void addStringMeasureCreateMeasureOfTypeStringWithRightValue() {
     MeasureComputerContextImpl underTest = newContext(PROJECT_REF, NCLOC_KEY, STRING_METRIC_KEY);
     underTest.addMeasure(STRING_METRIC_KEY, "data");
 
@@ -219,7 +219,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void add_boolean_measure_create_measure_of_type_boolean_with_right_value() {
+  public void addBooleanMeasureCreateMeasureOfTypeBooleanWithRightValue() {
     MeasureComputerContextImpl underTest = newContext(PROJECT_REF, NCLOC_KEY, BOOLEAN_METRIC_KEY);
     underTest.addMeasure(BOOLEAN_METRIC_KEY, true);
 
@@ -229,7 +229,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void fail_with_IAE_when_add_measure_is_called_on_metric_not_in_output_list() {
+  public void failWithIaeWhenAddMeasureIsCalledOnMetricNotInOutputList() {
     assertThatThrownBy(() -> {
       MeasureComputerContextImpl underTest = newContext(PROJECT_REF, NCLOC_KEY, INT_METRIC_KEY);
       underTest.addMeasure(DOUBLE_METRIC_KEY, 10);
@@ -239,7 +239,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void fail_with_unsupported_operation_when_adding_measure_that_already_exists() {
+  public void failWithUnsupportedOperationWhenAddingMeasureThatAlreadyExists() {
     assertThatThrownBy(() -> {
       measureRepository.addRawMeasure(FILE_1_REF, INT_METRIC_KEY, newMeasureBuilder().create(20));
       MeasureComputerContextImpl underTest = newContext(FILE_1_REF, NCLOC_KEY, INT_METRIC_KEY);
@@ -250,7 +250,7 @@ public class MeasureComputerContextImplTest {
   }
 
   @Test
-  public void get_issues() {
+  public void getIssues() {
     DefaultIssue issue = new DefaultIssue()
       .setKey("KEY")
       .setRuleKey(RuleKey.of("xoo", "S01"))

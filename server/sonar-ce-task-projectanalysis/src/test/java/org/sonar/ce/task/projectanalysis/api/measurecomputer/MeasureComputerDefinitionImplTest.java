@@ -28,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class MeasureComputerDefinitionImplTest {
 
   @Test
-  public void build_measure_computer_definition() {
+  public void buildMeasureComputerDefinition() {
     String inputMetric = "ncloc";
     String outputMetric = "comment_density";
     MeasureComputer.MeasureComputerDefinition measureComputer = new MeasureComputerDefinitionImpl.BuilderImpl()
@@ -41,7 +41,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void build_measure_computer_with_multiple_metrics() {
+  public void buildMeasureComputerWithMultipleMetrics() {
     String[] inputMetrics = {"ncloc", "comment"};
     String[] outputMetrics = {"comment_density_1", "comment_density_2"};
     MeasureComputer.MeasureComputerDefinition measureComputer = new MeasureComputerDefinitionImpl.BuilderImpl()
@@ -54,7 +54,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void input_metrics_can_be_empty() {
+  public void inputMetricsCanBeEmpty() {
     MeasureComputer.MeasureComputerDefinition measureComputer = new MeasureComputerDefinitionImpl.BuilderImpl()
       .setInputMetrics()
       .setOutputMetrics("comment_density_1", "comment_density_2")
@@ -64,7 +64,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void input_metrics_is_empty_when_not_set() {
+  public void inputMetricsIsEmptyWhenNotSet() {
     MeasureComputer.MeasureComputerDefinition measureComputer = new MeasureComputerDefinitionImpl.BuilderImpl()
       .setOutputMetrics("comment_density_1", "comment_density_2")
       .build();
@@ -73,7 +73,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void fail_with_NPE_when_null_input_metrics() {
+  public void failWithNPEWhenNullInputMetrics() {
     assertThatThrownBy(() -> {
       new MeasureComputerDefinitionImpl.BuilderImpl()
         .setInputMetrics((String[]) null)
@@ -84,7 +84,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void fail_with_NPE_when_one_input_metric_is_null() {
+  public void failWithNPEWhenOneInputMetricIsNull() {
     assertThatThrownBy(() -> {
       new MeasureComputerDefinitionImpl.BuilderImpl()
         .setInputMetrics("ncloc", null)
@@ -95,7 +95,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void fail_with_NPE_when_no_output_metrics() {
+  public void failWithNPEWhenNoOutputMetrics() {
     assertThatThrownBy(() -> {
       new MeasureComputerDefinitionImpl.BuilderImpl()
         .setInputMetrics("ncloc", "comment")
@@ -106,7 +106,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void fail_with_NPE_when_null_output_metrics() {
+  public void failWithNPEWhenNullOutputMetrics() {
     assertThatThrownBy(() -> {
       new MeasureComputerDefinitionImpl.BuilderImpl()
         .setInputMetrics("ncloc", "comment")
@@ -117,7 +117,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void fail_with_NPE_when_one_output_metric_is_null() {
+  public void failWithNPEWhenOneOutputMetricIsNull() {
     assertThatThrownBy(() -> {
       new MeasureComputerDefinitionImpl.BuilderImpl()
         .setInputMetrics("ncloc", "comment")
@@ -128,7 +128,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void fail_with_IAE_with_empty_output_metrics() {
+  public void failWithIAEWithEmptyOutputMetrics() {
     assertThatThrownBy(() -> {
       new MeasureComputerDefinitionImpl.BuilderImpl()
         .setInputMetrics("ncloc", "comment")
@@ -139,7 +139,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void test_equals_and_hashcode() {
+  public void testEqualsAndHashcode() {
     MeasureComputer.MeasureComputerDefinition computer = new MeasureComputerDefinitionImpl.BuilderImpl()
       .setInputMetrics("ncloc", "comment")
       .setOutputMetrics("comment_density_1", "comment_density_2")
@@ -166,7 +166,7 @@ public class MeasureComputerDefinitionImplTest {
   }
 
   @Test
-  public void test_to_string() {
+  public void testToString() {
     assertThat(new MeasureComputerDefinitionImpl.BuilderImpl()
       .setInputMetrics("ncloc", "comment")
       .setOutputMetrics("comment_density_1", "comment_density_2")

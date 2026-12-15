@@ -54,14 +54,14 @@ public class AnalysisMetadataHolderImplTest {
   private final AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
 
   @Test
-  public void setUuid_throws_NPE_is_parameter_is_null() {
+  public void setUuidThrowsNpeIsParameterIsNull() {
     assertThatThrownBy(() -> underTest.setUuid(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Analysis uuid can't be null");
   }
 
   @Test
-  public void setUuid_throws_ISE_if_called_twice() {
+  public void setUuidThrowsIseIfCalledTwice() {
     underTest.setUuid("org1");
 
     assertThatThrownBy(() -> underTest.setUuid("org1"))
@@ -70,7 +70,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void getAnalysisDate_returns_date_with_same_time_as_the_one_set_with_setAnalysisDate() {
+  public void getAnalysisDateReturnsDateWithSameTimeAsTheOneSetWithSetAnalysisDate() {
 
     underTest.setAnalysisDate(SOME_DATE);
 
@@ -78,7 +78,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void get_new_code_reference_branch() {
+  public void getNewCodeReferenceBranch() {
 
     String newCodeReferenceBranch = "newCodeReferenceBranch";
     underTest.setNewCodeReferenceBranch(newCodeReferenceBranch);
@@ -87,13 +87,13 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void get_new_code_reference_branch_return_empty_when_holder_is_not_initialized() {
+  public void getNewCodeReferenceBranchReturnEmptyWhenHolderIsNotInitialized() {
 
     assertThat(underTest.getNewCodeReferenceBranch()).isEmpty();
   }
 
   @Test
-  public void set_new_code_reference_branch_throws_ISE_when_called_twice() {
+  public void setNewCodeReferenceBranchThrowsIseWhenCalledTwice() {
 
     String newCodeReferenceBranch = "newCodeReferenceBranch";
     underTest.setNewCodeReferenceBranch(newCodeReferenceBranch);
@@ -104,14 +104,14 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void getAnalysisDate_throws_ISE_when_holder_is_not_initialized() {
+  public void getAnalysisDateThrowsIseWhenHolderIsNotInitialized() {
     assertThatThrownBy(() -> new AnalysisMetadataHolderImpl(editionProvider).getAnalysisDate())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Analysis date has not been set");
   }
 
   @Test
-  public void setAnalysisDate_throws_ISE_when_called_twice() {
+  public void setAnalysisDateThrowsIseWhenCalledTwice() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setAnalysisDate(SOME_DATE);
 
@@ -121,19 +121,19 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void hasAnalysisDateBeenSet_returns_false_when_holder_is_not_initialized() {
+  public void hasAnalysisDateBeenSetReturnsFalseWhenHolderIsNotInitialized() {
     assertThat(new AnalysisMetadataHolderImpl(editionProvider).hasAnalysisDateBeenSet()).isFalse();
   }
 
   @Test
-  public void hasAnalysisDateBeenSet_returns_true_when_holder_date_is_set() {
+  public void hasAnalysisDateBeenSetReturnsTrueWhenHolderDateIsSet() {
     AnalysisMetadataHolderImpl holder = new AnalysisMetadataHolderImpl(editionProvider);
     holder.setAnalysisDate(46532);
     assertThat(holder.hasAnalysisDateBeenSet()).isTrue();
   }
 
   @Test
-  public void isFirstAnalysis_return_true() {
+  public void isFirstAnalysisReturnTrue() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
 
     underTest.setBaseAnalysis(null);
@@ -141,7 +141,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void isFirstAnalysis_return_false() {
+  public void isFirstAnalysisReturnFalse() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
 
     underTest.setBaseAnalysis(baseProjectAnalysis);
@@ -149,21 +149,21 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void isFirstAnalysis_throws_ISE_when_base_project_snapshot_is_not_set() {
+  public void isFirstAnalysisThrowsIseWhenBaseProjectSnapshotIsNotSet() {
     assertThatThrownBy(() -> new AnalysisMetadataHolderImpl(editionProvider).isFirstAnalysis())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Base project snapshot has not been set");
   }
 
   @Test
-  public void baseProjectSnapshot_throws_ISE_when_base_project_snapshot_is_not_set() {
+  public void baseProjectSnapshotThrowsIseWhenBaseProjectSnapshotIsNotSet() {
     assertThatThrownBy(() -> new AnalysisMetadataHolderImpl(editionProvider).getBaseAnalysis())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Base project snapshot has not been set");
   }
 
   @Test
-  public void setBaseProjectSnapshot_throws_ISE_when_called_twice() {
+  public void setBaseProjectSnapshotThrowsIseWhenCalledTwice() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setBaseAnalysis(baseProjectAnalysis);
 
@@ -173,7 +173,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void isCrossProjectDuplicationEnabled_return_true() {
+  public void isCrossProjectDuplicationEnabledReturnTrue() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
 
     underTest.setCrossProjectDuplicationEnabled(true);
@@ -182,7 +182,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void isCrossProjectDuplicationEnabled_return_false() {
+  public void isCrossProjectDuplicationEnabledReturnFalse() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
 
     underTest.setCrossProjectDuplicationEnabled(false);
@@ -191,14 +191,14 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void isCrossProjectDuplicationEnabled_throws_ISE_when_holder_is_not_initialized() {
+  public void isCrossProjectDuplicationEnabledThrowsIseWhenHolderIsNotInitialized() {
     assertThatThrownBy(() -> new AnalysisMetadataHolderImpl(editionProvider).isCrossProjectDuplicationEnabled())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Cross project duplication flag has not been set");
   }
 
   @Test
-  public void setIsCrossProjectDuplicationEnabled_throws_ISE_when_called_twice() {
+  public void setIsCrossProjectDuplicationEnabledThrowsIseWhenCalledTwice() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setCrossProjectDuplicationEnabled(true);
 
@@ -208,7 +208,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void set_branch() {
+  public void setBranch() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
 
     underTest.setBranch(new DefaultBranchImpl(DEFAULT_MAIN_BRANCH_NAME));
@@ -217,14 +217,14 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void getBranch_throws_ISE_when_holder_is_not_initialized() {
+  public void getBranchThrowsIseWhenHolderIsNotInitialized() {
     assertThatThrownBy(() -> new AnalysisMetadataHolderImpl(editionProvider).getBranch())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Branch has not been set");
   }
 
   @Test
-  public void setBranch_throws_ISE_when_called_twice() {
+  public void setBranchThrowsIseWhenCalledTwice() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setBranch(new DefaultBranchImpl(DEFAULT_MAIN_BRANCH_NAME));
 
@@ -235,7 +235,7 @@ public class AnalysisMetadataHolderImplTest {
 
   @Test
   @UseDataProvider("anyEditionIncludingNone")
-  public void setBranch_does_not_fail_if_main_branch_on_any_edition(@Nullable Edition edition) {
+  public void setBranchDoesNotFailIfMainBranchOnAnyEdition(@Nullable Edition edition) {
     when(editionProvider.get()).thenReturn(Optional.ofNullable(edition));
     Branch branch = mock(Branch.class);
     when(branch.isMain()).thenReturn(true);
@@ -248,7 +248,7 @@ public class AnalysisMetadataHolderImplTest {
 
   @Test
   @UseDataProvider("anyEditionIncludingNoneButCommunity")
-  public void setBranch_does_not_fail_if_non_main_on_any_edition_but_Community(@Nullable Edition edition) {
+  public void setBranchDoesNotFailIfNonMainOnAnyEditionButCommunity(@Nullable Edition edition) {
     when(editionProvider.get()).thenReturn(Optional.ofNullable(edition));
     Branch branch = mock(Branch.class);
     when(branch.isMain()).thenReturn(false);
@@ -260,7 +260,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void setBranch_fails_if_non_main_branch_on_Community_edition() {
+  public void setBranchFailsIfNonMainBranchOnCommunityEdition() {
     when(editionProvider.get()).thenReturn(Optional.of(Edition.COMMUNITY));
     Branch branch = mock(Branch.class);
     when(branch.isMain()).thenReturn(false);
@@ -300,14 +300,14 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void getPullRequestId_throws_ISE_when_holder_is_not_initialized() {
+  public void getPullRequestIdThrowsIseWhenHolderIsNotInitialized() {
     assertThatThrownBy(() -> new AnalysisMetadataHolderImpl(editionProvider).getPullRequestKey())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Pull request key has not been set");
   }
 
   @Test
-  public void setPullRequestId_throws_ISE_when_called_twice() {
+  public void setPullRequestIdThrowsIseWhenCalledTwice() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setPullRequestKey("pr-123");
 
@@ -317,7 +317,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void set_and_get_project() {
+  public void setAndGetProject() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
 
     Project project = Project.from(newPrivateProjectDto());
@@ -327,14 +327,14 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void getProject_throws_ISE_when_holder_is_not_initialized() {
+  public void getProjectThrowsIseWhenHolderIsNotInitialized() {
     assertThatThrownBy(() -> new AnalysisMetadataHolderImpl(editionProvider).getProject())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Project has not been set");
   }
 
   @Test
-  public void setProject_throws_ISE_when_called_twice() {
+  public void setProjectThrowsIseWhenCalledTwice() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setProject(Project.from(newPrivateProjectDto()));
 
@@ -353,14 +353,14 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void getRootComponentRef_throws_ISE_when_holder_is_not_initialized() {
+  public void getRootComponentRefThrowsIseWhenHolderIsNotInitialized() {
     assertThatThrownBy(() -> new AnalysisMetadataHolderImpl(editionProvider).getRootComponentRef())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Root component ref has not been set");
   }
 
   @Test
-  public void setRootComponentRef_throws_ISE_when_called_twice() {
+  public void setRootComponentRefThrowsIseWhenCalledTwice() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setRootComponentRef(10);
 
@@ -370,7 +370,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void getPullRequestBranch_returns_true() {
+  public void getPullRequestBranchReturnsTrue() {
     Branch branch = mock(Branch.class);
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
 
@@ -381,7 +381,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void setScmRevision_throws_ISE_when_called_twice() {
+  public void setScmRevisionThrowsIseWhenCalledTwice() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setScmRevision("bd56dab");
 
@@ -391,35 +391,35 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void getScmRevision_returns_empty_if_scmRevision_is_not_initialized() {
+  public void getScmRevisionReturnsEmptyIfScmRevisionIsNotInitialized() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
 
     assertThat(underTest.getScmRevision()).isNotPresent();
   }
 
   @Test
-  public void getScmRevision_returns_scmRevision_if_scmRevision_is_initialized() {
+  public void getScmRevisionReturnsScmRevisionIfScmRevisionIsInitialized() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setScmRevision("bd56dab");
     assertThat(underTest.getScmRevision()).hasValue("bd56dab");
   }
 
   @Test
-  public void getScmRevision_does_not_return_empty_string() {
+  public void getScmRevisionDoesNotReturnEmptyString() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setScmRevision("");
     assertThat(underTest.getScmRevision()).isEmpty();
   }
 
   @Test
-  public void getScmRevision_does_not_return_blank_string() {
+  public void getScmRevisionDoesNotReturnBlankString() {
     AnalysisMetadataHolderImpl underTest = new AnalysisMetadataHolderImpl(editionProvider);
     underTest.setScmRevision("    ");
     assertThat(underTest.getScmRevision()).isEmpty();
   }
 
   @Test
-  public void isBranch_returns_true_for_initialized_branch() {
+  public void isBranchReturnsTrueForInitializedBranch() {
     Branch branch = mock(Branch.class);
     when(branch.getType()).thenReturn(BranchType.BRANCH);
     underTest.setBranch(branch);
@@ -428,7 +428,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void isBranch_returns_false_for_pr() {
+  public void isBranchReturnsFalseForPr() {
     Branch branch = mock(Branch.class);
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     underTest.setBranch(branch);
@@ -437,7 +437,7 @@ public class AnalysisMetadataHolderImplTest {
   }
 
   @Test
-  public void isBranch_throws_ISE_for_not_initialized_branch() {
+  public void isBranchThrowsISEForNotInitializedBranch() {
     assertThatThrownBy(underTest::isBranch)
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Branch has not been set");

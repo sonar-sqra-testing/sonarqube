@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class ScannerPluginTest {
 
   @Test
-  public void verify_getters() {
+  public void verifyGetters() {
     ScannerPlugin plugin = new ScannerPlugin("key", "base", 12345L);
 
     assertThat(plugin.getKey()).isEqualTo("key");
@@ -35,14 +35,14 @@ public class ScannerPluginTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     ScannerPlugin plugin = new ScannerPlugin("key", "base", 12345L);
 
     assertThat(plugin).hasToString("ScannerPlugin{key='key', basePluginKey='base', updatedAt='12345'}");
   }
 
   @Test
-  public void equals_is_based_on_key_only() {
+  public void equalsIsBasedOnKeyOnly() {
     ScannerPlugin plugin = new ScannerPlugin("key", "base", 12345L);
 
     assertThat(plugin)
@@ -54,7 +54,7 @@ public class ScannerPluginTest {
   }
 
   @Test
-  public void hashcode_is_based_on_key_only() {
+  public void hashcodeIsBasedOnKeyOnly() {
     ScannerPlugin plugin = new ScannerPlugin("key", "base", 12345L);
 
     assertThat(plugin).hasSameHashCodeAs("key");
