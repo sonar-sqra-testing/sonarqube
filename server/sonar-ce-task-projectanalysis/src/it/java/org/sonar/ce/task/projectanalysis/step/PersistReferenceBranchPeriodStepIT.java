@@ -85,7 +85,7 @@ class PersistReferenceBranchPeriodStepIT {
   }
 
   @Test
-  void execute_shouldPersistReferenceBranchPeriod() {
+  void executeShouldPersistReferenceBranchPeriod() {
 
     persistReferenceBranchPeriodStep.execute(mock(Context.class));
 
@@ -97,7 +97,7 @@ class PersistReferenceBranchPeriodStepIT {
   }
 
   @Test
-  void execute_shouldUpdateReferenceBranchPeriod() {
+  void executeShouldUpdateReferenceBranchPeriod() {
     db.newCodePeriods().insert(projectData.projectUuid(), branchUuid, REFERENCE_BRANCH, "old_value");
 
     persistReferenceBranchPeriodStep.execute(mock(Context.class));

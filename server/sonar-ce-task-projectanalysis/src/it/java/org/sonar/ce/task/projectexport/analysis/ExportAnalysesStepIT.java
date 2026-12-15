@@ -116,13 +116,13 @@ public class ExportAnalysesStepIT {
   }
 
   @Test
-  public void getDescription_is_defined() {
+  public void getDescriptionIsDefined() {
     assertThat(underTest.getDescription()).isEqualTo("Export analyses");
   }
 
   @Test
   @UseDataProvider("versionAndBuildStringCombinations")
-  public void export_analyses(@Nullable String version, @Nullable String buildString) {
+  public void exportAnalyses(@Nullable String version, @Nullable String buildString) {
     SnapshotDto firstAnalysis = newAnalysis("U_1", 1_450_000_000_000L, PROJECT.uuid(), "1.0", false, "1.0.2.3", 1_450_000_000_000L);
     // Only one snapshot per root component may have isLast=true (uniq_snapshots_root_comp_uuid_islast).
     // thirdAnalysis has the latest analysisDate, so it - not secondAnalysis - is the "last" one.
@@ -157,7 +157,7 @@ public class ExportAnalysesStepIT {
   }
 
   @Test
-  public void export_analyses_by_ordering_by_technical_creation_date() {
+  public void exportAnalysesByOrderingByTechnicalCreationDate() {
     SnapshotDto firstAnalysis = newAnalysis("U_1", 1_450_000_000_000L, PROJECT.uuid(), "1.0", false, "1.0.2.3", 3_000_000_000_000L);
     // Only one snapshot per root component may have isLast=true (see uniq_snapshots_root_comp_uuid_islast).
     // This test only cares about analysis_date ordering, so thirdAnalysis is arbitrarily the "last" one.
@@ -175,7 +175,7 @@ public class ExportAnalysesStepIT {
   }
 
   @Test
-  public void export_provisioned_projects_without_any_analyses() {
+  public void exportProvisionedProjectsWithoutAnyAnalyses() {
     underTest.execute(new TestComputationStepContext());
 
     List<ProjectDump.Analysis> analyses = dumpWriter.getWrittenMessagesOf(DumpElement.ANALYSES);
@@ -184,7 +184,7 @@ public class ExportAnalysesStepIT {
   }
 
   @Test
-  public void throws_ISE_if_error() {
+  public void throwsIseIfError() {
     SnapshotDto firstAnalysis = newAnalysis("U_1", 1_450_000_000_000L, PROJECT.uuid(), "1.0", false, "1.0.2.3", 1);
     SnapshotDto secondAnalysis = newAnalysis("U_4", 1_460_000_000_000L, PROJECT.uuid(), "1.1", true, "1.1.3.4", 2);
     dbTester.getDbClient().snapshotDao().insert(dbTester.getSession(), firstAnalysis, secondAnalysis);

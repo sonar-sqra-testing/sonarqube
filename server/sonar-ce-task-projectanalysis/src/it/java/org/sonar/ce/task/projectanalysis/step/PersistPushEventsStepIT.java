@@ -79,14 +79,14 @@ public class PersistPushEventsStepIT {
   }
 
   @Test
-  public void do_nothing_if_no_issues() {
+  public void doNothingIfNoIssues() {
     underTest.execute(mock(ComputationStep.Context.class));
 
     assertThat(db.countSql(db.getSession(), "SELECT count(uuid) FROM push_events")).isZero();
   }
 
   @Test
-  public void resilient_to_failure() {
+  public void resilientToFailure() {
     protoIssueCache.newAppender().append(
       createIssue("key1").setType(RuleType.VULNERABILITY))
       .close();
@@ -100,7 +100,7 @@ public class PersistPushEventsStepIT {
   }
 
   @Test
-  public void skip_persist_if_no_push_events() {
+  public void skipPersistIfNoPushEvents() {
     protoIssueCache.newAppender().append(
       createIssue("key1").setType(RuleType.VULNERABILITY))
       .close();
@@ -111,7 +111,7 @@ public class PersistPushEventsStepIT {
   }
 
   @Test
-  public void do_nothing_if_issue_does_not_have_component() {
+  public void doNothingIfIssueDoesNotHaveComponent() {
     protoIssueCache.newAppender().append(
       createIssue("key1").setType(RuleType.VULNERABILITY)
         .setComponentUuid(null))
@@ -123,7 +123,7 @@ public class PersistPushEventsStepIT {
   }
 
   @Test
-  public void store_push_events() {
+  public void storePushEvents() {
     protoIssueCache.newAppender()
       .append(createIssue("key1").setType(RuleType.VULNERABILITY)
         .setComponentUuid("cu1")
@@ -143,7 +143,7 @@ public class PersistPushEventsStepIT {
   }
 
   @Test
-  public void store_push_events_for_branch() {
+  public void storePushEventsForBranch() {
     var project = db.components().insertPrivateProject().getProjectDto();
     db.components().insertProjectBranch(project, b -> b.setUuid("uuid_1"));
 
@@ -166,7 +166,7 @@ public class PersistPushEventsStepIT {
   }
 
   @Test
-  public void store_push_events_in_batches() {
+  public void storePushEventsInBatches() {
     var appender = protoIssueCache.newAppender();
 
     IntStream.range(1, 252)

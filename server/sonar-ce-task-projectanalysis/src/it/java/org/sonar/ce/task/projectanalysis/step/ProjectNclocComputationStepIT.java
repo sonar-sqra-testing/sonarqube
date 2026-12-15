@@ -47,7 +47,7 @@ public class ProjectNclocComputationStepIT {
   private final ProjectNclocComputationStep step = new ProjectNclocComputationStep(analysisMetadataHolder, dbClient);
 
   @Test
-  public void test_computing_branch_ncloc() {
+  public void testComputingBranchNcloc() {
     MetricDto ncloc = db.measures().insertMetric(m -> m.setKey("ncloc").setValueType(INT.toString()));
     ProjectDto project = db.components().insertPublicProject().getProjectDto();
     BranchDto branch1 = db.components().insertProjectBranch(project, b -> b.setBranchType(BranchType.BRANCH));
@@ -76,7 +76,7 @@ public class ProjectNclocComputationStepIT {
   }
 
   @Test
-  public void description_is_not_missing() {
+  public void descriptionIsNotMissing() {
     assertThat(step.getDescription()).isNotBlank();
   }
 }

@@ -75,7 +75,7 @@ public class IgnoreOrphanBranchStepIT {
   }
 
   @Test
-  public void execute_on_already_indexed_branch() {
+  public void executeOnAlreadyIndexedBranch() {
     BranchDto branchDto = new BranchDto()
       .setBranchType(BRANCH)
       .setKey("branchName")
@@ -94,7 +94,7 @@ public class IgnoreOrphanBranchStepIT {
   }
 
   @Test
-  public void fail_if_missing_main_component_in_task() {
+  public void failIfMissingMainComponentInTask() {
     CeTask ceTask = new CeTask.Builder()
       .setType("type")
       .setUuid("uuid")
@@ -109,7 +109,7 @@ public class IgnoreOrphanBranchStepIT {
   }
 
   @Test
-  public void execute_givenMainBranchWithDifferentUuidFromProject_shouldNotIncludeItInPurge() {
+  public void executeGivenMainBranchWithDifferentUuidFromProjectShouldNotIncludeItInPurge() {
     BranchDto branchDto = new BranchDto()
       .setBranchType(BRANCH)
       .setKey("main")
@@ -134,7 +134,7 @@ public class IgnoreOrphanBranchStepIT {
   }
 
   @Test
-  public void execute_givenNotExistingEntityUuid_shouldIncludeItInPurge() {
+  public void executeGivenNotExistingEntityUuidShouldIncludeItInPurge() {
     BranchDto branchDto = new BranchDto()
       .setBranchType(BRANCH)
       .setKey("main")
@@ -154,7 +154,7 @@ public class IgnoreOrphanBranchStepIT {
   }
 
   @Test
-  public void verify_step_description() {
+  public void verifyStepDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Ignore orphan component");
   }
 

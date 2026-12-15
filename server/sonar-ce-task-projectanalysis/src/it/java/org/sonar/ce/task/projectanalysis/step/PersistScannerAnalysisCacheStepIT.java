@@ -47,7 +47,7 @@ public class PersistScannerAnalysisCacheStepIT {
   private final PersistScannerAnalysisCacheStep step = new PersistScannerAnalysisCacheStep(reader, dbTester.getDbClient(), treeRootHolder);
 
   @Test
-  public void inserts_cache() throws IOException {
+  public void insertsCache() throws IOException {
     reader.setAnalysisCache("test".getBytes(UTF_8));
 
     Component root = mock(Component.class);
@@ -62,13 +62,13 @@ public class PersistScannerAnalysisCacheStepIT {
   }
 
   @Test
-  public void updates_cache() throws IOException {
+  public void updatesCache() throws IOException {
     client.scannerAnalysisCacheDao().insert(dbTester.getSession(), "branch", new ByteArrayInputStream("test".getBytes(UTF_8)));
-    inserts_cache();
+    insertsCache();
   }
 
   @Test
-  public void do_nothing_if_no_analysis_cache() {
+  public void doNothingIfNoAnalysisCache() {
     step.execute(mock(ComputationStep.Context.class));
     assertThat(dbTester.countRowsOfTable("scanner_analysis_cache")).isZero();
   }

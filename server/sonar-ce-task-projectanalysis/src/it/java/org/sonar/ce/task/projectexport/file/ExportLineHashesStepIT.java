@@ -76,12 +76,12 @@ public class ExportLineHashesStepIT {
   }
 
   @Test
-  public void getDescription_is_set() {
+  public void getDescriptionIsSet() {
     assertThat(underTest.getDescription()).isEqualTo("Export line hashes");
   }
 
   @Test
-  public void execute_does_not_create_a_session_when_there_is_no_file_in_ComponentRepository() {
+  public void executeDoesNotCreateASessionWhenThereIsNoFileInComponentRepository() {
     DbClient spy = spy(dbClient);
     new ExportLineHashesStep(spy, dumpWriter, componentRepository)
       .execute(new TestComputationStepContext());
@@ -92,7 +92,7 @@ public class ExportLineHashesStepIT {
   }
 
   @Test
-  public void execute_relies_only_on_file_uuid_and_does_not_check_project_uuid() {
+  public void executeReliesOnlyOnFileUuidAndDoesNotCheckProjectUuid() {
     componentRepository.register(1, FILE_UUID, true);
 
     insertFileSource(createDto(FILE_UUID, "blabla", "A"));
@@ -104,7 +104,7 @@ public class ExportLineHashesStepIT {
   }
 
   @Test
-  public void execute_maps_ref_of_component_and_hashes_from_fileSources() {
+  public void executeMapsRefOfComponentAndHashesFromFileSources() {
     int fileRef = 984615;
     componentRepository.register(fileRef, FILE_UUID, true);
     FileSourceDto dto = createDto(FILE_UUID, PROJECT_MASTER_UUID, "B");
@@ -120,7 +120,7 @@ public class ExportLineHashesStepIT {
   }
 
   @Test
-  public void execute_does_one_SQL_request_by_1000_items_per_IN_clause() {
+  public void executeDoesOneSqlRequestBy1000ItemsPerInClause() {
     for (int i = 0; i < 2500; i++) {
       componentRepository.register(i, "uuid_" + i, true);
     }
@@ -143,7 +143,7 @@ public class ExportLineHashesStepIT {
   }
 
   @Test
-  public void execute_exports_lines_hashes_of_file_sources() {
+  public void executeExportsLinesHashesOfFileSources() {
     componentRepository.register(1, FILE_UUID, true);
     insertFileSource(FILE_UUID, "A");
 
@@ -155,7 +155,7 @@ public class ExportLineHashesStepIT {
   }
 
   @Test
-  public void execute_logs_number_of_filesource_exported_and_export_by_order_of_id() {
+  public void executeLogsNumberOfFilesourceExportedAndExportByOrderOfId() {
     componentRepository.register(1, FILE_UUID, true);
     componentRepository.register(2, "file-2", true);
     componentRepository.register(3, "file-3", true);

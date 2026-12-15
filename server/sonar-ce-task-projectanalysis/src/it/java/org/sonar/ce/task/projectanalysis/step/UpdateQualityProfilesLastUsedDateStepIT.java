@@ -80,7 +80,7 @@ public class UpdateQualityProfilesLastUsedDateStepIT {
     measureRepository);
 
   @Test
-  public void doest_not_update_profiles_when_no_measure() {
+  public void doestNotUpdateProfilesWhenNoMeasure() {
     qualityProfileDb.insert(sonarWayJava, sonarWayPhp, myQualityProfile);
 
     underTest.execute(new TestComputationStepContext());
@@ -91,7 +91,7 @@ public class UpdateQualityProfilesLastUsedDateStepIT {
   }
 
   @Test
-  public void update_profiles_defined_in_quality_profiles_measure() {
+  public void updateProfilesDefinedInQualityProfilesMeasure() {
     qualityProfileDb.insert(sonarWayJava, sonarWayPhp, myQualityProfile);
 
     measureRepository.addRawMeasure(1, QUALITY_PROFILES_KEY, Measure.newMeasureBuilder().create(
@@ -105,7 +105,7 @@ public class UpdateQualityProfilesLastUsedDateStepIT {
   }
 
   @Test
-  public void ancestor_profiles_are_updated() {
+  public void ancestorProfilesAreUpdated() {
     // Parent profiles should be updated
     QProfileDto rootProfile = newProfile("root");
     QProfileDto parentProfile = newProfile("parent").setParentKee(rootProfile.getKee());
@@ -126,7 +126,7 @@ public class UpdateQualityProfilesLastUsedDateStepIT {
   }
 
   @Test
-  public void fail_when_profile_is_linked_to_unknown_parent() {
+  public void failWhenProfileIsLinkedToUnknownParent() {
     QProfileDto currentProfile = newProfile("current").setParentKee("unknown");
     qualityProfileDb.insert(currentProfile);
 
@@ -137,7 +137,7 @@ public class UpdateQualityProfilesLastUsedDateStepIT {
   }
 
   @Test
-  public void test_description() {
+  public void testDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Update last usage date of quality profiles");
   }
 

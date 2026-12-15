@@ -84,7 +84,7 @@ public class IndexIssuesStepIT {
   }
 
   @Test
-  public void execute_on_already_indexed_branch() {
+  public void executeOnAlreadyIndexedBranch() {
     BranchDto branchDto = new BranchDto()
       .setBranchType(BRANCH)
       .setKey("branchName")
@@ -101,7 +101,7 @@ public class IndexIssuesStepIT {
   }
 
   @Test
-  public void fail_if_missing_component_in_task() {
+  public void failIfMissingComponentInTask() {
     CeTask ceTask = new CeTask.Builder()
       .setType("type")
       .setUuid("uuid")

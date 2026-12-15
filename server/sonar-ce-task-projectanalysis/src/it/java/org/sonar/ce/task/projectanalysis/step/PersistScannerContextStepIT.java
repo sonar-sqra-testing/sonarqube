@@ -60,7 +60,7 @@ public class PersistScannerContextStepIT {
   }
 
   @Test
-  public void executes_persist_lines_of_reportReader() {
+  public void executesPersistLinesOfReportReader() {
     String taskUuid = "task uuid";
     when(ceTask.getUuid()).thenReturn(taskUuid);
     reportReader.setScannerLogs(asList("log1", "log2"));
@@ -72,7 +72,7 @@ public class PersistScannerContextStepIT {
   }
 
   @Test
-  public void executes_persist_does_not_persist_any_scanner_context_if_iterator_is_empty() {
+  public void executesPersistDoesNotPersistAnyScannerContextIfIteratorIsEmpty() {
     reportReader.setScannerLogs(emptyList());
 
     underTest.execute(new TestComputationStepContext());
@@ -85,7 +85,7 @@ public class PersistScannerContextStepIT {
    * SONAR-8306
    */
   @Test
-  public void execute_does_not_fail_if_scanner_context_has_already_been_persisted() {
+  public void executeDoesNotFailIfScannerContextHasAlreadyBeenPersisted() {
     dbClient.ceScannerContextDao().insert(dbTester.getSession(), ANALYSIS_UUID, CloseableIterator.from(Arrays.asList("a", "b", "c").iterator()));
     dbTester.commit();
     reportReader.setScannerLogs(asList("1", "2", "3"));

@@ -47,7 +47,7 @@ public class UpdateNeedIssueSyncStepIT {
   UpdateNeedIssueSyncStep underTest = new UpdateNeedIssueSyncStep(dbClient, treeRootHolder);
 
   @Test
-  public void analysis_step_updates_need_issue_sync_flag() {
+  public void analysisStepUpdatesNeedIssueSyncFlag() {
     ComponentDto project = db.components()
       .insertPrivateProject(c -> c.setUuid(PROJECT.getUuid()).setKey(PROJECT.getKey())).getMainBranchComponent();
     dbClient.branchDao().updateNeedIssueSync(db.getSession(), PROJECT.getUuid(), true);

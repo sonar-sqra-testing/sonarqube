@@ -72,7 +72,7 @@ public class PersistAnalysisPropertiesStepIT {
     UuidFactoryFast.getInstance());
 
   @Test
-  public void persist_should_stores_sonarDotAnalysisDot_and_sonarDotPullRequestDot_properties() {
+  public void persistShouldStoresSonarDotAnalysisDotAndSonarDotPullRequestDotProperties() {
     when(scannerReportReader.readContextProperties()).thenReturn(CloseableIterator.from(PROPERTIES.iterator()));
     when(analysisMetadataHolder.getUuid()).thenReturn(SNAPSHOT_UUID);
     when(analysisMetadataHolder.getScmRevision()).thenReturn(Optional.of(SCM_REV_ID));
@@ -97,7 +97,7 @@ public class PersistAnalysisPropertiesStepIT {
   }
 
   @Test
-  public void persist_filtering_of_properties_is_case_sensitive() {
+  public void persistFilteringOfPropertiesIsCaseSensitive() {
     when(analysisMetadataHolder.getScmRevision()).thenReturn(Optional.of(SCM_REV_ID));
     when(scannerReportReader.readContextProperties()).thenReturn(CloseableIterator.from(ImmutableList.of(
       newContextProperty("sonar.ANALYSIS.foo", "foo"),
@@ -114,7 +114,7 @@ public class PersistAnalysisPropertiesStepIT {
   }
 
   @Test
-  public void persist_should_store_nothing_if_there_are_no_context_properties() {
+  public void persistShouldStoreNothingIfThereAreNoContextProperties() {
     when(analysisMetadataHolder.getScmRevision()).thenReturn(Optional.of(SCM_REV_ID));
     when(scannerReportReader.readContextProperties()).thenReturn(CloseableIterator.emptyCloseableIterator());
     when(analysisMetadataHolder.getUuid()).thenReturn(SNAPSHOT_UUID);
@@ -125,7 +125,7 @@ public class PersistAnalysisPropertiesStepIT {
   }
 
   @Test
-  public void verify_description_value() {
+  public void verifyDescriptionValue() {
     assertThat(underTest.getDescription()).isEqualTo("Persist analysis properties");
   }
 

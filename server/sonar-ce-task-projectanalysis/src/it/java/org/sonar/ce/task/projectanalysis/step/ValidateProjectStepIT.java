@@ -65,7 +65,7 @@ public class ValidateProjectStepIT {
   private final ValidateProjectStep underTest = new ValidateProjectStep(dbClient, treeRootHolder, analysisMetadataHolder);
 
   @Test
-  public void not_fail_if_analysis_date_is_after_last_analysis() {
+  public void notFailIfAnalysisDateIsAfterLastAnalysis() {
     ComponentDto project = db.components().insertPrivateProject("ABCD", c -> c.setKey(PROJECT_KEY)).getMainBranchComponent();
     dbClient.snapshotDao().insert(db.getSession(), SnapshotTesting.newAnalysis(project).setCreatedAt(PAST_ANALYSIS_TIME));
     db.getSession().commit();
@@ -76,7 +76,7 @@ public class ValidateProjectStepIT {
   }
 
   @Test
-  public void fail_if_analysis_date_is_before_last_analysis() {
+  public void failIfAnalysisDateIsBeforeLastAnalysis() {
     analysisMetadataHolder.setAnalysisDate(DateUtils.parseDate("2015-01-01"));
 
     ComponentDto project = db.components().insertPrivateProject("ABCD", c -> c.setKey(PROJECT_KEY)).getMainBranchComponent();
@@ -94,7 +94,7 @@ public class ValidateProjectStepIT {
   }
 
   @Test
-  public void fail_when_project_key_is_invalid() {
+  public void failWhenProjectKeyIsInvalid() {
     ComponentDto project = db.components().insertPrivateProject(p -> p.setKey("inv$lid!")).getMainBranchComponent();
     db.components().insertSnapshot(project, a -> a.setCreatedAt(PAST_ANALYSIS_TIME));
     treeRootHolder.setRoot(ReportComponent.builder(Component.Type.PROJECT, 1)
