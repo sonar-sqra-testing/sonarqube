@@ -38,7 +38,7 @@ public class CleanIssueChangesStepIT {
   private final TestComputationStepContext context = new TestComputationStepContext();
 
   @Test
-  public void steps_deletes_all_changes_in_repository() {
+  public void stepsDeletesAllChangesInRepository() {
     IssueDto issue1 = db.issues().insert();
     IssueChangeDto change1 = db.issues().insertChange(issue1);
     IssueChangeDto change2 = db.issues().insertChange(issue1);
@@ -52,7 +52,7 @@ public class CleanIssueChangesStepIT {
   }
 
   @Test
-  public void steps_does_nothing_if_no_uuid() {
+  public void stepsDoesNothingIfNoUuid() {
     IssueDto issue1 = db.issues().insert();
     IssueChangeDto change1 = db.issues().insertChange(issue1);
     IssueChangeDto change2 = db.issues().insertChange(issue1);

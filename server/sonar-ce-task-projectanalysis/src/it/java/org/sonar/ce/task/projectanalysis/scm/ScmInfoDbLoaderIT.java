@@ -88,7 +88,7 @@ class ScmInfoDbLoaderIT {
   }
 
   @Test
-  void returns_ScmInfo_from_DB() {
+  void returnsScmInfoFromDb() {
     analysisMetadataHolder.setBaseAnalysis(baseProjectAnalysis);
     analysisMetadataHolder.setBranch(null);
 
@@ -103,7 +103,7 @@ class ScmInfoDbLoaderIT {
   }
 
   @Test
-  void read_from_reference_branch_if_no_base() {
+  void readFromReferenceBranchIfNoBase() {
     analysisMetadataHolder.setBaseAnalysis(null);
     analysisMetadataHolder.setBranch(branch);
 
@@ -120,7 +120,7 @@ class ScmInfoDbLoaderIT {
   }
 
   @Test
-  void read_from_target_if_pullrequest() {
+  void readFromTargetIfPullrequest() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     analysisMetadataHolder.setBaseAnalysis(null);
     analysisMetadataHolder.setBranch(branch);
@@ -138,7 +138,7 @@ class ScmInfoDbLoaderIT {
   }
 
   @Test
-  void read_from_target_if_reference_branch() {
+  void readFromTargetIfReferenceBranch() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), null, null));
 
     when(branch.getType()).thenReturn(BranchType.BRANCH);
@@ -158,7 +158,7 @@ class ScmInfoDbLoaderIT {
   }
 
   @Test
-  void read_from_reference_branch_when_useReferenceBranchForNcd_flag_is_set() {
+  void readFromReferenceBranchWhenUseReferenceBranchForNcdFlagIsSet() {
     // SONAR-27766: when ScmInfoRepositoryImpl runs the no-SCM merge path with REFERENCE_BRANCH NCD,
     // it passes useReferenceBranchForNcd=true so SCM info is read from the reference-branch file
     // (matching what SourceLinesDiff.computeMatchingLines reads on the same call).
@@ -178,7 +178,7 @@ class ScmInfoDbLoaderIT {
   }
 
   @Test
-  void useReferenceBranchForNcd_flag_returns_empty_if_reference_branch_does_not_have_the_file() {
+  void useReferenceBranchForNcdFlagReturnsEmptyIfReferenceBranchDoesNotHaveTheFile() {
     analysisMetadataHolder.setBaseAnalysis(baseProjectAnalysis);
     analysisMetadataHolder.setBranch(null);
 
@@ -189,7 +189,7 @@ class ScmInfoDbLoaderIT {
   }
 
   @Test
-  void read_from_db_if_not_exist_in_reference_branch() {
+  void readFromDbIfNotExistInReferenceBranch() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), null, null));
 
     when(branch.getType()).thenReturn(BranchType.BRANCH);
@@ -207,7 +207,7 @@ class ScmInfoDbLoaderIT {
   }
 
   @Test
-  void return_empty_if_no_dto_available() {
+  void returnEmptyIfNoDtoAvailable() {
     analysisMetadataHolder.setBaseAnalysis(baseProjectAnalysis);
     analysisMetadataHolder.setBranch(null);
 
@@ -218,7 +218,7 @@ class ScmInfoDbLoaderIT {
   }
 
   @Test
-  void do_not_read_from_db_on_first_analysis_if_there_is_no_reference_branch() {
+  void doNotReadFromDbOnFirstAnalysisIfThereIsNoReferenceBranch() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     analysisMetadataHolder.setBaseAnalysis(null);
     analysisMetadataHolder.setBranch(branch);

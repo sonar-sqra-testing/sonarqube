@@ -71,14 +71,14 @@ public class ExtractReportStepIT {
   private ExtractReportStep underTest = new ExtractReportStep(dbTester.getDbClient(), ceTask, tempFolder, reportDirectoryHolder);
 
   @Test
-  public void fail_if_report_zip_does_not_exist() {
+  public void failIfReportZipDoesNotExist() {
     assertThatThrownBy(() -> underTest.execute(new TestComputationStepContext()))
       .isInstanceOf(MessageException.class)
       .hasMessage("Analysis report 1 part 1 is missing in database");
   }
 
   @Test
-  public void unzip_report() throws Exception {
+  public void unzipReport() throws Exception {
     logTester.setLevel(Level.DEBUG);
     File reportFile = generateReport();
     try (InputStream input = FileUtils.openInputStream(reportFile)) {
@@ -99,7 +99,7 @@ public class ExtractReportStepIT {
   }
 
   @Test
-  public void unzip_report_in_several_parts() throws Exception {
+  public void unzipReportInSeveralParts() throws Exception {
     logTester.setLevel(Level.DEBUG);
     File reportFile = generateReport();
     List<File> parts = splitFile(reportFile);
@@ -135,7 +135,7 @@ public class ExtractReportStepIT {
   }
 
   @Test
-  public void unzip_report_should_fail_if_unzip_size_exceed_threshold() throws Exception {
+  public void unzipReportShouldFailIfUnzipSizeExceedThreshold() throws Exception {
     logTester.setLevel(Level.DEBUG);
     URL zipBombFile = getClass().getResource("/org/sonar/ce/task/projectanalysis/step/ExtractReportStepIT/zip-bomb.zip");
     try (InputStream input = zipBombFile.openStream()) {

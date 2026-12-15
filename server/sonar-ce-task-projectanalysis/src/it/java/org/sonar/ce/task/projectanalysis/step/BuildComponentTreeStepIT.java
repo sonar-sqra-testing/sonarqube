@@ -97,7 +97,7 @@ public class BuildComponentTreeStepIT {
   private BuildComponentTreeStep underTest = new BuildComponentTreeStep(dbClient, reportReader, treeRootHolder, analysisMetadataHolder);
 
   @Test
-  public void fails_if_root_component_does_not_exist_in_reportReader() {
+  public void failsIfRootComponentDoesNotExistInReportReader() {
     setAnalysisMetadataHolder();
 
     assertThatThrownBy(() -> underTest.execute(new TestComputationStepContext()))
@@ -105,7 +105,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void verify_tree_is_correctly_built() {
+  public void verifyTreeIsCorrectlyBuilt() {
     setAnalysisMetadataHolder();
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY, FILE_1_REF, FILE_2_REF, FILE_3_REF));
     reportReader.putComponent(componentWithPath(FILE_1_REF, FILE, REPORT_FILE_PATH_1));
@@ -135,7 +135,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void verify_tree_is_correctly_built_in_prs() {
+  public void verifyTreeIsCorrectlyBuiltInPrs() {
     setAnalysisMetadataHolder(true);
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY, FILE_1_REF, FILE_2_REF, FILE_3_REF, UNCHANGED_FILE_REF));
     reportReader.putComponent(componentWithPath(FILE_1_REF, FILE, REPORT_FILE_PATH_1));
@@ -197,7 +197,7 @@ public class BuildComponentTreeStepIT {
    * SONAR-13262
    */
   @Test
-  public void verify_tree_is_correctly_built_in_prs_with_repeated_names() {
+  public void verifyTreeIsCorrectlyBuiltInPrsWithRepeatedNames() {
     setAnalysisMetadataHolder(true);
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY, FILE_1_REF));
     reportReader.putComponent(componentWithPath(FILE_1_REF, FILE, REPORT_PROJECT_KEY + "/file.js"));
@@ -217,7 +217,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void compute_keys_and_uuids() {
+  public void computeKeysAndUuids() {
     setAnalysisMetadataHolder();
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY, FILE_1_REF));
     reportReader.putComponent(componentWithPath(FILE_1_REF, FILE, REPORT_FILE_PATH_1));
@@ -230,7 +230,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void return_existing_uuids() {
+  public void returnExistingUuids() {
     setAnalysisMetadataHolder();
     ComponentDto mainBranch = dbTester.components().insertPrivateProject("ABCD", p -> p.setKey(REPORT_PROJECT_KEY)).getMainBranchComponent();
     ComponentDto directory = newDirectory(mainBranch, "CDEF", REPORT_DIR_PATH_1);
@@ -251,7 +251,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void generate_keys_when_using_new_branch() {
+  public void generateKeysWhenUsingNewBranch() {
     Branch branch = mock(Branch.class);
     when(branch.getName()).thenReturn("origin/feature");
     when(branch.isMain()).thenReturn(false);
@@ -271,7 +271,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void generate_keys_when_using_existing_branch() {
+  public void generateKeysWhenUsingExistingBranch() {
     ComponentDto projectDto = dbTester.components().insertPublicProject().getMainBranchComponent();
     String branchName = secure().nextAlphanumeric(248);
     ComponentDto componentDto = dbTester.components().insertProjectBranch(projectDto, b -> b.setKey(branchName));
@@ -292,7 +292,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void generate_keys_when_using_main_branch() {
+  public void generateKeysWhenUsingMainBranch() {
     setAnalysisMetadataHolder();
     BuildComponentTreeStep underTest = new BuildComponentTreeStep(dbClient, reportReader, treeRootHolder, analysisMetadataHolder);
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY, FILE_1_REF));
@@ -306,7 +306,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void compute_keys_and_uuids_on_project_having_module_and_directory() {
+  public void computeKeysAndUuidsOnProjectHavingModuleAndDirectory() {
     setAnalysisMetadataHolder();
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY, FILE_1_REF, FILE_2_REF));
     reportReader.putComponent(componentWithPath(FILE_1_REF, FILE, REPORT_FILE_PATH_1));
@@ -322,7 +322,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void compute_keys_and_uuids_on_multi_modules() {
+  public void computeKeysAndUuidsOnMultiModules() {
     setAnalysisMetadataHolder();
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY, FILE_1_REF));
     reportReader.putComponent(componentWithPath(FILE_1_REF, FILE, REPORT_FILE_PATH_1));
@@ -335,7 +335,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void set_relativePathFromScmRoot_and_prefix_scm_paths_with_it() {
+  public void setRelativePathFromScmRootAndPrefixScmPathsWithIt() {
     setAnalysisMetadataHolder();
     setRelativePathFromScmRootInReport("services/billing");
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY, FILE_1_REF));
@@ -354,7 +354,7 @@ public class BuildComponentTreeStepIT {
 
   @Test
   @UseDataProvider("blankRelativePathsFromScmRoot")
-  public void set_no_relativePathFromScmRoot_when_report_has_none(String reportedRelativePath) {
+  public void setNoRelativePathFromScmRootWhenReportHasNone(String reportedRelativePath) {
     setAnalysisMetadataHolder();
     setRelativePathFromScmRootInReport(reportedRelativePath);
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY));
@@ -375,7 +375,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void set_no_base_project_snapshot_when_no_snapshot() {
+  public void setNoBaseProjectSnapshotWhenNoSnapshot() {
     setAnalysisMetadataHolder();
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY));
     underTest.execute(new TestComputationStepContext());
@@ -384,7 +384,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void set_no_base_project_snapshot_when_no_last_snapshot() {
+  public void setNoBaseProjectSnapshotWhenNoLastSnapshot() {
     setAnalysisMetadataHolder();
     ComponentDto project = insertComponent(newPrivateProjectDto("ABCD").setKey(REPORT_PROJECT_KEY));
     insertSnapshot(newAnalysis(project).setLast(false));
@@ -396,7 +396,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void set_base_project_snapshot_when_last_snapshot_exist() {
+  public void setBaseProjectSnapshotWhenLastSnapshotExist() {
     setAnalysisMetadataHolder();
     ComponentDto project = dbTester.components().insertPrivateProject("ABCD", p -> p.setKey(REPORT_PROJECT_KEY)).getMainBranchComponent();
     insertSnapshot(newAnalysis(project).setLast(true));
@@ -408,7 +408,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void set_projectVersion_to_not_provided_when_not_set_on_first_analysis() {
+  public void setProjectVersionToNotProvidedWhenNotSetOnFirstAnalysis() {
     setAnalysisMetadataHolder();
     reportReader.putComponent(component(ROOT_REF, PROJECT, REPORT_PROJECT_KEY));
 
@@ -419,7 +419,7 @@ public class BuildComponentTreeStepIT {
 
   @Test
   @UseDataProvider("oneParameterNullNonNullCombinations")
-  public void set_projectVersion_to_previous_analysis_when_not_set(@Nullable String previousAnalysisProjectVersion) {
+  public void setProjectVersionToPreviousAnalysisWhenNotSet(@Nullable String previousAnalysisProjectVersion) {
     setAnalysisMetadataHolder();
     ComponentDto project = dbTester.components().insertPrivateProject("ABCD", p -> p.setKey(REPORT_PROJECT_KEY)).getMainBranchComponent();
     insertSnapshot(newAnalysis(project).setProjectVersion(previousAnalysisProjectVersion).setLast(true));
@@ -436,7 +436,7 @@ public class BuildComponentTreeStepIT {
   }
 
   @Test
-  public void set_projectVersion_when_it_is_set_on_first_analysis() {
+  public void setProjectVersionWhenItIsSetOnFirstAnalysis() {
     String scannerProjectVersion = secure().nextAlphabetic(12);
     setAnalysisMetadataHolder();
     reportReader.setMetadata(createReportMetadata(scannerProjectVersion, NO_SCANNER_BUILD_STRING));
@@ -450,7 +450,7 @@ public class BuildComponentTreeStepIT {
 
   @Test
   @UseDataProvider("oneParameterNullNonNullCombinations")
-  public void set_projectVersion_when_it_is_set_on_later_analysis(@Nullable String previousAnalysisProjectVersion) {
+  public void setProjectVersionWhenItIsSetOnLaterAnalysis(@Nullable String previousAnalysisProjectVersion) {
     String scannerProjectVersion = secure().nextAlphabetic(12);
     setAnalysisMetadataHolder();
     reportReader.setMetadata(createReportMetadata(scannerProjectVersion, NO_SCANNER_BUILD_STRING));
@@ -466,7 +466,7 @@ public class BuildComponentTreeStepIT {
 
   @Test
   @UseDataProvider("oneParameterNullNonNullCombinations")
-  public void set_buildString(@Nullable String buildString) {
+  public void setBuildString(@Nullable String buildString) {
     String projectVersion = secure().nextAlphabetic(7);
     setAnalysisMetadataHolder();
     reportReader.setMetadata(createReportMetadata(projectVersion, buildString));
