@@ -44,7 +44,7 @@ public class DbLineHashVersionIT {
   private final DbLineHashVersion underTest = new DbLineHashVersion(db.getDbClient(), analysisMetadataHolder, referenceBranchComponentUuids);
 
   @Test
-  public void hasLineHashWithSignificantCode_should_return_true() {
+  public void hasLineHashWithSignificantCodeShouldReturnTrue() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
 
@@ -54,13 +54,13 @@ public class DbLineHashVersionIT {
   }
 
   @Test
-  public void hasLineHashWithSignificantCode_should_return_false_if_file_is_not_found() {
+  public void hasLineHashWithSignificantCodeShouldReturnFalseIfFileIsNotFound() {
     Component component = ReportComponent.builder(Component.Type.FILE, 1).setKey("key").setUuid("123").build();
     assertThat(underTest.hasLineHashesWithSignificantCode(component)).isFalse();
   }
 
   @Test
-  public void hasLineHashWithSignificantCode_should_return_false_if_pr_reference_doesnt_have_file() {
+  public void hasLineHashWithSignificantCodeShouldReturnFalseIfPrReferenceDoesntHaveFile() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(true);
     Component component = ReportComponent.builder(Component.Type.FILE, 1).setKey("key").setUuid("123").build();
     assertThat(underTest.hasLineHashesWithSignificantCode(component)).isFalse();
@@ -70,7 +70,7 @@ public class DbLineHashVersionIT {
   }
 
   @Test
-  public void hasLineHashWithSignificantCode_should_return_false_if_pr_reference_has_file_but_it_is_not_in_db() {
+  public void hasLineHashWithSignificantCodeShouldReturnFalseIfPrReferenceHasFileButItIsNotInDb() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
 
@@ -85,7 +85,7 @@ public class DbLineHashVersionIT {
   }
 
   @Test
-  public void hasLineHashWithSignificantCode_should_return_true_if_pr_reference_has_file_and_it_is_in_db() {
+  public void hasLineHashWithSignificantCodeShouldReturnTrueIfPrReferenceHasFileAndItIsInDb() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     db.fileSources().insertFileSource(file, dto -> dto.setLineHashesVersion(LineHashVersion.WITH_SIGNIFICANT_CODE.getDbValue()));
@@ -101,7 +101,7 @@ public class DbLineHashVersionIT {
   }
 
   @Test
-  public void should_cache_line_hash_version_from_db() {
+  public void shouldCacheLineHashVersionFromDb() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
 

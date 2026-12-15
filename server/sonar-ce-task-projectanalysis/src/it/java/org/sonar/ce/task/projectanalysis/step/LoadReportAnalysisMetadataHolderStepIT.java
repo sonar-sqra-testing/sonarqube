@@ -84,7 +84,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void set_root_component_ref() {
+  public void setRootComponentRef() {
     reportReader.setMetadata(
       newBatchReportBuilder()
         .setRootComponentRef(1)
@@ -96,7 +96,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void set_analysis_date() {
+  public void setAnalysisDate() {
     reportReader.setMetadata(
       newBatchReportBuilder()
         .setAnalysisDate(ANALYSIS_DATE)
@@ -108,7 +108,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void set_new_code_reference_branch() {
+  public void setNewCodeReferenceBranch() {
     String newCodeReferenceBranch = "newCodeReferenceBranch";
     reportReader.setMetadata(
       newBatchReportBuilder()
@@ -121,7 +121,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void set_project_from_dto() {
+  public void setProjectFromDto() {
     reportReader.setMetadata(
       newBatchReportBuilder()
         .setRootComponentRef(1)
@@ -137,7 +137,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void set_cross_project_duplication_to_true() {
+  public void setCrossProjectDuplicationToTrue() {
     reportReader.setMetadata(
       newBatchReportBuilder()
         .setCrossProjectDuplicationActivated(true)
@@ -149,7 +149,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void set_cross_project_duplication_to_false() {
+  public void setCrossProjectDuplicationToFalse() {
     reportReader.setMetadata(
       newBatchReportBuilder()
         .setCrossProjectDuplicationActivated(false)
@@ -161,7 +161,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void set_cross_project_duplication_to_false_when_nothing_in_the_report() {
+  public void setCrossProjectDuplicationToFalseWhenNothingInTheReport() {
     reportReader.setMetadata(
       newBatchReportBuilder()
         .build());
@@ -172,7 +172,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void execute_fails_with_ISE_if_component_is_null_in_CE_task() {
+  public void executeFailsWithIseIfComponentIsNullInCeTask() {
     CeTask res = mock(CeTask.class);
     when(res.getComponent()).thenReturn(Optional.empty());
     reportReader.setMetadata(ScannerReport.Metadata.newBuilder().build());
@@ -185,7 +185,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void execute_fails_with_MessageException_if_main_projectKey_is_null_in_CE_task() {
+  public void executeFailsWithMessageExceptionIfMainProjectKeyIsNullInCeTask() {
     CeTask res = mock(CeTask.class);
     Optional<CeTask.Component> component = Optional.of(new CeTask.Component("main_prj_uuid", null, null));
     when(res.getComponent()).thenReturn(component);
@@ -200,7 +200,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void execute_fails_with_MessageException_if_projectKey_is_null_in_CE_task() {
+  public void executeFailsWithMessageExceptionIfProjectKeyIsNullInCeTask() {
     CeTask res = mock(CeTask.class);
     Optional<CeTask.Component> component = Optional.of(new CeTask.Component("prj_uuid", null, null));
     when(res.getComponent()).thenReturn(component);
@@ -215,7 +215,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void execute_fails_with_MessageException_when_projectKey_in_report_is_different_from_componentKey_in_CE_task() {
+  public void executeFailsWithMessageExceptionWhenProjectKeyInReportIsDifferentFromComponentKeyInCeTask() {
     ComponentDto otherProject = db.components().insertPublicProject().getMainBranchComponent();
     reportReader.setMetadata(
       ScannerReport.Metadata.newBuilder()
@@ -229,7 +229,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void execute_fails_with_MessageException_when_root_component_key_in_report_is_different_from_componentKey_in_CE_task() {
+  public void executeFailsWithMessageExceptionWhenRootComponentKeyInReportIsDifferentFromComponentKeyInCeTask() {
     ComponentDto otherProject = db.components().insertPublicProject().getMainBranchComponent();
     reportReader.setMetadata(newBatchReportBuilder().build());
     putRootComponent(otherProject.getKey());
@@ -241,7 +241,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void execute_sets_branch_even_if_MessageException_is_thrown_because_projectKey_in_report_is_different_from_componentKey_in_CE_task() {
+  public void executeSetsBranchEvenIfMessageExceptionIsThrownBecauseProjectKeyInReportIsDifferentFromComponentKeyInCeTask() {
     ComponentDto otherProject = db.components().insertPublicProject().getMainBranchComponent();
     reportReader.setMetadata(
       ScannerReport.Metadata.newBuilder()
@@ -256,7 +256,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void execute_sets_analysis_date_even_if_MessageException_is_thrown_because_projectKey_is_different_from_componentKey_in_CE_task() {
+  public void executeSetsAnalysisDateEvenIfMessageExceptionIsThrownBecauseProjectKeyIsDifferentFromComponentKeyInCeTask() {
     ComponentDto otherProject = db.components().insertPublicProject().getMainBranchComponent();
     reportReader.setMetadata(
       ScannerReport.Metadata.newBuilder()
@@ -272,7 +272,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void execute_does_not_fail_when_report_has_a_quality_profile_that_does_not_exist_anymore() {
+  public void executeDoesNotFailWhenReportHasAQualityProfileThatDoesNotExistAnymore() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ScannerReport.Metadata.Builder metadataBuilder = newBatchReportBuilder();
     metadataBuilder
@@ -287,7 +287,7 @@ public class LoadReportAnalysisMetadataHolderStepIT {
   }
 
   @Test
-  public void execute_read_plugins_from_report() {
+  public void executeReadPluginsFromReport() {
     // the installed plugins
     pluginRepository.add(
       new PluginInfo("java"),

@@ -43,20 +43,20 @@ public class MetricRepositoryImplIT {
   private MetricRepositoryImpl underTest = new MetricRepositoryImpl(dbClient);
 
   @Test
-  public void getByKey_throws_NPE_if_arg_is_null() {
+  public void getByKeyThrowsNpeIfArgIsNull() {
     assertThatThrownBy(() -> underTest.getByKey(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void getByKey_throws_ISE_if_start_has_not_been_called() {
+  public void getByKeyThrowsIseIfStartHasNotBeenCalled() {
     assertThatThrownBy(() -> underTest.getByKey(SOME_KEY))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Metric cache has not been initialized");
   }
 
   @Test
-  public void getByKey_throws_ISE_of_Metric_does_not_exist() {
+  public void getByKeyThrowsIseOfMetricDoesNotExist() {
     assertThatThrownBy(() -> {
       underTest.start();
       underTest.getByKey(SOME_KEY);
@@ -66,7 +66,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getByKey_throws_ISE_of_Metric_is_disabled() {
+  public void getByKeyThrowsIseOfMetricIsDisabled() {
     dbTester.measures().insertMetric(t -> t.setKey("complexity").setEnabled(false));
 
     underTest.start();
@@ -77,7 +77,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getByKey_find_enabled_Metrics() {
+  public void getByKeyFindEnabledMetrics() {
     MetricDto ncloc = dbTester.measures().insertMetric(t -> t.setKey("ncloc").setEnabled(true));
     MetricDto coverage = dbTester.measures().insertMetric(t -> t.setKey("coverage").setEnabled(true));
 
@@ -88,26 +88,26 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getOptionalByKey_throws_NPE_if_arg_is_null() {
+  public void getOptionalByKeyThrowsNpeIfArgIsNull() {
     assertThatThrownBy(() -> underTest.getOptionalByKey(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void getOptionalByKey_throws_ISE_if_start_has_not_been_called() {
+  public void getOptionalByKeyThrowsIseIfStartHasNotBeenCalled() {
     assertThatThrownBy(() -> underTest.getOptionalByKey(SOME_KEY))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Metric cache has not been initialized");
   }
 
   @Test
-  public void getOptionalByKey_whenMetricDoesNotExist_thenReturnsOptionalEmpty() {
+  public void getOptionalByKeyWhenMetricDoesNotExistThenReturnsOptionalEmpty() {
     underTest.start();
     assertThat(underTest.getOptionalByKey(SOME_KEY)).isNotPresent();
   }
 
   @Test
-  public void getOptionalByKey_whenMetricIsDisabled_thenReturnsOptionalEmpty() {
+  public void getOptionalByKeyWhenMetricIsDisabledThenReturnsOptionalEmpty() {
     dbTester.measures().insertMetric(t -> t.setKey("complexity").setEnabled(false));
 
     underTest.start();
@@ -116,7 +116,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getOptionalByKey_find_enabled_Metrics() {
+  public void getOptionalByKeyFindEnabledMetrics() {
     MetricDto ncloc = dbTester.measures().insertMetric(t -> t.setKey("ncloc").setEnabled(true));
     MetricDto coverage = dbTester.measures().insertMetric(t -> t.setKey("coverage").setEnabled(true));
 
@@ -127,14 +127,14 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getById_throws_ISE_if_start_has_not_been_called() {
+  public void getByIdThrowsIseIfStartHasNotBeenCalled() {
     assertThatThrownBy(() -> underTest.getByUuid(SOME_UUID))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Metric cache has not been initialized");
   }
 
   @Test
-  public void getById_throws_ISE_of_Metric_does_not_exist() {
+  public void getByIdThrowsIseOfMetricDoesNotExist() {
     underTest.start();
 
     assertThatThrownBy(() -> underTest.getByUuid(SOME_UUID))
@@ -143,7 +143,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getById_throws_ISE_of_Metric_is_disabled() {
+  public void getByIdThrowsIseOfMetricIsDisabled() {
     dbTester.measures().insertMetric(t -> t.setKey("complexity").setEnabled(false));
 
     underTest.start();
@@ -154,7 +154,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getById_find_enabled_Metrics() {
+  public void getByIdFindEnabledMetrics() {
     MetricDto ncloc = dbTester.measures().insertMetric(t -> t.setKey("ncloc").setEnabled(true));
     MetricDto coverage = dbTester.measures().insertMetric(t -> t.setKey("coverage").setEnabled(true));
 
@@ -165,21 +165,21 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getOptionalById_throws_ISE_if_start_has_not_been_called() {
+  public void getOptionalByIdThrowsIseIfStartHasNotBeenCalled() {
     assertThatThrownBy(() -> underTest.getOptionalByUuid(SOME_UUID))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Metric cache has not been initialized");
   }
 
   @Test
-  public void getOptionalById_returns_empty_of_Metric_does_not_exist() {
+  public void getOptionalByIdReturnsEmptyOfMetricDoesNotExist() {
     underTest.start();
 
     assertThat(underTest.getOptionalByUuid(SOME_UUID)).isEmpty();
   }
 
   @Test
-  public void getOptionalById_returns_empty_of_Metric_is_disabled() {
+  public void getOptionalByIdReturnsEmptyOfMetricIsDisabled() {
     dbTester.measures().insertMetric(t -> t.setKey("complexity").setEnabled(false));
 
     underTest.start();
@@ -188,7 +188,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getOptionalById_find_enabled_Metrics() {
+  public void getOptionalByIdFindEnabledMetrics() {
     MetricDto ncloc = dbTester.measures().insertMetric(t -> t.setKey("ncloc").setEnabled(true));
     MetricDto coverage = dbTester.measures().insertMetric(t -> t.setKey("coverage").setEnabled(true));
 
@@ -199,7 +199,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void get_all_metrics() {
+  public void getAllMetrics() {
     List<MetricDto> enabledMetrics = IntStream.range(0, 1 + new Random().nextInt(12))
       .mapToObj(i -> dbTester.measures().insertMetric(t -> t.setKey("key_enabled_" + i).setEnabled(true)))
       .toList();
@@ -213,7 +213,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getMetricsByType_givenRatingType_returnRatingMetrics() {
+  public void getMetricsByTypeGivenRatingTypeReturnRatingMetrics() {
     List<MetricDto> enabledMetrics = IntStream.range(0, 1 + new Random().nextInt(12))
       .mapToObj(i -> dbTester.measures().insertMetric(t -> t.setKey("key_enabled_" + i).setEnabled(true).setValueType("RATING")))
       .toList();
@@ -225,7 +225,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getMetricsByType_givenRatingTypeAndWantedMilisecType_returnEmptyList() {
+  public void getMetricsByTypeGivenRatingTypeAndWantedMilisecTypeReturnEmptyList() {
     IntStream.range(0, 1 + new Random().nextInt(12))
       .mapToObj(i -> dbTester.measures().insertMetric(t -> t.setKey("key_enabled_" + i).setEnabled(true).setValueType("RATING")))
       .toList();
@@ -235,7 +235,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getMetricsByType_givenOnlyMilisecTypeAndWantedRatingMetrics_returnEmptyList() {
+  public void getMetricsByTypeGivenOnlyMilisecTypeAndWantedRatingMetricsReturnEmptyList() {
     IntStream.range(0, 1 + new Random().nextInt(12))
       .mapToObj(i -> dbTester.measures().insertMetric(t -> t.setKey("key_enabled_" + i).setEnabled(true).setValueType("MILISEC")));
 
@@ -244,7 +244,7 @@ public class MetricRepositoryImplIT {
   }
 
   @Test
-  public void getMetricsByType_givenMetricsAreNull_throwException() {
+  public void getMetricsByTypeGivenMetricsAreNullThrowException() {
     assertThatThrownBy(() -> underTest.getMetricsByType(Metric.MetricType.RATING))
       .isInstanceOf(IllegalStateException.class);
   }

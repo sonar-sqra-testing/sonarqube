@@ -59,7 +59,7 @@ public class LoadFileHashesAndStatusStepIT {
   }
 
   @Test
-  public void initialized_file_statuses() {
+  public void initializedFileStatuses() {
     Component project = ReportComponent.builder(Component.Type.PROJECT, 1, "project").build();
     treeRootHolder.setRoot(project);
     underTest.execute(new TestComputationStepContext());
@@ -67,7 +67,7 @@ public class LoadFileHashesAndStatusStepIT {
   }
 
   @Test
-  public void loads_file_hashes_for_project_branch() {
+  public void loadsFileHashesForProjectBranch() {
     ComponentDto project1 = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto project2 = db.components().insertPublicProject().getMainBranchComponent();
 
@@ -95,7 +95,7 @@ public class LoadFileHashesAndStatusStepIT {
   }
 
   @Test
-  public void loads_high_number_of_files() {
+  public void loadsHighNumberOfFiles() {
     ComponentDto project1 = db.components().insertPublicProject().getMainBranchComponent();
     List<Component> files = new ArrayList<>(2000);
 

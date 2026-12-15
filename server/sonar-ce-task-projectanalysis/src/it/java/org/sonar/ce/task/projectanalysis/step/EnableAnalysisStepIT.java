@@ -54,7 +54,7 @@ public class EnableAnalysisStepIT {
   private EnableAnalysisStep underTest = new EnableAnalysisStep(db.getDbClient(), treeRootHolder, analysisMetadataHolder);
 
   @Test
-  public void switch_islast_flag_and_mark_analysis_as_processed() {
+  public void switchIslastFlagAndMarkAnalysisAsProcessed() {
     ComponentDto project = ComponentTesting.newPrivateProjectDto(REPORT_PROJECT.getUuid());
     db.components().insertComponent(project);
     insertAnalysis(project, PREVIOUS_ANALYSIS_UUID, SnapshotDto.STATUS_PROCESSED, true);
@@ -70,7 +70,7 @@ public class EnableAnalysisStepIT {
   }
 
   @Test
-  public void set_islast_flag_and_mark_as_processed_if_no_previous_analysis() {
+  public void setIslastFlagAndMarkAsProcessedIfNoPreviousAnalysis() {
     ComponentDto project = ComponentTesting.newPrivateProjectDto(REPORT_PROJECT.getUuid());
     db.components().insertComponent(project);
     insertAnalysis(project, CURRENT_ANALYSIS_UUID, SnapshotDto.STATUS_UNPROCESSED, false);

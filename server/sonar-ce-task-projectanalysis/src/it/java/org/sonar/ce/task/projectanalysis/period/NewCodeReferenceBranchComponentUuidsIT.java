@@ -76,40 +76,40 @@ public class NewCodeReferenceBranchComponentUuidsIT {
   }
 
   @Test
-  public void should_support_db_key_when_looking_for_reference_component() {
+  public void shouldSupportDbKeyWhenLookingForReferenceComponent() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "branch1", null));
     db.components().insertSnapshot(newAnalysis(branch1));
     assertThat(underTest.getComponentUuid(pr1File.getKey())).isEqualTo(branch1File.uuid());
   }
 
   @Test
-  public void should_support_key_when_looking_for_reference_component() {
+  public void shouldSupportKeyWhenLookingForReferenceComponent() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "branch1", null));
     db.components().insertSnapshot(newAnalysis(branch1));
     assertThat(underTest.getComponentUuid(pr1File.getKey())).isEqualTo(branch1File.uuid());
   }
 
   @Test
-  public void return_null_if_file_doesnt_exist() {
+  public void returnNullIfFileDoesntExist() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "branch1", null));
     db.components().insertSnapshot(newAnalysis(branch1));
     assertThat(underTest.getComponentUuid("doesnt exist")).isNull();
   }
 
   @Test
-  public void skip_init_if_no_reference_branch_analysis() {
+  public void skipInitIfNoReferenceBranchAnalysis() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "branch1", null));
     assertThat(underTest.getComponentUuid(pr1File.getKey())).isNull();
   }
 
   @Test
-  public void skip_init_if_branch_not_found() {
+  public void skipInitIfBranchNotFound() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "unknown", null));
     assertThat(underTest.getComponentUuid(pr1File.getKey())).isNull();
   }
 
   @Test
-  public void throw_ise_if_mode_is_not_reference_branch() {
+  public void throwIseIfModeIsNotReferenceBranch() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.NUMBER_OF_DAYS.name(), "10", 1000L));
     assertThatThrownBy(() -> underTest.getComponentUuid(pr1File.getKey()))
       .isInstanceOf(IllegalStateException.class);

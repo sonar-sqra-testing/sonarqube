@@ -113,7 +113,7 @@ public class LoadCrossProjectDuplicationsRepositoryStepIT {
   }
 
   @Test
-  public void call_compute_cpd_on_one_duplication() {
+  public void callComputeCpdOnOneDuplication() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(true);
     analysisMetadataHolder.setBaseAnalysis(baseProjectAnalysis);
 
@@ -163,7 +163,7 @@ public class LoadCrossProjectDuplicationsRepositoryStepIT {
   }
 
   @Test
-  public void call_compute_cpd_on_many_duplication() {
+  public void callComputeCpdOnManyDuplication() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(true);
     analysisMetadataHolder.setBaseAnalysis(baseProjectAnalysis);
 
@@ -248,7 +248,7 @@ public class LoadCrossProjectDuplicationsRepositoryStepIT {
   }
 
   @Test
-  public void nothing_to_do_when_cross_project_duplication_is_disabled() {
+  public void nothingToDoWhenCrossProjectDuplicationIsDisabled() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(false);
     analysisMetadataHolder.setBaseAnalysis(baseProjectAnalysis);
 
@@ -283,7 +283,7 @@ public class LoadCrossProjectDuplicationsRepositoryStepIT {
   }
 
   @Test
-  public void nothing_to_do_when_no_cpd_text_blocks_found() {
+  public void nothingToDoWhenNoCpdTextBlocksFound() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(true);
     analysisMetadataHolder.setBaseAnalysis(baseProjectAnalysis);
 
@@ -295,7 +295,7 @@ public class LoadCrossProjectDuplicationsRepositoryStepIT {
   }
 
   @Test
-  public void nothing_to_do_when_cpd_text_blocks_exists_but_no_duplicated_found() {
+  public void nothingToDoWhenCpdTextBlocksExistsButNoDuplicatedFound() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(true);
     analysisMetadataHolder.setBaseAnalysis(baseProjectAnalysis);
 
