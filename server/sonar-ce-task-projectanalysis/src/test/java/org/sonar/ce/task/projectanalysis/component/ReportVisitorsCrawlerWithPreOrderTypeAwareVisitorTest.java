@@ -47,7 +47,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   private final InOrder inOrder = inOrder(spyProjectVisitor, spyDirectoryVisitor, spyFileVisitor);
 
   @Test
-  public void visit_null_Component_throws_NPE() {
+  public void visitNullComponentThrowsNpe() {
     VisitorsCrawler underTest = newVisitorsCrawler(spyFileVisitor);
 
     assertThatThrownBy(() -> underTest.visit(null))
@@ -55,7 +55,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_file_with_depth_FILE_calls_visit_file() {
+  public void visitFileWithDepthFileCallsVisitFile() {
     Component component = component(FILE, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyFileVisitor);
     underTest.visit(component);
@@ -66,7 +66,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_directory_with_depth_FILE_calls_visit_directory() {
+  public void visitDirectoryWithDepthFileCallsVisitDirectory() {
     Component component = component(DIRECTORY, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyFileVisitor);
     underTest.visit(component);
@@ -77,7 +77,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_project_with_depth_FILE_calls_visit_project() {
+  public void visitProjectWithDepthFileCallsVisitProject() {
     Component component = component(PROJECT, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyFileVisitor);
     underTest.visit(component);
@@ -87,7 +87,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_file_with_depth_DIRECTORY_does_not_call_visit_file_nor_visitAny() {
+  public void visitFileWithDepthDirectoryDoesNotCallVisitFileNorVisitAny() {
     Component component = component(FILE, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyDirectoryVisitor);
     underTest.visit(component);
@@ -97,7 +97,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_directory_with_depth_DIRECTORY_calls_visit_directory() {
+  public void visitDirectoryWithDepthDirectoryCallsVisitDirectory() {
     Component component = component(DIRECTORY, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyDirectoryVisitor);
     underTest.visit(component);
@@ -108,7 +108,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_project_with_depth_DIRECTORY_calls_visit_project() {
+  public void visitProjectWithDepthDirectoryCallsVisitProject() {
     Component component = component(PROJECT, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyDirectoryVisitor);
     underTest.visit(component);
@@ -119,7 +119,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_file_with_depth_PROJECT_does_not_call_visit_file_nor_visitAny() {
+  public void visitFileWithDepthProjectDoesNotCallVisitFileNorVisitAny() {
     Component component = component(FILE, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyProjectVisitor);
     underTest.visit(component);
@@ -129,7 +129,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_directory_with_depth_PROJECT_does_not_call_visit_directory_nor_visitAny() {
+  public void visitDirectoryWithDepthProjectDoesNotCallVisitDirectoryNorVisitAny() {
     Component component = component(DIRECTORY, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyProjectVisitor);
     underTest.visit(component);
@@ -139,7 +139,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_project_with_depth_PROJECT_calls_visit_project_nor_visitAny() {
+  public void visitProjectWithDepthProjectCallsVisitProjectNorVisitAny() {
     Component component = component(PROJECT, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyProjectVisitor);
     underTest.visit(component);
@@ -150,7 +150,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_FILE() {
+  public void verifyVisitCallWhenVisitTreeWithDepthFile() {
     VisitorsCrawler underTest = newVisitorsCrawler(spyFileVisitor);
     underTest.visit(COMPONENT_TREE);
 
@@ -166,7 +166,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_DIRECTORY() {
+  public void verifyVisitCallWhenVisitTreeWithDepthDirectory() {
     VisitorsCrawler underTest = newVisitorsCrawler(spyDirectoryVisitor);
     underTest.visit(COMPONENT_TREE);
 
@@ -177,7 +177,7 @@ public class ReportVisitorsCrawlerWithPreOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_PROJECT() {
+  public void verifyVisitCallWhenVisitTreeWithDepthProject() {
     VisitorsCrawler underTest = newVisitorsCrawler(spyProjectVisitor);
     underTest.visit(COMPONENT_TREE);
 

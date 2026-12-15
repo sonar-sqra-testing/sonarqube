@@ -54,7 +54,7 @@ public class ReportVisitorsCrawlerWithPathAwareVisitorTest {
     .build();
 
   @Test
-  public void verify_preOrder_visit_call_when_visit_tree_with_depth_FILE() {
+  public void verifyPreOrderVisitCallWhenVisitTreeWithDepthFile() {
     CallRecorderPathAwareVisitor visitor = new CallRecorderPathAwareVisitor(CrawlerDepthLimit.FILE, PRE_ORDER);
     VisitorsCrawler underTest = newVisitorsCrawler(visitor);
     underTest.visit(SOME_TREE_ROOT);
@@ -80,7 +80,7 @@ public class ReportVisitorsCrawlerWithPathAwareVisitorTest {
   }
 
   @Test
-  public void verify_preOrder_visit_call_when_visit_tree_with_depth_DIRECTORY() {
+  public void verifyPreOrderVisitCallWhenVisitTreeWithDepthDirectory() {
     CallRecorderPathAwareVisitor visitor = new CallRecorderPathAwareVisitor(CrawlerDepthLimit.DIRECTORY, PRE_ORDER);
     VisitorsCrawler underTest = newVisitorsCrawler(visitor);
     underTest.visit(SOME_TREE_ROOT);
@@ -98,7 +98,7 @@ public class ReportVisitorsCrawlerWithPathAwareVisitorTest {
   }
 
   @Test
-  public void verify_preOrder_visit_call_when_visit_tree_with_depth_PROJECT() {
+  public void verifyPreOrderVisitCallWhenVisitTreeWithDepthProject() {
     CallRecorderPathAwareVisitor visitor = new CallRecorderPathAwareVisitor(CrawlerDepthLimit.PROJECT, PRE_ORDER);
     VisitorsCrawler underTest = newVisitorsCrawler(visitor);
     underTest.visit(SOME_TREE_ROOT);
@@ -110,7 +110,7 @@ public class ReportVisitorsCrawlerWithPathAwareVisitorTest {
   }
 
   @Test
-  public void verify_postOrder_visit_call_when_visit_tree_with_depth_FILE() {
+  public void verifyPostOrderVisitCallWhenVisitTreeWithDepthFile() {
     CallRecorderPathAwareVisitor visitor = new CallRecorderPathAwareVisitor(CrawlerDepthLimit.FILE, POST_ORDER);
     VisitorsCrawler underTest = newVisitorsCrawler(visitor);
     underTest.visit(SOME_TREE_ROOT);
@@ -136,7 +136,7 @@ public class ReportVisitorsCrawlerWithPathAwareVisitorTest {
   }
 
   @Test
-  public void verify_postOrder_visit_call_when_visit_tree_with_depth_DIRECTORY() {
+  public void verifyPostOrderVisitCallWhenVisitTreeWithDepthDirectory() {
     CallRecorderPathAwareVisitor visitor = new CallRecorderPathAwareVisitor(CrawlerDepthLimit.DIRECTORY, POST_ORDER);
     VisitorsCrawler underTest = newVisitorsCrawler(visitor);
     underTest.visit(SOME_TREE_ROOT);
@@ -154,7 +154,7 @@ public class ReportVisitorsCrawlerWithPathAwareVisitorTest {
   }
 
   @Test
-  public void verify_postOrder_visit_call_when_visit_tree_with_depth_PROJECT() {
+  public void verifyPostOrderVisitCallWhenVisitTreeWithDepthProject() {
     CallRecorderPathAwareVisitor visitor = new CallRecorderPathAwareVisitor(CrawlerDepthLimit.PROJECT, POST_ORDER);
     VisitorsCrawler underTest = newVisitorsCrawler(visitor);
     underTest.visit(SOME_TREE_ROOT);

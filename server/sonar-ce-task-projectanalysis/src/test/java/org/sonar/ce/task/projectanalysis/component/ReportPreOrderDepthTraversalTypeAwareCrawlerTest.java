@@ -44,13 +44,13 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   private final DepthTraversalTypeAwareCrawler fileCrawler = new DepthTraversalTypeAwareCrawler(fileVisitor);
 
   @Test
-  public void visit_null_Component_throws_NPE() {
+  public void visitNullComponentThrowsNPE() {
     assertThatThrownBy(() -> fileCrawler.visit(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void visit_file_with_depth_FILE_calls_visit_file() {
+  public void visitFileWithDepthFILECallsVisitFile() {
     Component component = component(FILE, 1);
     fileCrawler.visit(component);
 
@@ -60,7 +60,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_directory_with_depth_FILE_calls_visit_directory() {
+  public void visitDirectoryWithDepthFILECallsVisitDirectory() {
     Component component = component(DIRECTORY, 1);
     fileCrawler.visit(component);
 
@@ -70,7 +70,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_project_with_depth_FILE_calls_visit_project() {
+  public void visitProjectWithDepthFILECallsVisitProject() {
     Component component = component(PROJECT, 1);
     fileCrawler.visit(component);
 
@@ -80,7 +80,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_file_with_depth_DIRECTORY_does_not_call_visit_file_nor_visitAny() {
+  public void visitFileWithDepthDIRECTORYDoesNotCallVisitFileNorVisitAny() {
     Component component = component(FILE, 1);
     directoryCrawler.visit(component);
 
@@ -88,7 +88,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_directory_with_depth_DIRECTORY_calls_visit_directory() {
+  public void visitDirectoryWithDepthDIRECTORYCallsVisitDirectory() {
     Component component = component(DIRECTORY, 1);
     directoryCrawler.visit(component);
 
@@ -98,7 +98,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_project_with_depth_DIRECTORY_calls_visit_project() {
+  public void visitProjectWithDepthDIRECTORYCallsVisitProject() {
     Component component = component(PROJECT, 1);
     directoryCrawler.visit(component);
 
@@ -108,7 +108,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_file_with_depth_PROJECT_does_not_call_visit_file_nor_visitAny() {
+  public void visitFileWithDepthPROJECTDoesNotCallVisitFileNorVisitAny() {
     Component component = component(FILE, 1);
     projectCrawler.visit(component);
 
@@ -116,7 +116,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_directory_with_depth_PROJECT_does_not_call_visit_directory_nor_visitAny() {
+  public void visitDirectoryWithDepthPROJECTDoesNotCallVisitDirectoryNorVisitAny() {
     Component component = component(DIRECTORY, 1);
     projectCrawler.visit(component);
 
@@ -124,7 +124,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_project_with_depth_PROJECT_calls_visit_project_nor_visitAny() {
+  public void visitProjectWithDepthPROJECTCallsVisitProjectNorVisitAny() {
     Component component = component(PROJECT, 1);
     projectCrawler.visit(component);
 
@@ -134,7 +134,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_FILE() {
+  public void verifyVisitCallWhenVisitTreeWithDepthFILE() {
     fileCrawler.visit(COMPONENT_TREE);
 
     assertThat(fileVisitor.callsRecords).containsExactly(
@@ -149,7 +149,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_DIRECTORY() {
+  public void verifyVisitCallWhenVisitTreeWithDepthDIRECTORY() {
     directoryCrawler.visit(COMPONENT_TREE);
 
     assertThat(directoryVisitor.callsRecords).containsExactly(
@@ -160,7 +160,7 @@ public class ReportPreOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_PROJECT() {
+  public void verifyVisitCallWhenVisitTreeWithDepthPROJECT() {
     projectCrawler.visit(COMPONENT_TREE);
 
     assertThat(projectVisitor.callsRecords).containsExactly(

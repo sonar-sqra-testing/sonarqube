@@ -48,21 +48,21 @@ public class TreeRootHolderImplTest {
   private TreeRootHolderImpl underTest = new TreeRootHolderImpl();
 
   @Test
-  public void setRoots_throws_NPE_if_root_is_null() {
+  public void setRootsThrowsNpeIfRootIsNull() {
     assertThatThrownBy(() -> underTest.setRoots(null, DUMB_PROJECT))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("root can not be null");
   }
 
   @Test
-  public void setRoots_throws_NPE_if_reportRoot_is_null() {
+  public void setRootsThrowsNpeIfReportRootIsNull() {
     assertThatThrownBy(() -> underTest.setRoots(DUMB_PROJECT, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessageContaining("root can not be null");
   }
 
   @Test
-  public void setRoot_throws_ISE_when_called_twice() {
+  public void setRootThrowsIseWhenCalledTwice() {
     underTest.setRoots(DUMB_PROJECT, DUMB_PROJECT);
 
     assertThatThrownBy(() -> underTest.setRoots(null, DUMB_PROJECT))
@@ -71,21 +71,21 @@ public class TreeRootHolderImplTest {
   }
 
   @Test
-  public void getRoot_throws_ISE_if_root_has_not_been_set_yet() {
+  public void getRootThrowsIseIfRootHasNotBeenSetYet() {
     assertThatThrownBy(() -> underTest.getRoot())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Holder has not been initialized yet");
   }
 
   @Test
-  public void getComponentByRef_throws_ISE_if_root_has_not_been_set() {
+  public void getComponentByRefThrowsIseIfRootHasNotBeenSet() {
     assertThatThrownBy(() -> underTest.getComponentByRef(12))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Holder has not been initialized yet");
   }
 
   @Test
-  public void getComponentByRef_returns_any_report_component_in_the_tree() {
+  public void getComponentByRefReturnsAnyReportComponentInTheTree() {
     underTest.setRoots(SOME_REPORT_COMPONENT_TREE, DUMB_PROJECT);
 
     for (int i = 1; i <= 3; i++) {
@@ -94,7 +94,7 @@ public class TreeRootHolderImplTest {
   }
 
   @Test
-  public void getOptionalComponentByRef_returns_any_report_component_in_the_tree() {
+  public void getOptionalComponentByRefReturnsAnyReportComponentInTheTree() {
     underTest.setRoots(SOME_REPORT_COMPONENT_TREE, DUMB_PROJECT);
 
     for (int i = 1; i <= 3; i++) {
@@ -103,7 +103,7 @@ public class TreeRootHolderImplTest {
   }
 
   @Test
-  public void getComponentByRef_throws_IAE_if_holder_does_not_contain_specified_component() {
+  public void getComponentByRefThrowsIaeIfHolderDoesNotContainSpecifiedComponent() {
     underTest.setRoots(SOME_REPORT_COMPONENT_TREE, DUMB_PROJECT);
 
     assertThatThrownBy(() -> underTest.getComponentByRef(6))
@@ -112,14 +112,14 @@ public class TreeRootHolderImplTest {
   }
 
   @Test
-  public void getOptionalComponentByRef_returns_empty_if_holder_does_not_contain_specified_component() {
+  public void getOptionalComponentByRefReturnsEmptyIfHolderDoesNotContainSpecifiedComponent() {
     underTest.setRoots(SOME_REPORT_COMPONENT_TREE, DUMB_PROJECT);
 
     assertThat(underTest.getOptionalComponentByRef(6)).isEmpty();
   }
 
   @Test
-  public void getComponentByRef_throws_IAE_if_holder_contains_View_tree() {
+  public void getComponentByRefThrowsIaeIfHolderContainsViewTree() {
     underTest.setRoots(SOME_VIEWS_COMPONENT_TREE, DUMB_PROJECT);
 
     assertThatThrownBy(() -> underTest.getComponentByRef(1))
@@ -128,26 +128,26 @@ public class TreeRootHolderImplTest {
   }
 
   @Test
-  public void verify_setRoots_getRoot() {
+  public void verifySetRootsGetRoot() {
     underTest.setRoots(SOME_REPORT_COMPONENT_TREE, DUMB_PROJECT);
     assertThat(underTest.getRoot()).isSameAs(SOME_REPORT_COMPONENT_TREE);
   }
 
   @Test
-  public void verify_setRoots_getReportRoot() {
+  public void verifySetRootsGetReportRoot() {
     underTest.setRoots(SOME_REPORT_COMPONENT_TREE, DUMB_PROJECT);
     assertThat(underTest.getReportTreeRoot()).isSameAs(DUMB_PROJECT);
   }
 
   @Test
-  public void getSize_throws_ISE_if_not_initialized() {
+  public void getSizeThrowsIseIfNotInitialized() {
     assertThatThrownBy(() -> underTest.getSize())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Holder has not been initialized yet");
   }
 
   @Test
-  public void getSize_counts_number_of_components() {
+  public void getSizeCountsNumberOfComponents() {
     underTest.setRoots(SOME_REPORT_COMPONENT_TREE, DUMB_PROJECT);
     assertThat(underTest.getSize()).isEqualTo(3);
   }
