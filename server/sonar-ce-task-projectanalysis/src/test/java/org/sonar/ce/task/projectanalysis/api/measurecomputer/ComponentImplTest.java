@@ -28,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class ComponentImplTest {
 
   @Test
-  public void create_project() {
+  public void createProject() {
     ComponentImpl component = new ComponentImpl("Project", Component.Type.PROJECT, null);
 
     assertThat(component.getKey()).isEqualTo("Project");
@@ -36,7 +36,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void create_source_file() {
+  public void createSourceFile() {
     ComponentImpl component = new ComponentImpl("File", Component.Type.FILE, new ComponentImpl.FileAttributesImpl("xoo", false));
 
     assertThat(component.getType()).isEqualTo(Component.Type.FILE);
@@ -45,7 +45,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void create_test_file() {
+  public void createTestFile() {
     ComponentImpl component = new ComponentImpl("File", Component.Type.FILE, new ComponentImpl.FileAttributesImpl(null, true));
 
     assertThat(component.getType()).isEqualTo(Component.Type.FILE);
@@ -54,7 +54,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void fail_with_ISE_when_calling_get_file_attributes_on_not_file() {
+  public void failWithISEWhenCallingGetFileAttributesOnNotFile() {
     assertThatThrownBy(() -> {
       ComponentImpl component = new ComponentImpl("Project", Component.Type.PROJECT, null);
       component.getFileAttributes();
@@ -64,35 +64,35 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void fail_with_IAE_when_trying_to_create_a_file_without_file_attributes() {
+  public void failWithIAEWhenTryingToCreateAFileWithoutFileAttributes() {
     assertThatThrownBy(() -> new ComponentImpl("File", Component.Type.FILE, null))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessageContaining("omponent of type FILE must have a FileAttributes object");
   }
 
   @Test
-  public void fail_with_IAE_when_trying_to_create_not_a_file_with_file_attributes() {
+  public void failWithIAEWhenTryingToCreateNotAFileWithFileAttributes() {
     assertThatThrownBy(() -> new ComponentImpl("Project", Component.Type.PROJECT, new ComponentImpl.FileAttributesImpl(null, true)))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Only component of type FILE have a FileAttributes object");
   }
 
   @Test
-  public void fail_with_NPE_when_creating_component_without_key() {
+  public void failWithNPEWhenCreatingComponentWithoutKey() {
     assertThatThrownBy(() -> new ComponentImpl(null, Component.Type.PROJECT, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Key cannot be null");
   }
 
   @Test
-  public void fail_with_NPE_when_creating_component_without_type() {
+  public void failWithNPEWhenCreatingComponentWithoutType() {
     assertThatThrownBy(() -> new ComponentImpl("Project", null, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Type cannot be null");
   }
 
   @Test
-  public void test_equals_and_hashcode() {
+  public void testEqualsAndHashcode() {
     ComponentImpl component = new ComponentImpl("Project1", Component.Type.PROJECT, null);
     ComponentImpl sameComponent = new ComponentImpl("Project1", Component.Type.PROJECT, null);
     ComponentImpl anotherComponent = new ComponentImpl("Project2", Component.Type.PROJECT, null);
@@ -108,7 +108,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void test_to_string() {
+  public void testToString() {
     assertThat(new ComponentImpl("File", Component.Type.FILE, new ComponentImpl.FileAttributesImpl("xoo", true)))
       .hasToString("ComponentImpl{key=File, type='FILE', fileAttributes=FileAttributesImpl{languageKey='xoo', unitTest=true}}");
   }

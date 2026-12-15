@@ -29,13 +29,13 @@ public class MeasureImplTest {
 
 
   @Test
-  public void get_int_value() {
+  public void getIntValue() {
     MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create(1));
     assertThat(measure.getIntValue()).isOne();
   }
 
   @Test
-  public void fail_with_ISE_when_not_int_value() {
+  public void failWithISEWhenNotIntValue() {
     assertThatThrownBy(() -> {
       MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create(1d, 1));
       measure.getIntValue();
@@ -45,13 +45,13 @@ public class MeasureImplTest {
   }
 
   @Test
-  public void get_double_value() {
+  public void getDoubleValue() {
     MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create(1d, 1));
     assertThat(measure.getDoubleValue()).isEqualTo(1d);
   }
 
   @Test
-  public void fail_with_ISE_when_not_double_value() {
+  public void failWithISEWhenNotDoubleValue() {
     assertThatThrownBy(() -> {
       MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create(1));
       measure.getDoubleValue();
@@ -61,13 +61,13 @@ public class MeasureImplTest {
   }
 
   @Test
-  public void get_long_value() {
+  public void getLongValue() {
     MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create(1L));
     assertThat(measure.getLongValue()).isOne();
   }
 
   @Test
-  public void fail_with_ISE_when_not_long_value() {
+  public void failWithISEWhenNotLongValue() {
     assertThatThrownBy(() -> {
       MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create("value"));
       measure.getLongValue();
@@ -77,13 +77,13 @@ public class MeasureImplTest {
   }
 
   @Test
-  public void get_string_value() {
+  public void getStringValue() {
     MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create("value"));
     assertThat(measure.getStringValue()).isEqualTo("value");
   }
 
   @Test
-  public void fail_with_ISE_when_not_string_value() {
+  public void failWithISEWhenNotStringValue() {
     assertThatThrownBy(() -> {
       MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create(1L));
       measure.getStringValue();
@@ -93,13 +93,13 @@ public class MeasureImplTest {
   }
 
   @Test
-  public void get_boolean_value() {
+  public void getBooleanValue() {
     MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create(true));
     assertThat(measure.getBooleanValue()).isTrue();
   }
 
   @Test
-  public void fail_with_ISE_when_not_boolean_value() {
+  public void failWithISEWhenNotBooleanValue() {
     assertThatThrownBy(() -> {
       MeasureImpl measure = new MeasureImpl(Measure.newMeasureBuilder().create(1d, 1));
       measure.getBooleanValue();
@@ -109,21 +109,21 @@ public class MeasureImplTest {
   }
 
   @Test
-  public void fail_with_ISE_when_creating_measure_with_no_value() {
+  public void failWithISEWhenCreatingMeasureWithNoValue() {
     assertThatThrownBy(() -> new MeasureImpl(Measure.newMeasureBuilder().createNoValue()))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Only following types are allowed [BOOLEAN, INT, LONG, DOUBLE, STRING]");
   }
 
   @Test
-  public void fail_with_ISE_when_creating_measure_with_not_allowed_value() {
+  public void failWithISEWhenCreatingMeasureWithNotAllowedValue() {
     assertThatThrownBy(() -> new MeasureImpl(Measure.newMeasureBuilder().create(Measure.Level.ERROR)))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Only following types are allowed [BOOLEAN, INT, LONG, DOUBLE, STRING]");
   }
 
   @Test
-  public void fail_with_NPE_when_creating_measure_with_null_measure() {
+  public void failWithNPEWhenCreatingMeasureWithNullMeasure() {
     assertThatThrownBy(() -> new MeasureImpl(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Measure couldn't be null");

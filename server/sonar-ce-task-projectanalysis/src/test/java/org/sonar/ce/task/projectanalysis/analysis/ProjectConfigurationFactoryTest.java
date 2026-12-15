@@ -37,7 +37,7 @@ public class ProjectConfigurationFactoryTest {
   private final ProjectConfigurationFactory underTest = new ProjectConfigurationFactory(settings, db.getDbClient());
 
   @Test
-  public void return_global_settings() {
+  public void returnGlobalSettings() {
     settings.setProperty("key", "value");
     Configuration config = underTest.newProjectConfiguration("unknown");
 
@@ -45,7 +45,7 @@ public class ProjectConfigurationFactoryTest {
   }
 
   @Test
-  public void return_project_settings() {
+  public void returnProjectSettings() {
     ProjectDto project = db.components().insertPrivateProject().getProjectDto();
     db.properties().insertProperties(null, project.getKey(), project.getName(), project.getQualifier(),
       newComponentPropertyDto(project).setKey("1").setValue("val1"),
@@ -60,7 +60,7 @@ public class ProjectConfigurationFactoryTest {
   }
 
   @Test
-  public void project_settings_override_global_settings() {
+  public void projectSettingsOverrideGlobalSettings() {
     settings.setProperty("key", "value");
     ProjectDto project = db.components().insertPrivateProject().getProjectDto();
     db.properties().insertProperties(null, project.getKey(), project.getName(), project.getQualifier(),
