@@ -95,19 +95,19 @@ public class ExportIssuesChangelogStepIT {
   }
 
   @Test
-  public void getDescription_is_set() {
+  public void getDescriptionIsSet() {
     assertThat(underTest.getDescription()).isEqualTo("Export issues changelog");
   }
 
   @Test
-  public void execute_writes_now_RuleChange_is_db_is_empty() {
+  public void executeWritesNowRuleChangeIsDbIsEmpty() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(dumpWriter.getWrittenMessagesOf(DumpElement.ISSUES_CHANGELOG)).isEmpty();
   }
 
   @Test
-  public void execute_writes_entries_of_issues_of_any_type_but_CLOSED() {
+  public void executeWritesEntriesOfIssuesOfAnyTypeButClosed() {
     long createdAt = 1_999_993L;
     String[] expectedKeys = new String[] {
       insertIssueChange(ISSUE_OPEN_UUID, createdAt).getKey(),
@@ -124,7 +124,7 @@ public class ExportIssuesChangelogStepIT {
   }
 
   @Test
-  public void execute_writes_only_entries_of_current_project() {
+  public void executeWritesOnlyEntriesOfCurrentProject() {
     String issueUuid = "issue uuid";
     insertIssue("other project uuid", issueUuid, STATUS_OPEN);
     insertIssueChange(issueUuid);
@@ -135,7 +135,7 @@ public class ExportIssuesChangelogStepIT {
   }
 
   @Test
-  public void execute_maps_all_fields_to_protobuf() {
+  public void executeMapsAllFieldsToProtobuf() {
     IssueChangeDto issueChangeDto = new IssueChangeDto()
       .setUuid("uuid")
       .setKey("key")
@@ -160,7 +160,7 @@ public class ExportIssuesChangelogStepIT {
   }
 
   @Test
-  public void execute_exports_issues_by_oldest_create_date_first() {
+  public void executeExportsIssuesByOldestCreateDateFirst() {
     long createdAt = 1_999_993L;
     long now = createdAt + 1_000_000_000L;
     String key1 = insertIssueChange(ISSUE_OPEN_UUID, createdAt, now).getKey();
@@ -176,7 +176,7 @@ public class ExportIssuesChangelogStepIT {
   }
 
   @Test
-  public void execute_sets_missing_fields_to_default_values() {
+  public void executeSetsMissingFieldsToDefaultValues() {
     long createdAt = 1_999_888L;
     insertIssueChange(new IssueChangeDto().setUuid(Uuids.createFast()).setIssueKey(ISSUE_REOPENED_UUID).setCreatedAt(createdAt).setProjectUuid("project_uuid"));
 
@@ -191,7 +191,7 @@ public class ExportIssuesChangelogStepIT {
   }
 
   @Test
-  public void execute_sets_createAt_to_zero_if_both_createdAt_and_issueChangeDate_are_null() {
+  public void executeSetsCreateAtToZeroIfBothCreatedAtAndIssueChangeDateAreNull() {
     insertIssueChange(new IssueChangeDto().setUuid(Uuids.createFast()).setIssueKey(ISSUE_REOPENED_UUID).setProjectUuid(mainBranch.getUuid()));
 
     underTest.execute(new TestComputationStepContext());
@@ -201,7 +201,7 @@ public class ExportIssuesChangelogStepIT {
   }
 
   @Test
-  public void execute_writes_entries_of_closed_issue() {
+  public void executeWritesEntriesOfClosedIssue() {
     insertIssueChange(ISSUE_CLOSED_UUID);
 
     underTest.execute(new TestComputationStepContext());
@@ -210,7 +210,7 @@ public class ExportIssuesChangelogStepIT {
   }
 
   @Test
-  public void execute_logs_number_total_exported_issue_changes_count_when_successful() {
+  public void executeLogsNumberTotalExportedIssueChangesCountWhenSuccessful() {
     logTester.setLevel(Level.DEBUG);
     insertIssueChange(ISSUE_OPEN_UUID);
     insertIssueChange(ISSUE_CONFIRMED_UUID);
@@ -222,7 +222,7 @@ public class ExportIssuesChangelogStepIT {
   }
 
   @Test
-  public void execute_throws_ISE_when_exception_occurs_and_message_contains_number_of_successfully_processed_files_in_() {
+  public void executeThrowsIseWhenExceptionOccursAndMessageContainsNumberOfSuccessfullyProcessedFilesIn() {
     insertIssueChange(ISSUE_OPEN_UUID);
     insertIssueChange(ISSUE_CONFIRMED_UUID);
     insertIssueChange(ISSUE_REOPENED_UUID);

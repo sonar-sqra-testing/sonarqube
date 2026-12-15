@@ -60,7 +60,7 @@ public class PersistPullRequestFixedIssueStepIT {
   }
 
   @Test
-  public void execute_shouldPersistFixedIssues() {
+  public void executeShouldPersistFixedIssues() {
     ProjectData projectData = db.components().insertPublicProject();
     ComponentDto pullRequest = db.components().insertProjectBranch(projectData.getMainBranchComponent());
 
@@ -78,7 +78,7 @@ public class PersistPullRequestFixedIssueStepIT {
   }
 
   @Test
-  public void execute_whenFixedIssuesAlreadyExists_shouldKeepExistingFixedIssues() {
+  public void executeWhenFixedIssuesAlreadyExistsShouldKeepExistingFixedIssues() {
     ProjectData projectData = db.components().insertPublicProject();
     ComponentDto pullRequest = db.components().insertProjectBranch(projectData.getMainBranchComponent());
 
@@ -100,7 +100,7 @@ public class PersistPullRequestFixedIssueStepIT {
   }
 
   @Test
-  public void execute_whenRepositoryIsEmpty_shouldNotPersistAnyFixedIssues() {
+  public void executeWhenRepositoryIsEmptyShouldNotPersistAnyFixedIssues() {
     ProjectData projectData = db.components().insertPublicProject();
     ComponentDto pullRequest = db.components().insertProjectBranch(projectData.getMainBranchComponent());
 

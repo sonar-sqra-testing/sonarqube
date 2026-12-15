@@ -121,7 +121,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void persist_measures_of_project_analysis() {
+  void persistMeasuresOfProjectAnalysis() {
     prepareProject();
 
     // the computed measures
@@ -143,7 +143,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void persist_measures_of_portfolio_analysis() {
+  void persistMeasuresOfPortfolioAnalysis() {
     preparePortfolio();
 
     // the computed measures
@@ -164,7 +164,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void persists_large_number_of_measures() {
+  void persistsLargeNumberOfMeasures() {
     int num = 11;
     List<ReportComponent> files = new LinkedList<>();
     String valuePrefix = "value".repeat(10);
@@ -197,7 +197,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void measures_without_value_are_not_persisted() {
+  void measuresWithoutValueAreNotPersisted() {
     prepareProject();
     measureRepository.addRawMeasure(REF_1, STRING_METRIC.getKey(), newMeasureBuilder().createNoValue());
     measureRepository.addRawMeasure(REF_1, INT_METRIC.getKey(), newMeasureBuilder().createNoValue());
@@ -209,7 +209,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void measures_on_leak_period_are_persisted() {
+  void measuresOnLeakPeriodArePersisted() {
     prepareProject();
     measureRepository.addRawMeasure(REF_1, INT_METRIC.getKey(), newMeasureBuilder().create(42.0));
 
@@ -221,7 +221,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void do_not_persist_file_measures_with_best_value() {
+  void doNotPersistFileMeasuresWithBestValue() {
     prepareProject();
     // measure to be deleted because new value matches the metric best value
     insertMeasure("file-uuid", "project-uuid", METRIC_WITH_BEST_VALUE, 123.0);
@@ -244,7 +244,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void do_not_persist_if_value_hash_unchanged() {
+  void doNotPersistIfValueHashUnchanged() {
     prepareProject();
     insertMeasure("file-uuid", "project-uuid", INT_METRIC, 123.0);
     db.commit();
@@ -258,7 +258,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void persist_if_value_hash_changed() {
+  void persistIfValueHashChanged() {
     prepareProject();
     insertMeasure("file-uuid", "project-uuid", INT_METRIC, 123.0);
     db.commit();
@@ -272,7 +272,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void do_not_persist_excluded_metrics() {
+  void doNotPersistExcludedMetrics() {
     MetricDto nclocDto = db.measures().insertMetric(m -> m.setKey(NCLOC_DATA.getKey()).setValueType(Metric.ValueType.DATA.name()));
     MetricDto executableDto = db.measures().insertMetric(m -> m.setKey(EXECUTABLE_LINES_DATA.getKey()).setValueType(Metric.ValueType.DATA.name()));
 
@@ -292,7 +292,7 @@ class PersistMeasuresStepIT {
   }
 
   @Test
-  void add_warning_when_persisting_large_measures() {
+  void addWarningWhenPersistingLargeMeasures() {
     prepareProject();
     metricRepository.add(NCLOC_LANGUAGE_DISTRIBUTION);
     metricRepository.add(DUPLICATIONS_DATA);

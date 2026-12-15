@@ -106,7 +106,7 @@ public class ExportBranchesStepIT {
   }
 
   @Test
-  public void export_branches() {
+  public void exportBranches() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(logTester.logs(Level.DEBUG)).contains("3 branches exported");
@@ -133,7 +133,7 @@ public class ExportBranchesStepIT {
   }
 
   @Test
-  public void throws_ISE_if_error() {
+  public void throwsIseIfError() {
     dumpWriter.failIfMoreThan(1, DumpElement.BRANCHES);
 
     assertThatThrownBy(() -> underTest.execute(new TestComputationStepContext()))
@@ -142,7 +142,7 @@ public class ExportBranchesStepIT {
   }
 
   @Test
-  public void getDescription_is_defined() {
+  public void getDescriptionIsDefined() {
     assertThat(underTest.getDescription()).isEqualTo("Export branches");
   }
 }

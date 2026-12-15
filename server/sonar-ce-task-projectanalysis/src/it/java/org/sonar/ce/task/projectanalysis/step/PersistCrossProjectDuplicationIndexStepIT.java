@@ -92,7 +92,7 @@ public class PersistCrossProjectDuplicationIndexStepIT {
   }
 
   @Test
-  public void persist_cpd_text_block() {
+  public void persistCpdTextBlock() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(true);
     reportReader.putDuplicationBlocks(FILE_1_REF, singletonList(CPD_TEXT_BLOCK));
 
@@ -112,7 +112,7 @@ public class PersistCrossProjectDuplicationIndexStepIT {
   }
 
   @Test
-  public void persist_many_cpd_text_blocks() {
+  public void persistManyCpdTextBlocks() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(true);
     reportReader.putDuplicationBlocks(FILE_1_REF, Arrays.asList(
       CPD_TEXT_BLOCK,
@@ -137,7 +137,7 @@ public class PersistCrossProjectDuplicationIndexStepIT {
   }
 
   @Test
-  public void nothing_to_persist_when_no_cpd_text_blocks_in_report() {
+  public void nothingToPersistWhenNoCpdTextBlocksInReport() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(true);
     reportReader.putDuplicationBlocks(FILE_1_REF, Collections.emptyList());
 
@@ -149,7 +149,7 @@ public class PersistCrossProjectDuplicationIndexStepIT {
   }
 
   @Test
-  public void nothing_to_do_when_cross_project_duplication_is_disabled() {
+  public void nothingToDoWhenCrossProjectDuplicationIsDisabled() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(false);
     reportReader.putDuplicationBlocks(FILE_1_REF, singletonList(CPD_TEXT_BLOCK));
 

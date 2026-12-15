@@ -97,7 +97,7 @@ public class AuditHousekeepingFrequencyHelperIT {
   }
 
   @Test
-  public void getPurgeBatchSize_returnsConfiguredValue() {
+  public void getPurgeBatchSizeReturnsConfiguredValue() {
     PropertyDto propertyDto = new PropertyDto().setKey(AUDIT_PURGE_BATCH_SIZE).setValue("500000");
     when(dbClient.propertiesDao()).thenReturn(propertiesDao);
     when(propertiesDao.selectGlobalProperty(dbSession, AUDIT_PURGE_BATCH_SIZE)).thenReturn(propertyDto);
@@ -106,7 +106,7 @@ public class AuditHousekeepingFrequencyHelperIT {
   }
 
   @Test
-  public void getPurgeBatchSize_returnsDefaultWhenNotSet() {
+  public void getPurgeBatchSizeReturnsDefaultWhenNotSet() {
     when(dbClient.propertiesDao()).thenReturn(propertiesDao);
     when(propertiesDao.selectGlobalProperty(dbSession, AUDIT_PURGE_BATCH_SIZE)).thenReturn(null);
 
@@ -114,7 +114,7 @@ public class AuditHousekeepingFrequencyHelperIT {
   }
 
   @Test
-  public void getPurgeBatchSize_returnsDefaultWhenValueIsNotNumeric() {
+  public void getPurgeBatchSizeReturnsDefaultWhenValueIsNotNumeric() {
     PropertyDto propertyDto = new PropertyDto().setKey(AUDIT_PURGE_BATCH_SIZE).setValue("not-a-number");
     when(dbClient.propertiesDao()).thenReturn(propertiesDao);
     when(propertiesDao.selectGlobalProperty(dbSession, AUDIT_PURGE_BATCH_SIZE)).thenReturn(propertyDto);
@@ -124,7 +124,7 @@ public class AuditHousekeepingFrequencyHelperIT {
 
   @Test
   @UseDataProvider("outOfRangeValues")
-  public void getPurgeBatchSize_returnsDefaultWhenValueIsOutOfRange(String value) {
+  public void getPurgeBatchSizeReturnsDefaultWhenValueIsOutOfRange(String value) {
     PropertyDto propertyDto = new PropertyDto().setKey(AUDIT_PURGE_BATCH_SIZE).setValue(value);
     when(dbClient.propertiesDao()).thenReturn(propertiesDao);
     when(propertiesDao.selectGlobalProperty(dbSession, AUDIT_PURGE_BATCH_SIZE)).thenReturn(propertyDto);
@@ -133,7 +133,7 @@ public class AuditHousekeepingFrequencyHelperIT {
   }
 
   @Test
-  public void getPurgeBatchSize_returnsValueWhenAtMax() {
+  public void getPurgeBatchSizeReturnsValueWhenAtMax() {
     PropertyDto propertyDto = new PropertyDto().setKey(AUDIT_PURGE_BATCH_SIZE).setValue(String.valueOf(MAX_AUDIT_PURGE_BATCH_SIZE));
     when(dbClient.propertiesDao()).thenReturn(propertiesDao);
     when(propertiesDao.selectGlobalProperty(dbSession, AUDIT_PURGE_BATCH_SIZE)).thenReturn(propertyDto);

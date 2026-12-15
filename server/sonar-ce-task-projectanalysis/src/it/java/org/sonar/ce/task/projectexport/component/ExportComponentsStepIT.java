@@ -98,7 +98,7 @@ public class ExportComponentsStepIT {
   }
 
   @Test
-  public void export_components_including_project() {
+  public void exportComponentsIncludingProject() {
     dbTester.components().insertPublicProject(PROJECT).getMainBranchComponent();
     dbTester.getDbClient().componentDao().insert(dbTester.getSession(), FILE, true);
     dbTester.commit();
@@ -115,7 +115,7 @@ public class ExportComponentsStepIT {
   }
 
   @Test
-  public void execute_register_all_components_uuids_as_their_id_in_ComponentRepository() {
+  public void executeRegisterAllComponentsUuidsAsTheirIdInComponentRepository() {
     dbTester.components().insertPublicProject(PROJECT).getMainBranchComponent();
     dbTester.getDbClient().componentDao().insert(dbTester.getSession(), FILE, true);
     dbTester.commit();
@@ -129,7 +129,7 @@ public class ExportComponentsStepIT {
   }
 
   @Test
-  public void throws_ISE_if_error() {
+  public void throwsIseIfError() {
     dbTester.components().insertPublicProject(PROJECT).getMainBranchComponent();
     dbTester.getDbClient().componentDao().insert(dbTester.getSession(), FILE, true);
     dbTester.commit();
@@ -142,7 +142,7 @@ public class ExportComponentsStepIT {
   }
 
   @Test
-  public void getDescription_is_defined() {
+  public void getDescriptionIsDefined() {
     assertThat(underTest.getDescription()).isEqualTo("Export components");
   }
 
