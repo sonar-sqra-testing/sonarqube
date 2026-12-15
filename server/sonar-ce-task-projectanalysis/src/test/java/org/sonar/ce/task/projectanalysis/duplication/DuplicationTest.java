@@ -42,42 +42,42 @@ public class DuplicationTest {
 
 
   @Test
-  public void constructor_throws_NPE_if_original_is_null() {
+  public void constructorThrowsNpeIfOriginalIsNull() {
     assertThatThrownBy(() -> new Duplication(null, Collections.emptyList()))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("original TextBlock can not be null");
   }
 
   @Test
-  public void constructor_throws_NPE_if_duplicates_is_null() {
+  public void constructorThrowsNpeIfDuplicatesIsNull() {
     assertThatThrownBy(() -> new Duplication(SOME_ORIGINAL_TEXTBLOCK, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("duplicates can not be null");
   }
 
   @Test
-  public void constructor_throws_IAE_if_duplicates_is_empty() {
+  public void constructorThrowsIaeIfDuplicatesIsEmpty() {
     assertThatThrownBy(() -> new Duplication(SOME_ORIGINAL_TEXTBLOCK, Collections.emptyList()))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("duplicates can not be empty");
   }
 
   @Test
-  public void constructor_throws_NPE_if_duplicates_contains_null() {
+  public void constructorThrowsNpeIfDuplicatesContainsNull() {
     assertThatThrownBy(() -> new Duplication(SOME_ORIGINAL_TEXTBLOCK, Arrays.asList(mock(Duplicate.class), null, mock(Duplicate.class))))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("duplicates can not contain null");
   }
 
   @Test
-  public void constructor_throws_IAE_if_duplicates_contains_InnerDuplicate_of_original() {
+  public void constructorThrowsIaeIfDuplicatesContainsInnerDuplicateOfOriginal() {
     assertThatThrownBy(() ->  new Duplication(SOME_ORIGINAL_TEXTBLOCK, Arrays.asList(mock(Duplicate.class), new InnerDuplicate(SOME_ORIGINAL_TEXTBLOCK), mock(Duplicate.class))))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("TextBlock of an InnerDuplicate can not be the original TextBlock");
   }
 
   @Test
-  public void constructor_throws_IAE_when_attempting_to_sort_Duplicate_of_unkown_type() {
+  public void constructorThrowsIaeWhenAttemptingToSortDuplicateOfUnkownType() {
     assertThatThrownBy(() -> new Duplication(SOME_ORIGINAL_TEXTBLOCK, Arrays.asList(new MyDuplicate(), new MyDuplicate())))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Unsupported type of Duplicate " + MyDuplicate.class.getName());
@@ -92,13 +92,13 @@ public class DuplicationTest {
   }
 
   @Test
-  public void getOriginal_returns_original() {
+  public void getOriginalReturnsOriginal() {
     assertThat(new Duplication(SOME_ORIGINAL_TEXTBLOCK, Arrays.asList(new InnerDuplicate(TEXT_BLOCK_1)))
       .getOriginal()).isSameAs(SOME_ORIGINAL_TEXTBLOCK);
   }
 
   @Test
-  public void getDuplicates_sorts_duplicates_by_Inner_then_InProject_then_CrossProject() {
+  public void getDuplicatesSortsDuplicatesByInnerThenInProjectThenCrossProject() {
     CrossProjectDuplicate crossProjectDuplicate = new CrossProjectDuplicate("some key", TEXT_BLOCK_1);
     InProjectDuplicate inProjectDuplicate = new InProjectDuplicate(FILE_COMPONENT_1, TEXT_BLOCK_1);
     InnerDuplicate innerDuplicate = new InnerDuplicate(TEXT_BLOCK_1);
@@ -111,7 +111,7 @@ public class DuplicationTest {
   }
 
   @Test
-  public void getDuplicates_sorts_duplicates_of_InnerDuplicate_by_TextBlock() {
+  public void getDuplicatesSortsDuplicatesOfInnerDuplicateByTextBlock() {
     InnerDuplicate innerDuplicate1 = new InnerDuplicate(TEXT_BLOCK_2);
     InnerDuplicate innerDuplicate2 = new InnerDuplicate(new TextBlock(3, 3));
     InnerDuplicate innerDuplicate3 = new InnerDuplicate(new TextBlock(3, 4));
@@ -121,7 +121,7 @@ public class DuplicationTest {
   }
 
   @Test
-  public void getDuplicates_sorts_duplicates_of_InProjectDuplicate_by_component_then_TextBlock() {
+  public void getDuplicatesSortsDuplicatesOfInProjectDuplicateByComponentThenTextBlock() {
     InProjectDuplicate innerDuplicate1 = new InProjectDuplicate(FILE_COMPONENT_1, TEXT_BLOCK_1);
     InProjectDuplicate innerDuplicate2 = new InProjectDuplicate(FILE_COMPONENT_1, TEXT_BLOCK_2);
     InProjectDuplicate innerDuplicate3 = new InProjectDuplicate(FILE_COMPONENT_2, TEXT_BLOCK_1);
@@ -131,7 +131,7 @@ public class DuplicationTest {
   }
 
   @Test
-  public void getDuplicates_sorts_duplicates_of_CrossProjectDuplicate_by_fileKey_then_TextBlock() {
+  public void getDuplicatesSortsDuplicatesOfCrossProjectDuplicateByFileKeyThenTextBlock() {
     CrossProjectDuplicate innerDuplicate1 = new CrossProjectDuplicate(FILE_KEY_1, TEXT_BLOCK_1);
     CrossProjectDuplicate innerDuplicate2 = new CrossProjectDuplicate(FILE_KEY_1, TEXT_BLOCK_2);
     CrossProjectDuplicate innerDuplicate3 = new CrossProjectDuplicate(FILE_KEY_2, TEXT_BLOCK_1);
@@ -141,7 +141,7 @@ public class DuplicationTest {
   }
 
   @Test
-  public void equals_compares_on_original_and_duplicates() {
+  public void equalsComparesOnOriginalAndDuplicates() {
     Duplication duplication = new Duplication(SOME_ORIGINAL_TEXTBLOCK, Arrays.asList(new InnerDuplicate(TEXT_BLOCK_1)));
 
     assertThat(duplication)
@@ -152,7 +152,7 @@ public class DuplicationTest {
   }
 
   @Test
-  public void hashcode_is_based_on_original_only() {
+  public void hashcodeIsBasedOnOriginalOnly() {
     Duplication duplication = new Duplication(SOME_ORIGINAL_TEXTBLOCK, Arrays.asList(new InnerDuplicate(TEXT_BLOCK_1)));
 
     assertThat(duplication).hasSameHashCodeAs(new Duplication(SOME_ORIGINAL_TEXTBLOCK, Arrays.asList(new InnerDuplicate(TEXT_BLOCK_1))));
@@ -161,7 +161,7 @@ public class DuplicationTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     Duplication duplication = new Duplication(
       SOME_ORIGINAL_TEXTBLOCK,
       Arrays.asList(new InnerDuplicate(TEXT_BLOCK_1)));

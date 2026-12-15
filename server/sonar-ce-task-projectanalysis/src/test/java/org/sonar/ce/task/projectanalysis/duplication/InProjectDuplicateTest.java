@@ -32,40 +32,40 @@ public class InProjectDuplicateTest {
 
 
   @Test
-  public void constructors_throws_NPE_if_file_is_null() {
+  public void constructorsThrowsNPEIfFileIsNull() {
     assertThatThrownBy(() -> new InProjectDuplicate(null, new TextBlock(1, 1)))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("file can not be null");
   }
 
   @Test
-  public void constructors_throws_NPE_if_textBlock_is_null() {
+  public void constructorsThrowsNPEIfTextBlockIsNull() {
     assertThatThrownBy(() -> new InProjectDuplicate(FILE_1, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("textBlock of duplicate can not be null");
   }
 
   @Test
-  public void constructors_throws_IAE_if_type_of_file_argument_is_not_FILE() {
+  public void constructorsThrowsIAEIfTypeOfFileArgumentIsNotFILE() {
     assertThatThrownBy(() -> new InProjectDuplicate(ReportComponent.builder(Component.Type.PROJECT, 1).build(), new TextBlock(1, 1)))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("file must be of type FILE");
   }
 
   @Test
-  public void getTextBlock_returns_TextBlock_constructor_argument() {
+  public void getTextBlockReturnsTextBlockConstructorArgument() {
     TextBlock textBlock = new TextBlock(2, 3);
 
     assertThat(new InProjectDuplicate(FILE_1, textBlock).getTextBlock()).isSameAs(textBlock);
   }
 
   @Test
-  public void getFile_returns_Component_constructor_argument() {
+  public void getFileReturnsComponentConstructorArgument() {
     assertThat(new InProjectDuplicate(FILE_1, new TextBlock(2, 3)).getFile()).isSameAs(FILE_1);
   }
 
   @Test
-  public void equals_compares_on_file_and_TextBlock() {
+  public void equalsComparesOnFileAndTextBlock() {
     TextBlock textBlock1 = new TextBlock(1, 2);
 
     assertThat(new InProjectDuplicate(FILE_1, textBlock1)).isEqualTo(new InProjectDuplicate(FILE_1, new TextBlock(1, 2)));
@@ -75,7 +75,7 @@ public class InProjectDuplicateTest {
   }
 
   @Test
-  public void hashcode_depends_on_file_and_TextBlock() {
+  public void hashcodeDependsOnFileAndTextBlock() {
     TextBlock textBlock = new TextBlock(1, 2);
     assertThat(new InProjectDuplicate(FILE_1, textBlock)).hasSameHashCodeAs(new InProjectDuplicate(FILE_1, textBlock));
 
@@ -84,7 +84,7 @@ public class InProjectDuplicateTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     assertThat(new InProjectDuplicate(FILE_1, new TextBlock(1, 2)))
       .hasToString("InProjectDuplicate{file=ReportComponent{ref=1, key='key_1', type=FILE}, textBlock=TextBlock{start=1, end=2}}");
   }

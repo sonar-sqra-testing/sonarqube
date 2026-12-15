@@ -27,32 +27,32 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class InnerDuplicateTest {
 
   @Test
-  public void constructors_throws_NPE_if_textBlock_is_null() {
+  public void constructorsThrowsNPEIfTextBlockIsNull() {
     assertThatThrownBy(() -> new InnerDuplicate(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("textBlock of duplicate can not be null");
   }
 
   @Test
-  public void getTextBlock_returns_TextBlock_constructor_argument() {
+  public void getTextBlockReturnsTextBlockConstructorArgument() {
     TextBlock textBlock = new TextBlock(2, 3);
     assertThat(new InnerDuplicate(textBlock).getTextBlock()).isSameAs(textBlock);
   }
 
   @Test
-  public void equals_compares_on_TextBlock() {
+  public void equalsComparesOnTextBlock() {
     assertThat(new InnerDuplicate(new TextBlock(1, 2))).isEqualTo(new InnerDuplicate(new TextBlock(1, 2)));
     assertThat(new InnerDuplicate(new TextBlock(1, 2))).isNotEqualTo(new InnerDuplicate(new TextBlock(1, 1)));
   }
 
   @Test
-  public void hashcode_is_TextBlock_hashcode() {
+  public void hashcodeIsTextBlockHashcode() {
     TextBlock textBlock = new TextBlock(1, 2);
     assertThat(new InnerDuplicate(textBlock)).hasSameHashCodeAs(textBlock);
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     assertThat(new InnerDuplicate(new TextBlock(1, 2))).hasToString("InnerDuplicate{textBlock=TextBlock{start=1, end=2}}");
   }
 }

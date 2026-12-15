@@ -33,18 +33,18 @@ public class EventRepositoryImplTest {
   private final EventRepositoryImpl underTest = new EventRepositoryImpl();
 
   @Test
-  public void getEvents_returns_empty_iterable_when_repository_is_empty() {
+  public void getEventsReturnsEmptyIterableWhenRepositoryIsEmpty() {
     assertThat(underTest.getEvents()).isEmpty();
   }
 
   @Test
-  public void add_throws_NPE_if_even_arg_is_null() {
+  public void addThrowsNpeIfEvenArgIsNull() {
     assertThatThrownBy(() -> underTest.add(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void can_add_and_retrieve_many_events() {
+  public void canAddAndRetrieveManyEvents() {
     underTest.add(EVENT_1);
     underTest.add(EVENT_2);
 
