@@ -29,21 +29,21 @@ public class CeTaskImplTest {
   private static final String SOME_ID = "some id";
 
   @Test
-  public void constructor_throws_NPE_if_id_is_null() {
+  public void constructorThrowsNPEIfIdIsNull() {
     assertThatThrownBy(() -> new CeTaskImpl(null, CeTask.Status.SUCCESS))
       .isInstanceOf(NullPointerException.class)
       .hasMessageContaining("id can not be null");
   }
 
   @Test
-  public void constructor_throws_NPE_if_status_is_null() {
+  public void constructorThrowsNPEIfStatusIsNull() {
     assertThatThrownBy(() ->  new CeTaskImpl(SOME_ID, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("status can not be null");
   }
 
   @Test
-  public void verify_getters() {
+  public void verifyGetters() {
     CeTaskImpl underTest = new CeTaskImpl(SOME_ID, CeTask.Status.FAILED);
 
     assertThat(underTest.getId()).isEqualTo(SOME_ID);
@@ -51,7 +51,7 @@ public class CeTaskImplTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     assertThat(new CeTaskImpl(SOME_ID, CeTask.Status.SUCCESS)).hasToString("CeTaskImpl{id='some id', status=SUCCESS}");
   }
 }

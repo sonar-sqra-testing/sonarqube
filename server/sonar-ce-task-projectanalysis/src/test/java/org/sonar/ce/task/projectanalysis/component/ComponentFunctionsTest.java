@@ -31,7 +31,7 @@ public class ComponentFunctionsTest {
   private static final int SOME_INT = new Random().nextInt();
 
   @Test
-  public void toComponentUuid_returns_the_ref_of_the_Component() {
+  public void toComponentUuidReturnsTheRefOfTheComponent() {
     assertThat(toComponentUuid().apply(ReportComponent.builder(PROJECT, SOME_INT).setUuid("uuid_" + SOME_INT).build())).isEqualTo("uuid_" + SOME_INT);
   }
 }

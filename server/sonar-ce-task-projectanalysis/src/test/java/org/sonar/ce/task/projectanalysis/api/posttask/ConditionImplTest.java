@@ -44,7 +44,7 @@ public class ConditionImplTest {
     .setValue(VALUE);
 
   @Test
-  public void build_throws_NPE_if_status_is_null() {
+  public void buildThrowsNPEIfStatusIsNull() {
     builder.setStatus(null);
 
     assertThatThrownBy(() -> builder.build())
@@ -53,7 +53,7 @@ public class ConditionImplTest {
   }
 
   @Test
-  public void build_throws_NPE_if_metricKey_is_null() {
+  public void buildThrowsNPEIfMetricKeyIsNull() {
     builder.setMetricKey(null);
 
     assertThatThrownBy(() -> builder.build())
@@ -62,7 +62,7 @@ public class ConditionImplTest {
   }
 
   @Test
-  public void build_throws_NPE_if_operator_is_null() {
+  public void buildThrowsNPEIfOperatorIsNull() {
     builder.setOperator(null);
 
     assertThatThrownBy(() -> builder.build())
@@ -71,7 +71,7 @@ public class ConditionImplTest {
   }
 
   @Test
-  public void build_throws_NPE_if_error_threshold_is_null() {
+  public void buildThrowsNPEIfErrorThresholdIsNull() {
     builder.setErrorThreshold(null);
 
     assertThatThrownBy(() -> builder.build())
@@ -80,7 +80,7 @@ public class ConditionImplTest {
   }
 
   @Test
-  public void getValue_throws_ISE_when_condition_type_is_NO_VALUE() {
+  public void getValueThrowsISEWhenConditionTypeIsNoValue() {
     builder.setStatus(QualityGate.EvaluationStatus.NO_VALUE).setValue(null);
     ConditionImpl condition = builder.build();
 
@@ -90,7 +90,7 @@ public class ConditionImplTest {
   }
 
   @DataProvider
-  public static Object[][] allStatusesButNO_VALUE() {
+  public static Object[][] allStatusesButNoValue() {
     Object[][] res = new Object[QualityGate.EvaluationStatus.values().length - 1][1];
     int i = 0;
     for (QualityGate.EvaluationStatus status : QualityGate.EvaluationStatus.values()) {
@@ -103,8 +103,8 @@ public class ConditionImplTest {
   }
 
   @Test
-  @UseDataProvider("allStatusesButNO_VALUE")
-  public void build_throws_IAE_if_value_is_null_but_status_is_not_NO_VALUE(QualityGate.EvaluationStatus status) {
+  @UseDataProvider("allStatusesButNoValue")
+  public void buildThrowsIAEIfValueIsNullButStatusIsNotNoValue(QualityGate.EvaluationStatus status) {
     builder.setStatus(status)
       .setValue(null);
 
@@ -114,7 +114,7 @@ public class ConditionImplTest {
   }
 
   @Test
-  public void build_throws_IAE_if_value_is_not_null_but_status_is_NO_VALUE() {
+  public void buildThrowsIAEIfValueIsNotNullButStatusIsNoValue() {
     builder.setStatus(QualityGate.EvaluationStatus.NO_VALUE);
 
     assertThatThrownBy(() -> builder.build())
@@ -123,14 +123,14 @@ public class ConditionImplTest {
   }
 
   @Test
-  public void toString_ConditionImpl_of_type_different_from_NO_VALUE() {
+  public void toStringConditionImplOfTypeDifferentFromNoValue() {
     assertThat(builder.build())
       .hasToString(
         "ConditionImpl{status=OK, metricKey='metricKey', operator=GREATER_THAN, errorThreshold='error threshold', value='value'}");
   }
 
   @Test
-  public void toString_ConditionImpl_of_type_NO_VALUE() {
+  public void toStringConditionImplOfTypeNoValue() {
     builder.setStatus(QualityGate.EvaluationStatus.NO_VALUE)
       .setValue(null);
 
@@ -140,7 +140,7 @@ public class ConditionImplTest {
   }
 
   @Test
-  public void verify_getters() {
+  public void verifyGetters() {
     ConditionImpl underTest = builder.build();
 
     assertThat(underTest.getStatus()).isEqualTo(QualityGate.EvaluationStatus.OK);

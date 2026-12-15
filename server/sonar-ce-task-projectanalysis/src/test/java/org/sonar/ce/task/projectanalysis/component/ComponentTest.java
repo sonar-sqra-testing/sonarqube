@@ -32,49 +32,49 @@ import static org.sonar.ce.task.projectanalysis.component.Component.Type.VIEW;
 
 public class ComponentTest {
   @Test
-  public void verify_type_is_deeper_than_when_comparing_to_itself() {
+  public void verifyTypeIsDeeperThanWhenComparingToItself() {
     for (Component.Type type : Component.Type.values()) {
       assertThat(type.isDeeperThan(type)).isFalse();
     }
   }
 
   @Test
-  public void FILE_type_is_deeper_than_all_other_types() {
+  public void fileTypeIsDeeperThanAllOtherTypes() {
     assertThat(Component.Type.FILE.isDeeperThan(DIRECTORY)).isTrue();
     assertThat(Component.Type.FILE.isDeeperThan(PROJECT)).isTrue();
   }
 
   @Test
-  public void DIRECTORY_type_is_deeper_than_PROJECT() {
+  public void directoryTypeIsDeeperThanProject() {
     assertThat(Component.Type.DIRECTORY.isDeeperThan(PROJECT)).isTrue();
   }
 
   @Test
-  public void FILE_type_is_higher_than_no_other_types() {
+  public void fileTypeIsHigherThanNoOtherTypes() {
     assertThat(Component.Type.FILE.isHigherThan(DIRECTORY)).isFalse();
     assertThat(Component.Type.FILE.isHigherThan(PROJECT)).isFalse();
   }
 
   @Test
-  public void DIRECTORY_type_is_higher_than_FILE() {
+  public void directoryTypeIsHigherThanFile() {
     assertThat(Component.Type.DIRECTORY.isHigherThan(FILE)).isTrue();
   }
 
   @Test
-  public void PROJECT_type_is_higher_than_all_other_types() {
+  public void projectTypeIsHigherThanAllOtherTypes() {
     assertThat(Component.Type.PROJECT.isHigherThan(FILE)).isTrue();
     assertThat(Component.Type.PROJECT.isHigherThan(DIRECTORY)).isTrue();
   }
 
   @Test
-  public void any_type_is_not_higher_than_itself() {
+  public void anyTypeIsNotHigherThanItself() {
     assertThat(Component.Type.FILE.isHigherThan(FILE)).isFalse();
     assertThat(Component.Type.DIRECTORY.isHigherThan(DIRECTORY)).isFalse();
     assertThat(Component.Type.PROJECT.isHigherThan(PROJECT)).isFalse();
   }
 
   @Test
-  public void PROJECT_MODULE_DIRECTORY_and_FILE_are_report_types_and_not_views_types() {
+  public void projectModuleDirectoryAndFileAreReportTypesAndNotViewsTypes() {
     for (Component.Type type : Arrays.asList(PROJECT, DIRECTORY, FILE)) {
       assertThat(type.isReportType()).isTrue();
       assertThat(type.isViewsType()).isFalse();
@@ -82,7 +82,7 @@ public class ComponentTest {
   }
 
   @Test
-  public void VIEW_SUBVIEW_and_PROJECT_VIEW_are_views_types_and_not_report_types() {
+  public void viewSubviewAndProjectViewAreViewsTypesAndNotReportTypes() {
     for (Component.Type type : Arrays.asList(VIEW, SUBVIEW, PROJECT_VIEW)) {
       assertThat(type.isViewsType()).isTrue();
       assertThat(type.isReportType()).isFalse();
