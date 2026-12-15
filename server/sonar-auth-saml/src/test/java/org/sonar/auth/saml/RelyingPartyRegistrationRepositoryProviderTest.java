@@ -37,7 +37,7 @@ class RelyingPartyRegistrationRepositoryProviderTest {
   private RelyingPartyRegistrationRepositoryProvider relyingPartyRegistrationRepositoryProvider;
 
   @Test
-  void provide_whenNullCallback_returnsRelyingPartyRegistrationRepository() {
+  void provideWhenNullCallbackReturnsRelyingPartyRegistrationRepository() {
     SonarqubeRelyingPartyRegistrationRepository relyingPartyRegistrationRepository = (SonarqubeRelyingPartyRegistrationRepository) relyingPartyRegistrationRepositoryProvider.provide(null);
 
     assertThat(relyingPartyRegistrationRepository).isNotNull();
@@ -46,7 +46,7 @@ class RelyingPartyRegistrationRepositoryProviderTest {
   }
 
   @Test
-  void provide_whenCallbackSet_returnsRelyingPartyRegistrationRepository() {
+  void provideWhenCallbackSetReturnsRelyingPartyRegistrationRepository() {
     SonarqubeRelyingPartyRegistrationRepository relyingPartyRegistrationRepository =
       (SonarqubeRelyingPartyRegistrationRepository) relyingPartyRegistrationRepositoryProvider.provide("callback");
 

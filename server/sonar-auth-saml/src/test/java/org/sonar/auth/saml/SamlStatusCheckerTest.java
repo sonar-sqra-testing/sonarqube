@@ -70,7 +70,7 @@ public class SamlStatusCheckerTest {
 
 
   @Test
-  public void authentication_status_has_errors_when_no_idp_certificate_is_provided() {
+  public void authenticationStatusHasErrorsWhenNoIdpCertificateIsProvided() {
     samlAuthenticationStatus = new SamlStatusChecker(null).getSamlAuthenticationStatus("error message");
 
     assertThat(samlAuthenticationStatus.getStatus()).isEqualTo("error");
@@ -78,7 +78,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void authentication_status_is_success_when_no_errors() {
+  public void authenticationStatusIsSuccessWhenNoErrors() {
     setSettings();
     Saml2AuthenticatedPrincipal principal = PRINCIPAL_WITH_ALL_ATTRIBUTES;
 
@@ -98,7 +98,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void authentication_status_is_unsuccessful_when_errors_are_reported() {
+  public void authenticationStatusIsUnsuccessfulWhenErrorsAreReported() {
     setSettings();
 
     Saml2AuthenticationException saml2AuthenticationException = new Saml2AuthenticationException(
@@ -111,7 +111,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void authentication_has_warnings_when_optional_mappings_are_not_correct() {
+  public void authenticationHasWarningsWhenOptionalMappingsAreNotCorrect() {
     setSettings();
     settings.setProperty(GROUP_NAME_ATTRIBUTE, "wrongGroupField");
     settings.setProperty(USER_EMAIL_ATTRIBUTE, "wrongEmailField");
@@ -129,7 +129,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void authentication_has_errors_when_login_and_name_mappings_are_not_correct() {
+  public void authenticationHasErrorsWhenLoginAndNameMappingsAreNotCorrect() {
     setSettings();
     settings.setProperty(USER_LOGIN_ATTRIBUTE, "wrongLoginField");
     settings.setProperty(USER_NAME_ATTRIBUTE, "wrongNameField");
@@ -145,7 +145,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void authentication_has_errors_when_login_and_name_are_empty() {
+  public void authenticationHasErrorsWhenLoginAndNameAreEmpty() {
     setSettings();
     Saml2AuthenticatedPrincipal principal = buildPrincipal("", "", List.of("user@sonar.com"), List.of("group1", "group2"));
 
@@ -160,7 +160,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void authentication_has_no_warnings_when_optional_mappings_are_not_provided() {
+  public void authenticationHasNoWarningsWhenOptionalMappingsAreNotProvided() {
     setSettings();
     settings.setProperty("sonar.auth.saml.sp.privateKey.secured", (String) null);
     settings.setProperty(USER_EMAIL_ATTRIBUTE, (String) null);
@@ -175,7 +175,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void mapped_attributes_are_complete_when_mapping_fields_are_correct() {
+  public void mappedAttributesAreCompleteWhenMappingFieldsAreCorrect() {
     setSettings();
     settings.setProperty("sonar.auth.saml.sp.privateKey.secured", (String) null);
 
@@ -189,7 +189,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void givenSignatureEnabled_whenUserIsAuthenticated_thenSamlStatusReportsItEnabled() {
+  public void givenSignatureEnabledWhenUserIsAuthenticatedThenSamlStatusReportsItEnabled() {
     setSettings();
     settings.setProperty("sonar.auth.saml.signature.enabled", true);
 
@@ -199,7 +199,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void givenSignatureDisabled_whenUserIsAuthenticated_thenSamlStatusReportsItDisabled() {
+  public void givenSignatureDisabledWhenUserIsAuthenticatedThenSamlStatusReportsItDisabled() {
     setSettings();
     settings.setProperty("sonar.auth.saml.signature.enabled", false);
 
@@ -209,7 +209,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void givenEncryptionEnabled_whenUserIsAuthenticated_thenSamlStatusReportsItEnabled() {
+  public void givenEncryptionEnabledWhenUserIsAuthenticatedThenSamlStatusReportsItEnabled() {
     setSettings();
 
     samlAuthenticationStatus = new SamlStatusChecker(new SamlSettings(settings.asConfig())).getSamlAuthenticationStatus(BASE64_ENCRYPTED_SAML_RESPONSE, PRINCIPAL_WITH_ALL_ATTRIBUTES);
@@ -218,7 +218,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void givenEncryptionDisabled_whenUserIsAuthenticated_thenSamlStatusReportsItDisabled() {
+  public void givenEncryptionDisabledWhenUserIsAuthenticatedThenSamlStatusReportsItDisabled() {
     setSettings();
 
     samlAuthenticationStatus = new SamlStatusChecker(new SamlSettings(settings.asConfig())).getSamlAuthenticationStatus(BASE64_SAML_RESPONSE, PRINCIPAL_WITH_ALL_ATTRIBUTES);
@@ -227,7 +227,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void whenUserIsNotAuthenticated_thenBothSignatureAndEncryptionAreReportedDisabled() {
+  public void whenUserIsNotAuthenticatedThenBothSignatureAndEncryptionAreReportedDisabled() {
     setSettings();
     settings.setProperty("sonar.auth.saml.signature.enabled", true);
 
@@ -238,7 +238,7 @@ public class SamlStatusCheckerTest {
   }
 
   @Test
-  public void whenSamlResponseIsNull_thenEncryptionIsReportedDisabled() {
+  public void whenSamlResponseIsNullThenEncryptionIsReportedDisabled() {
     setSettings();
 
     samlAuthenticationStatus = new SamlStatusChecker(new SamlSettings(settings.asConfig())).getSamlAuthenticationStatus(null, PRINCIPAL_WITH_ALL_ATTRIBUTES);

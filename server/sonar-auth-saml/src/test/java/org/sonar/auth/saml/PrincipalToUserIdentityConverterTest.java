@@ -57,7 +57,7 @@ class PrincipalToUserIdentityConverterTest {
   }
 
   @Test
-  void convertToUserIdentity_whenLoginIsNull_throws() {
+  void convertToUserIdentityWhenLoginIsNullThrows() {
     Saml2AuthenticatedPrincipal principal = mock();
     assertThatIllegalStateException()
       .isThrownBy(() -> converter.convertToUserIdentity(principal))
@@ -65,7 +65,7 @@ class PrincipalToUserIdentityConverterTest {
   }
 
   @Test
-  void convertToUserIdentity_whenNameIsNull_throws() {
+  void convertToUserIdentityWhenNameIsNullThrows() {
     Saml2AuthenticatedPrincipal principal = mock();
     when(principal.getFirstAttribute("login")).thenReturn("mylogin");
 
@@ -75,7 +75,7 @@ class PrincipalToUserIdentityConverterTest {
   }
 
   @Test
-  void convertToUserIdentity_whenOnlyLoginAndNameSettingConfigured_succeeds() {
+  void convertToUserIdentityWhenOnlyLoginAndNameSettingConfiguredSucceeds() {
     when(samlSettings.getUserEmail()).thenReturn(Optional.empty());
     when(samlSettings.getGroupName()).thenReturn(Optional.empty());
 
@@ -90,7 +90,7 @@ class PrincipalToUserIdentityConverterTest {
   }
 
   @Test
-  void convertToUserIdentity_whenAllSettingConfiguredButNoValue_succeeds() {
+  void convertToUserIdentityWhenAllSettingConfiguredButNoValueSucceeds() {
     Saml2AuthenticatedPrincipal principal = new DefaultSaml2AuthenticatedPrincipal("unused", Map.of("name", List.of("myname"), "login", List.of("mylogin")));
 
     UserIdentity userIdentity = converter.convertToUserIdentity(principal);
@@ -102,7 +102,7 @@ class PrincipalToUserIdentityConverterTest {
   }
 
   @Test
-  void convertToUserIdentity_whenAllSettingConfiguredAndNullValuesForEmailAndGroup_succeeds() {
+  void convertToUserIdentityWhenAllSettingConfiguredAndNullValuesForEmailAndGroupSucceeds() {
     List<Object> listWithNull = new ArrayList<>();
     listWithNull.add(null);
 
@@ -117,7 +117,7 @@ class PrincipalToUserIdentityConverterTest {
   }
 
   @Test
-  void convertToUserIdentity_whenAllSettingConfiguredAndEmptyValueForEmailAndGroup_succeeds() {
+  void convertToUserIdentityWhenAllSettingConfiguredAndEmptyValueForEmailAndGroupSucceeds() {
     Saml2AuthenticatedPrincipal principal = buildPrincipal("myname", "mylogin", List.of(), List.of());
 
     UserIdentity userIdentity = converter.convertToUserIdentity(principal);
@@ -129,7 +129,7 @@ class PrincipalToUserIdentityConverterTest {
   }
 
   @Test
-  void convertToUserIdentity_whenAllSettingConfiguredAndValuePresent_succeeds() {
+  void convertToUserIdentityWhenAllSettingConfiguredAndValuePresentSucceeds() {
     Saml2AuthenticatedPrincipal principal = buildPrincipal("myname", "mylogin", List.of("myemail"), List.of("mygroup"));
 
     UserIdentity userIdentity = converter.convertToUserIdentity(principal);
@@ -141,7 +141,7 @@ class PrincipalToUserIdentityConverterTest {
   }
 
   @Test
-  void convertToUserIdentity_whenAllSettingConfiguredAndMultipleEmails_takesFirstOne() {
+  void convertToUserIdentityWhenAllSettingConfiguredAndMultipleEmailsTakesFirstOne() {
     Saml2AuthenticatedPrincipal principal = buildPrincipal("myname", "mylogin", List.of("myemail", "myemail2"), List.of());
 
     UserIdentity userIdentity = converter.convertToUserIdentity(principal);
@@ -152,7 +152,7 @@ class PrincipalToUserIdentityConverterTest {
   }
 
   @Test
-  void convertToUserIdentity_whenAllSettingConfiguredAndMultipleGroups_mapsThemAll() {
+  void convertToUserIdentityWhenAllSettingConfiguredAndMultipleGroupsMapsThemAll() {
     Saml2AuthenticatedPrincipal principal = buildPrincipal("myname", "mylogin", List.of(), List.of("group1", "group2"));
 
     UserIdentity userIdentity = converter.convertToUserIdentity(principal);

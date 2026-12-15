@@ -49,7 +49,7 @@ class SonarqubeSaml2ResponseValidatorTest {
   private SonarqubeSaml2ResponseValidator sonarqubeSaml2ResponseValidator;
 
   @Test
-  void convert_ifResponseIdAlreadyUsed_shouldReturnFailure() {
+  void convertIfResponseIdAlreadyUsedShouldReturnFailure() {
     ResponseToken responseToken = mockResponseToken();
 
     when(delegate.convert(responseToken)).thenReturn(Saml2ResponseValidatorResult.success());
@@ -62,7 +62,7 @@ class SonarqubeSaml2ResponseValidatorTest {
   }
 
   @Test
-  void convert_returnsErrorFromDelegate() {
+  void convertReturnsErrorFromDelegate() {
     ResponseToken responseToken = mockResponseToken();
     Saml2Error saml2Error = mock(RETURNS_DEEP_STUBS);
 
@@ -74,7 +74,7 @@ class SonarqubeSaml2ResponseValidatorTest {
   }
 
   @Test
-  void convert_filtersOutInResponseToValidationErrors() {
+  void convertFiltersOutInResponseToValidationErrors() {
     ResponseToken responseToken = mockResponseToken();
     Saml2Error inResponseToError = new Saml2Error(Saml2ErrorCodes.INVALID_IN_RESPONSE_TO, "description");
     Saml2Error otherError = new Saml2Error("other", "description");

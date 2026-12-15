@@ -28,7 +28,7 @@ import static org.mockito.Mockito.mock;
 class SamlConfigurationTest {
 
   @Test
-  void openSaml5AuthenticationProvider_doesNotFail() {
+  void openSaml5AuthenticationProviderDoesNotFail() {
     SamlConfiguration samlConfiguration = new SamlConfiguration();
     SonarqubeSaml2ResponseValidator sonarqubeSaml2ResponseValidator = mock();
 
