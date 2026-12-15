@@ -97,7 +97,7 @@ public class IntegrationTest {
    * minimal access rights ("scope") to get user profile (login, name, email and others).
    */
   @Test
-  public void redirect_browser_to_github_authentication_form() throws Exception {
+  public void redirectBrowserToGithubAuthenticationForm() throws Exception {
     DumbInitContext context = new DumbInitContext("the-csrf-state");
     underTest.init(context);
 
@@ -120,7 +120,7 @@ public class IntegrationTest {
    * </ul>
    */
   @Test
-  public void callback_on_successful_authentication() throws IOException, InterruptedException {
+  public void callbackOnSuccessfulAuthentication() throws IOException, InterruptedException {
     github.enqueue(newSuccessfulAccessTokenResponse());
     // response of api.github.com/user
     github.enqueue(new MockResponse().setBody("{\"id\":\"ABCD\", \"login\":\"octocat\", \"name\":\"monalisa octocat\",\"email\":\"octocat@github.com\"}"));
@@ -160,7 +160,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void should_retrieve_private_primary_verified_email_address() {
+  public void shouldRetrievePrivatePrimaryVerifiedEmailAddress() {
     github.enqueue(newSuccessfulAccessTokenResponse());
     // response of api.github.com/user
     github.enqueue(new MockResponse().setBody("{\"id\":\"ABCD\", \"login\":\"octocat\", \"name\":\"monalisa octocat\",\"email\":null}"));
@@ -201,7 +201,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void should_not_fail_if_no_email() {
+  public void shouldNotFailIfNoEmail() {
     github.enqueue(newSuccessfulAccessTokenResponse());
     // response of api.github.com/user
     github.enqueue(new MockResponse().setBody("{\"id\":\"ABCD\", \"login\":\"octocat\", \"name\":\"monalisa octocat\",\"email\":null}"));
@@ -230,7 +230,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void redirect_browser_to_github_authentication_form_with_group_sync() throws Exception {
+  public void redirectBrowserToGithubAuthenticationFormWithGroupSync() throws Exception {
     settings.setProperty("sonar.auth.github.groupsSync", true);
     DumbInitContext context = new DumbInitContext("the-csrf-state");
     underTest.init(context);
@@ -245,7 +245,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_on_successful_authentication_with_group_sync() {
+  public void callbackOnSuccessfulAuthenticationWithGroupSync() {
     settings.setProperty("sonar.auth.github.groupsSync", true);
 
     github.enqueue(newSuccessfulAccessTokenResponse());
@@ -279,7 +279,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_on_successful_authentication_with_group_sync_on_many_pages() {
+  public void callbackOnSuccessfulAuthenticationWithGroupSyncOnManyPages() {
     settings.setProperty("sonar.auth.github.groupsSync", true);
 
     github.enqueue(newSuccessfulAccessTokenResponse());
@@ -326,7 +326,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void redirect_browser_to_github_authentication_form_with_organizations() throws Exception {
+  public void redirectBrowserToGithubAuthenticationFormWithOrganizations() throws Exception {
     settings.setProperty("sonar.auth.github.organizations", "example0, example1");
     DumbInitContext context = new DumbInitContext("the-csrf-state");
     underTest.init(context);
@@ -341,7 +341,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_on_successful_authentication_with_organizations_with_membership() {
+  public void callbackOnSuccessfulAuthenticationWithOrganizationsWithMembership() {
     settings.setProperty("sonar.auth.github.organizations", "example0, example1");
 
     github.enqueue(newSuccessfulAccessTokenResponse());
@@ -365,7 +365,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_on_successful_authentication_with_organizations_without_membership() {
+  public void callbackOnSuccessfulAuthenticationWithOrganizationsWithoutMembership() {
     settings.setProperty("sonar.auth.github.organizations", "first_org,second_org");
 
     github.enqueue(newSuccessfulAccessTokenResponse());
@@ -382,7 +382,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_throws_ISE_if_error_when_requesting_user_profile() {
+  public void callbackThrowsIseIfErrorWhenRequestingUserProfile() {
     github.enqueue(newSuccessfulAccessTokenResponse());
     // api.github.com/user crashes
     github.enqueue(new MockResponse().setResponseCode(500).setBody("{error}"));
@@ -401,7 +401,7 @@ public class IntegrationTest {
   }
 
   @Test
-  public void callback_throws_ISE_if_error_when_checking_membership() {
+  public void callbackThrowsIseIfErrorWhenCheckingMembership() {
     settings.setProperty("sonar.auth.github.organizations", "example");
 
     github.enqueue(newSuccessfulAccessTokenResponse());

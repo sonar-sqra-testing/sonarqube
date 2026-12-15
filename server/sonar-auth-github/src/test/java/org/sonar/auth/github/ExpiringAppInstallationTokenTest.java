@@ -38,7 +38,7 @@ public class ExpiringAppInstallationTokenTest {
   private static final String DATE = "2024-08-28T10:44:51Z";
 
   @Test
-  void test_value() {
+  void testValue() {
     ExpiringAppInstallationToken underTest = new ExpiringAppInstallationToken(CLOCK, "foo", DATE);
 
     assertThat(underTest.toString())
@@ -49,7 +49,7 @@ public class ExpiringAppInstallationTokenTest {
   }
 
   @Test
-  void test_equals_hashCode() {
+  void testEqualsHashCode() {
     AppInstallationToken foo = new ExpiringAppInstallationToken(CLOCK, "foo", DATE);
 
     assertThat(foo.equals(foo)).isTrue();

@@ -53,7 +53,7 @@ public class GsonEmailTest {
   }
 
   @Test
-  public void should_have_no_arg_constructor() {
+  public void shouldHaveNoArgConstructor() {
     assertThat(new GsonEmail().getEmail()).isEmpty();
   }
 

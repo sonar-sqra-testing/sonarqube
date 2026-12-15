@@ -63,7 +63,7 @@ public class GitHubIdentityProviderTest {
   private GitHubIdentityProvider underTest = new GitHubIdentityProvider(gitHubSettings, userIdentityFactory, scribeApi, gitHubRestClient, githubAppClient, scribeServiceBuilder);
 
   @Test
-  public void check_fields() {
+  public void checkFields() {
     assertThat(underTest.getKey()).isEqualTo("github");
     assertThat(underTest.getName()).isEqualTo("GitHub");
     assertThat(underTest.getDisplay().getIconPath()).isEqualTo("/images/alm/github.svg");
@@ -71,7 +71,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void is_enabled() {
+  public void isEnabled() {
     settings.setProperty("sonar.auth.github.clientId.secured", "id");
     settings.setProperty("sonar.auth.github.clientSecret.secured", "secret");
     settings.setProperty("sonar.auth.github.enabled", true);
@@ -82,7 +82,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void should_allow_users_to_signup() {
+  public void shouldAllowUsersToSignup() {
     assertThat(underTest.allowsUsersToSignUp()).as("default").isFalse();
 
     settings.setProperty("sonar.auth.github.allowUsersToSignUp", true);
@@ -107,7 +107,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void init_when_group_sync() {
+  public void initWhenGroupSync() {
     setSettings(true);
     settings.setProperty("sonar.auth.github.groupsSync", "true");
     settings.setProperty("sonar.auth.github.webUrl", "https://github.com/");
@@ -125,7 +125,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void init_when_organizations() {
+  public void initWhenOrganizations() {
     setSettings(true);
     settings.setProperty("sonar.auth.github.organizations", "example");
     settings.setProperty("sonar.auth.github.webUrl", "https://github.com/");
@@ -144,7 +144,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void fail_to_init_when_disabled() {
+  public void failToInitWhenDisabled() {
     setSettings(false);
     InitContext context = mock(InitContext.class);
 
@@ -154,7 +154,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void scope_includes_org_when_necessary() {
+  public void scopeIncludesOrgWhenNecessary() {
     setSettings(false);
 
     settings.setProperty("sonar.auth.github.groupsSync", false);
@@ -175,7 +175,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void callback_whenOrganizationsAreDefinedAndUserBelongsToOne_shouldAuthenticateAndRedirect() throws IOException, ExecutionException, InterruptedException {
+  public void callbackWhenOrganizationsAreDefinedAndUserBelongsToOneShouldAuthenticateAndRedirect() throws IOException, ExecutionException, InterruptedException {
     UserIdentity userIdentity = mock(UserIdentity.class);
     CallbackContext context = mockUserBelongingToOrganization(userIdentity);
 
@@ -187,7 +187,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void callback_whenOrganizationsAreDefinedAndDoesntBelongToOne_shouldThrow() throws IOException, ExecutionException, InterruptedException {
+  public void callbackWhenOrganizationsAreDefinedAndDoesntBelongToOneShouldThrow() throws IOException, ExecutionException, InterruptedException {
     UserIdentity userIdentity = mock(UserIdentity.class);
     CallbackContext context = mockUserNotBelongingToOrganization(userIdentity);
 
@@ -199,7 +199,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void callback_whenOrganizationsAreNotDefinedAndUserBelongsToInstallationOrganization_shouldAuthenticateAndRedirect()
+  public void callbackWhenOrganizationsAreNotDefinedAndUserBelongsToInstallationOrganizationShouldAuthenticateAndRedirect()
     throws IOException, ExecutionException, InterruptedException {
     UserIdentity userIdentity = mock(UserIdentity.class);
     CallbackContext context = mockUserBelongingToOrganization(userIdentity);
@@ -213,7 +213,7 @@ public class GitHubIdentityProviderTest {
   }
 
   @Test
-  public void callback_whenOrganizationsAreNotDefinedAndUserDoesntBelongToInstallationOrganization_shouldThrow() throws IOException, ExecutionException, InterruptedException {
+  public void callbackWhenOrganizationsAreNotDefinedAndUserDoesntBelongToInstallationOrganizationShouldThrow() throws IOException, ExecutionException, InterruptedException {
     UserIdentity userIdentity = mock(UserIdentity.class);
     CallbackContext context = mockUserNotBelongingToOrganization(userIdentity);
 

@@ -29,14 +29,14 @@ public class GithubAppCredentialsTest {
   private static final Gson GSON = new Gson();
 
   @Test
-  public void getAppId_returnsIdAsString() {
+  public void getAppIdReturnsIdAsString() {
     GithubAppCredentials underTest = new GithubAppCredentials(123456L, "my-app", "client-id", "client-secret", "webhook-secret", "pem", "https://github.com/apps/my-app");
 
     assertThat(underTest.getAppId()).isEqualTo("123456");
   }
 
   @Test
-  public void deserialize_mapsAllFieldsFromJson() {
+  public void deserializeMapsAllFieldsFromJson() {
     GithubAppCredentials underTest = GSON.fromJson("""
       {
         "id": 123456,
@@ -59,7 +59,7 @@ public class GithubAppCredentialsTest {
   }
 
   @Test
-  public void deserialize_nullableFieldsCanBeAbsent() {
+  public void deserializeNullableFieldsCanBeAbsent() {
     GithubAppCredentials underTest = GSON.fromJson("""
       {
         "id": 7,
