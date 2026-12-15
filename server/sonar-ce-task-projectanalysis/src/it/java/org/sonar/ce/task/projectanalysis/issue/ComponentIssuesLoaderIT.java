@@ -81,7 +81,7 @@ public class ComponentIssuesLoaderIT {
   private final IssueChangesToDeleteRepository issueChangesToDeleteRepository = new IssueChangesToDeleteRepository();
 
   @Test
-  public void loadClosedIssues_returns_single_DefaultIssue_by_issue_based_on_first_row() {
+  public void loadClosedIssuesReturnsSingleDefaultIssueByIssueBasedOnFirstRow() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto rule = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -101,7 +101,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadClosedIssues_returns_single_DefaultIssue_with_null_line_if_first_row_has_no_line_diff() {
+  public void loadClosedIssuesReturnsSingleDefaultIssueWithNullLineIfFirstRowHasNoLineDiff() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto rule = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -121,7 +121,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadClosedIssues_returns_only_closed_issues_with_close_date() {
+  public void loadClosedIssuesReturnsOnlyClosedIssuesWithCloseDate() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto rule = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -142,7 +142,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadClosedIssues_filters_out_issues_without_corresponding_rule() {
+  public void loadClosedIssuesFiltersOutIssuesWithoutCorrespondingRule() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto ruleWithMatch = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -176,42 +176,42 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadClosedIssues_returns_only_closed_issues_which_close_date_is_from_day_30_days_ago() {
+  public void loadClosedIssuesReturnsOnlyClosedIssuesWhichCloseDateIsFromDay30DaysAgo() {
     ComponentIssuesLoader underTest = newComponentIssuesLoader(newEmptySettings());
-    loadClosedIssues_returns_only_closed_issues_with_close_date_is_from_30_days_ago(underTest);
+    loadClosedIssuesReturnsOnlyClosedIssuesWithCloseDateIsFrom30DaysAgo(underTest);
   }
 
   @Test
-  public void loadClosedIssues_returns_only_closed_issues_with_close_date_is_from_30_days_ago_if_property_is_empty() {
+  public void loadClosedIssuesReturnsOnlyClosedIssuesWithCloseDateIsFrom30DaysAgoIfPropertyIsEmpty() {
     Configuration configuration = newConfiguration(null);
     ComponentIssuesLoader underTest = newComponentIssuesLoader(configuration);
 
-    loadClosedIssues_returns_only_closed_issues_with_close_date_is_from_30_days_ago(underTest);
+    loadClosedIssuesReturnsOnlyClosedIssuesWithCloseDateIsFrom30DaysAgo(underTest);
   }
 
   @Test
-  public void loadClosedIssues_returns_only_closed_with_close_date_is_from_30_days_ago_if_property_is_less_than_0() {
+  public void loadClosedIssuesReturnsOnlyClosedWithCloseDateIsFrom30DaysAgoIfPropertyIsLessThan0() {
     Configuration configuration = newConfiguration(String.valueOf(-(1 + new Random().nextInt(10))));
     ComponentIssuesLoader underTest = newComponentIssuesLoader(configuration);
 
-    loadClosedIssues_returns_only_closed_issues_with_close_date_is_from_30_days_ago(underTest);
+    loadClosedIssuesReturnsOnlyClosedIssuesWithCloseDateIsFrom30DaysAgo(underTest);
   }
 
   @Test
-  public void loadClosedIssues_returns_only_closed_with_close_date_is_from_30_days_ago_if_property_is_30() {
+  public void loadClosedIssuesReturnsOnlyClosedWithCloseDateIsFrom30DaysAgoIfPropertyIs30() {
     Configuration configuration = newConfiguration("30");
     ComponentIssuesLoader underTest = newComponentIssuesLoader(configuration);
 
-    loadClosedIssues_returns_only_closed_issues_with_close_date_is_from_30_days_ago(underTest);
+    loadClosedIssuesReturnsOnlyClosedIssuesWithCloseDateIsFrom30DaysAgo(underTest);
   }
 
   @Test
   @UseDataProvider("notAnIntegerPropertyValues")
-  public void loadClosedIssues_returns_only_closed_with_close_date_is_from_30_days_ago_if_property_is_not_an_integer(String notAnInteger) {
+  public void loadClosedIssuesReturnsOnlyClosedWithCloseDateIsFrom30DaysAgoIfPropertyIsNotAnInteger(String notAnInteger) {
     Configuration configuration = newConfiguration(notAnInteger);
     ComponentIssuesLoader underTest = newComponentIssuesLoader(configuration);
 
-    loadClosedIssues_returns_only_closed_issues_with_close_date_is_from_30_days_ago(underTest);
+    loadClosedIssuesReturnsOnlyClosedIssuesWithCloseDateIsFrom30DaysAgo(underTest);
   }
 
   @DataProvider
@@ -224,7 +224,7 @@ public class ComponentIssuesLoaderIT {
     };
   }
 
-  private void loadClosedIssues_returns_only_closed_issues_with_close_date_is_from_30_days_ago(ComponentIssuesLoader underTest) {
+  private void loadClosedIssuesReturnsOnlyClosedIssuesWithCloseDateIsFrom30DaysAgo(ComponentIssuesLoader underTest) {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto rule = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -254,7 +254,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadClosedIssues_returns_empty_without_querying_DB_if_property_is_0() {
+  public void loadClosedIssuesReturnsEmptyWithoutQueryingDbIfPropertyIs0() {
     System2 system2 = mock(System2.class);
     DbClient dbClient = mock(DbClient.class);
     Configuration configuration = newConfiguration("0");
@@ -267,7 +267,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadClosedScannerIssues_returns_empty_without_querying_DB_if_property_is_0() {
+  public void loadClosedScannerIssuesReturnsEmptyWithoutQueryingDbIfPropertyIs0() {
     System2 system2Mock = mock(System2.class);
     DbClient dbClientMock = mock(DbClient.class);
     Configuration configuration = newConfiguration("0");
@@ -280,7 +280,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadOpenIssues_returns_issues_of_all_producers() {
+  public void loadOpenIssuesReturnsIssuesOfAllProducers() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto rule = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -296,7 +296,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadOpenScannerIssues_returns_only_scanner_issues_when_component_has_mixed_producer_issues() {
+  public void loadOpenScannerIssuesReturnsOnlyScannerIssuesWhenComponentHasMixedProducerIssues() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto rule = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -312,7 +312,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadOpenScannerIssuesWithChanges_filters_by_producer_and_still_loads_changes() {
+  public void loadOpenScannerIssuesWithChangesFiltersByProducerAndStillLoadsChanges() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto rule = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -330,7 +330,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadOpenHunterIssues_returns_only_hunter_agent_issues_when_component_has_mixed_producer_issues() {
+  public void loadOpenHunterIssuesReturnsOnlyHunterAgentIssuesWhenComponentHasMixedProducerIssues() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto rule = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -346,7 +346,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadClosedScannerIssues_returns_only_scanner_issues_when_component_has_mixed_producer_closed_issues() {
+  public void loadClosedScannerIssuesReturnsOnlyScannerIssuesWhenComponentHasMixedProducerClosedIssues() {
     ComponentDto project = db.components().insertPublicProject().getMainBranchComponent();
     ComponentDto file = db.components().insertComponent(ComponentTesting.newFileDto(project));
     RuleDto rule = db.rules().insert(t -> t.setType(CODE_SMELL));
@@ -369,7 +369,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadLatestDiffChangesForReopeningOfClosedIssues_collects_issue_changes_to_delete() {
+  public void loadLatestDiffChangesForReopeningOfClosedIssuesCollectsIssueChangesToDelete() {
     IssueDto issue = db.issues().insert();
     for (long i = 0; i < NUMBER_STATUS_AND_BRANCH_CHANGES_TO_KEEP + 5; i++) {
       db.issues().insertChange(issue, diffIssueChangeModifier(i, "status"));
@@ -384,7 +384,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadLatestDiffChangesForReopeningOfClosedIssues_does_not_query_DB_if_issue_list_is_empty() {
+  public void loadLatestDiffChangesForReopeningOfClosedIssuesDoesNotQueryDbIfIssueListIsEmpty() {
     DbClient dbClient = mock(DbClient.class);
     ComponentIssuesLoader underTest = new ComponentIssuesLoader(dbClient, null, null, newConfiguration("0"), null, issueChangesToDeleteRepository);
 
@@ -395,7 +395,7 @@ public class ComponentIssuesLoaderIT {
 
   @Test
   @UseDataProvider("statusOrResolutionFieldName")
-  public void loadLatestDiffChangesForReopeningOfClosedIssues_add_diff_change_with_most_recent_status_or_resolution(String statusOrResolutionFieldName) {
+  public void loadLatestDiffChangesForReopeningOfClosedIssuesAddDiffChangeWithMostRecentStatusOrResolution(String statusOrResolutionFieldName) {
     IssueDto issue = db.issues().insert();
     db.issues().insertChange(issue, t -> t.setChangeData(randomDiffWith(statusOrResolutionFieldName, "val1")).setIssueChangeCreationDate(5));
     db.issues().insertChange(issue, t -> t.setChangeData(randomDiffWith(statusOrResolutionFieldName, "val2")).setIssueChangeCreationDate(20));
@@ -414,7 +414,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadLatestDiffChangesForReopeningOfClosedIssues_add_single_diff_change_when_most_recent_status_and_resolution_is_the_same_diff() {
+  public void loadLatestDiffChangesForReopeningOfClosedIssuesAddSingleDiffChangeWhenMostRecentStatusAndResolutionIsTheSameDiff() {
     IssueDto issue = db.issues().insert();
     db.issues().insertChange(issue, t -> t.setChangeData(randomDiffWith("status", "valStatus1")).setIssueChangeCreationDate(5));
     db.issues().insertChange(issue, t -> t.setChangeData(randomDiffWith("status", "valStatus2")).setIssueChangeCreationDate(19));
@@ -438,7 +438,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadLatestDiffChangesForReopeningOfClosedIssues_adds_2_diff_changes_if_most_recent_status_and_resolution_are_not_the_same_diff() {
+  public void loadLatestDiffChangesForReopeningOfClosedIssuesAdds2DiffChangesIfMostRecentStatusAndResolutionAreNotTheSameDiff() {
     IssueDto issue = db.issues().insert();
     db.issues().insertChange(issue, t -> t.setChangeData(randomDiffWith("status", "valStatus1")).setIssueChangeCreationDate(5));
     db.issues().insertChange(issue, t -> t.setChangeData(randomDiffWith("status", "valStatus2", "resolution", "valRes2")).setIssueChangeCreationDate(19));
@@ -463,7 +463,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadChanges_should_filter_out_old_status_changes() {
+  public void loadChangesShouldFilterOutOldStatusChanges() {
     IssueDto issue = db.issues().insert();
     for (int i = 0; i < NUMBER_STATUS_AND_BRANCH_CHANGES_TO_KEEP + 1; i++) {
       db.issues().insertChange(issue, diffIssueChangeModifier(i, "status"));
@@ -486,7 +486,7 @@ public class ComponentIssuesLoaderIT {
   }
 
   @Test
-  public void loadChanges_should_filter_out_old_from_branch_changes() {
+  public void loadChangesShouldFilterOutOldFromBranchChanges() {
     IssueDto issue = db.issues().insert();
     for (int i = 0; i < NUMBER_STATUS_AND_BRANCH_CHANGES_TO_KEEP + 1; i++) {
       db.issues().insertChange(issue, diffIssueChangeModifier(i, "from_branch"));

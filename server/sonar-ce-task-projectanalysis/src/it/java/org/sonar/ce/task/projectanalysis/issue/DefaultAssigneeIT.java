@@ -43,12 +43,12 @@ public class DefaultAssigneeIT {
   private final DefaultAssignee underTest = new DefaultAssignee(db.getDbClient(), settingsRepository);
 
   @Test
-  public void no_default_assignee() {
+  public void noDefaultAssignee() {
     assertThat(underTest.loadDefaultAssigneeUserId()).isNull();
   }
 
   @Test
-  public void set_default_assignee() {
+  public void setDefaultAssignee() {
     settings.setProperty(CoreProperties.DEFAULT_ISSUE_ASSIGNEE, "erik");
     UserDto userDto = db.users().insertUser("erik");
 
@@ -59,14 +59,14 @@ public class DefaultAssigneeIT {
   }
 
   @Test
-  public void configured_login_does_not_exist() {
+  public void configuredLoginDoesNotExist() {
     settings.setProperty(CoreProperties.DEFAULT_ISSUE_ASSIGNEE, "erik");
 
     assertThat(underTest.loadDefaultAssigneeUserId()).isNull();
   }
 
   @Test
-  public void configured_login_is_disabled() {
+  public void configuredLoginIsDisabled() {
     settings.setProperty(CoreProperties.DEFAULT_ISSUE_ASSIGNEE, "erik");
     db.users().insertUser(user -> user.setLogin("erik").setActive(false));
 
@@ -74,7 +74,7 @@ public class DefaultAssigneeIT {
   }
 
   @Test
-  public void default_assignee_is_cached() {
+  public void defaultAssigneeIsCached() {
     settings.setProperty(CoreProperties.DEFAULT_ISSUE_ASSIGNEE, "erik");
     UserDto userDto = db.users().insertUser("erik");
     UserIdDto userId = underTest.loadDefaultAssigneeUserId();

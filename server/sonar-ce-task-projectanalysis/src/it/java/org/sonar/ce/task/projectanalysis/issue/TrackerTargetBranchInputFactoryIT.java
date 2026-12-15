@@ -57,7 +57,7 @@ public class TrackerTargetBranchInputFactoryIT {
   }
 
   @Test
-  public void gets_issues_and_hashes_in_matching_component() {
+  public void getsIssuesAndHashesInMatchingComponent() {
     DefaultIssue issue1 = new DefaultIssue();
     when(targetBranchComponentUuids.getTargetBranchComponentUuid(COMPONENT_KEY)).thenReturn(COMPONENT_UUID);
     when(componentIssuesLoader.loadOpenScannerIssuesWithChanges(COMPONENT_UUID)).thenReturn(Collections.singletonList(issue1));
@@ -72,7 +72,7 @@ public class TrackerTargetBranchInputFactoryIT {
   }
 
   @Test
-  public void get_issues_without_line_hashes() {
+  public void getIssuesWithoutLineHashes() {
     DefaultIssue issue1 = new DefaultIssue();
     when(targetBranchComponentUuids.getTargetBranchComponentUuid(COMPONENT_KEY)).thenReturn(COMPONENT_UUID);
     when(componentIssuesLoader.loadOpenScannerIssuesWithChanges(COMPONENT_UUID)).thenReturn(Collections.singletonList(issue1));
@@ -87,7 +87,7 @@ public class TrackerTargetBranchInputFactoryIT {
   }
 
   @Test
-  public void gets_nothing_when_there_is_no_matching_component() {
+  public void getsNothingWhenThereIsNoMatchingComponent() {
     Component component = getComponent();
     Input<DefaultIssue> input = underTest.createForTargetBranch(component);
 
@@ -96,7 +96,7 @@ public class TrackerTargetBranchInputFactoryIT {
   }
 
   @Test
-  public void uses_original_component_uuid_when_component_is_moved_file() {
+  public void usesOriginalComponentUuidWhenComponentIsMovedFile() {
     Component component = getComponent();
     MovedFilesRepository.OriginalFile originalFile = new MovedFilesRepository.OriginalFile(ORIGINAL_COMPONENT_UUID, ORIGINAL_COMPONENT_KEY);
     when(movedFilesRepository.getOriginalPullRequestFile(component)).thenReturn(Optional.of(originalFile));
@@ -120,14 +120,14 @@ public class TrackerTargetBranchInputFactoryIT {
   }
 
   @Test
-  public void hasTargetBranchAnalysis_returns_true_if_source_branch_of_pr_was_analysed() {
+  public void hasTargetBranchAnalysisReturnsTrueIfSourceBranchOfPrWasAnalysed() {
     when(targetBranchComponentUuids.hasTargetBranchAnalysis()).thenReturn(true);
 
     assertThat(underTest.hasTargetBranchAnalysis()).isTrue();
   }
 
   @Test
-  public void hasTargetBranchAnalysis_returns_false_if_no_target_branch_analysis() {
+  public void hasTargetBranchAnalysisReturnsFalseIfNoTargetBranchAnalysis() {
     when(targetBranchComponentUuids.hasTargetBranchAnalysis()).thenReturn(false);
 
     assertThat(underTest.hasTargetBranchAnalysis()).isFalse();
