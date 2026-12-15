@@ -31,14 +31,14 @@ public class DisabledComponentsHolderImplTest {
   DisabledComponentsHolderImpl underTest = new DisabledComponentsHolderImpl();
 
   @Test
-  public void set_and_get_uuids() {
+  public void setAndGetUuids() {
     underTest.setUuids(ImmutableSet.of("U1", "U2"));
 
     assertThat(underTest.getUuids()).containsExactly("U1", "U2");
   }
 
   @Test
-  public void setUuids_fails_if_called_twice() {
+  public void setUuidsFailsIfCalledTwice() {
     underTest.setUuids(ImmutableSet.of("U1", "U2"));
 
     assertThatThrownBy(() -> underTest.setUuids(ImmutableSet.of("U1", "U2")))
@@ -47,7 +47,7 @@ public class DisabledComponentsHolderImplTest {
   }
 
   @Test
-  public void getUuids_fails_if_not_initialized() {
+  public void getUuidsFailsIfNotInitialized() {
     assertThatThrownBy(() -> underTest.getUuids())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("UUIDs have not been set in repository");

@@ -33,7 +33,7 @@ public class PreviousSourceHashRepositoryImplTest {
   private final PreviousSourceHashRepositoryImpl previousFileHashesRepository = new PreviousSourceHashRepositoryImpl();
 
   @Test
-  public void return_file_hashes() {
+  public void returnFileHashes() {
     Component file1 = ReportComponent.builder(Component.Type.FILE, 1).build();
     Component file2 = ReportComponent.builder(Component.Type.FILE, 2).build();
     Component file3 = ReportComponent.builder(Component.Type.FILE, 3).build();
@@ -48,12 +48,12 @@ public class PreviousSourceHashRepositoryImplTest {
   }
 
   @Test
-  public void fail_if_not_set() {
+  public void failIfNotSet() {
     assertThatThrownBy(() -> previousFileHashesRepository.getDbFile(mock(Component.class))).isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  public void fail_if_set_twice() {
+  public void failIfSetTwice() {
     Map<String, FileHashesDto> empty = emptyMap();
     previousFileHashesRepository.set(empty);
     assertThatThrownBy(() -> previousFileHashesRepository.set(empty)).isInstanceOf(IllegalStateException.class);

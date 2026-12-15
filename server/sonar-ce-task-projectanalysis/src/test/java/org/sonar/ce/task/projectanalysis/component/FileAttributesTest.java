@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class FileAttributesTest {
   @Test
-  public void create_production_file() {
+  public void createProductionFile() {
     FileAttributes underTest = new FileAttributes(false, "java", 10, true,"C");
 
     assertThat(underTest.isUnitTest()).isFalse();
@@ -37,7 +37,7 @@ public class FileAttributesTest {
   }
 
   @Test
-  public void create_unit_test() {
+  public void createUnitTest() {
     FileAttributes underTest = new FileAttributes(true, "java", 10, false,"oldName");
 
     assertThat(underTest.isUnitTest()).isTrue();
@@ -48,7 +48,7 @@ public class FileAttributesTest {
   }
 
   @Test
-  public void create_without_oldName() {
+  public void createWithoutOldName() {
     FileAttributes underTest = new FileAttributes(true, "TypeScript", 10, false, null);
 
     assertThat(underTest.isUnitTest()).isTrue();
@@ -58,7 +58,7 @@ public class FileAttributesTest {
   }
 
   @Test
-  public void create_without_language() {
+  public void createWithoutLanguage() {
     FileAttributes underTest = new FileAttributes(true, null, 10, false, null);
 
     assertThat(underTest.isUnitTest()).isTrue();
@@ -67,21 +67,21 @@ public class FileAttributesTest {
   }
 
   @Test
-  public void fail_with_IAE_when_lines_is_0() {
+  public void failWithIAEWhenLinesIs0() {
     assertThatThrownBy(() -> new FileAttributes(true, "java", 0, false, null))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Number of lines must be greater than zero");
   }
 
   @Test
-  public void fail_with_IAE_when_lines_is_less_than_0() {
+  public void failWithIAEWhenLinesIsLessThan0() {
     assertThatThrownBy(() -> new FileAttributes(true, "java", -10, false, null))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Number of lines must be greater than zero");
   }
 
   @Test
-  public void test_toString() {
+  public void testToString() {
     assertThat(new FileAttributes(true, "java", 10, true, "bobo"))
       .hasToString("FileAttributes{languageKey='java', unitTest=true, lines=10, markedAsUnchanged=true, oldRelativePath='bobo'}");
     assertThat(new FileAttributes(false, null, 1, false, null))
