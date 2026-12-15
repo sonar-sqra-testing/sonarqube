@@ -49,7 +49,7 @@ public class ViewsVisitorsCrawlerTest {
   private final TestPathAwareVisitor spyPathAwareVisitor = spy(new TestPathAwareVisitor(CrawlerDepthLimit.PROJECT_VIEW, POST_ORDER));
 
   @Test
-  public void execute_each_visitor_on_each_level() {
+  public void executeEachVisitorOnEachLevel() {
     InOrder inOrder = inOrder(spyPostOrderTypeAwareVisitor, spyPathAwareVisitor);
     VisitorsCrawler underTest = new VisitorsCrawler(Arrays.asList(spyPostOrderTypeAwareVisitor, spyPathAwareVisitor), false);
     underTest.visit(COMPONENT_TREE);
@@ -81,7 +81,7 @@ public class ViewsVisitorsCrawlerTest {
   }
 
   @Test
-  public void execute_pre_visitor_before_post_visitor() {
+  public void executePreVisitorBeforePostVisitor() {
     InOrder inOrder = inOrder(spyPreOrderTypeAwareVisitor, spyPostOrderTypeAwareVisitor);
     VisitorsCrawler underTest = new VisitorsCrawler(Arrays.asList(spyPreOrderTypeAwareVisitor, spyPostOrderTypeAwareVisitor), false);
     underTest.visit(COMPONENT_TREE);
@@ -100,7 +100,7 @@ public class ViewsVisitorsCrawlerTest {
   }
 
   @Test
-  public void fail_with_IAE_when_visitor_is_not_path_aware_or_type_aware() {
+  public void failWithIAEWhenVisitorIsNotPathAwareOrTypeAware() {
     assertThatThrownBy(() -> {
       ComponentVisitor componentVisitor = new ComponentVisitor() {
         @Override
@@ -121,7 +121,7 @@ public class ViewsVisitorsCrawlerTest {
   }
 
   @Test
-  public void getCumulativeDurations_returns_an_empty_map_when_computation_is_disabled_in_constructor() {
+  public void getCumulativeDurationsReturnsAnEmptyMapWhenComputationIsDisabledInConstructor() {
     VisitorsCrawler underTest = new VisitorsCrawler(Arrays.asList(spyPreOrderTypeAwareVisitor, spyPostOrderTypeAwareVisitor), false);
     underTest.visit(COMPONENT_TREE);
 
@@ -129,7 +129,7 @@ public class ViewsVisitorsCrawlerTest {
   }
 
   @Test
-  public void getCumulativeDurations_returns_an_non_empty_map_when_computation_is_enabled_in_constructor() {
+  public void getCumulativeDurationsReturnsAnNonEmptyMapWhenComputationIsEnabledInConstructor() {
     VisitorsCrawler underTest = new VisitorsCrawler(Arrays.asList(spyPreOrderTypeAwareVisitor, spyPostOrderTypeAwareVisitor), true);
     underTest.visit(COMPONENT_TREE);
 

@@ -47,7 +47,7 @@ public class CrossProjectDuplicationStatusHolderImplTest {
   }
 
   @Test
-  public void cross_project_duplication_is_enabled_when_enabled_in_report_and_no_branch() {
+  public void crossProjectDuplicationIsEnabledWhenEnabledInReportAndNoBranch() {
     analysisMetadataHolder
       .setCrossProjectDuplicationEnabled(true)
       .setBranch(newBranch(true));
@@ -58,7 +58,7 @@ public class CrossProjectDuplicationStatusHolderImplTest {
   }
 
   @Test
-  public void cross_project_duplication_is_disabled_when_not_enabled_in_report() {
+  public void crossProjectDuplicationIsDisabledWhenNotEnabledInReport() {
     analysisMetadataHolder
       .setCrossProjectDuplicationEnabled(false)
       .setBranch(newBranch(true));
@@ -69,7 +69,7 @@ public class CrossProjectDuplicationStatusHolderImplTest {
   }
 
   @Test
-  public void cross_project_duplication_is_disabled_when_branch_is_used() {
+  public void crossProjectDuplicationIsDisabledWhenBranchIsUsed() {
     analysisMetadataHolder
       .setCrossProjectDuplicationEnabled(true)
       .setBranch(newBranch(false));
@@ -80,7 +80,7 @@ public class CrossProjectDuplicationStatusHolderImplTest {
   }
 
   @Test
-  public void cross_project_duplication_is_disabled_when_not_enabled_in_report_and_when_branch_is_used() {
+  public void crossProjectDuplicationIsDisabledWhenNotEnabledInReportAndWhenBranchIsUsed() {
     analysisMetadataHolder
       .setCrossProjectDuplicationEnabled(false)
       .setBranch(newBranch(false));
@@ -91,7 +91,7 @@ public class CrossProjectDuplicationStatusHolderImplTest {
   }
 
   @Test
-  public void flag_is_build_in_start() {
+  public void flagIsBuildInStart() {
     analysisMetadataHolder
       .setCrossProjectDuplicationEnabled(true)
       .setBranch(newBranch(true));
@@ -104,7 +104,7 @@ public class CrossProjectDuplicationStatusHolderImplTest {
   }
 
   @Test
-  public void isEnabled_throws_ISE_when_start_have_not_been_called_before() {
+  public void isEnabledThrowsISEWhenStartHaveNotBeenCalledBefore() {
     assertThatThrownBy(() -> underTest.isEnabled())
       .isInstanceOf(IllegalStateException.class)
       .hasMessageContaining("Flag hasn't been initialized, the start() should have been called before");

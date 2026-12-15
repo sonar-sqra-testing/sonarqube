@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class DuplicateTest {
   @Test
-  public void duplicate_implementations_are_not_equals_to_each_other_even_if_TextBlock_is_the_same() {
+  public void duplicateImplementationsAreNotEqualsToEachOtherEvenIfTextBlockIsTheSame() {
     TextBlock textBlock = new TextBlock(1, 2);
 
     InnerDuplicate innerDuplicate = new InnerDuplicate(textBlock);

@@ -46,13 +46,13 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   private final DepthTraversalTypeAwareCrawler projectViewCrawler = new DepthTraversalTypeAwareCrawler(projectViewVisitor);
 
   @Test
-  public void visit_null_Component_throws_NPE() {
+  public void visitNullComponentThrowsNpe() {
     assertThatThrownBy(() -> projectViewCrawler.visit(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void visit_viewView_with_depth_PROJECT_VIEW_calls_visit_viewView() {
+  public void visitViewViewWithDepthProjectViewCallsVisitViewView() {
     Component component = component(PROJECT_VIEW, 1);
     projectViewCrawler.visit(component);
 
@@ -62,7 +62,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_subView_with_depth_PROJECT_VIEW_calls_visit_subView() {
+  public void visitSubViewWithDepthProjectViewCallsVisitSubView() {
     Component component = component(SUBVIEW, 1);
     projectViewCrawler.visit(component);
 
@@ -72,7 +72,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_view_with_depth_PROJECT_VIEW_calls_visit_view() {
+  public void visitViewWithDepthProjectViewCallsVisitView() {
     Component component = component(VIEW, 1);
     projectViewCrawler.visit(component);
 
@@ -82,7 +82,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_viewView_with_depth_SUBVIEW_does_not_call_visit_viewView_nor_visitAny() {
+  public void visitViewViewWithDepthSubviewDoesNotCallVisitViewViewNorVisitAny() {
     Component component = component(PROJECT_VIEW, 1);
     subViewCrawler.visit(component);
 
@@ -90,7 +90,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_subView_with_depth_SUBVIEW_calls_visit_subView() {
+  public void visitSubViewWithDepthSubviewCallsVisitSubView() {
     Component component = component(SUBVIEW, 1);
     subViewCrawler.visit(component);
 
@@ -100,7 +100,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_view_with_depth_SUBVIEW_calls_visit_view() {
+  public void visitViewWithDepthSubviewCallsVisitView() {
     Component component = component(VIEW, 1);
     subViewCrawler.visit(component);
 
@@ -110,7 +110,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_viewView_with_depth_VIEW_does_not_call_visit_viewView_nor_visitAny() {
+  public void visitViewViewWithDepthViewDoesNotCallVisitViewViewNorVisitAny() {
     Component component = component(PROJECT_VIEW, 1);
     viewCrawler.visit(component);
 
@@ -118,7 +118,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_subView_with_depth_VIEW_does_not_call_visit_subView_nor_visitAny() {
+  public void visitSubViewWithDepthViewDoesNotCallVisitSubViewNorVisitAny() {
     Component component = component(SUBVIEW, 1);
     viewCrawler.visit(component);
 
@@ -126,7 +126,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void visit_view_with_depth_VIEW_calls_visit_view() {
+  public void visitViewWithDepthViewCallsVisitView() {
     Component component = component(VIEW, 1);
     viewCrawler.visit(component);
 
@@ -136,7 +136,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_PROJECT_VIEW() {
+  public void verifyVisitCallWhenVisitTreeWithDepthProjectView() {
     projectViewCrawler.visit(COMPONENT_TREE);
 
     assertThat(projectViewVisitor.callsRecords).containsExactly(
@@ -155,7 +155,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_SUBVIEW() {
+  public void verifyVisitCallWhenVisitTreeWithDepthSubview() {
     subViewCrawler.visit(COMPONENT_TREE);
 
     assertThat(subViewVisitor.callsRecords).containsExactly(
@@ -170,7 +170,7 @@ public class ViewsPostOrderDepthTraversalTypeAwareCrawlerTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_VIEW() {
+  public void verifyVisitCallWhenVisitTreeWithDepthView() {
     viewCrawler.visit(COMPONENT_TREE);
 
     assertThat(viewVisitor.callsRecords).containsExactly(
