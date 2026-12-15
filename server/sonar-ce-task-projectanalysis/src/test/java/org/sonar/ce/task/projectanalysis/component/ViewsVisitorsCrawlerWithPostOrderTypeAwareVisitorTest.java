@@ -49,14 +49,14 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   private final InOrder inOrder = inOrder(spyViewVisitor, spySubViewVisitor, spyProjectViewVisitor);
 
   @Test
-  public void visit_null_Component_throws_NPE() {
+  public void visitNullComponentThrowsNpe() {
     VisitorsCrawler underTest = newVisitorsCrawler(spyProjectViewVisitor);
     assertThatThrownBy(() -> underTest.visit(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void visit_projectView_with_depth_PROJECT_VIEW_calls_visit_projectView() {
+  public void visitProjectViewWithDepthProjectViewCallsVisitProjectView() {
     Component component = component(PROJECT_VIEW, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyProjectViewVisitor);
     underTest.visit(component);
@@ -67,7 +67,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_subview_with_depth_PROJECT_VIEW_calls_visit_subview() {
+  public void visitSubviewWithDepthProjectViewCallsVisitSubview() {
     Component component = component(SUBVIEW, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyProjectViewVisitor);
     underTest.visit(component);
@@ -78,7 +78,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_view_with_depth_PROJECT_VIEW_calls_visit_view() {
+  public void visitViewWithDepthProjectViewCallsVisitView() {
     Component component = component(VIEW, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyProjectViewVisitor);
     underTest.visit(component);
@@ -89,7 +89,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_projectView_with_depth_SUBVIEW_does_not_call_visit_projectView_nor_visitAny() {
+  public void visitProjectViewWithDepthSubviewDoesNotCallVisitProjectViewNorVisitAny() {
     Component component = component(PROJECT_VIEW, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spySubViewVisitor);
     underTest.visit(component);
@@ -99,7 +99,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_subview_with_depth_SUBVIEW_calls_visit_subview() {
+  public void visitSubviewWithDepthSubviewCallsVisitSubview() {
     Component component = component(SUBVIEW, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spySubViewVisitor);
     underTest.visit(component);
@@ -110,7 +110,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_view_with_depth_SUBVIEW_calls_visit_view() {
+  public void visitViewWithDepthSubviewCallsVisitView() {
     Component component = component(VIEW, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spySubViewVisitor);
     underTest.visit(component);
@@ -121,7 +121,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_projectView_with_depth_VIEW_does_not_call_visit_projectView_nor_visitAny() {
+  public void visitProjectViewWithDepthViewDoesNotCallVisitProjectViewNorVisitAny() {
     Component component = component(PROJECT_VIEW, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyViewVisitor);
     underTest.visit(component);
@@ -131,7 +131,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_subview_with_depth_VIEW_does_not_call_visit_subview_nor_visitAny() {
+  public void visitSubviewWithDepthViewDoesNotCallVisitSubviewNorVisitAny() {
     Component component = component(SUBVIEW, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyViewVisitor);
     underTest.visit(component);
@@ -142,7 +142,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void visit_view_with_depth_VIEW_calls_visit_view() {
+  public void visitViewWithDepthViewCallsVisitView() {
     Component component = component(VIEW, 1);
     VisitorsCrawler underTest = newVisitorsCrawler(spyViewVisitor);
     underTest.visit(component);
@@ -153,7 +153,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_PROJECT_VIEW() {
+  public void verifyVisitCallWhenVisitTreeWithDepthProjectView() {
     VisitorsCrawler underTest = newVisitorsCrawler(spyProjectViewVisitor);
     underTest.visit(COMPONENT_TREE);
 
@@ -173,7 +173,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_SUBVIEW() {
+  public void verifyVisitCallWhenVisitTreeWithDepthSubview() {
     VisitorsCrawler underTest = newVisitorsCrawler(spySubViewVisitor);
     underTest.visit(COMPONENT_TREE);
 
@@ -189,7 +189,7 @@ public class ViewsVisitorsCrawlerWithPostOrderTypeAwareVisitorTest {
   }
 
   @Test
-  public void verify_visit_call_when_visit_tree_with_depth_VIEW() {
+  public void verifyVisitCallWhenVisitTreeWithDepthView() {
     VisitorsCrawler underTest = newVisitorsCrawler(spyViewVisitor);
     underTest.visit(COMPONENT_TREE);
 

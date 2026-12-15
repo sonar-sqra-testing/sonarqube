@@ -46,7 +46,7 @@ public class ProjectAnalysisTaskContainerPopulatorTest {
   private final ProjectAnalysisTaskContainerPopulator underTest = new ProjectAnalysisTaskContainerPopulator(task, null);
 
   @Test
-  public void item_is_added_to_the_container() {
+  public void itemIsAddedToTheContainer() {
     ListTaskContainer container = new ListTaskContainer();
     underTest.populateContainer(container);
 
@@ -54,7 +54,7 @@ public class ProjectAnalysisTaskContainerPopulatorTest {
   }
 
   @Test
-  public void all_computation_steps_are_added_in_order_to_the_container() {
+  public void allComputationStepsAreAddedInOrderToTheContainer() {
     ListTaskContainer container = new ListTaskContainer();
     underTest.populateContainer(container);
 
@@ -87,7 +87,7 @@ public class ProjectAnalysisTaskContainerPopulatorTest {
   }
 
   @Test
-  public void at_least_one_core_step_is_added_to_the_container() {
+  public void atLeastOneCoreStepIsAddedToTheContainer() {
     ListTaskContainer container = new ListTaskContainer();
     underTest.populateContainer(container);
 
@@ -95,7 +95,7 @@ public class ProjectAnalysisTaskContainerPopulatorTest {
   }
 
   @Test
-  public void Components_of_ReportAnalysisComponentProvider_are_added_to_the_container() {
+  public void componentsOfReportAnalysisComponentProviderAreAddedToTheContainer() {
     Object object = new Object();
     Class<MyClass> clazz = MyClass.class;
     ReportAnalysisComponentProvider componentProvider = mock(ReportAnalysisComponentProvider.class);
@@ -110,7 +110,7 @@ public class ProjectAnalysisTaskContainerPopulatorTest {
   }
 
   @Test
-  public void populateContainer_includesReportComputationStepClasses() {
+  public void populateContainerIncludesReportComputationStepClasses() {
     Class<MyClass> clazz = MyClass.class;
     ListTaskContainer container = new ListTaskContainer();
 
@@ -125,7 +125,7 @@ public class ProjectAnalysisTaskContainerPopulatorTest {
   }
 
   @Test
-  public void populateContainer_doesNotIncludeReportComputationStepInterfaces() {
+  public void populateContainerDoesNotIncludeReportComputationStepInterfaces() {
     Class<MyInterface> iface = MyInterface.class;
     ListTaskContainer container = new ListTaskContainer();
 

@@ -62,12 +62,12 @@ class ComputeDuplicationDataMeasureTest {
   public DuplicationRepositoryRule duplicationRepository = DuplicationRepositoryRule.create(treeRootHolder);
 
   @Test
-  void nothing_to_persist_when_no_duplication() {
+  void nothingToPersistWhenNoDuplication() {
     assertThat(underTest().compute(file1)).isEmpty();
   }
 
   @Test
-  void compute_duplications_on_same_file() {
+  void computeDuplicationsOnSameFile() {
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(1, 5), new TextBlock(6, 10));
 
     assertThat(underTest().compute(file1))
@@ -76,7 +76,7 @@ class ComputeDuplicationDataMeasureTest {
   }
 
   @Test
-  void compute_duplications_on_different_files() {
+  void computeDuplicationsOnDifferentFiles() {
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(1, 5), FILE_2_REF, new TextBlock(6, 10));
 
     assertThat(underTest().compute(file1))
@@ -86,7 +86,7 @@ class ComputeDuplicationDataMeasureTest {
   }
 
   @Test
-  void compute_duplications_on_unchanged_file() {
+  void computeDuplicationsOnUnchangedFile() {
     duplicationRepository.addExtendedProjectDuplication(FILE_1_REF, new TextBlock(1, 5), FILE_2_REF, new TextBlock(6, 10));
 
     assertThat(underTest().compute(file1))
@@ -96,7 +96,7 @@ class ComputeDuplicationDataMeasureTest {
   }
 
   @Test
-  void compute_duplications_on_different_projects() {
+  void computeDuplicationsOnDifferentProjects() {
     String fileKeyFromOtherProject = "PROJECT2_KEY:file2";
     duplicationRepository.addCrossProjectDuplication(FILE_1_REF, new TextBlock(1, 5), fileKeyFromOtherProject, new TextBlock(6, 10));
 

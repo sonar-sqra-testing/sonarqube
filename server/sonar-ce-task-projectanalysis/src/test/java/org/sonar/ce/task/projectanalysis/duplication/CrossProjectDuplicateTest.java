@@ -29,33 +29,33 @@ public class CrossProjectDuplicateTest {
   private static final String FILE_KEY_2 = "file key 2";
 
   @Test
-  public void constructors_throws_NPE_if_fileKey_is_null() {
+  public void constructorsThrowsNPEIfFileKeyIsNull() {
     assertThatThrownBy(() -> new CrossProjectDuplicate(null, new TextBlock(1, 1)))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("fileKey can not be null");
   }
 
   @Test
-  public void constructors_throws_NPE_if_textBlock_is_null() {
+  public void constructorsThrowsNPEIfTextBlockIsNull() {
     assertThatThrownBy(() -> new CrossProjectDuplicate(FILE_KEY_1, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("textBlock of duplicate can not be null");
   }
 
   @Test
-  public void getTextBlock_returns_TextBlock_constructor_argument() {
+  public void getTextBlockReturnsTextBlockConstructorArgument() {
     TextBlock textBlock = new TextBlock(2, 3);
 
     assertThat(new CrossProjectDuplicate(FILE_KEY_1, textBlock).getTextBlock()).isSameAs(textBlock);
   }
 
   @Test
-  public void getFileKey_returns_constructor_argument() {
+  public void getFileKeyReturnsConstructorArgument() {
     assertThat(new CrossProjectDuplicate(FILE_KEY_1, new TextBlock(2, 3)).getFileKey()).isEqualTo(FILE_KEY_1);
   }
 
   @Test
-  public void equals_compares_on_file_and_TextBlock() {
+  public void equalsComparesOnFileAndTextBlock() {
     TextBlock textBlock1 = new TextBlock(1, 2);
 
     assertThat(new CrossProjectDuplicate(FILE_KEY_1, textBlock1)).isEqualTo(new CrossProjectDuplicate(FILE_KEY_1, new TextBlock(1, 2)));
@@ -65,7 +65,7 @@ public class CrossProjectDuplicateTest {
   }
 
   @Test
-  public void hashcode_depends_on_file_and_TextBlock() {
+  public void hashcodeDependsOnFileAndTextBlock() {
     TextBlock textBlock = new TextBlock(1, 2);
     assertThat(new CrossProjectDuplicate(FILE_KEY_1, textBlock)).hasSameHashCodeAs(new CrossProjectDuplicate(FILE_KEY_1, textBlock));
 
@@ -74,7 +74,7 @@ public class CrossProjectDuplicateTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     assertThat(new CrossProjectDuplicate(FILE_KEY_1, new TextBlock(1, 2))).hasToString("CrossProjectDuplicate{fileKey='file key 1', textBlock=TextBlock{start=1, end=2}}");
   }
 
