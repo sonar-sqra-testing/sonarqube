@@ -31,7 +31,7 @@ import static org.sonar.alm.client.github.SonarQubeIssueKeyFormatter.SONAR_ISSUE
 public class SonarQubeIssueKeyFormatterTest {
 
   @Test
-  public void should_serializeIssueKey() {
+  public void shouldSerializeIssueKey() {
     String issueKey = RandomStringUtils.secure().nextAlphanumeric(20);
 
     String serialized = SonarQubeIssueKeyFormatter.serialize(issueKey);
@@ -41,7 +41,7 @@ public class SonarQubeIssueKeyFormatterTest {
   }
 
   @Test
-  public void should_deserializeIssueKey() {
+  public void shouldDeserializeIssueKey() {
     String issueKey = RandomStringUtils.secure().nextAlphanumeric(20);
     String message = join("", SONAR_ISSUE_KEY_PREFIX, issueKey, SONAR_ISSUE_KEY_SUFFIX, "a message");
 
@@ -51,7 +51,7 @@ public class SonarQubeIssueKeyFormatterTest {
   }
 
   @Test
-  public void should_notDeserializeIssueKey_when_messageHasWrongFormat() {
+  public void shouldNotDeserializeIssueKeyWhenMessageHasWrongFormat() {
     String issueKey = RandomStringUtils.secure().nextAlphanumeric(20);
     String messageWithoutSuffix = join("", SONAR_ISSUE_KEY_PREFIX, issueKey, "a message");
     String messageWithoutPrefix = join("", issueKey, SONAR_ISSUE_KEY_SUFFIX, "a message");
