@@ -87,7 +87,7 @@ public class ExportAdHocRulesStepIT {
   }
 
   @Test
-  public void export_zero_ad_hoc_rules() {
+  public void exportZeroAdHocRules() {
     underTest.execute(new TestComputationStepContext());
 
     List<ProjectDump.AdHocRule> exportedRules = dumpWriter.getWrittenMessagesOf(DumpElement.AD_HOC_RULES);
@@ -96,7 +96,7 @@ public class ExportAdHocRulesStepIT {
   }
 
   @Test
-  public void execute_only_exports_ad_hoc_rules_that_reference_project_issue() {
+  public void executeOnlyExportsAdHocRulesThatReferenceProjectIssue() {
     String differentProject = "diff-proj-uuid";
     RuleDto rule1 = insertAddHocRule("rule-1");
     RuleDto rule2 = insertAddHocRule("rule-2");
@@ -113,7 +113,7 @@ public class ExportAdHocRulesStepIT {
   }
 
   @Test
-  public void execute_only_exports_rules_that_are_ad_hoc() {
+  public void executeOnlyExportsRulesThatAreAdHoc() {
     RuleDto rule1 = insertStandardRule("rule-1");
     RuleDto rule2 = insertExternalRule("rule-2");
     RuleDto rule3 = insertAddHocRule("rule-3");
@@ -130,7 +130,7 @@ public class ExportAdHocRulesStepIT {
   }
 
   @Test
-  public void execute_exports_ad_hoc_rules_that_are_referenced_by_issues_on_branches_excluded_from_purge() {
+  public void executeExportsAdHocRulesThatAreReferencedByIssuesOnBranchesExcludedFromPurge() {
     when(projectHolder.branches()).thenReturn(BRANCHES);
     RuleDto rule1 = insertAddHocRule("rule-1");
     RuleDto rule2 = insertAddHocRule("rule-2");
@@ -148,7 +148,7 @@ public class ExportAdHocRulesStepIT {
   }
 
   @Test
-  public void execute_throws_ISE_with_number_of_successful_exports_before_failure() {
+  public void executeThrowsISEWithNumberOfSuccessfulExportsBeforeFailure() {
     RuleDto rule1 = insertAddHocRule("rule-1");
     RuleDto rule2 = insertAddHocRule("rule-2");
     RuleDto rule3 = insertAddHocRule("rule-3");
@@ -163,7 +163,7 @@ public class ExportAdHocRulesStepIT {
   }
 
   @Test
-  public void execute_shouldReturnCorrectAdhocRules_whenMultipleIssuesForSameRule() {
+  public void executeShouldReturnCorrectAdhocRulesWhenMultipleIssuesForSameRule() {
     RuleDto rule1 = insertAddHocRule("rule-1");
     insertIssue(rule1, mainBranch.uuid(), mainBranch.uuid());
     insertIssue(rule1, mainBranch.uuid(), mainBranch.uuid());
@@ -182,7 +182,7 @@ public class ExportAdHocRulesStepIT {
   }
 
   @Test
-  public void execute_shouldMapFieldWithEmptyString_whenNameOrPluginKeyAreNull() {
+  public void executeShouldMapFieldWithEmptyStringWhenNameOrPluginKeyAreNull() {
     RuleKey ruleKey = RuleKey.of("plugin1", "partiallyInit");
     RuleDto partiallyInitRuleDto = insertAdHocRuleWithoutNameAndPluginKeyAndAdHocInformations(ruleKey);
     insertIssue(partiallyInitRuleDto, mainBranch.uuid(), mainBranch.uuid());

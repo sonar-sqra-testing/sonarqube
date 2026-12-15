@@ -126,19 +126,19 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void getDescription_is_set() {
+  public void getDescriptionIsSet() {
     assertThat(underTest.getDescription()).isEqualTo("Export issues");
   }
 
   @Test
-  public void execute_written_writes_no_issues_when_project_has_no_issues() {
+  public void executeWrittenWritesNoIssuesWhenProjectHasNoIssues() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(dumpWriter.getWrittenMessagesOf(DumpElement.ISSUES)).isEmpty();
   }
 
   @Test
-  public void execute_written_writes_no_issues_when_project_has_only_CLOSED_issues() {
+  public void executeWrittenWritesNoIssuesWhenProjectHasOnlyClosedIssues() {
     insertIssue(readyRuleDto, SOME_PROJECT_UUID, Issue.STATUS_CLOSED);
 
     underTest.execute(new TestComputationStepContext());
@@ -147,7 +147,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void execute_fails_with_ISE_if_componentUuid_is_not_set() {
+  public void executeFailsWithIseIfComponentUuidIsNotSet() {
     insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID).setComponentUuid(null));
 
     assertThatThrownBy(() -> underTest.execute(new TestComputationStepContext()))
@@ -169,7 +169,7 @@ public class ExportIssuesStepIT {
 
   @Test
   @UseDataProvider("allStatusesButCLOSED")
-  public void execute_writes_issues_with_any_status_but_CLOSED(String status) {
+  public void executeWritesIssuesWithAnyStatusButClosed(String status) {
     String uuid = insertIssue(readyRuleDto, SOME_PROJECT_UUID, status).getKey();
 
     underTest.execute(new TestComputationStepContext());
@@ -180,7 +180,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void execute_writes_issues_from_any_component_in_project_are_written() {
+  public void executeWritesIssuesFromAnyComponentInProjectAreWritten() {
     componentRepository.register(13, "module uuid", false);
     componentRepository.register(14, "dir uuid", false);
     componentRepository.register(15, "file uuid", false);
@@ -197,7 +197,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void execute_ignores_issues_of_other_projects() {
+  public void executeIgnoresIssuesOfOtherProjects() {
     insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID).setProjectUuid("other project"));
     String projectIssueUuid = insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID)).getKey();
 
@@ -209,7 +209,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void verify_field_by_field_mapping() {
+  public void verifyFieldByFieldMapping() {
     String componentUuid = "component uuid";
     long componentRef = 5454;
     componentRepository.register(componentRef, componentUuid, false);
@@ -286,7 +286,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void verify_scanner_producer_is_exported_as_proto_default() {
+  public void verifyScannerProducerIsExportedAsProtoDefault() {
     IssueDto issueDto = createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID)
       .setIssueProducer(IssueProducer.SCANNER);
     insertIssue(issueDto);
@@ -297,7 +297,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void verify_null_producer_is_exported_as_proto_default() {
+  public void verifyNullProducerIsExportedAsProtoDefault() {
     insertIssue(readyRuleDto, SOME_PROJECT_UUID, STATUS_OPEN);
 
     underTest.execute(new TestComputationStepContext());
@@ -306,7 +306,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void verify_two_issues_are_exported_including_one_without_software_quality() {
+  public void verifyTwoIssuesAreExportedIncludingOneWithoutSoftwareQuality() {
     IssueDto issueDto = createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID);
     IssueDto issueDto2 = createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID);
     issueDto2
@@ -325,7 +325,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void verify_mapping_of_nullable_numerical_fields_to_defaultValue() {
+  public void verifyMappingOfNullableNumericalFieldsToDefaultValue() {
     insertIssue(readyRuleDto, SOME_PROJECT_UUID, STATUS_OPEN);
 
     underTest.execute(new TestComputationStepContext());
@@ -342,7 +342,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void ruleRef_is_ref_provided_by_RuleRepository() {
+  public void ruleRefIsRefProvidedByRuleRepository() {
 
     IssueDto issueDto = insertIssue(readyRuleDto, SOME_PROJECT_UUID, STATUS_OPEN);
 
@@ -354,7 +354,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void locations_is_not_set_in_protobuf_if_null_in_DB() {
+  public void locationsIsNotSetInProtobufIfNullInDb() {
     insertIssue(readyRuleDto, SOME_PROJECT_UUID, STATUS_OPEN);
 
     underTest.execute(new TestComputationStepContext());
@@ -363,7 +363,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void message_formattings_is_empty_in_protobuf_if_null_in_DB() {
+  public void messageFormattingsIsEmptyInProtobufIfNullInDb() {
     insertIssue(readyRuleDto, SOME_PROJECT_UUID, STATUS_OPEN);
 
     underTest.execute(new TestComputationStepContext());
@@ -372,7 +372,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void execute_fails_with_ISE_if_locations_cannot_be_parsed_to_protobuf() throws URISyntaxException, IOException {
+  public void executeFailsWithIseIfLocationsCannotBeParsedToProtobuf() throws URISyntaxException, IOException {
     byte[] rubbishBytes = getRubbishBytes();
     String uuid = insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID).setLocations(rubbishBytes)).getKey();
 
@@ -382,7 +382,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void execute_logs_number_total_exported_issue_count_when_successful() {
+  public void executeLogsNumberTotalExportedIssueCountWhenSuccessful() {
     insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID));
     insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID));
     insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID));
@@ -393,7 +393,7 @@ public class ExportIssuesStepIT {
   }
 
   @Test
-  public void execute_throws_ISE_with_number_of_successful_exports_before_failure() throws URISyntaxException, IOException {
+  public void executeThrowsIseWithNumberOfSuccessfulExportsBeforeFailure() throws URISyntaxException, IOException {
     insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID));
     insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID));
     insertIssue(createBaseIssueDto(readyRuleDto, SOME_PROJECT_UUID).setLocations(getRubbishBytes())).getKey();

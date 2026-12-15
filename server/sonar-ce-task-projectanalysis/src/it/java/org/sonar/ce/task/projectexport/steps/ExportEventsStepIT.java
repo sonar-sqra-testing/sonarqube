@@ -77,7 +77,7 @@ public class ExportEventsStepIT {
   }
 
   @Test
-  public void export_zero_events() {
+  public void exportZeroEvents() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(logTester.logs(Level.DEBUG)).contains("0 events exported");
@@ -86,7 +86,7 @@ public class ExportEventsStepIT {
   }
 
   @Test
-  public void export_events() {
+  public void exportEvents() {
     SnapshotDto snapshot = insertSnapshot();
     insertEvent(snapshot, "E1", "one");
     insertEvent(snapshot, "E2", "two");
@@ -100,7 +100,7 @@ public class ExportEventsStepIT {
   }
 
   @Test
-  public void throws_ISE_if_error() {
+  public void throwsISEIfError() {
     SnapshotDto snapshot = insertSnapshot();
     insertEvent(snapshot, "E1", "one");
     insertEvent(snapshot, "E2", "two");
@@ -112,7 +112,7 @@ public class ExportEventsStepIT {
   }
 
   @Test
-  public void export_all_fields() {
+  public void exportAllFields() {
     SnapshotDto snapshot = insertSnapshot();
     dbTester.getDbClient().eventDao().insert(dbTester.getSession(), new EventDto()
       .setUuid("E1")
@@ -140,7 +140,7 @@ public class ExportEventsStepIT {
   }
 
   @Test
-  public void getDescription_is_defined() {
+  public void getDescriptionIsDefined() {
     assertThat(underTest.getDescription()).isEqualTo("Export events");
   }
 

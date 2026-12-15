@@ -74,7 +74,7 @@ public class ExportSettingsStepIT {
   }
 
   @Test
-  public void export_zero_settings() {
+  public void exportZeroSettings() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(dumpWriter.getWrittenMessagesOf(DumpElement.SETTINGS)).isEmpty();
@@ -82,7 +82,7 @@ public class ExportSettingsStepIT {
   }
 
   @Test
-  public void export_only_project_settings() {
+  public void exportOnlyProjectSettings() {
     PropertyDto projectProperty1 = newDto("p1", "v1", project);
     PropertyDto projectProperty2 = newDto("p2", "v2", project);
     // the following properties are not exported
@@ -101,7 +101,7 @@ public class ExportSettingsStepIT {
   }
 
   @Test
-  public void exclude_properties_specific_to_environment() {
+  public void excludePropertiesSpecificToEnvironment() {
     insertProperties(project.getKey(), project.getName(), newDto("sonar.issues.defaultAssigneeLogin", null, project));
 
     underTest.execute(new TestComputationStepContext());
@@ -111,7 +111,7 @@ public class ExportSettingsStepIT {
   }
 
   @Test
-  public void test_exported_fields() {
+  public void testExportedFields() {
     PropertyDto dto = newDto("p1", "v1", project);
     insertProperties(project.getKey(), project.getName(), dto);
 
@@ -123,7 +123,7 @@ public class ExportSettingsStepIT {
   }
 
   @Test
-  public void property_can_have_empty_value() {
+  public void propertyCanHaveEmptyValue() {
     insertProperties(project.getKey(), project.getName(), newDto("p1", null, project));
 
     underTest.execute(new TestComputationStepContext());
@@ -134,7 +134,7 @@ public class ExportSettingsStepIT {
   }
 
   @Test
-  public void throws_ISE_if_error() {
+  public void throwsISEIfError() {
     dumpWriter.failIfMoreThan(1, DumpElement.SETTINGS);
     insertProperties(project.getKey(), project.getName(), newDto("p1", null, project),
       newDto("p2", null, project));
@@ -145,7 +145,7 @@ public class ExportSettingsStepIT {
   }
 
   @Test
-  public void test_getDescription() {
+  public void testGetDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Export settings");
   }
 
