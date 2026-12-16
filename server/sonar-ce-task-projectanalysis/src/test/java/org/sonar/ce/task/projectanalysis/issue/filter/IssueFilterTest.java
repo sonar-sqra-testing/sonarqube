@@ -68,7 +68,7 @@ public class IssueFilterTest {
   ConfigurationRepository settingsRepository = mock(ConfigurationRepository.class);
 
   @Test
-  public void accept_everything_when_no_filter_properties() {
+  public void acceptEverythingWhenNoFilterProperties() {
     IssueFilter underTest = newIssueFilter(new MapSettings());
 
     assertThat(underTest.accept(ISSUE_1, COMPONENT_1)).isTrue();
@@ -77,7 +77,7 @@ public class IssueFilterTest {
   }
 
   @Test
-  public void ignore_all() {
+  public void ignoreAll() {
     IssueFilter underTest = newIssueFilter(newSettings(asList("*", "**"), Collections.emptyList()));
 
     assertThat(underTest.accept(ISSUE_1, COMPONENT_1)).isFalse();
@@ -86,7 +86,7 @@ public class IssueFilterTest {
   }
 
   @Test
-  public void ignore_some_rule_and_component() {
+  public void ignoreSomeRuleAndComponent() {
     IssueFilter underTest = newIssueFilter(newSettings(asList("xoo:x1", "**/xoo/File1*"), Collections.emptyList()));
 
     assertThat(underTest.accept(ISSUE_1, COMPONENT_1)).isFalse();
@@ -96,7 +96,7 @@ public class IssueFilterTest {
   }
 
   @Test
-  public void ignore_many_rules() {
+  public void ignoreManyRules() {
     IssueFilter underTest = newIssueFilter(newSettings(
       asList("xoo:x1", "**/xoo/File1*", "xoo:x2", "**/xoo/File1*"),
       Collections.emptyList()));
@@ -108,7 +108,7 @@ public class IssueFilterTest {
   }
 
   @Test
-  public void include_all() {
+  public void includeAll() {
     IssueFilter underTest = newIssueFilter(newSettings(Collections.emptyList(), asList("*", "**")));
 
     assertThat(underTest.accept(ISSUE_1, COMPONENT_1)).isTrue();
@@ -117,7 +117,7 @@ public class IssueFilterTest {
   }
 
   @Test
-  public void include_some_rule_and_component() {
+  public void includeSomeRuleAndComponent() {
     IssueFilter underTest = newIssueFilter(newSettings(Collections.emptyList(), asList("xoo:x1", "**/xoo/File1*")));
 
     assertThat(underTest.accept(ISSUE_1, COMPONENT_1)).isTrue();
@@ -128,7 +128,7 @@ public class IssueFilterTest {
   }
 
   @Test
-  public void ignore_and_include_same_rule_and_component() {
+  public void ignoreAndIncludeSameRuleAndComponent() {
     IssueFilter underTest = newIssueFilter(newSettings(
       asList("xoo:x1", "**/xoo/File1*"),
       asList("xoo:x1", "**/xoo/File1*")));
@@ -141,7 +141,7 @@ public class IssueFilterTest {
   }
 
   @Test
-  public void include_many_rules() {
+  public void includeManyRules() {
     IssueFilter underTest = newIssueFilter(newSettings(
       Collections.emptyList(),
       asList("xoo:x1", "**/xoo/File1*", "xoo:x2", "**/xoo/File1*")));
@@ -153,7 +153,7 @@ public class IssueFilterTest {
   }
 
   @Test
-  public void accept_project_issues() {
+  public void acceptProjectIssues() {
     IssueFilter underTest = newIssueFilter(newSettings(
       asList("xoo:x1", "**/xoo/File1*"),
       asList("xoo:x1", "**/xoo/File1*")));
@@ -163,14 +163,14 @@ public class IssueFilterTest {
   }
 
   @Test
-  public void fail_when_only_rule_key_parameter() {
+  public void failWhenOnlyRuleKeyParameter() {
     assertThatThrownBy(() -> newIssueFilter(newSettings(asList("xoo:x1", ""), Collections.emptyList())))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("File path pattern cannot be empty. Please check 'sonar.issue.ignore.multicriteria' settings");
   }
 
   @Test
-  public void fail_when_only_path_parameter() {
+  public void failWhenOnlyPathParameter() {
     assertThatThrownBy(() ->  newIssueFilter(newSettings(Collections.emptyList(), asList("", "**"))))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Rule key pattern cannot be empty. Please check 'sonar.issue.enforce.multicriteria' settings");

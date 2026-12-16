@@ -64,7 +64,7 @@ public class TransitionIssuesToAnticipatedStatesVisitorTest {
     ceTaskMessages);
 
   @Test
-  public void givenMatchingAnticipatedTransitions_transitionsShouldBeAppliedToIssues() {
+  public void givenMatchingAnticipatedTransitionsTransitionsShouldBeAppliedToIssues() {
     Component component = getComponent(Component.Type.FILE);
     when(anticipatedTransitionRepository.getAnticipatedTransitionByComponent(component))
       .thenReturn(getAnticipatedTransitions("projectKey", "fileName"));
@@ -81,7 +81,7 @@ public class TransitionIssuesToAnticipatedStatesVisitorTest {
   }
 
   @Test
-  public void givenMatchingAnticipatedTransitions_whenExceptionIsThrown_transitionsShouldNotBeAppliedAndWarningLogged() {
+  public void givenMatchingAnticipatedTransitionsWhenExceptionIsThrownTransitionsShouldNotBeAppliedAndWarningLogged() {
     Component component = getComponent(Component.Type.FILE);
     String exceptionMessage = "Cannot apply transition";
 
@@ -104,7 +104,7 @@ public class TransitionIssuesToAnticipatedStatesVisitorTest {
   }
 
   @Test
-  public void givenMatchingAnticipatedTransitionsOnResolvedIssue_transitionsShouldNotBeAppliedToIssues() {
+  public void givenMatchingAnticipatedTransitionsOnResolvedIssueTransitionsShouldNotBeAppliedToIssues() {
     Component component = getComponent(Component.Type.FILE);
     when(anticipatedTransitionRepository.getAnticipatedTransitionByComponent(component))
       .thenReturn(getAnticipatedTransitions("projectKey", "fileName"));
@@ -121,7 +121,7 @@ public class TransitionIssuesToAnticipatedStatesVisitorTest {
   }
 
   @Test
-  public void givenMatchingAnticipatedTransitions_whenIssueIsNotNew_transitionsShouldNotBeAppliedToIssues() {
+  public void givenMatchingAnticipatedTransitionsWhenIssueIsNotNewTransitionsShouldNotBeAppliedToIssues() {
     Component component = getComponent(Component.Type.FILE);
     when(anticipatedTransitionRepository.getAnticipatedTransitionByComponent(component))
       .thenReturn(getAnticipatedTransitions("projectKey", "fileName"));
@@ -138,7 +138,7 @@ public class TransitionIssuesToAnticipatedStatesVisitorTest {
   }
 
   @Test
-  public void givenNonMatchingAnticipatedTransitions_transitionsAreNotAppliedToIssues() {
+  public void givenNonMatchingAnticipatedTransitionsTransitionsAreNotAppliedToIssues() {
     Component component = getComponent(Component.Type.FILE);
     when(anticipatedTransitionRepository.getAnticipatedTransitionByComponent(component))
       .thenReturn(getAnticipatedTransitions("projectKey", "fileName"));
@@ -154,7 +154,7 @@ public class TransitionIssuesToAnticipatedStatesVisitorTest {
   }
 
   @Test
-  public void givenMatchingAnticipatedTransitionsWithEmptyComment_transitionsShouldBeAppliedToIssuesAndDefaultCommentApplied() {
+  public void givenMatchingAnticipatedTransitionsWithEmptyCommentTransitionsShouldBeAppliedToIssuesAndDefaultCommentApplied() {
     Component component = getComponent(Component.Type.FILE);
     when(anticipatedTransitionRepository.getAnticipatedTransitionByComponent(component))
       .thenReturn(getAnticipatedTransitionsWithEmptyComment("projectKey", "fileName"));
@@ -171,7 +171,7 @@ public class TransitionIssuesToAnticipatedStatesVisitorTest {
   }
 
   @Test
-  public void givenAFileComponent_theRepositoryIsHitForFetchingAnticipatedTransitions() {
+  public void givenAFileComponentTheRepositoryIsHitForFetchingAnticipatedTransitions() {
     Component component = getComponent(Component.Type.FILE);
     when(anticipatedTransitionRepository.getAnticipatedTransitionByComponent(component)).thenReturn(Collections.emptyList());
 
@@ -181,7 +181,7 @@ public class TransitionIssuesToAnticipatedStatesVisitorTest {
   }
 
   @Test
-  public void givenAProjecComponent_theRepositoryIsNotQueriedForAnticipatedTransitions() {
+  public void givenAProjectComponentTheRepositoryIsNotQueriedForAnticipatedTransitions() {
     Component component = getComponent(PROJECT);
     when(anticipatedTransitionRepository.getAnticipatedTransitionByComponent(component)).thenReturn(Collections.emptyList());
 
@@ -191,7 +191,7 @@ public class TransitionIssuesToAnticipatedStatesVisitorTest {
   }
 
   @Test
-  public void givenAProjecComponent_the_issue_is_not_affected() {
+  public void givenAProjectComponentTheIssueIsNotAffected() {
     Component component = getComponent(PROJECT);
     DefaultIssue issue = getDefaultIssue(1, "abcdefghi", "issue message");
 

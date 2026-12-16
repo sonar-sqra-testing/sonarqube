@@ -45,7 +45,7 @@ class FixedIssueVisitorTest {
   private final Component component = mock();
 
   @Test
-  void onIssue_whenIssueIsBeingClosed_shouldRecordIssueInRepository() {
+  void onIssueWhenIssueIsBeingClosedShouldRecordIssueInRepository() {
     var issue = getIssue()
       .setCreationDate(CREATION_DATE)
       .setBeingClosed(true);
@@ -72,7 +72,7 @@ class FixedIssueVisitorTest {
   }
 
   @Test
-  void onIssue_whenIssueHasImpacts_shouldRecordImpactsInHistory() {
+  void onIssueWhenIssueHasImpactsShouldRecordImpactsInHistory() {
     var issue = getIssue()
       .setDefaultRuleImpacts(Map.of())
       .setOverriddenImpacts(Map.of())
@@ -89,7 +89,7 @@ class FixedIssueVisitorTest {
   }
 
   @Test
-  void onIssue_whenIssueIsBeingClosed_shouldSkipIssueWithNullCreationDate() {
+  void onIssueWhenIssueIsBeingClosedShouldSkipIssueWithNullCreationDate() {
     var issue = getIssue()
       .setCreationDate(null)
       .setBeingClosed(true);
@@ -101,7 +101,7 @@ class FixedIssueVisitorTest {
   }
 
   @Test
-  void onIssue_whenIssueIsNotBeingClosed_shouldNotRecordIssueInRepository() {
+  void onIssueWhenIssueIsNotBeingClosedShouldNotRecordIssueInRepository() {
     var issue = getIssue()
       .setCreationDate(CREATION_DATE)
       .setBeingClosed(false);

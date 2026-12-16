@@ -38,7 +38,7 @@ public class UpdateConflictResolverTest {
   private final UpdateConflictResolver underTest = new UpdateConflictResolver();
 
   @Test
-  public void should_reload_issue_and_resolve_conflict() {
+  public void shouldReloadIssueAndResolveConflict() {
     DefaultIssue issue = new DefaultIssue()
       .setKey("ABCDE")
       .setType(CODE_SMELL)
@@ -73,7 +73,7 @@ public class UpdateConflictResolverTest {
   }
 
   @Test
-  public void should_keep_changes_made_by_user() {
+  public void shouldKeepChangesMadeByUser() {
     DefaultIssue issue = new DefaultIssue()
       .setKey("ABCDE")
       .setRuleKey(RuleKey.of("java", "AvoidCycles"))
@@ -125,7 +125,7 @@ public class UpdateConflictResolverTest {
   }
 
   @Test
-  public void severity_changed_by_user_should_be_kept() {
+  public void severityChangedByUserShouldBeKept() {
     DefaultIssue issue = new DefaultIssue()
       .setKey("ABCDE")
       .setRuleKey(RuleKey.of("java", "AvoidCycles"))

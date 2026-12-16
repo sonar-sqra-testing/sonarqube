@@ -26,7 +26,7 @@ import org.sonar.core.issue.DefaultIssue;
 public class PullRequestFixedIssueRepositoryImplTest {
 
   @Test
-  public void getFixedIssues_shouldReturnListOfIssues() {
+  public void getFixedIssuesShouldReturnListOfIssues() {
     PullRequestFixedIssueRepositoryImpl fixedIssueRepository = new PullRequestFixedIssueRepositoryImpl();
     fixedIssueRepository.addFixedIssue(new DefaultIssue().setKey("key1"));
     fixedIssueRepository.addFixedIssue(new DefaultIssue().setKey("key2"));

@@ -99,12 +99,12 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void constructor_does_not_query_DB_to_retrieve_rules() {
+  public void constructorDoesNotQueryDbToRetrieveRules() {
     verifyNoMoreInteractions(dbClient);
   }
 
   @Test
-  public void first_call_to_getByKey_triggers_call_to_db_and_any_subsequent_get_or_find_call_does_not() {
+  public void firstCallToGetByKeyTriggersCallToDbAndAnySubsequentGetOrFindCallDoesNot() {
     underTest.getByKey(AB_RULE.getKey());
 
     verify(ruleDao, times(1)).selectAllWithoutDescriptions(any(DbSession.class));
@@ -113,7 +113,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void first_call_to_findByKey_triggers_call_to_db_and_any_subsequent_get_or_find_call_does_not() {
+  public void firstCallToFindByKeyTriggersCallToDbAndAnySubsequentGetOrFindCallDoesNot() {
     underTest.findByKey(AB_RULE.getKey());
 
     verify(ruleDao, times(1)).selectAllWithoutDescriptions(any(DbSession.class));
@@ -122,7 +122,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void first_call_to_getById_triggers_call_to_db_and_any_subsequent_get_or_find_call_does_not() {
+  public void firstCallToGetByIdTriggersCallToDbAndAnySubsequentGetOrFindCallDoesNot() {
     underTest.getByUuid(AB_RULE.getUuid());
 
     verify(ruleDao, times(1)).selectAllWithoutDescriptions(any(DbSession.class));
@@ -131,7 +131,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void first_call_to_findById_triggers_call_to_db_and_any_subsequent_get_or_find_call_does_not() {
+  public void firstCallToFindByIdTriggersCallToDbAndAnySubsequentGetOrFindCallDoesNot() {
     underTest.findByUuid(AB_RULE.getUuid());
 
     verify(ruleDao, times(1)).selectAllWithoutDescriptions(any(DbSession.class));
@@ -140,12 +140,12 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void getByKey_throws_NPE_if_key_argument_is_null() {
+  public void getByKeyThrowsNpeIfKeyArgumentIsNull() {
     expectNullRuleKeyNPE(() -> underTest.getByKey(null));
   }
 
   @Test
-  public void getByKey_does_not_call_DB_if_key_argument_is_null() {
+  public void getByKeyDoesNotCallDbIfKeyArgumentIsNull() {
     try {
       underTest.getByKey(null);
     } catch (NullPointerException e) {
@@ -154,26 +154,26 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void getByKey_returns_Rule_if_it_exists_in_DB() {
+  public void getByKeyReturnsRuleIfItExistsInDb() {
     Rule rule = underTest.getByKey(AB_RULE.getKey());
 
     assertIsABRule(rule);
   }
 
   @Test
-  public void getByKey_returns_Rule_if_argument_is_deprecated_key_in_DB_of_rule_in_DB() {
+  public void getByKeyReturnsRuleIfArgumentIsDeprecatedKeyInDbOfRuleInDb() {
     Rule rule = underTest.getByKey(AB_RULE_DEPRECATED_KEY_1);
 
     assertIsABRule(rule);
   }
 
   @Test
-  public void getByKey_throws_IAE_if_rules_does_not_exist_in_DB() {
+  public void getByKeyThrowsIaeIfRulesDoesNotExistInDb() {
     expectIAERuleNotFound(() -> underTest.getByKey(AC_RULE_KEY), AC_RULE_KEY);
   }
 
   @Test
-  public void getByKey_throws_IAE_if_argument_is_deprecated_key_in_DB_of_non_existing_rule() {
+  public void getByKeyThrowsIaeIfArgumentIsDeprecatedKeyInDbOfNonExistingRule() {
     expectIAERuleNotFound(() -> underTest.getByKey(DEPRECATED_KEY_OF_NON_EXITING_RULE), DEPRECATED_KEY_OF_NON_EXITING_RULE);
   }
 
@@ -184,12 +184,12 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void findByKey_throws_NPE_if_key_argument_is_null() {
+  public void findByKeyThrowsNpeIfKeyArgumentIsNull() {
     expectNullRuleKeyNPE(() -> underTest.findByKey(null));
   }
 
   @Test
-  public void findByKey_does_not_call_DB_if_key_argument_is_null() {
+  public void findByKeyDoesNotCallDbIfKeyArgumentIsNull() {
     try {
       underTest.findByKey(null);
     } catch (NullPointerException e) {
@@ -198,63 +198,63 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void findByKey_returns_absent_if_rule_does_not_exist_in_DB() {
+  public void findByKeyReturnsAbsentIfRuleDoesNotExistInDb() {
     Optional<Rule> rule = underTest.findByKey(AC_RULE_KEY);
 
     assertThat(rule).isEmpty();
   }
 
   @Test
-  public void findByKey_returns_Rule_if_it_exists_in_DB() {
+  public void findByKeyReturnsRuleIfItExistsInDb() {
     Optional<Rule> rule = underTest.findByKey(AB_RULE.getKey());
 
     assertIsABRule(rule.get());
   }
 
   @Test
-  public void findByKey_returns_Rule_if_argument_is_deprecated_key_in_DB_of_rule_in_DB() {
+  public void findByKeyReturnsRuleIfArgumentIsDeprecatedKeyInDbOfRuleInDb() {
     Optional<Rule> rule = underTest.findByKey(AB_RULE_DEPRECATED_KEY_1);
 
     assertIsABRule(rule.get());
   }
 
   @Test
-  public void findByKey_returns_empty_if_argument_is_deprecated_key_in_DB_of_rule_in_DB() {
+  public void findByKeyReturnsEmptyIfArgumentIsDeprecatedKeyInDbOfRuleInDb() {
     Optional<Rule> rule = underTest.findByKey(DEPRECATED_KEY_OF_NON_EXITING_RULE);
 
     assertThat(rule).isEmpty();
   }
 
   @Test
-  public void getByUuid_returns_Rule_if_it_exists_in_DB() {
+  public void getByUuidReturnsRuleIfItExistsInDb() {
     Rule rule = underTest.getByUuid(AB_RULE.getUuid());
 
     assertIsABRule(rule);
   }
 
   @Test
-  public void getByUuid_throws_IAE_if_rules_does_not_exist_in_DB() {
+  public void getByUuidThrowsIaeIfRulesDoesNotExistInDb() {
     assertThatThrownBy(() -> underTest.getByUuid(AC_RULE_UUID))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Can not find rule for uuid " + AC_RULE_UUID + ". This rule does not exist in DB");
   }
 
   @Test
-  public void findByUuid_returns_absent_if_rule_does_not_exist_in_DB() {
+  public void findByUuidReturnsAbsentIfRuleDoesNotExistInDb() {
     Optional<Rule> rule = underTest.findByUuid(AC_RULE_UUID);
 
     assertThat(rule).isEmpty();
   }
 
   @Test
-  public void findByUuid_returns_Rule_if_it_exists_in_DB() {
+  public void findByUuidReturnsRuleIfItExistsInDB() {
     Optional<Rule> rule = underTest.findByUuid(AB_RULE.getUuid());
 
     assertIsABRule(rule.get());
   }
 
   @Test
-  public void accept_new_externally_defined_Rules() {
+  public void acceptNewExternallyDefinedRules() {
     RuleKey ruleKey = RuleKey.of("external_eslint", "no-cond-assign");
 
     underTest.addOrUpdateAddHocRuleIfNeeded(ruleKey, () -> new NewAdHocRule(ScannerReport.ExternalIssue.newBuilder().setEngineId("eslint").setRuleId("no-cond-assign").build()));
@@ -268,7 +268,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void persist_new_externally_defined_Rules() {
+  public void persistNewExternallyDefinedRules() {
     underTest = new RuleRepositoryImpl(adHocRuleCreator, db.getDbClient());
 
     RuleKey ruleKey = RuleKey.of("external_eslint", "no-cond-assign");
@@ -299,7 +299,7 @@ public class RuleRepositoryImplTest {
 
   @Test
   @UseDataProvider("typesMapping")
-  public void addOrUpdateAddHocRuleIfNeeded_whenAdHocRule_shouldReturnRuleWithSameType(ScannerReport.IssueType type, RuleType expectedType) {
+  public void addOrUpdateAddHocRuleIfNeededWhenAdHocRuleShouldReturnRuleWithSameType(ScannerReport.IssueType type, RuleType expectedType) {
     RuleKey ruleKey = RuleKey.of("any_repo", "any_rule");
     ScannerReport.AdHocRule adHocRule = ScannerReport.AdHocRule.newBuilder()
       .setEngineId("ANY_ENGINE")
