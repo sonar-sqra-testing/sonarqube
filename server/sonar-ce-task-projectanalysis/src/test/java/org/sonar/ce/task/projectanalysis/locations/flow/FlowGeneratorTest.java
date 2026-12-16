@@ -55,18 +55,18 @@ public class FlowGeneratorTest {
   private FlowGenerator flowGenerator;
 
   @Test
-  public void convertFlows_withNullDbLocations_returnsEmptyList() {
+  public void convertFlowsWithNullDbLocationsReturnsEmptyList() {
     assertThat(flowGenerator.convertFlows(COMPONENT_NAME, null)).isEmpty();
   }
 
   @Test
-  public void convertFlows_withEmptyDbLocations_returnsEmptyList() {
+  public void convertFlowsWithEmptyDbLocationsReturnsEmptyList() {
     DbIssues.Locations issueLocations = DbIssues.Locations.newBuilder().build();
     assertThat(flowGenerator.convertFlows(COMPONENT_NAME, issueLocations)).isEmpty();
   }
 
   @Test
-  public void convertFlows_withSingleDbLocations_returnsCorrectFlow() {
+  public void convertFlowsWithSingleDbLocationsReturnsCorrectFlow() {
     DbIssues.Location location = createDbLocation("comp_id_1");
     DbIssues.Locations issueLocations = DbIssues.Locations.newBuilder()
       .addFlow(createFlow(location))
@@ -84,7 +84,7 @@ public class FlowGeneratorTest {
   }
 
   @Test
-  public void convertFlows_with2FlowsSingleDbLocations_returnsCorrectFlow() {
+  public void convertFlowsWith2FlowsSingleDbLocationsReturnsCorrectFlow() {
     DbIssues.Location location1 = createDbLocation("comp_id_1");
     DbIssues.Location location2 = createDbLocation("comp_id_2");
     DbIssues.Locations issueLocations = DbIssues.Locations.newBuilder()
@@ -104,7 +104,7 @@ public class FlowGeneratorTest {
   }
 
   @Test
-  public void convertFlows_with2DbLocations_returns() {
+  public void convertFlowsWith2DbLocationsReturns() {
     DbIssues.Location location1 = createDbLocation("comp_id_1");
     DbIssues.Location location2 = createDbLocation("comp_id_2");
     DbIssues.Locations issueLocations = DbIssues.Locations.newBuilder()

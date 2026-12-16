@@ -48,13 +48,13 @@ class MeasureConverterTest {
   private static final String SOME_ALERT_TEXT = "some alert text";
 
   @Test
-  void toMeasure_throws_NPE_if_adapter_is_null() {
+  void toMeasureThrowsNPEIfAdapterIsNull() {
     assertThatThrownBy(() -> MeasureConverter.toMeasure(null, SOME_INT_METRIC))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  void toMeasure_throws_NPE_if_metric_is_null() {
+  void toMeasureThrowsNPEIfMetricIsNull() {
     MeasureConverter.MeasureDataAdapter adapter = createAdapter(42, null, null, false);
     assertThatThrownBy(() -> MeasureConverter.toMeasure(adapter, null))
       .isInstanceOf(NullPointerException.class);
@@ -69,7 +69,7 @@ class MeasureConverterTest {
 
   @ParameterizedTest
   @MethodSource("numericMetricsWithValues")
-  void toMeasure_returns_measure_for_numeric_metrics(Metric metric, Object value, ValueType expectedType) {
+  void toMeasureReturnsMeasureForNumericMetrics(Metric metric, Object value, ValueType expectedType) {
     TestAdapter adapter = createAdapter(value, SOME_DATA, null, false);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, metric);
@@ -91,7 +91,7 @@ class MeasureConverterTest {
 
   @ParameterizedTest
   @MethodSource("allMetricTypes")
-  void toMeasure_returns_empty_when_value_is_null_and_useNoValueForMissing_is_false(Metric metric) {
+  void toMeasureReturnsEmptyWhenValueIsNullAndUseNoValueForMissingIsFalse(Metric metric) {
     TestAdapter adapter = createAdapter(null, null, null, false);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, metric);
@@ -101,7 +101,7 @@ class MeasureConverterTest {
 
   @ParameterizedTest
   @MethodSource("allMetricTypes")
-  void toMeasure_returns_no_value_when_value_is_null_and_useNoValueForMissing_is_true(Metric metric) {
+  void toMeasureReturnsNoValueWhenValueIsNullAndUseNoValueForMissingIsTrue(Metric metric) {
     TestAdapter adapter = createAdapter(null, null, null, true);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, metric);
@@ -111,7 +111,7 @@ class MeasureConverterTest {
   }
 
   @Test
-  void toMeasure_returns_boolean_measure_for_BOOLEAN_metric_with_true_value() {
+  void toMeasureReturnsBooleanMeasureForBooleanMetricWithTrueValue() {
     TestAdapter adapter = createAdapter(1.0d, SOME_DATA, null, false);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, SOME_BOOLEAN_METRIC);
@@ -123,7 +123,7 @@ class MeasureConverterTest {
   }
 
   @Test
-  void toMeasure_returns_boolean_measure_for_BOOLEAN_metric_with_false_value() {
+  void toMeasureReturnsBooleanMeasureForBooleanMetricWithFalseValue() {
     TestAdapter adapter = createAdapter(0.0d, SOME_DATA, null, false);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, SOME_BOOLEAN_METRIC);
@@ -134,7 +134,7 @@ class MeasureConverterTest {
   }
 
   @Test
-  void toMeasure_returns_string_measure_for_STRING_metric() {
+  void toMeasureReturnsStringMeasureForStringMetric() {
     TestAdapter adapter = createAdapter("test_value", null, null, false);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, SOME_STRING_METRIC);
@@ -145,7 +145,7 @@ class MeasureConverterTest {
   }
 
   @Test
-  void toMeasure_returns_level_measure_for_LEVEL_metric() {
+  void toMeasureReturnsLevelMeasureForLevelMetric() {
     TestAdapter adapter = createAdapter("OK", null, null, false);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, SOME_LEVEL_METRIC);
@@ -156,7 +156,7 @@ class MeasureConverterTest {
   }
 
   @Test
-  void toMeasure_returns_empty_for_LEVEL_metric_with_invalid_value_and_useNoValueForMissing_is_false() {
+  void toMeasureReturnsEmptyForLevelMetricWithInvalidValueAndUseNoValueForMissingIsFalse() {
     TestAdapter adapter = createAdapter("INVALID", null, null, false);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, SOME_LEVEL_METRIC);
@@ -165,7 +165,7 @@ class MeasureConverterTest {
   }
 
   @Test
-  void toMeasure_returns_no_value_for_LEVEL_metric_with_invalid_value_and_useNoValueForMissing_is_true() {
+  void toMeasureReturnsNoValueForLevelMetricWithInvalidValueAndUseNoValueForMissingIsTrue() {
     TestAdapter adapter = createAdapter("INVALID", null, null, true);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, SOME_LEVEL_METRIC);
@@ -175,7 +175,7 @@ class MeasureConverterTest {
   }
 
   @Test
-  void toMeasure_returns_no_value_measure_for_NO_VALUE_metric() {
+  void toMeasureReturnsNoValueMeasureForNoValueMetric() {
     TestAdapter adapter = createAdapter(null, SOME_DATA, null, true);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, SOME_NO_VALUE_METRIC);
@@ -185,7 +185,7 @@ class MeasureConverterTest {
   }
 
   @Test
-  void toMeasure_includes_quality_gate_status_when_present() {
+  void toMeasureIncludesQualityGateStatusWhenPresent() {
     QualityGateStatus qgStatus = new QualityGateStatus(Level.ERROR, SOME_ALERT_TEXT);
     TestAdapter adapter = createAdapter(42, SOME_DATA, qgStatus, false);
 
@@ -198,7 +198,7 @@ class MeasureConverterTest {
   }
 
   @Test
-  void toMeasure_does_not_include_quality_gate_status_when_null() {
+  void toMeasureDoesNotIncludeQualityGateStatusWhenNull() {
     TestAdapter adapter = createAdapter(42, SOME_DATA, null, false);
 
     Optional<Measure> measure = MeasureConverter.toMeasure(adapter, SOME_INT_METRIC);

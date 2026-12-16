@@ -91,50 +91,50 @@ public class MapBasedRawMeasureRepositoryTest {
   }
 
   @Test
-  public void add_throws_NPE_if_Component_argument_is_null() {
+  public void addThrowsNpeIfComponentArgumentIsNull() {
     assertThatThrownBy(() -> underTest.add(null, metric1, SOME_MEASURE))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void add_throws_NPE_if_Component_metric_is_null() {
+  public void addThrowsNpeIfComponentMetricIsNull() {
     assertThatThrownBy(() -> underTest.add(FILE_COMPONENT, null, SOME_MEASURE))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void add_throws_NPE_if_Component_measure_is_null() {
+  public void addThrowsNpeIfComponentMeasureIsNull() {
     assertThatThrownBy(() -> underTest.add(FILE_COMPONENT, metric1, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void add_throws_UOE_if_measure_already_exists() {
+  public void addThrowsUoeIfMeasureAlreadyExists() {
     underTest.add(FILE_COMPONENT, metric1, SOME_MEASURE);
     assertThatThrownBy(() -> underTest.add(FILE_COMPONENT, metric1, SOME_MEASURE))
       .isInstanceOf(UnsupportedOperationException.class);
   }
 
   @Test
-  public void update_throws_NPE_if_Component_argument_is_null() {
+  public void updateThrowsNpeIfComponentArgumentIsNull() {
     assertThatThrownBy(() -> underTest.update(null, metric1, SOME_MEASURE))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void update_throws_NPE_if_Component_metric_is_null() {
+  public void updateThrowsNpeIfComponentMetricIsNull() {
     assertThatThrownBy(() -> underTest.update(FILE_COMPONENT, null, SOME_MEASURE))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void update_throws_NPE_if_Component_measure_is_null() {
+  public void updateThrowsNpeIfComponentMeasureIsNull() {
     assertThatThrownBy(() -> underTest.update(FILE_COMPONENT, metric1, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void update_throws_UOE_if_measure_does_not_exists() {
+  public void updateThrowsUoeIfMeasureDoesNotExists() {
     assertThatThrownBy(() -> underTest.update(FILE_COMPONENT, metric1, SOME_MEASURE))
       .isInstanceOf(UnsupportedOperationException.class);
   }
@@ -157,7 +157,7 @@ public class MapBasedRawMeasureRepositoryTest {
   }
 
   @Test
-  public void add_accepts_NO_VALUE_as_measure_arg() {
+  public void addAcceptsNoValueAsMeasureArg() {
     for (Metric.MetricType metricType : Metric.MetricType.values()) {
       underTest.add(FILE_COMPONENT, new MetricImpl("1", "key" + metricType, "name" + metricType, metricType), Measure.newMeasureBuilder().createNoValue());
     }
@@ -165,7 +165,7 @@ public class MapBasedRawMeasureRepositoryTest {
 
   @Test
   @UseDataProvider("measures")
-  public void update_throws_IAE_if_valueType_of_Measure_is_not_the_same_as_the_Metric_valueType_unless_NO_VALUE(Measure measure) {
+  public void updateThrowsIaeIfValueTypeOfMeasureIsNotTheSameAsTheMetricValueTypeUnlessNoValue(Measure measure) {
     for (Metric.MetricType metricType : Metric.MetricType.values()) {
       if (metricType.getValueType() == measure.getValueType() || measure.getValueType() == ValueType.NO_VALUE) {
         continue;
@@ -185,7 +185,7 @@ public class MapBasedRawMeasureRepositoryTest {
   }
 
   @Test
-  public void update_accepts_NO_VALUE_as_measure_arg() {
+  public void updateAcceptsNoValueAsMeasureArg() {
     for (Metric.MetricType metricType : Metric.MetricType.values()) {
       MetricImpl metric = new MetricImpl("1", "key" + metricType, "name" + metricType, metricType);
       underTest.add(FILE_COMPONENT, metric, getSomeMeasureByValueType(metricType));
@@ -200,13 +200,13 @@ public class MapBasedRawMeasureRepositoryTest {
   }
 
   @Test
-  public void update_supports_updating_to_the_same_value() {
+  public void updateSupportsUpdatingToTheSameValue() {
     underTest.add(FILE_COMPONENT, metric1, SOME_MEASURE);
     underTest.update(FILE_COMPONENT, metric1, SOME_MEASURE);
   }
 
   @Test
-  public void update_updates_the_stored_value() {
+  public void updateUpdatesTheStoredValue() {
     Measure newMeasure = Measure.updatedMeasureBuilder(SOME_MEASURE).create();
 
     underTest.add(FILE_COMPONENT, metric1, SOME_MEASURE);
@@ -216,7 +216,7 @@ public class MapBasedRawMeasureRepositoryTest {
   }
 
   @Test
-  public void getRawMeasure_throws_NPE_without_reading_batch_report_if_component_arg_is_null() {
+  public void getRawMeasureThrowsNpeWithoutReadingBatchReportIfComponentArgIsNull() {
     try {
       underTestWithMock.getRawMeasure(null, metric1);
       fail("an NPE should have been raised");
@@ -226,7 +226,7 @@ public class MapBasedRawMeasureRepositoryTest {
   }
 
   @Test
-  public void getRawMeasure_throws_NPE_without_reading_batch_report_if_metric_arg_is_null() {
+  public void getRawMeasureThrowsNpeWithoutReadingBatchReportIfMetricArgIsNull() {
     try {
       underTestWithMock.getRawMeasure(FILE_COMPONENT, null);
       fail("an NPE should have been raised");
@@ -236,7 +236,7 @@ public class MapBasedRawMeasureRepositoryTest {
   }
 
   @Test
-  public void getRawMeasure_returns_measure_added_through_add_method() {
+  public void getRawMeasureReturnsMeasureAddedThroughAddMethod() {
     underTest.add(FILE_COMPONENT, metric1, SOME_MEASURE);
 
     Optional<Measure> res = underTest.getRawMeasure(FILE_COMPONENT, metric1);
@@ -251,7 +251,7 @@ public class MapBasedRawMeasureRepositoryTest {
   }
 
   @Test
-  public void getCurrentLiveMeasure_throws_UOE() {
+  public void getCurrentLiveMeasureThrowsUoe() {
     assertThatThrownBy(() -> underTest.getCurrentLiveMeasure(FILE_COMPONENT, metric1))
       .isInstanceOf(UnsupportedOperationException.class)
       .hasMessage("This implementation of MeasureRepository supports only raw measures");

@@ -40,7 +40,7 @@ public class BestValueOptimizationTest {
   private static final MetricImpl METRIC_BOOLEAN_TRUE = createMetric(Metric.MetricType.BOOL, 1d);
 
   @Test
-  public void apply_returns_true_for_value_true_for_Boolean_Metric_and_best_value_1() {
+  public void applyReturnsTrueForValueTrueForBooleanMetricAndBestValue1() {
     Predicate<Measure> underTest = BestValueOptimization.from(METRIC_BOOLEAN_TRUE, FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(true))).isTrue();
@@ -48,7 +48,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void apply_returns_false_if_component_is_not_a_FILE_for_Boolean_Metric_and_best_value_1() {
+  public void applyReturnsFalseIfComponentIsNotAFileForBooleanMetricAndBestValue1() {
     Predicate<Measure> underTest = BestValueOptimization.from(METRIC_BOOLEAN_TRUE, SOME_NON_FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(true))).isFalse();
@@ -56,7 +56,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void apply_returns_false_if_measure_has_anything_else_than_value_for_Boolean_Metric_and_best_value_1() {
+  public void applyReturnsFalseIfMeasureHasAnythingElseThanValueForBooleanMetricAndBestValue1() {
     Predicate<Measure> underTest = BestValueOptimization.from(METRIC_BOOLEAN_TRUE, FILE_COMPONENT);
 
     Measure.NewMeasureBuilder builder = newMeasureBuilder().setQualityGateStatus(new QualityGateStatus(Measure.Level.ERROR, null));
@@ -65,7 +65,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void apply_returns_false_if_measure_has_data_for_Boolean_Metric_and_best_value_1() {
+  public void applyReturnsFalseIfMeasureHasDataForBooleanMetricAndBestValue1() {
     Predicate<Measure> underTest = BestValueOptimization.from(METRIC_BOOLEAN_TRUE, FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(true, SOME_DATA))).isFalse();
@@ -73,7 +73,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void apply_returns_true_for_value_false_for_Boolean_Metric_and_best_value_not_1() {
+  public void applyReturnsTrueForValueFalseForBooleanMetricAndBestValueNot1() {
     Predicate<Measure> underTest = BestValueOptimization.from(METRIC_BOOLEAN_FALSE, FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(true))).isFalse();
@@ -81,7 +81,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void apply_returns_false_if_component_is_not_a_FILE_for_Boolean_Metric_and_best_value_not_1() {
+  public void applyReturnsFalseIfComponentIsNotAFileForBooleanMetricAndBestValueNot1() {
     Predicate<Measure> underTest = BestValueOptimization.from(METRIC_BOOLEAN_FALSE, SOME_NON_FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(true))).isFalse();
@@ -89,7 +89,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void apply_returns_false_if_measure_has_anything_else_than_value_for_Boolean_Metric_and_best_value_not_1() {
+  public void applyReturnsFalseIfMeasureHasAnythingElseThanValueForBooleanMetricAndBestValueNot1() {
     Predicate<Measure> underTest = BestValueOptimization.from(METRIC_BOOLEAN_FALSE, FILE_COMPONENT);
 
     Measure.NewMeasureBuilder builder = newMeasureBuilder().setQualityGateStatus(new QualityGateStatus(Measure.Level.ERROR, null));
@@ -98,7 +98,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void apply_returns_false_if_measure_has_data_for_Boolean_Metric_and_best_value_not_1() {
+  public void applyReturnsFalseIfMeasureHasDataForBooleanMetricAndBestValueNot1() {
     Predicate<Measure> underTest = BestValueOptimization.from(METRIC_BOOLEAN_FALSE, FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(true, SOME_DATA))).isFalse();
@@ -106,7 +106,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void verify_value_comparison_for_int_metric() {
+  public void verifyValueComparisonForIntMetric() {
     Predicate<Measure> underTest = BestValueOptimization.from(createMetric(Metric.MetricType.INT, 10), FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(10))).isTrue();
@@ -114,7 +114,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void verify_value_comparison_for_long_metric() {
+  public void verifyValueComparisonForLongMetric() {
     Predicate<Measure> underTest = BestValueOptimization.from(createMetric(Metric.MetricType.WORK_DUR, 9511L), FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(9511L))).isTrue();
@@ -122,7 +122,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void verify_value_comparison_for_rating_metric() {
+  public void verifyValueComparisonForRatingMetric() {
     Predicate<Measure> underTest = BestValueOptimization.from(createMetric(Metric.MetricType.RATING, A.getIndex()), FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(A.getIndex()))).isTrue();
@@ -130,7 +130,7 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void verify_value_comparison_for_double_metric() {
+  public void verifyValueComparisonForDoubleMetric() {
     Predicate<Measure> underTest = BestValueOptimization.from(createMetric(Metric.MetricType.FLOAT, 36.5d), FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(36.5d, 1))).isTrue();
@@ -138,14 +138,14 @@ public class BestValueOptimizationTest {
   }
 
   @Test
-  public void apply_returns_false_for_String_measure() {
+  public void applyReturnsFalseForStringMeasure() {
     Predicate<Measure> underTest = BestValueOptimization.from(createMetric(Metric.MetricType.FLOAT, 36.5d), FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create("aaa"))).isFalse();
   }
 
   @Test
-  public void apply_returns_false_for_LEVEL_measure() {
+  public void applyReturnsFalseForLevelMeasure() {
     Predicate<Measure> underTest = BestValueOptimization.from(createMetric(Metric.MetricType.STRING, 36.5d), FILE_COMPONENT);
 
     assertThat(underTest.test(newMeasureBuilder().create(Measure.Level.OK))).isFalse();
