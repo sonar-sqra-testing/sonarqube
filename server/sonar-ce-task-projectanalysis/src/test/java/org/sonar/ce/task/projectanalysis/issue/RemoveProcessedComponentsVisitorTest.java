@@ -45,7 +45,7 @@ public class RemoveProcessedComponentsVisitorTest {
   }
 
   @Test
-  public void remove_processed_files() {
+  public void removeProcessedFiles() {
     when(movedFilesRepository.getOriginalFile(any(Component.class))).thenReturn(Optional.empty());
     underTest.afterComponent(component);
 
@@ -55,7 +55,7 @@ public class RemoveProcessedComponentsVisitorTest {
   }
 
   @Test
-  public void also_remove_moved_files() {
+  public void alsoRemoveMovedFiles() {
     String uuid2 = "uuid2";
     OriginalFile movedFile = new OriginalFile(uuid2, "key");
     when(movedFilesRepository.getOriginalFile(any(Component.class))).thenReturn(Optional.of(movedFile));

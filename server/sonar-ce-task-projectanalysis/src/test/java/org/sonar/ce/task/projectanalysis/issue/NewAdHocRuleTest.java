@@ -33,14 +33,14 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class NewAdHocRuleTest {
 
   @Test
-  public void fail_if_engine_id_is_not_set() {
+  public void failIfEngineIdIsNotSet() {
     assertThatThrownBy(() -> new NewAdHocRule(ScannerReport.ExternalIssue.newBuilder().build()))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("'engine id' not expected to be null for an ad hoc rule");
   }
 
   @Test
-  public void test_equals_and_hashcode() {
+  public void testEqualsAndHashcode() {
     NewAdHocRule adHocRule1 = new NewAdHocRule(ScannerReport.ExternalIssue.newBuilder().setEngineId("eslint").setRuleId("no-cond-assign").build());
     NewAdHocRule adHocRule2 = new NewAdHocRule(ScannerReport.ExternalIssue.newBuilder().setEngineId("eslint").setRuleId("no-cond-assign").build());
     NewAdHocRule anotherAdHocRule = new NewAdHocRule(ScannerReport.ExternalIssue.newBuilder().setEngineId("eslint").setRuleId("another").build());
@@ -56,7 +56,7 @@ public class NewAdHocRuleTest {
   }
 
   @Test
-  public void constructor_whenAdhocRuleHasProvidedImpact_shouldMapTypeAndSeverityAccordingly() {
+  public void constructorWhenAdhocRuleHasProvidedImpactShouldMapTypeAndSeverityAccordingly() {
     NewAdHocRule adHocRule = new NewAdHocRule(ScannerReport.AdHocRule.newBuilder()
       .setEngineId("eslint").setRuleId("no-cond-assign").setName("name")
       .addDefaultImpacts(
@@ -68,7 +68,7 @@ public class NewAdHocRuleTest {
   }
 
   @Test
-  public void constructor_whenAdhocRuleHasNoProvidedImpact_shouldMapDefaultImpactAccordingly() {
+  public void constructorWhenAdhocRuleHasNoProvidedImpactShouldMapDefaultImpactAccordingly() {
     NewAdHocRule adHocRule = new NewAdHocRule(ScannerReport.AdHocRule.newBuilder()
       .setEngineId("eslint").setRuleId("no-cond-assign").setName("name")
       .setType(ScannerReport.IssueType.CODE_SMELL)
@@ -80,7 +80,7 @@ public class NewAdHocRuleTest {
   }
 
   @Test
-  public void constructor_whenAdhocRuleHasBothTypeAndSeverityAndProvidedImpact_shouldKeepSeverityAndTypeAndImpacts() {
+  public void constructorWhenAdhocRuleHasBothTypeAndSeverityAndProvidedImpactShouldKeepSeverityAndTypeAndImpacts() {
     NewAdHocRule adHocRule = new NewAdHocRule(ScannerReport.AdHocRule.newBuilder()
       .setEngineId("eslint").setRuleId("no-cond-assign").setName("name")
       .setType(ScannerReport.IssueType.CODE_SMELL)
@@ -98,7 +98,7 @@ public class NewAdHocRuleTest {
   }
 
   @Test
-  public void constructor_whenNoSeverityNorImpactsAreProvided_shouldThrowIllegalArgumentException() {
+  public void constructorWhenNoSeverityNorImpactsAreProvidedShouldThrowIllegalArgumentException() {
     ScannerReport.AdHocRule scannerReport = ScannerReport.AdHocRule.newBuilder()
       .setEngineId("eslint").setRuleId("no-cond-assign").setName("name")
       .build();
@@ -109,7 +109,7 @@ public class NewAdHocRuleTest {
   }
 
   @Test
-  public void constructor_whenNoTypeNorImpactsAreProvided_shouldThrowIllegalArgumentException() {
+  public void constructorWhenNoTypeNorImpactsAreProvidedShouldThrowIllegalArgumentException() {
     ScannerReport.AdHocRule scannerReport = ScannerReport.AdHocRule.newBuilder()
       .setSeverity(Constants.Severity.MINOR)
       .setEngineId("eslint").setRuleId("no-cond-assign").setName("name")
@@ -121,7 +121,7 @@ public class NewAdHocRuleTest {
   }
 
   @Test
-  public void constructor_whenRuleHotspot_shouldNotPopulateImpactsNorAttribute() {
+  public void constructorWhenRuleHotspotShouldNotPopulateImpactsNorAttribute() {
     NewAdHocRule adHocRule1 = new NewAdHocRule(ScannerReport.ExternalIssue.newBuilder()
       .setEngineId("eslint")
       .setType(ScannerReport.IssueType.SECURITY_HOTSPOT)
@@ -132,7 +132,7 @@ public class NewAdHocRuleTest {
   }
 
   @Test
-  public void constructor_whenIssueHotspot_shouldNotPopulateImpactsNorAttribute() {
+  public void constructorWhenIssueHotspotShouldNotPopulateImpactsNorAttribute() {
     NewAdHocRule adHocRule1 = new NewAdHocRule(ScannerReport.ExternalIssue.newBuilder()
       .setType(ScannerReport.IssueType.SECURITY_HOTSPOT)
       .setSeverity(Constants.Severity.BLOCKER)
