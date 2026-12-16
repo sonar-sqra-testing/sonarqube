@@ -57,7 +57,7 @@ public class ConfigurationRepositoryTest {
   }
 
   @Test
-  public void get_project_settings_from_global_settings() {
+  public void getProjectSettingsFromGlobalSettings() {
     globalSettings.setProperty("key", "value");
 
     Configuration config = underTest.getConfiguration();
@@ -66,7 +66,7 @@ public class ConfigurationRepositoryTest {
   }
 
   @Test
-  public void get_project_settings_from_db() {
+  public void getProjectSettingsFromDb() {
     insertComponentProperty(project.getUuid(), "key", "value");
 
     Configuration config = underTest.getConfiguration();
@@ -75,7 +75,7 @@ public class ConfigurationRepositoryTest {
   }
 
   @Test
-  public void call_twice_get_project_settings() {
+  public void callTwiceGetProjectSettings() {
     globalSettings.setProperty("key", "value");
 
     Configuration config = underTest.getConfiguration();
@@ -86,7 +86,7 @@ public class ConfigurationRepositoryTest {
   }
 
   @Test
-  public void project_settings_override_global_settings() {
+  public void projectSettingsOverrideGlobalSettings() {
     globalSettings.setProperty("key", "value1");
     insertComponentProperty(project.getUuid(), "key", "value2");
 
@@ -95,7 +95,7 @@ public class ConfigurationRepositoryTest {
   }
 
   @Test
-  public void project_settings_are_cached_to_avoid_db_access() {
+  public void projectSettingsAreCachedToAvoidDbAccess() {
     insertComponentProperty(project.getUuid(), "key", "value");
 
     Configuration config = underTest.getConfiguration();
@@ -108,7 +108,7 @@ public class ConfigurationRepositoryTest {
   }
 
   @Test
-  public void branch_settings() {
+  public void branchSettings() {
     globalSettings.setProperty("global", "global value");
     insertComponentProperty(project.getUuid(), "project", "project value");
     insertComponentProperty(root.getUuid(), "branch", "branch value");

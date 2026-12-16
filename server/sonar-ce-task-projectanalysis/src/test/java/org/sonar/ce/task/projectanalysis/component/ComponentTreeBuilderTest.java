@@ -66,7 +66,7 @@ class ComponentTreeBuilderTest {
   private final Project projectInDb = Project.from(newPrivateProjectDto(UUID_SUPPLIER.apply("K1")).setKey("K1").setDescription(null));
 
   @Test
-  void build_throws_IAE_for_all_types_except_PROJECT_and_FILE() {
+  void buildThrowsIaeForAllTypesExceptProjectAndFile() {
     Arrays.stream(ScannerReport.Component.ComponentType.values())
       .filter((type) -> type != UNRECOGNIZED)
       .filter((type) -> !REPORT_TYPES.contains(type))
@@ -95,7 +95,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void build_throws_IAE_if_root_is_not_PROJECT() {
+  void buildThrowsIaeIfRootIsNotProject() {
     Arrays.stream(ScannerReport.Component.ComponentType.values())
       .filter((type) -> type != UNRECOGNIZED)
       .filter((type) -> !REPORT_TYPES.contains(type))
@@ -112,7 +112,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void by_default_project_fields_are_loaded_from_report() {
+  void byDefaultProjectFieldsAreLoadedFromReport() {
     String nameInReport = "the name";
     String descriptionInReport = "the desc";
     String buildString = secure().nextAlphabetic(21);
@@ -137,7 +137,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void project_name_is_loaded_from_db_if_absent_from_report() {
+  void projectNameIsLoadedFromDbIfAbsentFromReport() {
     Component root = call(newBuilder()
       .setType(PROJECT)
       .build(), NO_SCM_BASE_PATH, SOME_PROJECT_ATTRIBUTES);
@@ -146,7 +146,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void project_name_is_loaded_from_report_if_present_and_on_main_branch() {
+  void projectNameIsLoadedFromReportIfPresentAndOnMainBranch() {
     String reportName = secure().nextAlphabetic(5);
     ScannerReport.Component reportProject = newBuilder()
       .setType(PROJECT)
@@ -159,7 +159,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void project_name_is_loaded_from_db_if_not_on_main_branch() {
+  void projectNameIsLoadedFromDbIfNotOnMainBranch() {
     String reportName = secure().nextAlphabetic(5);
     ScannerReport.Component reportProject = newBuilder()
       .setType(PROJECT)
@@ -173,7 +173,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void project_description_is_loaded_from_db_if_absent_from_report() {
+  void projectDescriptionIsLoadedFromDbIfAbsentFromReport() {
     Component root = call(newBuilder()
       .setType(PROJECT)
       .build(), NO_SCM_BASE_PATH, SOME_PROJECT_ATTRIBUTES);
@@ -182,7 +182,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void project_description_is_loaded_from_report_if_present_and_on_main_branch() {
+  void projectDescriptionIsLoadedFromReportIfPresentAndOnMainBranch() {
     String reportDescription = secure().nextAlphabetic(5);
     ScannerReport.Component reportProject = newBuilder()
       .setType(PROJECT)
@@ -195,7 +195,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void project_description_is_loaded_from_db_if_not_on_main_branch() {
+  void projectDescriptionIsLoadedFromDbIfNotOnMainBranch() {
     String reportDescription = secure().nextAlphabetic(5);
     ScannerReport.Component reportProject = newBuilder()
       .setType(PROJECT)
@@ -208,7 +208,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void project_scmPath_is_empty_if_scmBasePath_is_empty() {
+  void projectScmPathIsEmptyIfScmBasePathIsEmpty() {
     Component root = call(newBuilder()
       .setType(PROJECT)
       .build(), NO_SCM_BASE_PATH, SOME_PROJECT_ATTRIBUTES);
@@ -217,7 +217,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void projectAttributes_is_constructor_argument() {
+  void projectAttributesIsConstructorArgument() {
     Component root = call(newBuilder()
       .setType(PROJECT)
       .build(), NO_SCM_BASE_PATH, SOME_PROJECT_ATTRIBUTES);
@@ -226,7 +226,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void any_component_with_projectRelativePath_has_this_value_as_scmPath_if_scmBasePath_is_empty() {
+  void anyComponentWithProjectRelativePathHasThisValueAsScmPathIfScmBasePathIsEmpty() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey(projectInDb.getKey())
@@ -253,7 +253,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void any_component_with_projectRelativePath_has_this_value_appended_to_scmBasePath_and_a_slash_as_scmPath_if_scmBasePath_is_not_empty() {
+  void anyComponentWithProjectRelativePathHasThisValueAppendedToScmBasePathAndASlashAsScmPathIfScmBasePathIsNotEmpty() {
     ScannerReport.Component project = createProject();
     String scmBasePath = secure().nextAlphabetic(10);
 
@@ -269,7 +269,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void scmPaths_are_project_relative_if_scmBasePath_is_null() {
+  void scmPathsAreProjectRelativeIfScmBasePathIsNull() {
     ScannerReport.Component project = createProject();
 
     Component root = call(project, null, SOME_PROJECT_ATTRIBUTES);
@@ -299,7 +299,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void keys_of_directory_and_file_are_generated() {
+  void keysOfDirectoryAndFileAreGenerated() {
     ScannerReport.Component project = createProject();
 
     Component root = call(project);
@@ -316,7 +316,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void modules_are_not_created() {
+  void modulesAreNotCreated() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey(projectInDb.getKey())
@@ -336,7 +336,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void folder_hierarchy_is_created() {
+  void folderHierarchyIsCreated() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey(projectInDb.getKey())
@@ -385,7 +385,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void collapse_directories_from_root() {
+  void collapseDirectoriesFromRoot() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey(projectInDb.getKey())
@@ -413,7 +413,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void directories_are_collapsed() {
+  void directoriesAreCollapsed() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey(projectInDb.getKey())
@@ -440,7 +440,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void names_of_directory_and_file_are_based_on_the_path() {
+  void namesOfDirectoryAndFileAreBasedOnThePath() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey(projectInDb.getKey())
@@ -466,7 +466,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void create_full_hierarchy_of_directories() {
+  void createFullHierarchyOfDirectories() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey(projectInDb.getKey())
@@ -520,7 +520,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void keys_of_directory_and_files_includes_always_root_project() {
+  void keysOfDirectoryAndFilesIncludesAlwaysRootProject() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey("project 1")
@@ -534,7 +534,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void uuids_are_provided_by_supplier() {
+  void uuidsAreProvidedBySupplier() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey("c1")
@@ -558,7 +558,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void files_have_markedAsUnchanged_flag() {
+  void filesHaveMarkedAsUnchangedFlag() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey("c1")
@@ -583,7 +583,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void issues_are_relocated_from_directories_and_modules_to_root() {
+  void issuesAreRelocatedFromDirectoriesAndModulesToRoot() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setKey("c1")
@@ -601,7 +601,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void descriptions_of_module_directory_and_file_are_null_if_absent_from_report() {
+  void descriptionsOfModuleDirectoryAndFileAreNullIfAbsentFromReport() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setRef(1)
@@ -623,7 +623,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void descriptions_of_module_directory_and_file_are_null_if_empty_in_report() {
+  void descriptionsOfModuleDirectoryAndFileAreNullIfEmptyInReport() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setRef(1)
@@ -647,7 +647,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void descriptions_of_module_directory_and_file_are_set_from_report_if_present() {
+  void descriptionsOfModuleDirectoryAndFileAreSetFromReportIfPresent() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setRef(1)
@@ -669,7 +669,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void only_nb_of_lines_is_mandatory_on_file_attributes() {
+  void onlyNbOfLinesIsMandatoryOnFileAttributes() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setRef(1)
@@ -690,7 +690,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void language_file_attributes_is_null_if_empty_in_report() {
+  void languageFileAttributesIsNullIfEmptyInReport() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setRef(1)
@@ -711,7 +711,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void file_attributes_are_fully_loaded_from_report() {
+  void fileAttributesAreFullyLoadedFromReport() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setRef(1)
@@ -734,7 +734,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void throw_IAE_if_lines_is_absent_from_report() {
+  void throwIaeIfLinesIsAbsentFromReport() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setRef(1)
@@ -751,7 +751,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void throw_IAE_if_lines_is_zero_in_report() {
+  void throwIaeIfLinesIsZeroInReport() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setRef(1)
@@ -769,7 +769,7 @@ class ComponentTreeBuilderTest {
   }
 
   @Test
-  void throw_IAE_if_lines_is_negative_in_report() {
+  void throwIaeIfLinesIsNegativeInReport() {
     ScannerReport.Component project = newBuilder()
       .setType(PROJECT)
       .setRef(1)

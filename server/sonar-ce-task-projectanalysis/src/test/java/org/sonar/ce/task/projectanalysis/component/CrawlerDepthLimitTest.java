@@ -47,19 +47,19 @@ public class CrawlerDepthLimitTest {
 
 
   @Test
-  public void PROJECT_isSameAs_only_PROJECT_type() {
+  public void projectIsSameAsOnlyProjectType() {
     assertIsSameAs(CrawlerDepthLimit.PROJECT, Type.PROJECT);
   }
 
   @Test
-  public void PROJECT_isDeeper_than_no_type() {
+  public void projectIsDeeperThanNoType() {
     for (Type type : Type.values()) {
       assertThat(CrawlerDepthLimit.PROJECT.isDeeperThan(type)).as("isHigherThan(%s)", type).isFalse();
     }
   }
 
   @Test
-  public void PROJECT_isHigher_than_all_report_types_but_PROJECT() {
+  public void projectIsHigherThanAllReportTypesButProject() {
     assertThat(CrawlerDepthLimit.PROJECT.isHigherThan(Type.PROJECT)).isFalse();
     for (Type reportType : from(REPORT_TYPES).filter(not(equalTo(Type.PROJECT)))) {
       assertThat(CrawlerDepthLimit.PROJECT.isHigherThan(reportType)).as("isHigherThan(%s)", reportType).isTrue();
@@ -67,83 +67,83 @@ public class CrawlerDepthLimitTest {
   }
 
   @Test
-  public void PROJECT_isDeeper_than_no_views_types() {
+  public void projectIsDeeperThanNoViewsTypes() {
     for (Type viewsType : VIEWS_TYPES) {
       assertThat(CrawlerDepthLimit.PROJECT.isDeeperThan(viewsType)).as("isDeeperThan(%s)", viewsType).isFalse();
     }
   }
 
   @Test
-  public void PROJECT_isHigher_than_no_views_types() {
+  public void projectIsHigherThanNoViewsTypes() {
     assertIsHigherThanViewsType(CrawlerDepthLimit.PROJECT);
   }
 
   @Test
-  public void DIRECTORY_isSameAs_only_DIRECTORY_type() {
+  public void directoryIsSameAsOnlyDirectoryType() {
     assertIsSameAs(CrawlerDepthLimit.DIRECTORY, Type.DIRECTORY);
   }
 
   @Test
-  public void DIRECTORY_isDeeper_than_no_views_types() {
+  public void directoryIsDeeperThanNoViewsTypes() {
     assertIsDeeperThanViewsType(CrawlerDepthLimit.DIRECTORY);
   }
 
   @Test
-  public void DIRECTORY_isDeeper_than_only_PROJECT_report_type() {
+  public void directoryIsDeeperThanOnlyProjectReportType() {
     assertIsDeeperThanReportType(CrawlerDepthLimit.DIRECTORY, Type.PROJECT);
   }
 
   @Test
-  public void DIRECTORY_isHigher_than_only_FILE() {
+  public void directoryIsHigherThanOnlyFile() {
     assertIsHigherThanReportType(CrawlerDepthLimit.DIRECTORY, Type.FILE);
   }
 
   @Test
-  public void DIRECTORY_isHigher_than_no_views_type() {
+  public void directoryIsHigherThanNoViewsType() {
     assertIsHigherThanViewsType(CrawlerDepthLimit.DIRECTORY);
   }
 
   @Test
-  public void FILE_isSameAs_only_FILE_type() {
+  public void fileIsSameAsOnlyFileType() {
     assertIsSameAs(CrawlerDepthLimit.FILE, Type.FILE);
   }
 
   @Test
-  public void FILE_isDeeper_than_no_views_types() {
+  public void fileIsDeeperThanNoViewsTypes() {
     for (Type viewsType : VIEWS_TYPES) {
       assertThat(CrawlerDepthLimit.FILE.isDeeperThan(viewsType)).as("isDeeperThan(%s)", viewsType).isFalse();
     }
   }
 
   @Test
-  public void FILE_isHigher_than_no_views_types() {
+  public void fileIsHigherThanNoViewsTypes() {
     assertIsHigherThanViewsType(CrawlerDepthLimit.FILE);
   }
 
   @Test
-  public void FILE_isHigher_than_no_report_types() {
+  public void fileIsHigherThanNoReportTypes() {
     assertIsHigherThanReportType(CrawlerDepthLimit.FILE);
   }
 
   @Test
-  public void FILE_isDeeper_than_only_PROJECT_MODULE_and_DIRECTORY_report_types() {
+  public void fileIsDeeperThanOnlyProjectModuleAndDirectoryReportTypes() {
     assertIsDeeperThanReportType(CrawlerDepthLimit.FILE, Type.PROJECT, Type.DIRECTORY);
   }
 
   @Test
-  public void VIEW_isSameAs_only_VIEW_type() {
+  public void viewIsSameAsOnlyViewType() {
     assertIsSameAs(CrawlerDepthLimit.VIEW, Type.VIEW);
   }
 
   @Test
-  public void VIEW_isDeeper_than_no_type() {
+  public void viewIsDeeperThanNoType() {
     for (Type type : Type.values()) {
       assertThat(CrawlerDepthLimit.VIEW.isDeeperThan(type)).as("isDeeperThan(%s)", type).isFalse();
     }
   }
 
   @Test
-  public void VIEW_isHigher_than_all_views_types_but_VIEW() {
+  public void viewIsHigherThanAllViewsTypesButView() {
     assertThat(CrawlerDepthLimit.VIEW.isHigherThan(Type.VIEW)).isFalse();
     for (Type viewsType : from(VIEWS_TYPES).filter(not(equalTo(Type.VIEW)))) {
       assertThat(CrawlerDepthLimit.VIEW.isHigherThan(viewsType)).as("isHigherThan(%s)", viewsType).isTrue();
@@ -151,62 +151,62 @@ public class CrawlerDepthLimitTest {
   }
 
   @Test
-  public void VIEW_isHigher_than_no_report_types() {
+  public void viewIsHigherThanNoReportTypes() {
     assertIsHigherThanReportType(CrawlerDepthLimit.VIEW);
   }
 
   @Test
-  public void VIEW_isDeeper_than_no_report_types() {
+  public void viewIsDeeperThanNoReportTypes() {
     assertIsDeeperThanReportType(CrawlerDepthLimit.VIEW);
   }
 
   @Test
-  public void VIEW_isDeeper_than_no_views_types() {
+  public void viewIsDeeperThanNoViewsTypes() {
     assertIsDeeperThanViewsType(CrawlerDepthLimit.VIEW);
   }
 
   @Test
-  public void SUBVIEW_isSameAs_only_SUBVIEW_type() {
+  public void subviewIsSameAsOnlySubviewType() {
     assertIsSameAs(CrawlerDepthLimit.SUBVIEW, Type.SUBVIEW);
   }
 
   @Test
-  public void SUBVIEW_isHigher_than_no_report_types() {
+  public void subviewIsHigherThanNoReportTypes() {
     assertIsHigherThanReportType(CrawlerDepthLimit.SUBVIEW);
   }
 
   @Test
-  public void SUBVIEW_isDeeper_than_no_report_types() {
+  public void subviewIsDeeperThanNoReportTypes() {
     assertIsDeeperThanReportType(CrawlerDepthLimit.SUBVIEW);
   }
 
   @Test
-  public void SUBVIEW_isDeeper_than_only_VIEW_views_types() {
+  public void subviewIsDeeperThanOnlyViewViewsTypes() {
     assertIsDeeperThanReportType(CrawlerDepthLimit.SUBVIEW, Type.VIEW);
   }
 
   @Test
-  public void PROJECT_VIEW_isSameAs_only_PROJECT_VIEW_type() {
+  public void projectViewIsSameAsOnlyProjectViewType() {
     assertIsSameAs(CrawlerDepthLimit.PROJECT_VIEW, Type.PROJECT_VIEW);
   }
 
   @Test
-  public void PROJECT_VIEW_isHigher_than_no_report_types() {
+  public void projectViewIsHigherThanNoReportTypes() {
     assertIsHigherThanReportType(CrawlerDepthLimit.PROJECT_VIEW);
   }
 
   @Test
-  public void PROJECT_VIEW_isDeeper_than_no_report_types() {
+  public void projectViewIsDeeperThanNoReportTypes() {
     assertIsDeeperThanReportType(CrawlerDepthLimit.PROJECT_VIEW);
   }
 
   @Test
-  public void PROJECT_VIEW_isDeeper_than_VIEWS_and_SUBVIEWS_views_types() {
+  public void projectViewIsDeeperThanViewsAndSubviewsViewsTypes() {
     assertIsDeeperThanViewsType(CrawlerDepthLimit.PROJECT_VIEW, Type.VIEW, Type.SUBVIEW);
   }
 
   @Test
-  public void LEAVES_is_same_as_FILE_and_PROJECT_VIEW() {
+  public void leavesIsSameAsFileAndProjectView() {
     assertThat(CrawlerDepthLimit.LEAVES.isSameAs(Type.FILE)).isTrue();
     assertThat(CrawlerDepthLimit.LEAVES.isSameAs(Type.PROJECT_VIEW)).isTrue();
     for (Type type : from(asList(Type.values())).filter(not(in(ImmutableSet.of(Type.FILE, Type.PROJECT_VIEW))))) {
@@ -215,22 +215,22 @@ public class CrawlerDepthLimitTest {
   }
 
   @Test
-  public void LEAVES_isDeeper_than_PROJECT_MODULE_and_DIRECTORY_report_types() {
+  public void leavesIsDeeperThanProjectModuleAndDirectoryReportTypes() {
     assertIsDeeperThanReportType(CrawlerDepthLimit.LEAVES, Type.PROJECT, Type.DIRECTORY);
   }
 
   @Test
-  public void LEAVES_isDeeper_than_VIEW_and_SUBVIEW_views_types() {
+  public void leavesIsDeeperThanViewAndSubviewViewsTypes() {
     assertIsDeeperThanViewsType(CrawlerDepthLimit.LEAVES, Type.VIEW, Type.SUBVIEW);
   }
 
   @Test
-  public void LEAVES_isHigher_than_no_report_types() {
+  public void leavesIsHigherThanNoReportTypes() {
     assertIsHigherThanReportType(CrawlerDepthLimit.LEAVES);
   }
 
   @Test
-  public void LEAVES_isHigher_than_no_views_types() {
+  public void leavesIsHigherThanNoViewsTypes() {
     assertIsHigherThanViewsType(CrawlerDepthLimit.LEAVES);
   }
 
@@ -279,7 +279,7 @@ public class CrawlerDepthLimitTest {
 
   @Test
   @UseDataProvider("viewsTypes")
-  public void reportMaxDepth_throws_IAE_if_type_is_views(Type viewsType) {
+  public void reportMaxDepthThrowsIaeIfTypeIsViews(Type viewsType) {
     assertThatThrownBy(() -> CrawlerDepthLimit.reportMaxDepth(viewsType))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("A Report max depth must be a report type");
@@ -287,13 +287,13 @@ public class CrawlerDepthLimitTest {
 
   @Test
   @UseDataProvider("reportTypes")
-  public void reportMaxDepth_accepts_type_if_report_type(Type reportType) {
+  public void reportMaxDepthAcceptsTypeIfReportType(Type reportType) {
     CrawlerDepthLimit.reportMaxDepth(reportType);
   }
 
   @Test
   @UseDataProvider("reportTypes")
-  public void withViewsMaxDepth_throws_IAE_if_type_is_report(Type reportType) {
+  public void withViewsMaxDepthThrowsIaeIfTypeIsReport(Type reportType) {
     assertThatThrownBy(() -> CrawlerDepthLimit.reportMaxDepth(reportType).withViewsMaxDepth(reportType))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("A Views max depth must be a views type");

@@ -33,7 +33,7 @@ public class DefaultBranchImplTest {
 
 
   @Test
-  public void default_branch_represents_the_project() {
+  public void defaultBranchRepresentsTheProject() {
     DefaultBranchImpl branch = new DefaultBranchImpl(DEFAULT_MAIN_BRANCH_NAME);
 
     assertThat(branch.isMain()).isTrue();

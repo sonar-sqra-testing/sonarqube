@@ -51,7 +51,7 @@ public class FileStatusesImplTest {
   }
 
   @Test
-  public void file_is_unchanged_only_if_status_is_SAME_and_hashes_equal() {
+  public void fileIsUnchangedOnlyIfStatusIsSameAndHashesEqual() {
     Component file1 = ReportComponent.builder(Component.Type.FILE, 2, "FILE1_KEY").setStatus(Component.Status.SAME).build();
     Component file2 = ReportComponent.builder(Component.Type.FILE, 3, "FILE2_KEY").setStatus(Component.Status.SAME).build();
     Component file3 = ReportComponent.builder(Component.Type.FILE, 4, "FILE3_KEY").setStatus(Component.Status.CHANGED).build();
@@ -77,7 +77,7 @@ public class FileStatusesImplTest {
   }
 
   @Test
-  public void isDataUnchanged_returns_false_if_any_SAME_status_is_incorrect() {
+  public void isDataUnchangedReturnsFalseIfAnySameStatusIsIncorrect() {
     Component file1 = ReportComponent.builder(Component.Type.FILE, 2, "FILE1_KEY").setStatus(Component.Status.SAME)
       .setFileAttributes(new FileAttributes(false, null, 10, true, null)).build();
     Component file2 = ReportComponent.builder(Component.Type.FILE, 3, "FILE2_KEY").setStatus(Component.Status.SAME).build();
@@ -100,7 +100,7 @@ public class FileStatusesImplTest {
   }
 
   @Test
-  public void isDataUnchanged_returns_false_no_previous_analysis() {
+  public void isDataUnchangedReturnsFalseNoPreviousAnalysis() {
     analysisMetadataHolder.setBaseAnalysis(null);
 
     Component file1 = ReportComponent.builder(Component.Type.FILE, 2, "FILE1_KEY").setStatus(Component.Status.SAME)
@@ -123,7 +123,7 @@ public class FileStatusesImplTest {
   }
 
   @Test
-  public void isDataUnchanged_returns_false_if_not_set_by_analyzer() {
+  public void isDataUnchangedReturnsFalseIfNotSetByAnalyzer() {
     Component file1 = ReportComponent.builder(Component.Type.FILE, 2, "FILE1_KEY").setStatus(Component.Status.SAME)
       .setFileAttributes(new FileAttributes(false, null, 10, false,null)).build();
     Component file2 = ReportComponent.builder(Component.Type.FILE, 3, "FILE2_KEY").setStatus(Component.Status.SAME).build();
@@ -146,7 +146,7 @@ public class FileStatusesImplTest {
   }
 
   @Test
-  public void isDataUnchanged_returns_true_if_set_by_analyzer_and_all_SAME_status_are_correct() {
+  public void isDataUnchangedReturnsTrueIfSetByAnalyzerAndAllSameStatusAreCorrect() {
     Component file1 = ReportComponent.builder(Component.Type.FILE, 2, "FILE1_KEY").setStatus(Component.Status.SAME)
       .setFileAttributes(new FileAttributes(false, null, 10, true,null)).build();
     Component file2 = ReportComponent.builder(Component.Type.FILE, 3, "FILE2_KEY").setStatus(Component.Status.SAME).build();
