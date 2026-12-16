@@ -38,7 +38,7 @@ class ProjectIssueTtrHistoryRecorderTest {
   private final ProjectIssueTtrHistoryRecorder underTest = new ProjectIssueTtrHistoryRecorder(fixedIssueForHistoryRepository, issueTtrHistoryRecordingService);
 
   @Test
-  void recordTtrHistory_shouldPassFixedIssuesToHistoryRecordingService() {
+  void recordTtrHistoryShouldPassFixedIssuesToHistoryRecordingService() {
     Set<FixedIssueForHistory> fixedIssues = Set.of(
       new FixedIssueForHistory(
         "issueUuid",

@@ -25,27 +25,27 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class LongValueTest {
   @Test
-  public void newly_created_LongVariationValue_is_unset_and_has_value_0() {
+  public void newlyCreatedLongVariationValueIsUnsetAndHasValue0() {
     verifyUnsetVariationValue(new LongValue());
   }
 
   @Test
-  public void increment_long_sets_LongVariationValue_and_increments_value() {
+  public void incrementLongSetsLongVariationValueAndIncrementsValue() {
     verifySetVariationValue(new LongValue().increment(10L), 10L);
   }
 
   @Test
-  public void increment_LongVariationValue_has_no_effect_if_arg_is_null() {
+  public void incrementLongVariationValueHasNoEffectIfArgIsNull() {
     verifyUnsetVariationValue(new LongValue().increment(null));
   }
 
   @Test
-  public void increment_LongVariationValue_has_no_effect_if_arg_is_unset() {
+  public void incrementLongVariationValueHasNoEffectIfArgIsUnset() {
     verifyUnsetVariationValue(new LongValue().increment(new LongValue()));
   }
 
   @Test
-  public void increment_LongVariationValue_increments_by_the_value_of_the_arg() {
+  public void incrementLongVariationValueIncrementsByTheValueOfTheArg() {
     LongValue source = new LongValue().increment(10L);
     LongValue target = new LongValue().increment(source);
 
@@ -53,7 +53,7 @@ public class LongValueTest {
   }
 
   @Test
-  public void multiple_calls_to_increment_LongVariationValue_increments_by_the_value_of_the_arg() {
+  public void multipleCallsToIncrementLongVariationValueIncrementsByTheValueOfTheArg() {
     LongValue target = new LongValue()
       .increment(new LongValue().increment(35L))
       .increment(new LongValue().increment(10L));
@@ -62,7 +62,7 @@ public class LongValueTest {
   }
 
   @Test
-  public void multiples_calls_to_increment_long_increment_the_value() {
+  public void multiplesCallsToIncrementLongIncrementTheValue() {
     LongValue variationValue = new LongValue()
       .increment(10L)
       .increment(95L);

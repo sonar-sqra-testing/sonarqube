@@ -38,7 +38,7 @@ public class IndexDiffResolverImplTest {
   private final IndexDiffResolverImpl underTest = new IndexDiffResolverImpl(changedIssuesRepository);
 
   @Test
-  public void resolve_whenIssueIndexer_shouldReturnChangedIssueKeys() {
+  public void resolveWhenIssueIndexerShouldReturnChangedIssueKeys() {
     when(changedIssuesRepository.getChangedIssuesKeys()).thenReturn(Set.of("key1", "key2","key3"));
     Collection<String> resolvedDiff = underTest.resolve(IssueIndexer.class);
     
@@ -47,7 +47,7 @@ public class IndexDiffResolverImplTest {
   }
 
   @Test
-  public void resolve_whenUnsupportedIndexer_shouldThrowUPE() {
+  public void resolveWhenUnsupportedIndexerShouldThrowUPE() {
     when(changedIssuesRepository.getChangedIssuesKeys()).thenReturn(Set.of("key1", "key2","key3"));
     assertThatThrownBy(() ->underTest.resolve(ProjectMeasuresIndexer.class))
       .isInstanceOf(UnsupportedOperationException.class)

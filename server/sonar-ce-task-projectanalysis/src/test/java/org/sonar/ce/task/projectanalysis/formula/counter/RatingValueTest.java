@@ -31,27 +31,27 @@ import static org.sonar.server.measure.Rating.D;
 public class RatingValueTest {
 
   @Test
-  public void newly_created_value_is_unset_and_has_value_0() {
+  public void newlyCreatedValueIsUnsetAndHasValue0() {
     verifyUnsetValue(new RatingValue());
   }
 
   @Test
-  public void increment_sets_value_and_increments_value() {
+  public void incrementSetsValueAndIncrementsValue() {
     verifySetValue(new RatingValue().increment(B), B);
   }
 
   @Test
-  public void increment_has_no_effect_if_arg_is_null() {
+  public void incrementHasNoEffectIfArgIsNull() {
     verifyUnsetValue(new RatingValue().increment((RatingValue) null));
   }
 
   @Test
-  public void increment_has_no_effect_if_arg_is_unset() {
+  public void incrementHasNoEffectIfArgIsUnset() {
     verifyUnsetValue(new RatingValue().increment(new RatingValue()));
   }
 
   @Test
-  public void increment_increments_by_the_value_of_the_arg() {
+  public void incrementIncrementsByTheValueOfTheArg() {
     RatingValue source = new RatingValue().increment(B);
     RatingValue target = new RatingValue().increment(source);
 
@@ -59,7 +59,7 @@ public class RatingValueTest {
   }
 
   @Test
-  public void multiple_calls_to_increment_increments_by_the_value_of_the_arg() {
+  public void multipleCallsToIncrementIncrementsByTheValueOfTheArg() {
     RatingValue target = new RatingValue()
       .increment(new RatingValue().increment(B))
       .increment(new RatingValue().increment(D));
@@ -68,7 +68,7 @@ public class RatingValueTest {
   }
 
   @Test
-  public void multiples_calls_to_increment_increments_the_value() {
+  public void multiplesCallsToIncrementIncrementsTheValue() {
     RatingValue variationValue = new RatingValue()
       .increment(B)
       .increment(C);

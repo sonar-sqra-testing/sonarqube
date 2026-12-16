@@ -74,7 +74,7 @@ class EffortAggregatorTest {
   EffortAggregator underTest = new EffortAggregator(metricRepository, measureRepository);
 
   @Test
-  void sum_maintainability_effort_of_unresolved_issues() {
+  void sumMaintainabilityEffortOfUnresolvedIssues() {
     DefaultIssue unresolved1 = newMaintainabilityIssue(10);
     DefaultIssue unresolved2 = newMaintainabilityIssue(30);
     DefaultIssue unresolvedWithoutEffort = newMaintainabilityIssueWithoutEffort();
@@ -93,7 +93,7 @@ class EffortAggregatorTest {
   }
 
   @Test
-  void sum_effort_when_multiple_impacts() {
+  void sumEffortWhenMultipleImpacts() {
     DefaultIssue unresolved1 = newIssue(10, Map.of(MAINTAINABILITY, HIGH, SECURITY, HIGH, RELIABILITY, HIGH));
     DefaultIssue unresolved2 = newIssue(30, Map.of(MAINTAINABILITY, HIGH, SECURITY, HIGH, RELIABILITY, HIGH));
 
@@ -109,7 +109,7 @@ class EffortAggregatorTest {
   }
 
   @Test
-  void software_quality_security_effort_excludes_security_hotspots() {
+  void softwareQualitySecurityEffortExcludesSecurityHotspots() {
     DefaultIssue hotspot = newSecurityHotspotIssue(10);
     DefaultIssue vulnerability = newSecurityIssue(30);
 
@@ -124,7 +124,7 @@ class EffortAggregatorTest {
   }
 
   @Test
-  void maintainability_effort_is_only_computed_using_maintainability_issues() {
+  void maintainabilityEffortIsOnlyComputedUsingMaintainabilityIssues() {
     DefaultIssue codeSmellIssue = newMaintainabilityIssue(10);
     // Issues of type BUG and VULNERABILITY should be ignored
     DefaultIssue bugIssue = newReliabilityIssue(15);
@@ -143,7 +143,7 @@ class EffortAggregatorTest {
   }
 
   @Test
-  void sum_reliability_effort_of_unresolved_issues() {
+  void sumReliabilityEffortOfUnresolvedIssues() {
     DefaultIssue unresolved1 = newReliabilityIssue(10);
     DefaultIssue unresolved2 = newReliabilityIssue(30);
     DefaultIssue unresolvedWithoutEffort = newReliabilityIssueWithoutEffort();
@@ -161,7 +161,7 @@ class EffortAggregatorTest {
   }
 
   @Test
-  void reliability_effort_is_only_computed_using_reliability_issues() {
+  void reliabilityEffortIsOnlyComputedUsingReliabilityIssues() {
     DefaultIssue bugIssue = newReliabilityIssue(10);
     // Issues of type CODE SMELL and VULNERABILITY should be ignored
     DefaultIssue codeSmellIssue = newMaintainabilityIssue(15);
@@ -179,7 +179,7 @@ class EffortAggregatorTest {
   }
 
   @Test
-  void sum_security_effort_of_unresolved_issues() {
+  void sumSecurityEffortOfUnresolvedIssues() {
     DefaultIssue unresolved1 = newSecurityIssue(10);
     DefaultIssue unresolved2 = newSecurityIssue(30);
     DefaultIssue unresolvedWithoutEffort = newSecurityIssueWithoutEffort();
@@ -197,7 +197,7 @@ class EffortAggregatorTest {
   }
 
   @Test
-  void security_effort_is_only_computed_using_maintainability_issues() {
+  void securityEffortIsOnlyComputedUsingMaintainabilityIssues() {
     DefaultIssue vulnerabilityIssue = newSecurityIssue(10);
     // Issues of type BUG and CODE SMELL should be ignored
     DefaultIssue bugIssue = newReliabilityIssue(15);
@@ -215,7 +215,7 @@ class EffortAggregatorTest {
   }
 
   @Test
-  void aggregate_maintainability_measures_of_children() {
+  void aggregateMaintainabilityMeasuresOfChildren() {
     underTest.beforeComponent(FILE);
     underTest.onIssue(FILE, newMaintainabilityIssue(10));
     underTest.onIssue(FILE, newReliabilityIssue(8));
@@ -237,7 +237,7 @@ class EffortAggregatorTest {
   }
 
   @Test
-  void sum_characteristic_measures_of_issues_without_effort() {
+  void sumCharacteristicMeasuresOfIssuesWithoutEffort() {
     underTest.beforeComponent(FILE);
     underTest.onIssue(FILE, newMaintainabilityIssueWithoutEffort());
     underTest.onIssue(FILE, newReliabilityIssueWithoutEffort());

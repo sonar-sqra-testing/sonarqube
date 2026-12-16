@@ -41,14 +41,14 @@ public class DebtCalculatorTest {
   DebtCalculator underTest = new DebtCalculator(ruleRepository, new Durations());
 
   @Test
-  public void no_debt_if_function_is_not_defined() {
+  public void noDebtIfFunctionIsNotDefined() {
     DefaultIssue issue = new DefaultIssue().setRuleKey(rule.getKey());
 
     assertThat(underTest.calculate(issue)).isNull();
   }
 
   @Test
-  public void no_debt_if_no_sqale_characteristic() {
+  public void noDebtIfNoSqaleCharacteristic() {
     rule.setFunction(null);
 
     DefaultIssue issue = new DefaultIssue().setRuleKey(rule.getKey());
@@ -57,7 +57,7 @@ public class DebtCalculatorTest {
   }
 
   @Test
-  public void default_effort_to_fix_is_one_for_linear_function() {
+  public void defaultEffortToFixIsOneForLinearFunction() {
     int coefficient = 2;
     rule.setFunction(new DefaultDebtRemediationFunction(DebtRemediationFunction.Type.LINEAR, coefficient + "min", null));
 
@@ -65,7 +65,7 @@ public class DebtCalculatorTest {
   }
 
   @Test
-  public void linear_function() {
+  public void linearFunction() {
     double effortToFix = 3.0;
     int coefficient = 2;
     issue.setGap(effortToFix);
@@ -75,7 +75,7 @@ public class DebtCalculatorTest {
   }
 
   @Test
-  public void copy_effort_for_external_issues() {
+  public void copyEffortForExternalIssues() {
     issue.setGap(null);
     issue.setIsFromExternalRuleEngine(true);
     issue.setEffort(Duration.create(20L));
@@ -85,7 +85,7 @@ public class DebtCalculatorTest {
   }
 
   @Test
-  public void constant_function() {
+  public void constantFunction() {
     int constant = 2;
     issue.setGap(null);
     rule.setFunction(new DefaultDebtRemediationFunction(DebtRemediationFunction.Type.CONSTANT_ISSUE, null, constant + "min"));
@@ -94,7 +94,7 @@ public class DebtCalculatorTest {
   }
 
   @Test
-  public void effort_to_fix_must_not_be_set_with_constant_function() {
+  public void effortToFixMustNotBeSetWithConstantFunction() {
     int constant = 2;
     issue.setGap(3.0);
     rule.setFunction(new DefaultDebtRemediationFunction(DebtRemediationFunction.Type.CONSTANT_ISSUE, null, constant + "min"));
@@ -104,7 +104,7 @@ public class DebtCalculatorTest {
   }
 
   @Test
-  public void linear_with_offset_function() {
+  public void linearWithOffsetFunction() {
     double effortToFix = 3.0;
     int coefficient = 2;
     int offset = 5;
