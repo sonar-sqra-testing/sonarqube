@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class IssueLocationsTest {
 
   @Test
-  public void allLinesFor_filters_lines_for_specified_component() {
+  public void allLinesForFiltersLinesForSpecifiedComponent() {
     DbIssues.Locations.Builder locations = DbIssues.Locations.newBuilder();
     locations.addFlowBuilder()
       .addLocation(newLocation("file1", 5, 5))
@@ -47,7 +47,7 @@ public class IssueLocationsTest {
   }
 
   @Test
-  public void allLinesFor_traverses_all_flows() {
+  public void allLinesForTraversesAllFlows() {
     DbIssues.Locations.Builder locations = DbIssues.Locations.newBuilder();
     locations.addFlowBuilder()
       .addLocation(newLocation("file1", 5, 5))
@@ -64,7 +64,7 @@ public class IssueLocationsTest {
   }
 
   @Test
-  public void allLinesFor_keeps_duplicated_lines() {
+  public void allLinesForKeepsDuplicatedLines() {
     DbIssues.Locations.Builder locations = DbIssues.Locations.newBuilder();
     locations.addFlowBuilder()
       .addLocation(newLocation("file1", 5, 5))
@@ -76,14 +76,14 @@ public class IssueLocationsTest {
   }
 
   @Test
-  public void allLinesFor_returns_empty_if_no_locations_are_set() {
+  public void allLinesForReturnsEmptyIfNoLocationsAreSet() {
     DefaultIssue issue = new DefaultIssue().setLocations(null);
 
     assertThat(IssueLocations.allLinesFor(issue, "file1")).isEmpty();
   }
 
   @Test
-  public void allLinesFor_default_component_of_location_is_the_issue_component() {
+  public void allLinesForDefaultComponentOfLocationIsTheIssueComponent() {
     DbIssues.Locations.Builder locations = DbIssues.Locations.newBuilder();
     locations.addFlowBuilder()
       .addLocation(newLocation("", 5, 5))

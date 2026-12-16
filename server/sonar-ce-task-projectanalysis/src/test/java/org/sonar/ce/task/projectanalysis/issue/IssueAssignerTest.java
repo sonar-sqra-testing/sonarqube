@@ -67,7 +67,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void do_not_set_author_if_no_changeset() {
+  void doNotSetAuthorIfNoChangeset() {
     DefaultIssue issue = newIssueOnLines(1);
 
     underTest.onIssue(FILE, issue);
@@ -76,7 +76,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void set_author_of_new_issue_if_changeset() {
+  void setAuthorOfNewIssueIfChangeset() {
     setSingleChangeset("john", 123456789L, "rev-1");
     DefaultIssue issue = newIssueOnLines(1);
 
@@ -86,7 +86,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void do_not_reset_author_if_already_set() {
+  void doNotResetAuthorIfAlreadySet() {
     setSingleChangeset("john", 123456789L, "rev-1");
     DefaultIssue issue = newIssueOnLines(1)
       .setAuthorLogin("jane");
@@ -97,7 +97,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void assign_but_do_not_set_author_if_too_long() {
+  void assignButDoNotSetAuthorIfTooLong() {
     String scmAuthor = range(0, 256).mapToObj(i -> "s").collect(joining());
     addScmUser(scmAuthor, buildUserId("u123", "John C"));
     setSingleChangeset(scmAuthor, 123456789L, "rev-1");
@@ -113,7 +113,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void assign_new_issue_to_author_of_change() {
+  void assignNewIssueToAuthorOfChange() {
     addScmUser("john", buildUserId("u123", "john"));
     setSingleChangeset("john", 123456789L, "rev-1");
     DefaultIssue issue = newIssueOnLines(1);
@@ -125,7 +125,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void assign_new_issue_to_default_assignee_if_author_not_found() {
+  void assignNewIssueToDefaultAssigneeIfAuthorNotFound() {
     setSingleChangeset("john", 123456789L, "rev-1");
     when(defaultAssignee.loadDefaultAssigneeUserId()).thenReturn(new UserIdDto("u1234", "john"));
     DefaultIssue issue = newIssueOnLines(1);
@@ -137,7 +137,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void do_not_assign_new_issue_if_no_author_in_changeset() {
+  void doNotAssignNewIssueIfNoAuthorInChangeset() {
     setSingleChangeset(null, 123456789L, "rev-1");
     DefaultIssue issue = newIssueOnLines(1);
 
@@ -148,7 +148,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void do_not_assign_issue_if_unassigned_but_already_authored() {
+  void doNotAssignIssueIfUnassignedButAlreadyAuthored() {
     addScmUser("john", buildUserId("u1234", "john"));
     setSingleChangeset("john", 123456789L, "rev-1");
     DefaultIssue issue = newIssueOnLines(1)
@@ -162,7 +162,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void assign_to_last_committer_of_file_if_issue_is_global_to_file() {
+  void assignToLastCommitterOfFileIfIssueIsGlobalToFile() {
     addScmUser("henry", buildUserId("u123", "Henry V"));
     Changeset changeset1 = Changeset.newChangesetBuilder()
       .setAuthor("john")
@@ -186,7 +186,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void assign_to_default_assignee_if_no_author() {
+  void assignToDefaultAssigneeIfNoAuthor() {
     DefaultIssue issue = newIssueOnLines();
 
     when(defaultAssignee.loadDefaultAssigneeUserId()).thenReturn(new UserIdDto("u123", "john"));
@@ -197,7 +197,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void assign_to_default_assignee_if_no_scm_on_issue_locations() {
+  void assignToDefaultAssigneeIfNoScmOnIssueLocations() {
     addScmUser("john", buildUserId("u123", "John C"));
     Changeset changeset = Changeset.newChangesetBuilder()
       .setAuthor("john")
@@ -214,7 +214,7 @@ class IssueAssignerTest {
   }
 
   @Test
-  void assign_to_author_of_the_most_recent_change_in_all_issue_locations() {
+  void assignToAuthorOfTheMostRecentChangeInAllIssueLocations() {
     addScmUser("john", buildUserId("u1", "John"));
     addScmUser("jane", buildUserId("u2", "Jane"));
     Changeset commit1 = Changeset.newChangesetBuilder()

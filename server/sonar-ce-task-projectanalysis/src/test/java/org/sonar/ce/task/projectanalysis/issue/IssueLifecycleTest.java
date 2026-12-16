@@ -234,7 +234,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void copyExistingIssuesFromSourceBranchOfPullRequest_copyFieldDiffsCorrectly() {
+  public void copyExistingIssuesFromSourceBranchOfPullRequestCopyFieldDiffsCorrectly() {
     String pullRequestKey = "1";
     Branch branch = mock(Branch.class);
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
@@ -266,7 +266,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void copyExistingIssuesFromSourceBranchOfPullRequest_only_works_for_pull_requests() {
+  public void copyExistingIssuesFromSourceBranchOfPullRequestOnlyWorksForPullRequests() {
     DefaultIssue raw = new DefaultIssue()
       .setKey("raw");
     DefaultIssue from = new DefaultIssue()
@@ -354,7 +354,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void copyExistingOpenIssueFromBranch_preserves_from_sonarqube_update_flag() {
+  public void copyExistingOpenIssueFromBranchPreservesFromSonarqubeUpdateFlag() {
     DefaultIssue raw = new DefaultIssue()
       .setNew(true)
       .setKey("RAW_KEY");
@@ -375,7 +375,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void copyExistingOpenIssueFromBranch_preserves_deferral_date() {
+  public void copyExistingOpenIssueFromBranchPreservesDeferralDate() {
     DefaultIssue raw = new DefaultIssue()
       .setNew(true)
       .setKey("RAW_KEY");
@@ -536,7 +536,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void mergeExistingOpenIssue_with_manual_severity() {
+  public void mergeExistingOpenIssueWithManualSeverity() {
     DefaultIssue raw = new DefaultIssue()
       .setNew(true)
       .setKey("RAW_KEY")
@@ -557,7 +557,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void mergeExistingOpenIssue_with_base_changed() {
+  public void mergeExistingOpenIssueWithBaseChanged() {
     DefaultIssue raw = new DefaultIssue()
       .setNew(true)
       .setKey("RAW_KEY")
@@ -574,7 +574,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void mergeExistingOpenIssue_with_rule_description_context_key_added() {
+  public void mergeExistingOpenIssueWithRuleDescriptionContextKeyAdded() {
     DefaultIssue raw = new DefaultIssue()
       .setNew(true)
       .setKey("RAW_KEY")
@@ -594,7 +594,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void mergeExistingOpenIssue_preserves_from_sonarqube_update_flag() {
+  public void mergeExistingOpenIssuePreservesFromSonarqubeUpdateFlag() {
     DefaultIssue raw = new DefaultIssue()
       .setNew(true)
       .setKey("RAW_KEY")
@@ -610,7 +610,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void mergeExistingOpenIssue_preserves_deferral_date() {
+  public void mergeExistingOpenIssuePreservesDeferralDate() {
     DefaultIssue raw = new DefaultIssue()
       .setNew(true)
       .setKey("RAW_KEY")
@@ -626,7 +626,7 @@ public class IssueLifecycleTest {
   }
 
   @Test
-  public void mergeExistingOpenIssue_with_rule_description_context_key_removed() {
+  public void mergeExistingOpenIssueWithRuleDescriptionContextKeyRemoved() {
     DefaultIssue raw = new DefaultIssue()
       .setNew(true)
       .setKey("RAW_KEY")

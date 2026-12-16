@@ -27,7 +27,7 @@ public class IssueChangesToDeleteRepositoryTest {
   private final IssueChangesToDeleteRepository repository = new IssueChangesToDeleteRepository();
 
   @Test
-  public void get_returns_all_issues_added() {
+  public void getReturnsAllIssuesAdded() {
     repository.add("a");
     repository.add("b");
     assertThat(repository.getUuids()).containsOnly("a", "b");

@@ -67,7 +67,7 @@ public class IssueTrackingDelegatorTest {
   }
 
   @Test
-  public void delegate_regular_tracker() {
+  public void delegateRegularTracker() {
     when(analysisMetadataHolder.getBranch()).thenReturn(mock(Branch.class));
 
     underTest.track(component, rawInput, targetInput);
@@ -78,7 +78,7 @@ public class IssueTrackingDelegatorTest {
   }
 
   @Test
-  public void delegate_merge_tracker() {
+  public void delegateMergeTracker() {
     Branch branch = mock(Branch.class);
     when(branch.getType()).thenReturn(BranchType.BRANCH);
     when(branch.isMain()).thenReturn(false);
@@ -94,7 +94,7 @@ public class IssueTrackingDelegatorTest {
   }
 
   @Test
-  public void delegate_pull_request_tracker() {
+  public void delegatePullRequestTracker() {
     Branch branch = mock(Branch.class);
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(analysisMetadataHolder.getBranch()).thenReturn(mock(Branch.class));

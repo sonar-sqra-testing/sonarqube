@@ -51,7 +51,7 @@ class IssueCountByRuleVisitorTest {
   private static int issueCounter;
 
   @Test
-  void onIssue_shouldIncrementMatchingBucket_forEachTrackedStatus() {
+  void onIssueShouldIncrementMatchingBucketForEachTrackedStatus() {
     underTest.onIssue(FILE, createIssue(RuleTesting.XOO_X1, null, STATUS_OPEN));
     underTest.onIssue(FILE, createIssue(RuleTesting.XOO_X1, null, STATUS_REOPENED));
     underTest.onIssue(FILE, createIssue(RuleTesting.XOO_X1, null, STATUS_CONFIRMED));
@@ -68,7 +68,7 @@ class IssueCountByRuleVisitorTest {
   }
 
   @Test
-  void onIssue_shouldExcludeFixedAndHotspotIssues() {
+  void onIssueShouldExcludeFixedAndHotspotIssues() {
     underTest.onIssue(FILE, createIssue(RuleTesting.XOO_X1, RESOLUTION_FIXED, STATUS_CLOSED));
     underTest.onIssue(FILE, createHotspot(RuleTesting.XOO_X1));
 
@@ -76,7 +76,7 @@ class IssueCountByRuleVisitorTest {
   }
 
   @Test
-  void onIssue_shouldIncrementRatherThanOverwrite_forRepeatedIssuesOnSameRuleAndBucket() {
+  void onIssueShouldIncrementRatherThanOverwriteForRepeatedIssuesOnSameRuleAndBucket() {
     underTest.onIssue(FILE, createIssue(RuleTesting.XOO_X1, null, STATUS_OPEN));
     underTest.onIssue(FILE, createIssue(RuleTesting.XOO_X1, null, STATUS_OPEN));
 
@@ -84,7 +84,7 @@ class IssueCountByRuleVisitorTest {
   }
 
   @Test
-  void onIssue_shouldTallySeparatelyPerRule() {
+  void onIssueShouldTallySeparatelyPerRule() {
     underTest.onIssue(FILE, createIssue(RuleTesting.XOO_X1, null, STATUS_OPEN));
     underTest.onIssue(FILE, createIssue(RuleTesting.XOO_X2, null, STATUS_OPEN));
     underTest.onIssue(FILE, createIssue(RuleTesting.XOO_X2, null, STATUS_OPEN));

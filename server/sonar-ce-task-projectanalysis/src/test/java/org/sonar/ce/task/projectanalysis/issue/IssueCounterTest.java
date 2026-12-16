@@ -276,7 +276,7 @@ class IssueCounterTest {
   private static int issueCounter;
 
   @Test
-  void count_issues_by_status() {
+  void countIssuesByStatus() {
     // bottom-up traversal -> from files to project
     underTest.beforeComponent(FILE1);
     underTest.onIssue(FILE1, createIssue(null, STATUS_OPEN, org.sonar.api.rule.Severity.BLOCKER));
@@ -304,7 +304,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void count_issues_by_resolution() {
+  void countIssuesByResolution() {
     // bottom-up traversal -> from files to project
     underTest.beforeComponent(FILE1);
     underTest.onIssue(FILE1, createIssue(null, STATUS_OPEN, org.sonar.api.rule.Severity.BLOCKER));
@@ -334,7 +334,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void count_unresolved_issues_by_severity() {
+  void countUnresolvedIssuesBySeverity() {
     // bottom-up traversal -> from files to project
     underTest.beforeComponent(FILE1);
     underTest.onIssue(FILE1, createIssue(null, STATUS_OPEN, org.sonar.api.rule.Severity.BLOCKER));
@@ -358,7 +358,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void count_unresolved_issues_by_type() {
+  void countUnresolvedIssuesByType() {
     // bottom-up traversal -> from files to project
     // file1 : one open code smell, one closed code smell (which will be excluded from metric)
     underTest.beforeComponent(FILE1);
@@ -387,7 +387,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void count_new_issues() {
+  void countNewIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -418,7 +418,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void count_new_accepted_issues() {
+  void countNewAcceptedIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -441,7 +441,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_shouldCountOverallSoftwareQualitiesMeasures() {
+  void onIssueShouldCountOverallSoftwareQualitiesMeasures() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -469,7 +469,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_shouldCountByImpactSeverity() {
+  void onIssueShouldCountByImpactSeverity() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -525,7 +525,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_shouldCountBySoftwareQuality() {
+  void onIssueShouldCountBySoftwareQuality() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -570,7 +570,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_shouldCountNewSoftwareQualitiesMeasures() {
+  void onIssueShouldCountNewSoftwareQualitiesMeasures() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -641,7 +641,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void count_high_impact_accepted_issues() {
+  void countHighImpactAcceptedIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -669,7 +669,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void exclude_hotspots_from_issue_counts() {
+  void excludeHotspotsFromIssueCounts() {
     // bottom-up traversal -> from files to project
     underTest.beforeComponent(FILE1);
     underTest.onIssue(FILE1, createSecurityHotspot());
@@ -693,7 +693,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void exclude_new_hotspots_from_issue_counts() {
+  void excludeNewHotspotsFromIssueCounts() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -810,7 +810,7 @@ class IssueCounterTest {
 
   @ParameterizedTest
   @MethodSource("standardSeverityCases")
-  void onIssue_shouldComputeMaxNewSeverityByRuleType(RuleType type, String ruleSeverity,
+  void onIssueShouldComputeMaxNewSeverityByRuleType(RuleType type, String ruleSeverity,
     RuleType otherType, String metricKey, int expectedValue) {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
@@ -855,7 +855,7 @@ class IssueCounterTest {
 
   @ParameterizedTest
   @MethodSource("mqrSeverityCases")
-  void onIssue_shouldComputeMaxNewSeverityBySoftwareQuality(SoftwareQuality quality,
+  void onIssueShouldComputeMaxNewSeverityBySoftwareQuality(SoftwareQuality quality,
     Severity impactSeverity, SoftwareQuality otherQuality, String metricKey, int expectedValue) {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
@@ -900,7 +900,7 @@ class IssueCounterTest {
 
   @ParameterizedTest
   @MethodSource("overallMqrSeverityCases")
-  void onIssue_shouldComputeMaxSeverityBySoftwareQuality(SoftwareQuality quality,
+  void onIssueShouldComputeMaxSeverityBySoftwareQuality(SoftwareQuality quality,
     Severity impactSeverity, SoftwareQuality otherQuality, String metricKey, int expectedValue) {
     underTest.beforeComponent(FILE1);
     underTest.onIssue(FILE1, createIssue(null, STATUS_OPEN, quality, impactSeverity));
@@ -942,7 +942,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_whenResolvedOrSandbox_shouldExcludeFromMaxQualitySeverity() {
+  void onIssueWhenResolvedOrSandboxShouldExcludeFromMaxQualitySeverity() {
     underTest.beforeComponent(FILE1);
     underTest.onIssue(FILE1, createIssue(RESOLUTION_FIXED, STATUS_RESOLVED, RELIABILITY, HIGH));
     underTest.onIssue(FILE1, createIssue(null, STATUS_IN_SANDBOX, SECURITY, BLOCKER));
@@ -959,7 +959,7 @@ class IssueCounterTest {
 
   @ParameterizedTest
   @MethodSource("newSeverityMetricKeys")
-  void onIssue_whenNewIssueClassifierDisabled_shouldNotEmitMaxNewSeverityMeasure(String metricKey) {
+  void onIssueWhenNewIssueClassifierDisabledShouldNotEmitMaxNewSeverityMeasure(String metricKey) {
     underTest.beforeComponent(FILE1);
     underTest.onIssue(FILE1, createNewIssue(null, STATUS_OPEN, CRITICAL, BUG));
     underTest.afterComponent(FILE1);
@@ -982,7 +982,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_whenResolvedOrSandbox_shouldExcludeFromMaxNewQualitySeverity() {
+  void onIssueWhenResolvedOrSandboxShouldExcludeFromMaxNewQualitySeverity() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -1000,7 +1000,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_whenResolvedOrSandbox_shouldExcludeFromMaxNewSeverity() {
+  void onIssueWhenResolvedOrSandboxShouldExcludeFromMaxNewSeverity() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -1018,7 +1018,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_whenSandboxIssues_shouldCountOnlyInSandboxMetrics() {
+  void onIssueWhenSandboxIssuesShouldCountOnlyInSandboxMetrics() {
     underTest.beforeComponent(FILE1);
     underTest.onIssue(FILE1, createIssue(null, STATUS_OPEN, org.sonar.api.rule.Severity.BLOCKER));
     underTest.onIssue(FILE1, createIssue(null, STATUS_IN_SANDBOX, org.sonar.api.rule.Severity.BLOCKER));
@@ -1044,7 +1044,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_whenNewSandboxIssues_shouldCountOnlyInNewSandboxMetrics() {
+  void onIssueWhenNewSandboxIssuesShouldCountOnlyInNewSandboxMetrics() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);
@@ -1074,7 +1074,7 @@ class IssueCounterTest {
   }
 
   @Test
-  void onIssue_whenSandboxIssues_shouldExcludeFromSoftwareQualityMeasures() {
+  void onIssueWhenSandboxIssuesShouldExcludeFromSoftwareQualityMeasures() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
 
     underTest.beforeComponent(FILE1);

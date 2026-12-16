@@ -38,7 +38,7 @@ public class IssuesOnReferenceBranchVisitorTest {
   private final IssueOnReferenceBranchVisitor underTest = new IssueOnReferenceBranchVisitor(newIssueClassifier);
 
   @Test
-  public void issue_is_not_changed_when_newIssueClassifier_is_not_enabled() {
+  public void issueIsNotChangedWhenNewIssueClassifierIsNotEnabled() {
     when(newIssueClassifier.isEnabled()).thenReturn(false);
 
     underTest.onIssue(component, issue);
@@ -46,7 +46,7 @@ public class IssuesOnReferenceBranchVisitorTest {
   }
 
   @Test
-  public void handles_issue_not_on_branch_using_reference_branch() {
+  public void handlesIssueNotOnBranchUsingReferenceBranch() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isOnBranchUsingReferenceBranch()).thenReturn(false);
 
@@ -55,7 +55,7 @@ public class IssuesOnReferenceBranchVisitorTest {
   }
 
   @Test
-  public void handles_overall_code_issue_on_branch_using_reference_branch() {
+  public void handlesOverallCodeIssueOnBranchUsingReferenceBranch() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isOnBranchUsingReferenceBranch()).thenReturn(true);
     when(newIssueClassifier.hasAtLeastOneLocationOnChangedLines(component, issue)).thenReturn(true);
@@ -68,7 +68,7 @@ public class IssuesOnReferenceBranchVisitorTest {
   }
 
   @Test
-  public void handles_new_code_issue_on_branch_using_reference_branch_which_is_still_new() {
+  public void handlesNewCodeIssueOnBranchUsingReferenceBranchWhichIsStillNew() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isOnBranchUsingReferenceBranch()).thenReturn(true);
     when(newIssueClassifier.hasAtLeastOneLocationOnChangedLines(component, issue)).thenReturn(true);
@@ -83,7 +83,7 @@ public class IssuesOnReferenceBranchVisitorTest {
   }
 
   @Test
-  public void handles_new_code_issue_on_branch_using_reference_branch_which_is_no_longer_new() {
+  public void handlesNewCodeIssueOnBranchUsingReferenceBranchWhichIsNoLongerNew() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isOnBranchUsingReferenceBranch()).thenReturn(true);
     when(newIssueClassifier.hasAtLeastOneLocationOnChangedLines(component, issue)).thenReturn(false);
