@@ -28,7 +28,7 @@ public class ChangedIssuesRepositoryTest {
   private final ChangedIssuesRepository underTest = new ChangedIssuesRepository();
 
   @Test
-  public void addIssueKey_shouldAddKeysToRepository() {
+  public void addIssueKeyShouldAddKeysToRepository() {
     underTest.addIssueKey("key1");
     underTest.addIssueKey("key2");
     underTest.addIssueKey("key3");

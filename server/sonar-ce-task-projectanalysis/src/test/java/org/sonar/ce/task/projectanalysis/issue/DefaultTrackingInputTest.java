@@ -44,7 +44,7 @@ public class DefaultTrackingInputTest {
   }
 
   @Test
-  public void test_getters() {
+  public void testGetters() {
     DefaultTrackingInput underTest = new DefaultTrackingInput(issues, lineHashes, blockHashes);
     assertThat(underTest.getBlockHashSequence()).isEqualTo(blockHashes);
     assertThat(underTest.getLineHashSequence()).isEqualTo(lineHashes);

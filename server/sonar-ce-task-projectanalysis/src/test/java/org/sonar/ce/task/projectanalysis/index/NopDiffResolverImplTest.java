@@ -29,7 +29,7 @@ public class NopDiffResolverImplTest {
   private final NopDiffResolverImpl underTest = new NopDiffResolverImpl();
 
   @Test
-  public void resolve_shouldDoNothing() {
+  public void resolveShouldDoNothing() {
     assertThat(underTest.resolve(IssueIndexer.class))
       .isEmpty();
   }

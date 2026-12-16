@@ -40,7 +40,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class HistoryReportAnalysisComponentProviderTest {
 
   @Test
-  void getComponents_shouldReturnDelegateAndRecordingComponentsInAnyOrder() {
+  void getComponentsShouldReturnDelegateAndRecordingComponentsInAnyOrder() {
     assertThat(new HistoryReportAnalysisComponentProvider().getComponents())
       .containsExactlyInAnyOrder(
         RecordHistoryDelegateImpl.class,

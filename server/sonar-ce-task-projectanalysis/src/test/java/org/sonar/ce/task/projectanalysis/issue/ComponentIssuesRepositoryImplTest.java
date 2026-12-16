@@ -41,40 +41,40 @@ public class ComponentIssuesRepositoryImplTest {
   ComponentIssuesRepositoryImpl sut = new ComponentIssuesRepositoryImpl();
 
   @Test
-  public void get_issues() {
+  public void getIssues() {
     sut.setIssues(FILE_1, Arrays.asList(DUMB_ISSUE));
 
     assertThat(sut.getIssues(FILE_1)).containsOnly(DUMB_ISSUE);
   }
 
   @Test
-  public void no_issues_on_dir() {
+  public void noIssuesOnDir() {
     assertThat(sut.getIssues(builder(Component.Type.DIRECTORY, 1).build())).isEmpty();
   }
 
   @Test
-  public void set_empty_issues() {
+  public void setEmptyIssues() {
     sut.setIssues(FILE_1, Collections.emptyList());
 
     assertThat(sut.getIssues(FILE_1)).isEmpty();
   }
 
   @Test
-  public void fail_with_NPE_when_setting_issues_with_null_component() {
+  public void failWithNpeWhenSettingIssuesWithNullComponent() {
     assertThatThrownBy(() -> sut.setIssues(null, Arrays.asList(DUMB_ISSUE)))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("component cannot be null");
   }
 
   @Test
-  public void fail_with_NPE_when_setting_issues_with_null_issues() {
+  public void failWithNpeWhenSettingIssuesWithNullIssues() {
     assertThatThrownBy(() -> sut.setIssues(FILE_1, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("issues cannot be null");
   }
 
   @Test
-  public void fail_with_IAE_when_getting_issues_on_different_component() {
+  public void failWithIaeWhenGettingIssuesOnDifferentComponent() {
     assertThatThrownBy(() -> {
       sut.setIssues(FILE_1, Arrays.asList(DUMB_ISSUE));
       sut.getIssues(FILE_2);
@@ -84,7 +84,7 @@ public class ComponentIssuesRepositoryImplTest {
   }
 
   @Test
-  public void fail_with_ISE_when_getting_issues_but_issues_are_null() {
+  public void failWithIseWhenGettingIssuesButIssuesAreNull() {
     assertThatThrownBy(() -> {
       sut.getIssues(FILE_1);
     })
@@ -93,7 +93,7 @@ public class ComponentIssuesRepositoryImplTest {
   }
 
   @Test
-  public void getNotSandboxedIssues_filters_out_sandbox_issues() {
+  public void getNotSandboxedIssuesFiltersOutSandboxIssues() {
     DefaultIssue openIssue = new DefaultIssue().setKey("OPEN").setStatus("OPEN");
     DefaultIssue sandboxIssue = new DefaultIssue().setKey("SANDBOX").setStatus(STATUS_IN_SANDBOX);
     DefaultIssue closedIssue = new DefaultIssue().setKey("CLOSED").setStatus("CLOSED");
@@ -104,7 +104,7 @@ public class ComponentIssuesRepositoryImplTest {
   }
 
   @Test
-  public void getNotSandboxedIssues_returns_empty_when_only_sandbox_issues() {
+  public void getNotSandboxedIssuesReturnsEmptyWhenOnlySandboxIssues() {
     DefaultIssue sandboxIssue1 = new DefaultIssue().setKey("SANDBOX1").setStatus(STATUS_IN_SANDBOX);
     DefaultIssue sandboxIssue2 = new DefaultIssue().setKey("SANDBOX2").setStatus(STATUS_IN_SANDBOX);
 
@@ -114,7 +114,7 @@ public class ComponentIssuesRepositoryImplTest {
   }
 
   @Test
-  public void getNotSandboxedIssues_returns_all_when_no_sandbox_issues() {
+  public void getNotSandboxedIssuesReturnsAllWhenNoSandboxIssues() {
     DefaultIssue openIssue = new DefaultIssue().setKey("OPEN").setStatus("OPEN");
     DefaultIssue closedIssue = new DefaultIssue().setKey("CLOSED").setStatus("CLOSED");
 
@@ -124,14 +124,14 @@ public class ComponentIssuesRepositoryImplTest {
   }
 
   @Test
-  public void getNotSandboxedIssues_returns_empty_when_no_issues() {
+  public void getNotSandboxedIssuesReturnsEmptyWhenNoIssues() {
     sut.setIssues(FILE_1, Collections.emptyList());
 
     assertThat(sut.getNotSandboxedIssues(FILE_1)).isEmpty();
   }
 
   @Test
-  public void getNotSandboxedIssues_fail_with_IAE_when_getting_issues_on_different_component() {
+  public void getNotSandboxedIssuesFailWithIaeWhenGettingIssuesOnDifferentComponent() {
     assertThatThrownBy(() -> {
       sut.setIssues(FILE_1, Arrays.asList(DUMB_ISSUE));
       sut.getNotSandboxedIssues(FILE_2);
@@ -141,7 +141,7 @@ public class ComponentIssuesRepositoryImplTest {
   }
 
   @Test
-  public void getNotSandboxedIssues_fail_with_ISE_when_issues_are_null() {
+  public void getNotSandboxedIssuesFailWithIseWhenIssuesAreNull() {
     assertThatThrownBy(() -> {
       sut.getNotSandboxedIssues(FILE_1);
     })

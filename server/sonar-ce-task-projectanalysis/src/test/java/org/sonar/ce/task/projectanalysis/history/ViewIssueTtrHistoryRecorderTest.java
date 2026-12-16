@@ -43,7 +43,7 @@ class ViewIssueTtrHistoryRecorderTest {
     APPLICATION,APPLICATION
     PORTFOLIO,PORTFOLIO
     """)
-  void recordTtrHistory_shouldCallHistoryRecordingServiceWithCorrectEntityType(ViewAttributes.Type viewType, EntityType expectedEntityType) {
+  void recordTtrHistoryShouldCallHistoryRecordingServiceWithCorrectEntityType(ViewAttributes.Type viewType, EntityType expectedEntityType) {
     String entityUuid = "entity-uuid";
     Component component = mock();
     when(treeRootHolder.getRoot()).thenReturn(component);

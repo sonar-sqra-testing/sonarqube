@@ -29,7 +29,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class ImpactMapperTest {
 
   @Test
-  void mapImpactSeverity_shouldReturnExpectedValue() {
+  void mapImpactSeverityShouldReturnExpectedValue() {
     assertThat(ImpactMapper.mapImpactSeverity(ScannerReport.ImpactSeverity.ImpactSeverity_BLOCKER)).isEqualTo(Severity.BLOCKER);
     assertThat(ImpactMapper.mapImpactSeverity(ScannerReport.ImpactSeverity.ImpactSeverity_HIGH)).isEqualTo(Severity.HIGH);
     assertThat(ImpactMapper.mapImpactSeverity(ScannerReport.ImpactSeverity.ImpactSeverity_MEDIUM)).isEqualTo(Severity.MEDIUM);
@@ -38,7 +38,7 @@ class ImpactMapperTest {
   }
 
   @Test
-  void mapImpactSeverity_whenUnknownValue_shouldThrowException() {
+  void mapImpactSeverityWhenUnknownValueShouldThrowException() {
     assertThatThrownBy(() -> ImpactMapper.mapImpactSeverity(ScannerReport.ImpactSeverity.ImpactSeverity_UNKNOWN_IMPACT_SEVERITY)).isInstanceOf(IllegalArgumentException.class);
     assertThatThrownBy(() -> ImpactMapper.mapImpactSeverity(ScannerReport.ImpactSeverity.UNRECOGNIZED)).isInstanceOf(IllegalArgumentException.class);
   }

@@ -86,7 +86,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void branch_history_holds_lock_until_snapshot_is_recorded() {
+  void branchHistoryHoldsLockUntilSnapshotIsRecorded() {
     MeasureDto measureDto = new MeasureDto().addValue("ncloc", 42.0);
     when(measureDao.selectByComponentUuid(dbSession, ENTITY_UUID)).thenReturn(Optional.of(measureDto));
     when(metricDao.selectByKeys(eq(dbSession), any())).thenReturn(List.of(new MetricDto().setKey("ncloc").setValueType("INT")));
@@ -103,7 +103,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_shouldMapDimensionRowFieldsIntoDimensionKeyAndCount() {
+  void recordHistoryShouldMapDimensionRowFieldsIntoDimensionKeyAndCount() {
     givenDimensionRows(ENTITY_UUID, new IssueCountDimensionDto(
       2, "CRITICAL", "FALSE_POSITIVE", "RESOLVED", null, "TEST", "java:S1234", null, "HIGH", "MEDIUM", 3));
 
@@ -128,7 +128,7 @@ class RecordHistoryDelegateImplTest {
 
   @ParameterizedTest
   @MethodSource("historyEntityTypes")
-  void recordHistory_shouldSkipSecurityHotspotsAndKeepRegularIssues(EntityType entityType) {
+  void recordHistoryShouldSkipSecurityHotspotsAndKeepRegularIssues(EntityType entityType) {
     IssueCountDimensionDto regularIssue = defaultDimensionRow().withIssueCount(1);
     IssueCountDimensionDto hotspot = new IssueCountDimensionDto(
       RuleType.SECURITY_HOTSPOT.getDbConstant(), "MAJOR", null, "REVIEWED", "FIXED", "MAIN", "java:S9999", null, null, null, 1);
@@ -142,7 +142,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_shouldRecordIssueAndMeasureHistory() {
+  void recordHistoryShouldRecordIssueAndMeasureHistory() {
     givenDimensionRows(ENTITY_UUID, defaultDimensionRow());
     MeasureDto measureDto = new MeasureDto()
       .addValue("ncloc", 42.0)
@@ -165,7 +165,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_whenApplication_shouldMergeSameDimensionCountsAcrossBranches() {
+  void recordHistoryWhenApplicationShouldMergeSameDimensionCountsAcrossBranches() {
     givenDimensionRows(List.of("branch-1", "branch-2"),
       defaultDimensionRow().withIssueCount(2), defaultDimensionRow().withIssueCount(3));
     MeasureDto measureDto = new MeasureDto().addValue("ncloc", 84.0);
@@ -186,7 +186,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_whenApplication_shouldKeepDistinctBranchDimensionsSeparate() {
+  void recordHistoryWhenApplicationShouldKeepDistinctBranchDimensionsSeparate() {
     givenDimensionRows(List.of("branch-1", "branch-2"),
       defaultDimensionRow().withCodeScope("MAIN"), defaultDimensionRow().withCodeScope("TEST").withSeverity("CRITICAL"));
 
@@ -202,7 +202,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_whenPortfolio_shouldRecordScaTtrHistoryForAggregation() {
+  void recordHistoryWhenPortfolioShouldRecordScaTtrHistoryForAggregation() {
     givenDimensionRows(ENTITY_UUID, defaultDimensionRow());
 
     underTest.recordHistory(ENTITY_UUID, EntityType.PORTFOLIO, List.of(ENTITY_UUID));
@@ -211,7 +211,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_whenScaTtrHistoryRecorderIsMissing_shouldNotFail() {
+  void recordHistoryWhenScaTtrHistoryRecorderIsMissingShouldNotFail() {
     givenDimensionRows(ENTITY_UUID, defaultDimensionRow());
     RecordHistoryDelegateImpl delegateWithoutScaTtrHistoryRecorder = new RecordHistoryDelegateImpl(
       dbClient, issueHistoryService, measuresHistoryService, issueTtrHistoryRecorder, null);
@@ -222,7 +222,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_whenProjectBranch_shouldRecordScaTtrHistory() {
+  void recordHistoryWhenProjectBranchShouldRecordScaTtrHistory() {
     givenDimensionRows(ENTITY_UUID, defaultDimensionRow());
 
     recordBranchHistory();
@@ -231,7 +231,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_shouldRecordMeasureHistoryWhenMetricValueTypeIsNull() {
+  void recordHistoryShouldRecordMeasureHistoryWhenMetricValueTypeIsNull() {
     givenDimensionRows(ENTITY_UUID, defaultDimensionRow());
     MeasureDto measureDto = new MeasureDto().addValue("ncloc", 42.0);
     when(measureDao.selectByComponentUuid(dbSession, ENTITY_UUID)).thenReturn(Optional.of(measureDto));
@@ -244,7 +244,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_shouldNotRecordMeasureHistoryWhenMeasureDataIsMissing() {
+  void recordHistoryShouldNotRecordMeasureHistoryWhenMeasureDataIsMissing() {
     givenDimensionRows(ENTITY_UUID, defaultDimensionRow());
 
     recordBranchHistory();
@@ -254,7 +254,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_shouldNotRecordMeasureHistoryWhenMetricValuesAreEmpty() {
+  void recordHistoryShouldNotRecordMeasureHistoryWhenMetricValuesAreEmpty() {
     givenDimensionRows(ENTITY_UUID, defaultDimensionRow());
     when(measureDao.selectByComponentUuid(dbSession, ENTITY_UUID)).thenReturn(Optional.of(new MeasureDto()));
 
@@ -265,7 +265,7 @@ class RecordHistoryDelegateImplTest {
   }
 
   @Test
-  void recordHistory_shouldRecordIssueTtrHistory() {
+  void recordHistoryShouldRecordIssueTtrHistory() {
     givenDimensionRows(ENTITY_UUID, defaultDimensionRow());
 
     underTest.recordHistory(ENTITY_UUID, EntityType.PROJECT_BRANCH, List.of(ENTITY_UUID));

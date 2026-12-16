@@ -62,7 +62,7 @@ public class AnticipatedTransitionRepositoryImplTest {
   }
 
   @Test
-  public void giveAnticipatedTransitionsForFile_shouldBeReturnedCorrectly() {
+  public void giveAnticipatedTransitionsForFileShouldBeReturnedCorrectly() {
     //given
     String projectKey = "projectKey1";
     String projectUuid = "projectUuid1";
@@ -92,7 +92,7 @@ public class AnticipatedTransitionRepositoryImplTest {
   }
 
   @Test
-  public void giveProjectBranchAvailable_projectUuidShouldBeCalculatedFromThere() {
+  public void giveProjectBranchAvailableProjectUuidShouldBeCalculatedFromThere() {
     //given
     String projectKey = "projectKey2";
     String projectUuid = "projectUuid2";
@@ -120,7 +120,7 @@ public class AnticipatedTransitionRepositoryImplTest {
   }
 
   @Test
-  public void giveAnticipatedTransitionFromUserWhoLostIssueAdminPermission_shouldBeFilteredOut() {
+  public void giveAnticipatedTransitionFromUserWhoLostIssueAdminPermissionShouldBeFilteredOut() {
     //given
     String projectKey = "projectKey3";
     String projectUuid = "projectUuid3";
@@ -145,7 +145,7 @@ public class AnticipatedTransitionRepositoryImplTest {
   }
 
   @Test
-  public void givenProjectKeyContainingColon_transitionsOfProjectWithKeyEqualToKeyPrefixShouldNotBeReturned() {
+  public void givenProjectKeyContainingColonTransitionsOfProjectWithKeyEqualToKeyPrefixShouldNotBeReturned() {
     // given an analyzed project whose key contains a colon, and a distinct project whose key is the first segment of it
     ProjectDto analyzedProject = getProjectDto("analyzedProjectUuid", "prefix:web");
     ProjectDto otherProject = getProjectDto("otherProjectUuid", "prefix");
@@ -164,7 +164,7 @@ public class AnticipatedTransitionRepositoryImplTest {
   }
 
   @Test
-  public void givenProjectKeyContainingColon_transitionsOfAnalyzedProjectShouldBeReturned() {
+  public void givenProjectKeyContainingColonTransitionsOfAnalyzedProjectShouldBeReturned() {
     // given
     ProjectDto analyzedProject = getProjectDto("analyzedProjectUuid", "prefix:web");
     dbClient.projectDao().insert(db.getSession(), analyzedProject);

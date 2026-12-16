@@ -68,7 +68,7 @@ public class CloseIssuesOnRemovedComponentsVisitorTest {
   }
 
   @Test
-  public void close_issue() {
+  public void closeIssue() {
     String fileUuid = "FILE1";
     String issueUuid = "ABCD";
 
@@ -92,7 +92,7 @@ public class CloseIssuesOnRemovedComponentsVisitorTest {
   }
 
   @Test
-  public void do_nothing_on_directory() {
+  public void doNothingOnDirectory() {
     underTest.visit(ReportComponent.builder(DIRECTORY, 1).build());
 
     verifyNoInteractions(issueLifecycle);
@@ -101,7 +101,7 @@ public class CloseIssuesOnRemovedComponentsVisitorTest {
   }
 
   @Test
-  public void do_nothing_on_file() {
+  public void doNothingOnFile() {
     underTest.visit(ReportComponent.builder(FILE, 1).build());
 
     verifyNoInteractions(issueLifecycle);

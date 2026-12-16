@@ -32,14 +32,14 @@ public class ComponentsWithUnprocessedIssuesTest {
   ComponentsWithUnprocessedIssues sut = new ComponentsWithUnprocessedIssues();
 
   @Test
-  public void set_uuids() {
+  public void setUuids() {
     sut.setUuids(newHashSet("ABCD", "EFGH"));
 
     assertThat(sut.getUuids()).containsOnly("ABCD", "EFGH");
   }
 
   @Test
-  public void set_uuids_makes_a_copy_of_input_issues() {
+  public void setUuidsMakesACopyOfInputIssues() {
     Set<String> issues = newHashSet("ABCD", "EFGH");
     sut.setUuids(issues);
 
@@ -51,14 +51,14 @@ public class ComponentsWithUnprocessedIssuesTest {
   }
 
   @Test
-  public void fail_with_NPE_when_setting_null_uuids() {
+  public void failWithNpeWhenSettingNullUuids() {
     assertThatThrownBy(() -> sut.setUuids(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Uuids cannot be null");
   }
 
   @Test
-  public void fail_with_ISE_when_setting_uuids_twice() {
+  public void failWithIseWhenSettingUuidsTwice() {
     assertThatThrownBy(() -> {
       sut.setUuids(newHashSet("ABCD"));
       sut.setUuids(newHashSet("EFGH"));
@@ -68,7 +68,7 @@ public class ComponentsWithUnprocessedIssuesTest {
   }
 
   @Test
-  public void remove_uuid() {
+  public void removeUuid() {
     sut.setUuids(newHashSet("ABCD", "EFGH"));
     sut.remove("ABCD");
 
@@ -76,14 +76,14 @@ public class ComponentsWithUnprocessedIssuesTest {
   }
 
   @Test
-  public void fail_with_ISE_when_removing_uuid_and_not_initialized() {
+  public void failWithIseWhenRemovingUuidAndNotInitialized() {
     assertThatThrownBy(() -> sut.remove("ABCD"))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Uuids have not been initialized yet");
   }
 
   @Test
-  public void fail_with_ISE_when_getting_uuid_and_not_initialized() {
+  public void failWithIseWhenGettingUuidAndNotInitialized() {
     assertThatThrownBy(() -> sut.getUuids())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Uuids have not been initialized yet");

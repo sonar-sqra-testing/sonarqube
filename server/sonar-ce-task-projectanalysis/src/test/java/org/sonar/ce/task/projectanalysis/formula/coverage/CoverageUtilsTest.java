@@ -45,38 +45,38 @@ class CoverageUtilsTest {
   private final CounterInitializationContextRule fileAggregateContext = new CounterInitializationContextRule();
 
   @Test
-  void verify_calculate_coverage() {
+  void verifyCalculateCoverage() {
     assertThat(CoverageUtils.calculateCoverage(5, 10)).isEqualTo(50d);
   }
 
   @Test
-  void getLongMeasureValue_returns_0_if_measure_does_not_exist() {
+  void getLongMeasureValueReturns0IfMeasureDoesNotExist() {
     assertThat(getLongMeasureValue(fileAggregateContext, SOME_METRIC_KEY)).isZero();
   }
 
   @Test
-  void getLongMeasureValue_returns_0_if_measure_is_NO_VALUE() {
+  void getLongMeasureValueReturns0IfMeasureIsNoValue() {
     fileAggregateContext.put(SOME_METRIC_KEY, newMeasureBuilder().createNoValue());
 
     assertThat(getLongMeasureValue(fileAggregateContext, SOME_METRIC_KEY)).isZero();
   }
 
   @Test
-  void getLongMeasureValue_returns_value_if_measure_is_INT() {
+  void getLongMeasureValueReturnsValueIfMeasureIsInt() {
     fileAggregateContext.put(SOME_METRIC_KEY, newMeasureBuilder().create(152));
 
     assertThat(getLongMeasureValue(fileAggregateContext, SOME_METRIC_KEY)).isEqualTo(152L);
   }
 
   @Test
-  void getLongMeasureValue_returns_value_if_measure_is_LONG() {
+  void getLongMeasureValueReturnsValueIfMeasureIsLong() {
     fileAggregateContext.put(SOME_METRIC_KEY, newMeasureBuilder().create(152L));
 
     assertThat(getLongMeasureValue(fileAggregateContext, SOME_METRIC_KEY)).isEqualTo(152L);
   }
 
   @Test
-  void getLongMeasureValue_throws_ISE_if_measure_is_DOUBLE() {
+  void getLongMeasureValueThrowsIseIfMeasureIsDouble() {
     assertThatThrownBy(() -> {
       fileAggregateContext.put(SOME_METRIC_KEY, newMeasureBuilder().create(152d, 1));
       getLongMeasureValue(fileAggregateContext, SOME_METRIC_KEY);
