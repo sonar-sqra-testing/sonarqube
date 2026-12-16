@@ -79,7 +79,7 @@ public class ReportFormulaExecutorComponentVisitorTest {
   public MeasureRepositoryRule measureRepository = MeasureRepositoryRule.create(treeRootHolder, metricRepository);
 
   @Test
-  public void verify_aggregation_on_value() {
+  public void verifyAggregationOnValue() {
     treeRootHolder.setRoot(BALANCED_COMPONENT_TREE);
 
     measureRepository.addRawMeasure(FILE_1_REF, LINES_KEY, newMeasureBuilder().create(10));
@@ -98,7 +98,7 @@ public class ReportFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void verify_multi_metric_formula_support_and_aggregation() {
+  public void verifyMultiMetricFormulaSupportAndAggregation() {
     treeRootHolder.setRoot(BALANCED_COMPONENT_TREE);
 
     measureRepository.addRawMeasure(FILE_1_REF, LINES_KEY, newMeasureBuilder().create(10));
@@ -129,7 +129,7 @@ public class ReportFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void measures_are_0_when_there_is_no_input_measure() {
+  public void measuresAre0WhenThereIsNoInputMeasure() {
     ReportComponent project = ReportComponent.builder(PROJECT, ROOT_REF)
       .addChildren(
         ReportComponent.builder(DIRECTORY, DIRECTORY_1_REF)
@@ -148,7 +148,7 @@ public class ReportFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void add_measure_even_when_leaf_is_not_FILE() {
+  public void addMeasureEvenWhenLeafIsNotFile() {
     ReportComponent project = ReportComponent.builder(PROJECT, ROOT_REF)
       .addChildren(
         ReportComponent.builder(DIRECTORY, 111).build())
@@ -162,7 +162,7 @@ public class ReportFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void compute_measure_on_project_without_children() {
+  public void computeMeasureOnProjectWithoutChildren() {
     ReportComponent root = builder(PROJECT, ROOT_REF).build();
     treeRootHolder.setRoot(root);
     measureRepository.addRawMeasure(ROOT_REF, LINES_KEY, newMeasureBuilder().create(10));
@@ -174,7 +174,7 @@ public class ReportFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void ignore_measure_defined_on_project_when_measure_is_defined_on_leaf() {
+  public void ignoreMeasureDefinedOnProjectWhenMeasureIsDefinedOnLeaf() {
     ReportComponent root = builder(PROJECT, ROOT_REF)
       .addChildren(
         builder(Component.Type.FILE, FILE_1_REF).build())
@@ -191,7 +191,7 @@ public class ReportFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void fail_when_trying_to_compute_file_measure_already_existing_in_report() {
+  public void failWhenTryingToComputeFileMeasureAlreadyExistingInReport() {
     ReportComponent root = builder(PROJECT, ROOT_REF)
       .addChildren(
         builder(Component.Type.FILE, FILE_1_REF).build())
@@ -209,7 +209,7 @@ public class ReportFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void fail_on_project_without_children_already_having_computed_measure() {
+  public void failOnProjectWithoutChildrenAlreadyHavingComputedMeasure() {
     ReportComponent root = builder(PROJECT, ROOT_REF).build();
     treeRootHolder.setRoot(root);
     measureRepository.addRawMeasure(ROOT_REF, NCLOC_KEY, newMeasureBuilder().create(10));

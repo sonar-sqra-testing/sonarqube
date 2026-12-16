@@ -39,7 +39,7 @@ public class ComputationTempFolderProviderTest {
   private final ComputationTempFolderProvider underTest = new ComputationTempFolderProvider();
 
   @Test
-  public void existing_temp_dir() throws Exception {
+  public void existingTempDir() throws Exception {
     ServerFileSystem fs = mock(ServerFileSystem.class);
     File tmpDir = temp.newFolder();
     when(fs.getTempDir()).thenReturn(tmpDir);
@@ -52,7 +52,7 @@ public class ComputationTempFolderProviderTest {
   }
 
   @Test
-  public void create_temp_dir_if_missing() throws Exception {
+  public void createTempDirIfMissing() throws Exception {
     ServerFileSystem fs = mock(ServerFileSystem.class);
     File tmpDir = temp.newFolder();
     when(fs.getTempDir()).thenReturn(tmpDir);

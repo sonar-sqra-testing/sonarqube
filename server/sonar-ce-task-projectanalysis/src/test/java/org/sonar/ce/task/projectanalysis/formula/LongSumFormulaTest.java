@@ -48,26 +48,26 @@ public class LongSumFormulaTest {
     ReportComponent.builder(Component.Type.FILE, 2).build(), mock(Metric.class));
 
   @Test
-  public void check_create_new_counter_class() {
+  public void checkCreateNewCounterClass() {
     assertThat(LONG_SUM_FORMULA.createNewCounter().getClass()).isEqualTo(LongSumCounter.class);
   }
 
   @Test
-  public void fail_with_NPE_when_creating_formula_with_null_metric() {
+  public void failWithNPEWhenCreatingFormulaWithNullMetric() {
     assertThatThrownBy(() -> createLongSumFormula(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Metric key cannot be null");
   }
 
   @Test
-  public void check_output_metric_key_is_lines() {
+  public void checkOutputMetricKeyIsLines() {
     assertThat(LONG_SUM_FORMULA.getOutputMetricKeys()).containsOnly(LINES_KEY);
     assertThat(LONG_SUM_FORMULA_DEFAULT_INPUT_VALUE_15.getOutputMetricKeys()).containsOnly(LINES_KEY);
     assertThat(LONG_SUM_FORMULA_NULL_DEFAULT_INPUT_VALUE.getOutputMetricKeys()).containsOnly(LINES_KEY);
   }
 
   @Test
-  public void create_measure_when_initialized_and_input_measure_exists() {
+  public void createMeasureWhenInitializedAndInputMeasureExists() {
     LongSumCounter counter = LONG_SUM_FORMULA.createNewCounter();
     counter.initialize(createMeasureInInitContext(10));
 
@@ -75,25 +75,25 @@ public class LongSumFormulaTest {
   }
 
   @Test
-  public void does_not_create_measure_when_only_initialized_and_input_measure_does_not_exist() {
+  public void doesNotCreateMeasureWhenOnlyInitializedAndInputMeasureDoesNotExist() {
     LongSumCounter counter = LONG_SUM_FORMULA.createNewCounter();
-    does_not_create_measure_when_only_initialized_and_input_measure_does_not_exist(counter);
+    doesNotCreateMeasureWhenOnlyInitializedAndInputMeasureDoesNotExist(counter);
   }
 
   @Test
-  public void does_not_create_measure_when_only_initialized_and_input_measure_does_not_exist_and_defaultInputValue_is_null() {
+  public void doesNotCreateMeasureWhenOnlyInitializedAndInputMeasureDoesNotExistAndDefaultInputValueIsNull() {
     LongSumCounter counter = LONG_SUM_FORMULA_NULL_DEFAULT_INPUT_VALUE.createNewCounter();
-    does_not_create_measure_when_only_initialized_and_input_measure_does_not_exist(counter);
+    doesNotCreateMeasureWhenOnlyInitializedAndInputMeasureDoesNotExist(counter);
   }
 
-  private void does_not_create_measure_when_only_initialized_and_input_measure_does_not_exist(LongSumCounter counter) {
+  private void doesNotCreateMeasureWhenOnlyInitializedAndInputMeasureDoesNotExist(LongSumCounter counter) {
     counter.initialize(createNoMeasureInInitContext());
 
     assertCreateNoMeasure(counter);
   }
 
   @Test
-  public void creates_measure_when_only_initialized_and_input_measure_does_not_exist_and_defaultInputValue_is_non_null() {
+  public void createsMeasureWhenOnlyInitializedAndInputMeasureDoesNotExistAndDefaultInputValueIsNonNull() {
     LongSumCounter counter = LONG_SUM_FORMULA_DEFAULT_INPUT_VALUE_15.createNewCounter();
     counter.initialize(createNoMeasureInInitContext());
 
@@ -101,13 +101,13 @@ public class LongSumFormulaTest {
   }
 
   @Test
-  public void create_measure_sum_of_init_and_aggregated_other_counter_when_input_measure_exists() {
-    create_measure_sum_of_init_and_aggregated_other_counter(LONG_SUM_FORMULA.createNewCounter(), 10L, 30);
-    create_measure_sum_of_init_and_aggregated_other_counter(LONG_SUM_FORMULA_NULL_DEFAULT_INPUT_VALUE.createNewCounter(), 10L, 30);
-    create_measure_sum_of_init_and_aggregated_other_counter(LONG_SUM_FORMULA_DEFAULT_INPUT_VALUE_15.createNewCounter(), 10L, 30);
+  public void createMeasureSumOfInitAndAggregatedOtherCounterWhenInputMeasureExists() {
+    createMeasureSumOfInitAndAggregatedOtherCounter(LONG_SUM_FORMULA.createNewCounter(), 10L, 30);
+    createMeasureSumOfInitAndAggregatedOtherCounter(LONG_SUM_FORMULA_NULL_DEFAULT_INPUT_VALUE.createNewCounter(), 10L, 30);
+    createMeasureSumOfInitAndAggregatedOtherCounter(LONG_SUM_FORMULA_DEFAULT_INPUT_VALUE_15.createNewCounter(), 10L, 30);
   }
 
-  private void create_measure_sum_of_init_and_aggregated_other_counter(LongSumCounter counter, @Nullable Long inputMeasure, long expectedMeasureValue) {
+  private void createMeasureSumOfInitAndAggregatedOtherCounter(LongSumCounter counter, @Nullable Long inputMeasure, long expectedMeasureValue) {
     // init with value 10
     if (inputMeasure != null) {
       counter.initialize(createMeasureInInitContext(10));
@@ -124,17 +124,17 @@ public class LongSumFormulaTest {
   }
 
   @Test
-  public void create_measure_when_aggregated_other_counter_but_input_measure_does_not_exist() {
-    create_measure_sum_of_init_and_aggregated_other_counter(LONG_SUM_FORMULA.createNewCounter(), null, 20);
-    create_measure_sum_of_init_and_aggregated_other_counter(LONG_SUM_FORMULA_NULL_DEFAULT_INPUT_VALUE.createNewCounter(), null, 20);
-    create_measure_sum_of_init_and_aggregated_other_counter(LONG_SUM_FORMULA_DEFAULT_INPUT_VALUE_15.createNewCounter(), null, 35);
+  public void createMeasureWhenAggregatedOtherCounterButInputMeasureDoesNotExist() {
+    createMeasureSumOfInitAndAggregatedOtherCounter(LONG_SUM_FORMULA.createNewCounter(), null, 20);
+    createMeasureSumOfInitAndAggregatedOtherCounter(LONG_SUM_FORMULA_NULL_DEFAULT_INPUT_VALUE.createNewCounter(), null, 20);
+    createMeasureSumOfInitAndAggregatedOtherCounter(LONG_SUM_FORMULA_DEFAULT_INPUT_VALUE_15.createNewCounter(), null, 35);
   }
 
   @Test
-  public void initialize_does_not_create_measure_on_file() {
-    initialize_does_not_create_measure_on_file(LONG_SUM_FORMULA.createNewCounter());
-    initialize_does_not_create_measure_on_file(LONG_SUM_FORMULA_NULL_DEFAULT_INPUT_VALUE.createNewCounter());
-    initialize_does_not_create_measure_on_file(LONG_SUM_FORMULA_DEFAULT_INPUT_VALUE_15.createNewCounter());
+  public void initializeDoesNotCreateMeasureOnFile() {
+    initializeDoesNotCreateMeasureOnFile(LONG_SUM_FORMULA.createNewCounter());
+    initializeDoesNotCreateMeasureOnFile(LONG_SUM_FORMULA_NULL_DEFAULT_INPUT_VALUE.createNewCounter());
+    initializeDoesNotCreateMeasureOnFile(LONG_SUM_FORMULA_DEFAULT_INPUT_VALUE_15.createNewCounter());
   }
 
   private void assertCreateNoMeasure(LongSumCounter counter) {
@@ -145,7 +145,7 @@ public class LongSumFormulaTest {
     assertThat(LONG_SUM_FORMULA.createMeasure(counter, projectCreateMeasureContext).get().getLongValue()).isEqualTo(expectMeasureValue);
   }
 
-  private void initialize_does_not_create_measure_on_file(LongSumCounter counter) {
+  private void initializeDoesNotCreateMeasureOnFile(LongSumCounter counter) {
     counter.initialize(createMeasureInInitContext(10));
 
     assertThat(LONG_SUM_FORMULA.createMeasure(counter, fileCreateMeasureContext)).isNotPresent();

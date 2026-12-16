@@ -25,27 +25,27 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class IntValueTest {
   @Test
-  public void newly_created_IntValue_is_unset_and_has_value_0() {
+  public void newlyCreatedIntValueIsUnsetAndHasValue0() {
     verifyUnsetValue(new IntValue());
   }
 
   @Test
-  public void increment_int_sets_IntValue_and_increments_value() {
+  public void incrementIntSetsIntValueAndIncrementsValue() {
     verifySetValue(new IntValue().increment(10), 10);
   }
 
   @Test
-  public void increment_IntValue_has_no_effect_if_arg_is_null() {
+  public void incrementIntValueHasNoEffectIfArgIsNull() {
     verifyUnsetValue(new IntValue().increment(null));
   }
 
   @Test
-  public void increment_IntValue_has_no_effect_if_arg_is_unset() {
+  public void incrementIntValueHasNoEffectIfArgIsUnset() {
     verifyUnsetValue(new IntValue().increment(new IntValue()));
   }
 
   @Test
-  public void increment_IntValue_increments_by_the_value_of_the_arg() {
+  public void incrementIntValueIncrementsByTheValueOfTheArg() {
     IntValue source = new IntValue().increment(10);
     IntValue target = new IntValue().increment(source);
 
@@ -53,7 +53,7 @@ public class IntValueTest {
   }
 
   @Test
-  public void multiple_calls_to_increment_IntValue_increments_by_the_value_of_the_arg() {
+  public void multipleCallsToIncrementIntValueIncrementsByTheValueOfTheArg() {
     IntValue target = new IntValue()
       .increment(new IntValue().increment(35))
       .increment(new IntValue().increment(10));
@@ -62,7 +62,7 @@ public class IntValueTest {
   }
 
   @Test
-  public void multiples_calls_to_increment_int_increment_the_value() {
+  public void multiplesCallsToIncrementIntIncrementTheValue() {
     IntValue value = new IntValue()
       .increment(10)
       .increment(95);

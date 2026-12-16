@@ -59,7 +59,7 @@ public class SumFormulaExecutionTest {
   }
 
   @Test
-  public void add_measures() {
+  public void addMeasures() {
     ReportComponent project = builder(PROJECT, 1)
       .addChildren(
         builder(DIRECTORY, 111)
@@ -90,7 +90,7 @@ public class SumFormulaExecutionTest {
   }
 
   @Test
-  public void not_add_measures_when_no_data_on_file() {
+  public void notAddMeasuresWhenNoDataOnFile() {
     ReportComponent project = builder(PROJECT, 1)
       .addChildren(
         builder(DIRECTORY, 111)
