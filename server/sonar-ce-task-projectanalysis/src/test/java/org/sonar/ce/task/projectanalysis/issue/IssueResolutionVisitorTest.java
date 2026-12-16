@@ -85,7 +85,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenNoIssueResolutionInReport_doesNothing() {
+  void onIssueWhenNoIssueResolutionInReportDoesNothing() {
     when(reportReader.readIssueResolution(1)).thenReturn(CloseableIterator.emptyCloseableIterator());
     Component component = createComponent(1);
 
@@ -100,7 +100,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenIssueResolutionDisabled_matchingDataIsIgnored() {
+  void onIssueWhenIssueResolutionDisabledMatchingDataIsIgnored() {
     underTest = createVisitor(false);
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
@@ -122,7 +122,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenIssueResolutionDisabled_taggedIssueIsReopened() {
+  void onIssueWhenIssueResolutionDisabledTaggedIssueIsReopened() {
     underTest = createVisitor(false);
     Component component = createComponent(1);
 
@@ -140,7 +140,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenIssueResolutionDisabled_hotspotTaggedIssueIsReopened() {
+  void onIssueWhenIssueResolutionDisabledHotspotTaggedIssueIsReopened() {
     underTest = createVisitor(false);
     Component component = createComponent(1);
     underTest.beforeComponent(component);
@@ -157,7 +157,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenIssueResolutionDisabled_hotspotMatchingDataIsIgnored() {
+  void onIssueWhenIssueResolutionDisabledHotspotMatchingDataIsIgnored() {
     underTest = createVisitor(false);
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("xoo:Hotspot"))
@@ -180,7 +180,7 @@ class IssueResolutionVisitorTest {
 
   @ParameterizedTest
   @MethodSource("issueResolutionStatusAndTransition")
-  void onIssue_whenIssueResolution_transitionsAndAddsComment(ScannerReport.IssueResolutionStatus reportStatus,
+  void onIssueWhenIssueResolutionTransitionsAndAddsComment(ScannerReport.IssueResolutionStatus reportStatus,
     CodeQualityIssueWorkflowTransition expectedTransition) {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
@@ -204,7 +204,7 @@ class IssueResolutionVisitorTest {
 
   @ParameterizedTest
   @MethodSource("alreadyResolvedStatusAndResolution")
-  void onIssue_whenAlreadyResolved_doesNotTransitionButAddsTag(ScannerReport.IssueResolutionStatus reportStatus,
+  void onIssueWhenAlreadyResolvedDoesNotTransitionButAddsTag(ScannerReport.IssueResolutionStatus reportStatus,
     String currentResolution) {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
@@ -229,7 +229,7 @@ class IssueResolutionVisitorTest {
 
   @ParameterizedTest
   @MethodSource("resolutionChangedParams")
-  void onIssue_whenResolutionChanged_reopensThenTransitions(ScannerReport.IssueResolutionStatus newStatus,
+  void onIssueWhenResolutionChangedReopensThenTransitions(ScannerReport.IssueResolutionStatus newStatus,
     String currentResolution, CodeQualityIssueWorkflowTransition expectedTransition) {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
@@ -255,7 +255,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenTransitionFails_logsWarning() {
+  void onIssueWhenTransitionFailsLogsWarning() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(42).setEndLine(42).build())
@@ -282,7 +282,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenBlameInfoAvailable_usesAuthorAsCommentUser() {
+  void onIssueWhenBlameInfoAvailableUsesAuthorAsCommentUser() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -310,7 +310,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenNoBlameInfo_usesNullUser() {
+  void onIssueWhenNoBlameInfoUsesNullUser() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -333,7 +333,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenScmAuthorNotMappedToUser_usesNullUser() {
+  void onIssueWhenScmAuthorNotMappedToUserUsesNullUser() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -361,7 +361,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenNonMatchingRuleKey_doesNothing() {
+  void onIssueWhenNonMatchingRuleKeyDoesNothing() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S999"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -381,7 +381,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenNonMatchingLine_doesNothing() {
+  void onIssueWhenNonMatchingLineDoesNothing() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(99).setEndLine(99).build())
@@ -401,7 +401,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenMultipleIssueResolutionOnSameLine_matchesByRuleKey() {
+  void onIssueWhenMultipleIssueResolutionOnSameLineMatchesByRuleKey() {
     ScannerReport.IssueResolution acceptS123 = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -437,7 +437,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenMultipleIssuesOnLineButOnlyOneRuleSilenced_onlyMatchingIssueIsTransitioned() {
+  void onIssueWhenMultipleIssuesOnLineButOnlyOneRuleSilencedOnlyMatchingIssueIsTransitioned() {
     ScannerReport.IssueResolution data = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -467,7 +467,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_reopensIssue_whenTagPresentButIssueResolutionRemoved() {
+  void onIssueReopensIssueWhenTagPresentButIssueResolutionRemoved() {
     when(reportReader.readIssueResolution(1)).thenReturn(CloseableIterator.emptyCloseableIterator());
     Component component = createComponent(1);
 
@@ -485,7 +485,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_removesStaleTag_whenTagPresentButIssueAlreadyOpen() {
+  void onIssueRemovesStaleTagWhenTagPresentButIssueAlreadyOpen() {
     when(reportReader.readIssueResolution(1)).thenReturn(CloseableIterator.emptyCloseableIterator());
     Component component = createComponent(1);
 
@@ -503,7 +503,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenReopenFails_logsWarning() {
+  void onIssueWhenReopenFailsLogsWarning() {
     when(reportReader.readIssueResolution(1)).thenReturn(CloseableIterator.emptyCloseableIterator());
     Component component = createComponent(1);
 
@@ -526,7 +526,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void afterComponent_clearsIssueResolution() {
+  void afterComponentClearsIssueResolution() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("java:S123"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -604,7 +604,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenHotspotAndDefaultResolution_transitionsToAcknowledged() {
+  void onIssueWhenHotspotAndDefaultResolutionTransitionsToAcknowledged() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("xoo:Hotspot"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -626,7 +626,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenHotspotAndFpResolution_transitionsToSafe() {
+  void onIssueWhenHotspotAndFpResolutionTransitionsToSafe() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("xoo:Hotspot"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -648,7 +648,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenHotspotAlreadyAcknowledged_doesNotTransitionButAddsTag() {
+  void onIssueWhenHotspotAlreadyAcknowledgedDoesNotTransitionButAddsTag() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("xoo:Hotspot"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -671,7 +671,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenHotspotAlreadySafe_doesNotTransitionButAddsTag() {
+  void onIssueWhenHotspotAlreadySafeDoesNotTransitionButAddsTag() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("xoo:Hotspot"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())
@@ -694,7 +694,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenHotspotHasTagButResolutionRemoved_resetsToToReview() {
+  void onIssueWhenHotspotHasTagButResolutionRemovedResetsToToReview() {
     when(reportReader.readIssueResolution(1)).thenReturn(CloseableIterator.emptyCloseableIterator());
     Component component = createComponent(1);
 
@@ -712,7 +712,7 @@ class IssueResolutionVisitorTest {
   }
 
   @Test
-  void onIssue_whenHotspotResolutionChanged_reopensThenTransitions() {
+  void onIssueWhenHotspotResolutionChangedReopensThenTransitions() {
     ScannerReport.IssueResolution issueResolution = ScannerReport.IssueResolution.newBuilder()
       .addAllRuleKeys(List.of("xoo:Hotspot"))
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(3).setEndLine(3).build())

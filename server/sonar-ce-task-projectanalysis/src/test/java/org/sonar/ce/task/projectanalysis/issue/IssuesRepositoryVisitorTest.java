@@ -61,7 +61,7 @@ class IssuesRepositoryVisitorTest {
   }
 
   @Test
-  void feed_component_issues_repo() {
+  void feedComponentIssuesRepo() {
     DefaultIssue i1 = mock(DefaultIssue.class);
     DefaultIssue i2 = mock(DefaultIssue.class);
 
@@ -74,7 +74,7 @@ class IssuesRepositoryVisitorTest {
   }
 
   @Test
-  void empty_component_issues_repo_when_no_issue() {
+  void emptyComponentIssuesRepoWhenNoIssue() {
     DefaultIssue i1 = mock(DefaultIssue.class);
     DefaultIssue i2 = mock(DefaultIssue.class);
 

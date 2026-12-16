@@ -80,7 +80,7 @@ public class IssueCreationDateCalculatorTest {
 
   @ParameterizedTest
   @MethodSource("backdatingDateCases")
-  void should_backdate_to_the_latest_scm_date_of_the_lines_of_the_issue(BiConsumer<DefaultIssue, ScmInfo> configure, long expectedDate) {
+  void shouldBackdateToTheLatestScmDateOfTheLinesOfTheIssue(BiConsumer<DefaultIssue, ScmInfo> configure, long expectedDate) {
     makeIssueNew();
     configure.accept(issue, createMockScmInfo());
 
@@ -90,7 +90,7 @@ public class IssueCreationDateCalculatorTest {
   }
 
   @Test
-  void should_not_backdate_if_no_scm_available() {
+  void shouldNotBackdateIfNoScmAvailable() {
     makeIssueNew();
     noScm();
 
@@ -101,7 +101,7 @@ public class IssueCreationDateCalculatorTest {
 
   @ParameterizedTest
   @MethodSource("backdatingDateCases")
-  void should_not_backdate_if_issue_existed_before(BiConsumer<DefaultIssue, ScmInfo> configure, long expectedDate) {
+  void shouldNotBackdateIfIssueExistedBefore(BiConsumer<DefaultIssue, ScmInfo> configure, long expectedDate) {
     makeIssueNotNew();
     configure.accept(issue, createMockScmInfo());
 

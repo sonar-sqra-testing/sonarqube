@@ -40,7 +40,7 @@ public class LoadComponentUuidsHavingOpenIssuesVisitorTest {
   VisitorsCrawler underTest = new VisitorsCrawler(Arrays.asList(new LoadComponentUuidsHavingOpenIssuesVisitor(baseIssuesLoader, componentsWithUnprocessedIssues)));
 
   @Test
-  public void set_issues_when_visiting_project() {
+  public void setIssuesWhenVisitingProject() {
     when(baseIssuesLoader.loadUuidsOfComponentsWithOpenIssues()).thenReturn(newHashSet("FILE1", "FILE2"));
 
     underTest.visit(ReportComponent.builder(PROJECT, 1).build());
@@ -49,7 +49,7 @@ public class LoadComponentUuidsHavingOpenIssuesVisitorTest {
   }
 
   @Test
-  public void do_nothing_on_not_project_level() {
+  public void doNothingOnNotProjectLevel() {
     when(baseIssuesLoader.loadUuidsOfComponentsWithOpenIssues()).thenReturn(newHashSet("FILE1", "FILE2"));
 
     underTest.visit(ReportComponent.builder(DIRECTORY, 1).build());

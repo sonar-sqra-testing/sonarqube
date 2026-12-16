@@ -37,7 +37,7 @@ public class IssueVisitorsTest {
   private final Component component = builder(Component.Type.FILE, 1).build();
 
   @Test
-  public void onIssue_whenNonSandboxIssue_shouldCallAllVisitors() {
+  public void onIssueWhenNonSandboxIssueShouldCallAllVisitors() {
     IssueVisitor visitor1 = mock(IssueVisitor.class);
     MeasureComputationIssueVisitor visitor2 = mock(MeasureComputationIssueVisitor.class);
     IssueVisitors underTest = new IssueVisitors(new IssueVisitor[]{visitor1, visitor2});
@@ -52,7 +52,7 @@ public class IssueVisitorsTest {
 
 
   @Test
-  public void onIssueForMeasures_shouldOnlyCallIssueMeasureVisitors() {
+  public void onIssueForMeasuresShouldOnlyCallIssueMeasureVisitors() {
     IssueVisitor mutatingVisitor = mock(IssueVisitor.class);
     MeasureComputationIssueVisitor measureVisitor = mock(MeasureComputationIssueVisitor.class);
     IssueVisitors underTest = new IssueVisitors(new IssueVisitor[]{mutatingVisitor, measureVisitor});
@@ -66,7 +66,7 @@ public class IssueVisitorsTest {
   }
 
   @Test
-  public void onIssueForMeasures_whenNoIssueMeasureVisitors_shouldNotFail() {
+  public void onIssueForMeasuresWhenNoIssueMeasureVisitorsShouldNotFail() {
     IssueVisitor mutatingVisitor = mock(IssueVisitor.class);
     IssueVisitors underTest = new IssueVisitors(new IssueVisitor[]{mutatingVisitor});
 
@@ -78,7 +78,7 @@ public class IssueVisitorsTest {
   }
 
   @Test
-  public void constructor_shouldSortVisitorsByPriority() {
+  public void constructorShouldSortVisitorsByPriority() {
     List<String> executionOrder = new ArrayList<>();
     
     TestVisitor normalVisitor = new TestVisitor(PriorityIssueVisitor.NORMAL_PRIORITY, "Normal", executionOrder);
