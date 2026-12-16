@@ -26,7 +26,7 @@ import static org.sonar.ce.task.projectanalysis.component.ComponentVisitor.Order
 
 public class TypeAwareVisitorAdapterTest {
   @Test
-  public void non_null_max_depth_fast_fail() {
+  public void nonNullMaxDepthFastFail() {
     assertThatThrownBy(() -> {
       new TypeAwareVisitorAdapter(null, POST_ORDER) {
       };

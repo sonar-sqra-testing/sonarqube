@@ -32,7 +32,7 @@ public class ViewAttributesTest {
   private ViewAttributes underTest;
 
   @Test
-  public void create_portfolio() {
+  public void createPortfolio() {
     underTest = new ViewAttributes(PORTFOLIO);
 
     assertThat(underTest.getType()).isEqualTo(PORTFOLIO);
@@ -40,7 +40,7 @@ public class ViewAttributesTest {
   }
 
   @Test
-  public void create_application() {
+  public void createApplication() {
     underTest = new ViewAttributes(APPLICATION);
 
     assertThat(underTest.getType()).isEqualTo(APPLICATION);
@@ -48,13 +48,13 @@ public class ViewAttributesTest {
   }
 
   @Test
-  public void type_from_qualifier() {
+  public void typeFromQualifier() {
     assertThat(ViewAttributes.Type.fromQualifier(ComponentQualifiers.VIEW)).isEqualTo(PORTFOLIO);
     assertThat(ViewAttributes.Type.fromQualifier(ComponentQualifiers.APP)).isEqualTo(APPLICATION);
   }
 
   @Test
-  public void fail_if_unknown_view_qualifier() {
+  public void failIfUnknownViewQualifier() {
     assertThatThrownBy(() -> ViewAttributes.Type.fromQualifier(ComponentQualifiers.PROJECT))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Qualifier 'TRK' is not supported");
