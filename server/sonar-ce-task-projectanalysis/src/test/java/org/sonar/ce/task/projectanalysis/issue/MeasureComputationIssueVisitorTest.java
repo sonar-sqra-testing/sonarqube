@@ -35,7 +35,7 @@ public class MeasureComputationIssueVisitorTest {
   private final Component component = builder(Component.Type.FILE, 1).build();
 
   @Test
-  public void onIssue_whenNonSandboxIssue_shouldCallOnNonSandboxedIssue() {
+  public void onIssueWhenNonSandboxIssueShouldCallOnNonSandboxedIssue() {
     TestMeasureComputationIssueVisitor visitor = spy(new TestMeasureComputationIssueVisitor());
     DefaultIssue openIssue = new DefaultIssue().setStatus(Issue.STATUS_OPEN);
 
@@ -45,7 +45,7 @@ public class MeasureComputationIssueVisitorTest {
   }
 
   @Test
-  public void onIssue_whenSandboxIssue_shouldNotCallOnNonSandboxedIssue() {
+  public void onIssueWhenSandboxIssueShouldNotCallOnNonSandboxedIssue() {
     TestMeasureComputationIssueVisitor visitor = spy(new TestMeasureComputationIssueVisitor());
     DefaultIssue sandboxIssue = new DefaultIssue().setStatus(STATUS_IN_SANDBOX);
 

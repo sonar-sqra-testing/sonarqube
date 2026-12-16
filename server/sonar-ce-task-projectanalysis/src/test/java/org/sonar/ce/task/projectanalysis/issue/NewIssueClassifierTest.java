@@ -51,39 +51,39 @@ public class NewIssueClassifierTest {
   private final NewIssueClassifier newIssueClassifier = new NewIssueClassifier(newLinesRepository, periodHolder, analysisMetadataHolder);
 
   @Test
-  public void isEnabled_returns_false() {
+  public void isEnabledReturnsFalse() {
     periodHolder.setPeriod(null);
     assertThat(newIssueClassifier.isEnabled()).isFalse();
   }
 
   @Test
-  public void isEnabled_returns_true_when_pull_request() {
+  public void isEnabledReturnsTrueWhenPullRequest() {
     periodHolder.setPeriod(null);
     analysisMetadataHolder.setBranch(newPr());
     assertThat(newIssueClassifier.isEnabled()).isTrue();
   }
 
   @Test
-  public void isEnabled_returns_true_when_periodDate_present() {
+  public void isEnabledReturnsTrueWhenPeriodDatePresent() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.NUMBER_OF_DAYS.name(), "10", 1000L));
     assertThat(newIssueClassifier.isEnabled()).isTrue();
   }
 
   @Test
-  public void isEnabled_returns_true_when_reference_period_present() {
+  public void isEnabledReturnsTrueWhenReferencePeriodPresent() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "master", null));
     assertThat(newIssueClassifier.isEnabled()).isTrue();
   }
 
   @Test
-  public void isNew_returns_true_for_any_issue_if_pull_request() {
+  public void isNewReturnsTrueForAnyIssueIfPullRequest() {
     periodHolder.setPeriod(null);
     analysisMetadataHolder.setBranch(newPr());
     assertThat(newIssueClassifier.isNew(mock(Component.class), mock(DefaultIssue.class))).isTrue();
   }
 
   @Test
-  public void isNew_returns_true_if_issue_is_on_period() {
+  public void isNewReturnsTrueIfIssueIsOnPeriod() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.NUMBER_OF_DAYS.name(), "10", 1000L));
     DefaultIssue issue = mock(DefaultIssue.class);
     when(issue.creationDate()).thenReturn(new Date(2000L));
@@ -93,7 +93,7 @@ public class NewIssueClassifierTest {
   }
 
   @Test
-  public void isNew_returns_true_for_issue_located_on_changed_lines() {
+  public void isNewReturnsTrueForIssueLocatedOnChangedLines() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "master", null));
     Component file = mock(Component.class);
     DefaultIssue issue = mock(DefaultIssue.class);
@@ -114,7 +114,7 @@ public class NewIssueClassifierTest {
   }
 
   @Test
-  public void isNew_returns_false_for_issue_not_located_on_changed_lines() {
+  public void isNewReturnsFalseForIssueNotLocatedOnChangedLines() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "master", null));
     Component file = mock(Component.class);
     DefaultIssue issue = mock(DefaultIssue.class);
@@ -135,7 +135,7 @@ public class NewIssueClassifierTest {
   }
 
   @Test
-  public void isNew_returns_false_for_issue_which_was_new_but_it_is_not_located_on_changed_lines_anymore() {
+  public void isNewReturnsFalseForIssueWhichWasNewButItIsNotLocatedOnChangedLinesAnymore() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "master", null));
     Component file = mock(Component.class);
     DefaultIssue issue = mock(DefaultIssue.class);
@@ -157,7 +157,7 @@ public class NewIssueClassifierTest {
   }
 
   @Test
-  public void isNew_returns_true_for_issue_which_was_new_and_is_still_located_on_changed_lines() {
+  public void isNewReturnsTrueForIssueWhichWasNewAndIsStillLocatedOnChangedLines() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "master", null));
     Component file = mock(Component.class);
     DefaultIssue issue = mock(DefaultIssue.class);
@@ -179,7 +179,7 @@ public class NewIssueClassifierTest {
   }
 
   @Test
-  public void isNew_returns_false_if_issue_is_not_on_period() {
+  public void isNewReturnsFalseIfIssueIsNotOnPeriod() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.NUMBER_OF_DAYS.name(), "10", 1000L));
     DefaultIssue issue = mock(DefaultIssue.class);
     when(issue.creationDate()).thenReturn(new Date(500L));
@@ -189,7 +189,7 @@ public class NewIssueClassifierTest {
   }
 
   @Test
-  public void isNew_returns_false_if_period_without_date() {
+  public void isNewReturnsFalseIfPeriodWithoutDate() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.NUMBER_OF_DAYS.name(), "10", null));
     assertThat(newIssueClassifier.isNew(mock(Component.class), mock(DefaultIssue.class))).isFalse();
   }

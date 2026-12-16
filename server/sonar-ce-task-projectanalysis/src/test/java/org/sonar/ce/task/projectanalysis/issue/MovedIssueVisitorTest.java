@@ -60,7 +60,7 @@ public class MovedIssueVisitorTest {
   }
 
   @Test
-  public void onIssue_does_not_alter_issue_if_component_is_not_a_file() {
+  public void onIssueDoesNotAlterIssueIfComponentIsNotAFile() {
     DefaultIssue issue = mock(DefaultIssue.class);
     underTest.onIssue(ReportComponent.builder(Component.Type.DIRECTORY, 1).build(), issue);
 
@@ -68,7 +68,7 @@ public class MovedIssueVisitorTest {
   }
 
   @Test
-  public void onIssue_does_not_alter_issue_if_component_file_but_issue_has_the_same_component_uuid() {
+  public void onIssueDoesNotAlterIssueIfComponentFileButIssueHasTheSameComponentUuid() {
     DefaultIssue issue = mockIssue(FILE_UUID);
     underTest.onIssue(FILE, issue);
 
@@ -77,7 +77,7 @@ public class MovedIssueVisitorTest {
   }
 
   @Test
-  public void onIssue_throws_ISE_if_issue_has_different_component_uuid_but_component_has_no_original_file() {
+  public void onIssueThrowsISEIfIssueHasDifferentComponentUuidButComponentHasNoOriginalFile() {
     DefaultIssue issue = mockIssue("other component uuid");
     when(issue.toString()).thenReturn("[bad issue, bad!]");
 
@@ -88,7 +88,7 @@ public class MovedIssueVisitorTest {
   }
 
   @Test
-  public void onIssue_throws_ISE_if_issue_has_different_component_uuid_from_component_but_it_is_not_the_one_of_original_file() {
+  public void onIssueThrowsISEIfIssueHasDifferentComponentUuidFromComponentButItIsNotTheOneOfOriginalFile() {
     DefaultIssue issue = mockIssue("other component uuid");
     when(issue.toString()).thenReturn("[bad issue, bad!]");
     when(movedFilesRepository.getOriginalFile(FILE))
@@ -101,7 +101,7 @@ public class MovedIssueVisitorTest {
   }
 
   @Test
-  public void onIssue_update_component_and_module_fields_to_component_and_flag_issue_has_changed() {
+  public void onIssueUpdateComponentAndModuleFieldsToComponentAndFlagIssueHasChanged() {
     MovedFilesRepository.OriginalFile originalFile = new MovedFilesRepository.OriginalFile("original uuid", "original key");
     DefaultIssue issue = mockIssue(originalFile.uuid());
     when(movedFilesRepository.getOriginalFile(FILE))

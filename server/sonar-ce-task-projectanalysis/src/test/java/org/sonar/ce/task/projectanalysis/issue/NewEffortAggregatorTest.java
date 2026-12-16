@@ -86,7 +86,7 @@ class NewEffortAggregatorTest {
   private final NewEffortAggregator underTest = new NewEffortAggregator(metricRepository, measureRepository, newIssueClassifier);
 
   @Test
-  void sum_new_maintainability_effort_of_issues() {
+  void sumNewMaintainabilityEffortOfIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isNew(any(), any())).thenReturn(true);
     DefaultIssue unresolved1 = newMaintainabilityIssue(10L);
@@ -110,7 +110,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void sum_effort_when_multiple_impacts() {
+  void sumEffortWhenMultipleImpacts() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isNew(any(), any())).thenReturn(true);
 
@@ -129,7 +129,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void new_maintainability_effort_is_only_computed_using_maintainability_issues() {
+  void newMaintainabilityEffortIsOnlyComputedUsingMaintainabilityIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isNew(any(), any())).thenReturn(true);
     DefaultIssue codeSmellIssue = newMaintainabilityIssue(10);
@@ -155,7 +155,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void sum_new_reliability_effort_of_issues() {
+  void sumNewReliabilityEffortOfIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isNew(any(), any())).thenReturn(true);
     DefaultIssue unresolved1 = newReliabilityIssue(10L);
@@ -180,7 +180,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void new_reliability_effort_is_only_computed_using_bug_issues() {
+  void newReliabilityEffortIsOnlyComputedUsingBugIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isNew(any(), any())).thenReturn(true);
     DefaultIssue bugIssue = newReliabilityIssue(15);
@@ -206,7 +206,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void sum_new_vulnerability_effort_of_issues() {
+  void sumNewVulnerabilityEffortOfIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     DefaultIssue unresolved1 = newSecurityIssue(10L);
     DefaultIssue old1 = oldVulnerabilityIssue(100L);
@@ -231,7 +231,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void new_software_quality_security_effort_excludes_security_hotspots() {
+  void newSoftwareQualitySecurityEffortExcludesSecurityHotspots() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     DefaultIssue hotspot = createIssue(SECURITY_HOTSPOT, SECURITY, 10, true);
     DefaultIssue vulnerability = newSecurityIssue(30);
@@ -247,7 +247,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void new_security_effort_is_only_computed_using_vulnerability_issues() {
+  void newSecurityEffortIsOnlyComputedUsingVulnerabilityIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isNew(any(), any())).thenReturn(true);
     DefaultIssue vulnerabilityIssue = newSecurityIssue(12);
@@ -273,7 +273,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void aggregate_new_characteristic_measures_of_children() {
+  void aggregateNewCharacteristicMeasuresOfChildren() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isNew(any(), any())).thenReturn(true);
 
@@ -318,7 +318,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void no_measures_if_no_periods() {
+  void noMeasuresIfNoPeriods() {
     when(newIssueClassifier.isEnabled()).thenReturn(false);
     Branch branch = mock(Branch.class);
     when(branch.getType()).thenReturn(BranchType.BRANCH);
@@ -333,7 +333,7 @@ class NewEffortAggregatorTest {
   }
 
   @Test
-  void should_have_empty_measures_if_no_issues() {
+  void shouldHaveEmptyMeasuresIfNoIssues() {
     when(newIssueClassifier.isEnabled()).thenReturn(true);
     when(newIssueClassifier.isNew(any(), any())).thenReturn(true);
 

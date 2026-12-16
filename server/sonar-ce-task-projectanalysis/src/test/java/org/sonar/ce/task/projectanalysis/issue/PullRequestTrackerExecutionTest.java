@@ -75,7 +75,7 @@ public class PullRequestTrackerExecutionTest {
   }
 
   @Test
-  public void simple_tracking_keep_only_issues_having_location_on_changed_lines() {
+  public void simpleTrackingKeepOnlyIssuesHavingLocationOnChangedLines() {
     final DefaultIssue issue1 = createIssue(2, 3, RuleTesting.XOO_X1);
     rawIssues.add(issue1);
     rawIssues.add(createIssue(2, RuleTesting.XOO_X1));
@@ -90,7 +90,7 @@ public class PullRequestTrackerExecutionTest {
   }
 
   @Test
-  public void simple_tracking_keep_also_issues_having_secondary_locations_on_changed_lines() {
+  public void simpleTrackingKeepAlsoIssuesHavingSecondaryLocationsOnChangedLines() {
     final DefaultIssue issueWithSecondaryLocationOnAChangedLine = createIssue(2, RuleTesting.XOO_X1);
     issueWithSecondaryLocationOnAChangedLine.setLocations(DbIssues.Locations.newBuilder()
       .setTextRange(DbCommons.TextRange.newBuilder().setStartLine(2).setEndLine(3))
@@ -126,7 +126,7 @@ public class PullRequestTrackerExecutionTest {
   }
 
   @Test
-  public void track_and_ignore_resolved_issues_from_target_branch() {
+  public void trackAndIgnoreResolvedIssuesFromTargetBranch() {
     when(newLinesRepository.getNewLines(FILE)).thenReturn(Optional.of(new HashSet<>(Arrays.asList(1, 2, 3))));
 
     rawIssues.add(createIssue(1, RuleTesting.XOO_X1));
@@ -149,7 +149,7 @@ public class PullRequestTrackerExecutionTest {
   }
 
   @Test
-  public void track_and_ignore_issues_from_previous_analysis() {
+  public void trackAndIgnoreIssuesFromPreviousAnalysis() {
     when(newLinesRepository.getNewLines(FILE)).thenReturn(Optional.of(new HashSet<>(Arrays.asList(1, 2, 3))));
 
     rawIssues.add(createIssue(1, RuleTesting.XOO_X1));

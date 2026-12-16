@@ -108,7 +108,7 @@ public class PullRequestSourceBranchMergerTest {
   }
 
   @Test
-  public void tryMergeIssuesFromSourceBranchOfPullRequest_does_nothing_if_source_branch_was_not_analyzed() {
+  public void tryMergeIssuesFromSourceBranchOfPullRequestDoesNothingIfSourceBranchWasNotAnalyzed() {
     when(sourceBranchInputFactory.hasSourceBranchAnalysis()).thenReturn(false);
 
     underTest.tryMergeIssuesFromSourceBranchOfPullRequest(FILE_1, rawIssuesInput.getIssues(), rawIssuesInput);
@@ -117,7 +117,7 @@ public class PullRequestSourceBranchMergerTest {
   }
 
   @Test
-  public void tryMergeIssuesFromSourceBranchOfPullRequest_merges_issue_state_from_source_branch_into_pull_request() {
+  public void tryMergeIssuesFromSourceBranchOfPullRequestMergesIssueStateFromSourceBranchIntoPullRequest() {
     DefaultIssue sourceBranchIssue = createIssue("issue2", rule.getKey(), Issue.STATUS_CONFIRMED, new Date(NOW));
     Input<DefaultIssue> sourceBranchInput = new DefaultTrackingInput(singletonList(sourceBranchIssue), mock(LineHashSequence.class), mock(BlockHashSequence.class));
     when(sourceBranchInputFactory.hasSourceBranchAnalysis()).thenReturn(true);
