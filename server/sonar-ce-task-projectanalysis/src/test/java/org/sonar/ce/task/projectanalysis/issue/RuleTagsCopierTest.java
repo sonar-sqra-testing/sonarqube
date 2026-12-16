@@ -44,7 +44,7 @@ public class RuleTagsCopierTest {
   RuleTagsCopier underTest = new RuleTagsCopier(ruleRepository);
 
   @Test
-  public void copy_tags_if_new_issue() {
+  public void copyTagsIfNewIssue() {
     rule.setTags(Sets.newHashSet("bug", "performance"));
     issue.setNew(true);
 
@@ -54,7 +54,7 @@ public class RuleTagsCopierTest {
   }
 
   @Test
-  public void copy_tags_if_new_external_issue() {
+  public void copyTagsIfNewExternalIssue() {
     externalRule.setTags(Sets.newHashSet("es_lint", "java"));
     externalIssue.setNew(true);
 
@@ -64,7 +64,7 @@ public class RuleTagsCopierTest {
   }
 
   @Test
-  public void do_not_copy_tags_if_existing_issue() {
+  public void doNotCopyTagsIfExistingIssue() {
     rule.setTags(Sets.newHashSet("bug", "performance"));
     issue.setNew(false).setTags(asList("misra"));
 
@@ -74,7 +74,7 @@ public class RuleTagsCopierTest {
   }
 
   @Test
-  public void do_not_copy_tags_if_existing_issue_without_tags() {
+  public void doNotCopyTagsIfExistingIssueWithoutTags() {
     rule.setTags(Sets.newHashSet("bug", "performance"));
     issue.setNew(false).setTags(Collections.emptyList());
 

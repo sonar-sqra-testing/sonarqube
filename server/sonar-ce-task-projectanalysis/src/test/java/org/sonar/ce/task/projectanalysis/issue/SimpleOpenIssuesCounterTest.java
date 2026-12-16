@@ -29,14 +29,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SimpleOpenIssuesCounterTest {
 
   @Test
-  void getCount_shouldReturnZeroInitially() {
+  void getCountShouldReturnZeroInitially() {
     SimpleOpenIssuesCounter counter = new SimpleOpenIssuesCounter();
     
     assertThat(counter.getCount()).isZero();
   }
 
   @Test
-  void add_shouldCountOpenIssue() {
+  void addShouldCountOpenIssue() {
     SimpleOpenIssuesCounter counter = new SimpleOpenIssuesCounter();
     DefaultIssue issue = createIssueWithStatus(IssueStatus.OPEN);
     
@@ -46,7 +46,7 @@ class SimpleOpenIssuesCounterTest {
   }
 
   @Test
-  void add_shouldCountConfirmedIssue() {
+  void addShouldCountConfirmedIssue() {
     SimpleOpenIssuesCounter counter = new SimpleOpenIssuesCounter();
     DefaultIssue issue = createIssueWithStatus(IssueStatus.CONFIRMED);
     
@@ -56,7 +56,7 @@ class SimpleOpenIssuesCounterTest {
   }
 
   @Test
-  void add_shouldNotCountClosedIssue() {
+  void addShouldNotCountClosedIssue() {
     SimpleOpenIssuesCounter counter = new SimpleOpenIssuesCounter();
     DefaultIssue issue = createIssueWithStatus(IssueStatus.FIXED);
     
@@ -66,7 +66,7 @@ class SimpleOpenIssuesCounterTest {
   }
 
   @Test
-  void add_shouldNotCountFalsePositiveIssue() {
+  void addShouldNotCountFalsePositiveIssue() {
     SimpleOpenIssuesCounter counter = new SimpleOpenIssuesCounter();
     DefaultIssue issue = createIssueWithStatus(IssueStatus.FALSE_POSITIVE);
     
@@ -76,7 +76,7 @@ class SimpleOpenIssuesCounterTest {
   }
 
   @Test
-  void add_shouldNotCountAcceptedIssue() {
+  void addShouldNotCountAcceptedIssue() {
     SimpleOpenIssuesCounter counter = new SimpleOpenIssuesCounter();
     DefaultIssue issue = createIssueWithStatus(IssueStatus.ACCEPTED);
     
@@ -86,7 +86,7 @@ class SimpleOpenIssuesCounterTest {
   }
 
   @Test
-  void add_shouldCountMultipleOpenAndConfirmedIssues() {
+  void addShouldCountMultipleOpenAndConfirmedIssues() {
     SimpleOpenIssuesCounter counter = new SimpleOpenIssuesCounter();
     DefaultIssue openIssue = createIssueWithStatus(IssueStatus.OPEN);
     DefaultIssue confirmedIssue = createIssueWithStatus(IssueStatus.CONFIRMED);
@@ -100,7 +100,7 @@ class SimpleOpenIssuesCounterTest {
   }
 
   @Test
-  void add_shouldAggregateFromAnotherCounter() {
+  void addShouldAggregateFromAnotherCounter() {
     SimpleOpenIssuesCounter counter1 = new SimpleOpenIssuesCounter();
     SimpleOpenIssuesCounter counter2 = new SimpleOpenIssuesCounter();
     
@@ -116,7 +116,7 @@ class SimpleOpenIssuesCounterTest {
   }
 
   @Test
-  void add_shouldAggregateFromEmptyCounter() {
+  void addShouldAggregateFromEmptyCounter() {
     SimpleOpenIssuesCounter counter1 = new SimpleOpenIssuesCounter();
     SimpleOpenIssuesCounter counter2 = new SimpleOpenIssuesCounter();
     

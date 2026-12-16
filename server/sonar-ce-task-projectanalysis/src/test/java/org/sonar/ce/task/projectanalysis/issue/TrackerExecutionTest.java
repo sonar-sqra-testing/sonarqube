@@ -62,7 +62,7 @@ public class TrackerExecutionTest {
   private final Tracking<DefaultIssue, DefaultIssue> closedTracking = mock(Tracking.class);
 
   @Test
-  public void track_tracks_only_nonClosed_issues_if_tracking_returns_complete_from_Tracker() {
+  public void trackTracksOnlyNonClosedIssuesIfTrackingReturnsCompleteFromTracker() {
     ReportComponent component = ReportComponent.builder(Component.Type.FILE, 1).build();
     when(baseInputFactory.create(component)).thenReturn(openIssuesInput);
     when(closedIssuesInputFactory.create(any())).thenThrow(new IllegalStateException("closedIssuesInputFactory should not be called"));
@@ -79,7 +79,7 @@ public class TrackerExecutionTest {
   }
 
   @Test
-  public void track_does_not_track_nonClosed_issues_if_tracking_returns_incomplete_but_this_is_first_analysis() {
+  public void trackDoesNotTrackNonClosedIssuesIfTrackingReturnsIncompleteButThisIsFirstAnalysis() {
     ReportComponent component = ReportComponent.builder(Component.Type.FILE, 1).build();
     when(baseInputFactory.create(component)).thenReturn(openIssuesInput);
     when(closedIssuesInputFactory.create(any())).thenThrow(new IllegalStateException("closedIssuesInputFactory should not be called"));
@@ -96,7 +96,7 @@ public class TrackerExecutionTest {
   }
 
   @Test
-  public void track_tracks_nonClosed_issues_and_then_closedOnes_if_tracking_returns_incomplete() {
+  public void trackTracksNonClosedIssuesAndThenClosedOnesIfTrackingReturnsIncomplete() {
     ReportComponent component = ReportComponent.builder(Component.Type.FILE, 1).build();
     when(baseInputFactory.create(component)).thenReturn(openIssuesInput);
     when(closedIssuesInputFactory.create(component)).thenReturn(closedIssuesInput);
@@ -114,7 +114,7 @@ public class TrackerExecutionTest {
   }
 
   @Test
-  public void track_loadChanges_on_matched_closed_issues() {
+  public void trackLoadChangesOnMatchedClosedIssues() {
     ReportComponent component = ReportComponent.builder(Component.Type.FILE, 1).build();
     when(baseInputFactory.create(component)).thenReturn(openIssuesInput);
     when(closedIssuesInputFactory.create(component)).thenReturn(closedIssuesInput);

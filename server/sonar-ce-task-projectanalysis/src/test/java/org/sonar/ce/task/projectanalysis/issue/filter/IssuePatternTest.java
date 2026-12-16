@@ -28,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class IssuePatternTest {
 
   @Test
-  public void match_file() {
+  public void matchFile() {
     String javaFile = "org/foo/Bar.xoo";
     assertThat(new IssuePattern("org/foo/Bar*", "*").matchComponent(javaFile)).isTrue();
     assertThat(new IssuePattern("org/foo/*", "*").matchComponent(javaFile)).isTrue();
@@ -44,7 +44,7 @@ public class IssuePatternTest {
   }
 
   @Test
-  public void match_rule() {
+  public void matchRule() {
     RuleKey rule = Rule.create("checkstyle", "IllegalRegexp", "").ruleKey();
     assertThat(new IssuePattern("*", "*").matchRule(rule)).isTrue();
     assertThat(new IssuePattern("*", "checkstyle:*").matchRule(rule)).isTrue();
@@ -58,7 +58,7 @@ public class IssuePatternTest {
   }
 
   @Test
-  public void test_to_string() {
+  public void testToString() {
     IssuePattern pattern = new IssuePattern("*", "checkstyle:*");
 
     assertThat(pattern).hasToString(

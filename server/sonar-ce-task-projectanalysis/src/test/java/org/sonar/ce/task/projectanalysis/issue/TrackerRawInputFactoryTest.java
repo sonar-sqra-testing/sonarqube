@@ -106,7 +106,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void load_source_hash_sequences() {
+  void loadSourceHashSequences() {
     Input<DefaultIssue> input = underTest.create(FILE);
 
     assertThat(input.getLineHashSequence()).isNotNull();
@@ -118,7 +118,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void load_source_hash_sequences_only_on_files() {
+  void loadSourceHashSequencesOnlyOnFiles() {
     Input<DefaultIssue> input = underTest.create(PROJECT);
 
     assertThat(input.getLineHashSequence()).isNotNull();
@@ -126,7 +126,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void load_issues_from_report_with_overridden_severity() {
+  void loadIssuesFromReportWithOverriddenSeverity() {
     RuleKey ruleKey = RuleKey.of("java", "S001");
     // Default severity is CRITICAL
     markRuleAsActive(ruleKey);
@@ -178,7 +178,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void load_issues_from_report_with_locations() {
+  void loadIssuesFromReportWithLocations() {
     RuleKey ruleKey = RuleKey.of("java", "S001");
     markRuleAsActive(ruleKey);
     registerRule(ruleKey, "name");
@@ -225,7 +225,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void load_issues_from_report_with_rule_description_context_key() {
+  void loadIssuesFromReportWithRuleDescriptionContextKey() {
     RuleKey ruleKey = RuleKey.of("java", "S001");
     markRuleAsActive(ruleKey);
     registerRule(ruleKey, "name");
@@ -248,7 +248,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void create_whenImpactIsNotDefinedAtRuleLevel_shouldDiscardImpacts() {
+  void createWhenImpactIsNotDefinedAtRuleLevelShouldDiscardImpacts() {
     RuleKey ruleKey = RuleKey.of("java", "S001");
     // Maintainability impact is overridden to MEDIUM in the quality profile
     markRuleAsActive(ruleKey);
@@ -273,7 +273,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void set_rule_name_as_message_when_issue_message_from_report_is_empty() {
+  void setRuleNameAsMessageWhenIssueMessageFromReportIsEmpty() {
     RuleKey ruleKey = RuleKey.of("java", "S001");
     markRuleAsActive(ruleKey);
     registerRule(ruleKey, "Rule 1");
@@ -299,7 +299,7 @@ class TrackerRawInputFactoryTest {
 
   // SONAR-10781
   @Test
-  void load_issues_from_report_missing_secondary_location_component() {
+  void loadIssuesFromReportMissingSecondaryLocationComponent() {
     RuleKey ruleKey = RuleKey.of("java", "S001");
     markRuleAsActive(ruleKey);
     registerRule(ruleKey, "name");
@@ -343,7 +343,7 @@ class TrackerRawInputFactoryTest {
 
   @ParameterizedTest
   @MethodSource("ruleTypeAndStatusByIssueType")
-  void load_external_issues_from_report(IssueType issueType, RuleType expectedRuleType, String expectedStatus) {
+  void loadExternalIssuesFromReport(IssueType issueType, RuleType expectedRuleType, String expectedStatus) {
     registerRule(RuleKey.of("external_eslint", "S001"), "rule", r -> r.addDefaultImpact(MAINTAINABILITY, LOW).setIsAdHoc(true));
     ScannerReport.ExternalIssue reportIssue = ScannerReport.ExternalIssue.newBuilder()
       .setTextRange(newTextRange(2))
@@ -407,7 +407,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void load_external_hotspots_from_report_should_not_map_impacts() {
+  void loadExternalHotspotsFromReportShouldNotMapImpacts() {
     // Security Hotspots cannot be mapped to a Software Quality, so external hotspot issues must have no impacts. It may happen that a hotspot
     // rule contains impacts (however, it shouldn't). See SONAR-30563.
     registerRule(RuleKey.of("external_eslint", "S001"), "rule", r -> r.addDefaultImpact(MAINTAINABILITY, LOW).setIsAdHoc(true));
@@ -435,7 +435,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void load_hotspots_from_report_should_not_map_impacts() {
+  void loadHotspotsFromReportShouldNotMapImpacts() {
     // Security Hotspots cannot be mapped to a Software Quality, so hotspot issues from a report must have no impacts.
     // It may happen that a hotspot rule contains impacts (however, it shouldn't). See SONAR-30563.
     RuleKey ruleKey = RuleKey.of("java", "S001");
@@ -459,7 +459,7 @@ class TrackerRawInputFactoryTest {
 
   @ParameterizedTest
   @MethodSource("ruleTypeAndStatusByIssueType")
-  void load_external_issues_from_report_with_default_effort(IssueType issueType, RuleType expectedRuleType, String expectedStatus) {
+  void loadExternalIssuesFromReportWithDefaultEffort(IssueType issueType, RuleType expectedRuleType, String expectedStatus) {
     registerRule(RuleKey.of("external_eslint", "S001"), "rule", r -> r.setIsAdHoc(true));
     ScannerReport.ExternalIssue reportIssue = ScannerReport.ExternalIssue.newBuilder()
       .setTextRange(newTextRange(2))
@@ -491,7 +491,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void create_whenSeverityAndTypeNotProvided_shouldTakeFromTheRule() {
+  void createWhenSeverityAndTypeNotProvidedShouldTakeFromTheRule() {
     registerRule(RuleKey.of("external_eslint", "S001"), "rule", r -> {
       r.setType(RuleType.BUG);
       r.setSeverity(Severity.MAJOR);
@@ -509,7 +509,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void create_whenPluginRuleHasType_shouldTakePrecedenceOverScannerType() {
+  void createWhenPluginRuleHasTypeShouldTakePrecedenceOverScannerType() {
     registerRule(RuleKey.of("external_eslint", "S001"), "rule", r -> {
       r.setType(RuleType.SECURITY_HOTSPOT);
       r.setSeverity(Severity.MAJOR);
@@ -530,7 +530,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void create_whenSeverityAndTypeNotProvidedByIssueAndRule_shouldTakeFromTheRuleImpact() {
+  void createWhenSeverityAndTypeNotProvidedByIssueAndRuleShouldTakeFromTheRuleImpact() {
     registerRule(RuleKey.of("external_eslint", "S001"), "rule",
       r -> r.addDefaultImpact(MAINTAINABILITY, org.sonar.api.issue.impact.Severity.MEDIUM));
     ScannerReport.ExternalIssue reportIssue = createIssue(null, null);
@@ -564,7 +564,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void excludes_issues_on_inactive_rules() {
+  void excludesIssuesOnInactiveRules() {
     RuleKey ruleKey = RuleKey.of("java", "S001");
     ScannerReport.Issue reportIssue = ScannerReport.Issue.newBuilder()
       .setTextRange(newTextRange(2))
@@ -581,7 +581,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void filter_excludes_issues_from_report() {
+  void filterExcludesIssuesFromReport() {
     RuleKey ruleKey = RuleKey.of("java", "S001");
     markRuleAsActive(ruleKey);
     registerRule(ruleKey, "name");
@@ -601,7 +601,7 @@ class TrackerRawInputFactoryTest {
   }
 
   @Test
-  void exclude_issues_on_common_rules() {
+  void excludeIssuesOnCommonRules() {
     RuleKey ruleKey = RuleKey.of(CommonRuleKeys.commonRepositoryForLang("java"), "S001");
     markRuleAsActive(ruleKey);
     ScannerReport.Issue reportIssue = ScannerReport.Issue.newBuilder()

@@ -66,20 +66,20 @@ public class TrackerBaseInputFactoryTest {
   }
 
   @Test
-  public void create_returns_Input_which_retrieves_lines_hashes_of_specified_file_component_when_it_has_no_original_file() {
+  public void createReturnsInputWhichRetrievesLinesHashesOfSpecifiedFileComponentWhenItHasNoOriginalFile() {
     underTest.create(FILE).getLineHashSequence();
 
     verify(fileSourceDao).selectLineHashes(dbSession, FILE_UUID);
   }
 
   @Test
-  public void create_returns_empty_Input_for_folders() {
+  public void createReturnsEmptyInputForFolders() {
     Input<DefaultIssue> input = underTest.create(FOLDER);
     assertThat(input.getIssues()).isEmpty();
   }
 
   @Test
-  public void create_returns_Input_which_retrieves_lines_hashes_of_original_file_of_component_when_it_has_one() {
+  public void createReturnsInputWhichRetrievesLinesHashesOfOriginalFileOfComponentWhenItHasOne() {
     String originalUuid = "original uuid";
 
     when(movedFilesRepository.getOriginalFile(FILE)).thenReturn(
@@ -92,14 +92,14 @@ public class TrackerBaseInputFactoryTest {
   }
 
   @Test
-  public void create_returns_Input_which_retrieves_issues_of_specified_file_component_when_it_has_no_original_file() {
+  public void createReturnsInputWhichRetrievesIssuesOfSpecifiedFileComponentWhenItHasNoOriginalFile() {
     underTest.create(FILE).getIssues();
 
     verify(issuesLoader).loadOpenScannerIssues(FILE_UUID);
   }
 
   @Test
-  public void create_returns_Input_which_retrieves_issues_of_original_file_of_component_when_it_has_one() {
+  public void createReturnsInputWhichRetrievesIssuesOfOriginalFileOfComponentWhenItHasOne() {
     String originalUuid = "original uuid";
 
     when(movedFilesRepository.getOriginalFile(FILE)).thenReturn(
