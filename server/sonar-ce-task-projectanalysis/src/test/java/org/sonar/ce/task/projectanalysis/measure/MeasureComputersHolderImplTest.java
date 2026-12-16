@@ -34,7 +34,7 @@ public class MeasureComputersHolderImplTest {
   private MeasureComputersHolderImpl underTest = new MeasureComputersHolderImpl();
 
   @Test
-  public void get_measure_computers() {
+  public void getMeasureComputers() {
     MeasureComputerWrapper measureComputer = mock(MeasureComputerWrapper.class);
     underTest.setMeasureComputers(Collections.singletonList(measureComputer));
 
@@ -42,21 +42,21 @@ public class MeasureComputersHolderImplTest {
   }
 
   @Test
-  public void get_measure_computers_throws_ISE_if_not_initialized() {
+  public void getMeasureComputersThrowsISEIfNotInitialized() {
     assertThatThrownBy(() -> underTest.getMeasureComputers())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Measure computers have not been initialized yet");
   }
 
   @Test
-  public void set_measure_computers_supports_empty_arg_is_empty() {
+  public void setMeasureComputersSupportsEmptyArgIsEmpty() {
     underTest.setMeasureComputers(ImmutableList.of());
 
     assertThat(underTest.getMeasureComputers()).isEmpty();
   }
 
   @Test
-  public void set_measure_computers_throws_ISE_if_already_initialized() {
+  public void setMeasureComputersThrowsISEIfAlreadyInitialized() {
     assertThatThrownBy(() -> {
       MeasureComputerWrapper measureComputer = mock(MeasureComputerWrapper.class);
       underTest.setMeasureComputers(Collections.singletonList(measureComputer));

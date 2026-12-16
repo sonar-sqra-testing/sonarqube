@@ -50,24 +50,24 @@ public class BatchMeasureToMeasureTest {
   private static final ScannerReport.Measure EMPTY_BATCH_MEASURE = ScannerReport.Measure.newBuilder().build();
 
   @Test
-  public void toMeasure_returns_absent_for_null_argument() {
+  public void toMeasureReturnsAbsentForNullArgument() {
     assertThat(toMeasure(null, SOME_INT_METRIC)).isNotPresent();
   }
 
   @Test
-  public void toMeasure_throws_NPE_if_metric_argument_is_null() {
+  public void toMeasureThrowsNPEIfMetricArgumentIsNull() {
     assertThatThrownBy(() -> toMeasure(EMPTY_BATCH_MEASURE, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void toMeasure_throws_NPE_if_both_arguments_are_null() {
+  public void toMeasureThrowsNPEIfBothArgumentsAreNull() {
     assertThatThrownBy(() -> toMeasure(null, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_string_value_for_LEVEL_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoStringValueForLEVELMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_BATCH_MEASURE, SOME_LEVEL_METRIC);
 
     assertThat(measure).isPresent();
@@ -75,7 +75,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_invalid_string_value_for_LEVEL_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasInvalidStringValueForLEVELMetric() {
     Optional<Measure> measure = toMeasure(ScannerReport.Measure.newBuilder().setStringValue(StringValue.newBuilder().setValue("trololo")).build(), SOME_LEVEL_METRIC);
 
     assertThat(measure).isPresent();
@@ -83,7 +83,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_value_in_wrong_case_for_LEVEL_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasValueInWrongCaseForLEVELMetric() {
     Optional<Measure> measure = toMeasure(ScannerReport.Measure.newBuilder().setStringValue(StringValue.newBuilder().setValue("waRn")).build(), SOME_LEVEL_METRIC);
 
     assertThat(measure).isPresent();
@@ -91,13 +91,13 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_value_for_LEVEL_Metric() {
+  public void toMeasureReturnsValueForLEVELMetric() {
     for (Measure.Level alertStatus : Measure.Level.values()) {
-      verify_toMeasure_returns_value_for_LEVEL_Metric(alertStatus);
+      verifyToMeasureReturnsValueForLEVELMetric(alertStatus);
     }
   }
 
-  private void verify_toMeasure_returns_value_for_LEVEL_Metric(Measure.Level expectedQualityGateStatus) {
+  private void verifyToMeasureReturnsValueForLEVELMetric(Measure.Level expectedQualityGateStatus) {
     Optional<Measure> measure = toMeasure(ScannerReport.Measure.newBuilder().setStringValue(StringValue.newBuilder().setValue(expectedQualityGateStatus.name())).build(),
       SOME_LEVEL_METRIC);
     assertThat(measure).isPresent();
@@ -106,7 +106,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_for_LEVEL_Metric_maps_QualityGateStatus() {
+  public void toMeasureForLEVELMetricMapsQualityGateStatus() {
     ScannerReport.Measure batchMeasure = ScannerReport.Measure.newBuilder()
       .setStringValue(StringValue.newBuilder().setValue(Measure.Level.OK.name()))
       .build();
@@ -119,13 +119,13 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_for_LEVEL_Metric_parses_level_from_data() {
+  public void toMeasureForLEVELMetricParsesLevelFromData() {
     for (Measure.Level level : Measure.Level.values()) {
-      verify_toMeasure_for_LEVEL_Metric_parses_level_from_data(level);
+      verifyToMeasureForLEVELMetricParsesLevelFromData(level);
     }
   }
 
-  private void verify_toMeasure_for_LEVEL_Metric_parses_level_from_data(Measure.Level expectedLevel) {
+  private void verifyToMeasureForLEVELMetricParsesLevelFromData(Measure.Level expectedLevel) {
     ScannerReport.Measure batchMeasure = ScannerReport.Measure.newBuilder()
       .setStringValue(StringValue.newBuilder().setValue(expectedLevel.name()))
       .build();
@@ -137,7 +137,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_Int_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForIntMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_BATCH_MEASURE, SOME_INT_METRIC);
 
     assertThat(measure).isPresent();
@@ -145,7 +145,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_data_and_alert_properties_in_dto_for_Int_Metric() {
+  public void toMeasureMapsDataAndAlertPropertiesInDtoForIntMetric() {
     ScannerReport.Measure batchMeasure = ScannerReport.Measure.newBuilder()
       .setIntValue(IntValue.newBuilder().setValue(10).setData(SOME_DATA))
       .build();
@@ -159,7 +159,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_Long_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForLongMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_BATCH_MEASURE, SOME_LONG_METRIC);
 
     assertThat(measure).isPresent();
@@ -167,7 +167,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_long_part_of_value_in_dto_for_Long_Metric() {
+  public void toMeasureReturnsLongPartOfValueInDtoForLongMetric() {
     Optional<Measure> measure = toMeasure(ScannerReport.Measure.newBuilder().setLongValue(LongValue.newBuilder().setValue(15L)).build(), SOME_LONG_METRIC);
 
     assertThat(measure).isPresent();
@@ -176,7 +176,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_data_and_alert_properties_in_dto_for_Long_Metric() {
+  public void toMeasureMapsDataAndAlertPropertiesInDtoForLongMetric() {
     ScannerReport.Measure batchMeasure = ScannerReport.Measure.newBuilder()
       .setLongValue(LongValue.newBuilder().setValue(10L).setData(SOME_DATA))
       .build();
@@ -190,7 +190,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_Double_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForDoubleMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_BATCH_MEASURE, SOME_DOUBLE_METRIC);
 
     assertThat(measure).isPresent();
@@ -198,7 +198,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_data_and_alert_properties_in_dto_for_Double_Metric() {
+  public void toMeasureMapsDataAndAlertPropertiesInDtoForDoubleMetric() {
     ScannerReport.Measure batchMeasure = ScannerReport.Measure.newBuilder()
       .setDoubleValue(DoubleValue.newBuilder().setValue(10.6395d).setData(SOME_DATA))
       .build();
@@ -212,7 +212,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_Boolean_metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForBooleanMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_BATCH_MEASURE, SOME_BOOLEAN_METRIC);
 
     assertThat(measure).isPresent();
@@ -220,12 +220,12 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_false_value_if_dto_has_invalid_value_for_Boolean_metric() {
-    verify_toMeasure_returns_false_value_if_dto_has_invalid_value_for_Boolean_metric(true);
-    verify_toMeasure_returns_false_value_if_dto_has_invalid_value_for_Boolean_metric(false);
+  public void toMeasureReturnsFalseValueIfDtoHasInvalidValueForBooleanMetric() {
+    verifyToMeasureReturnsFalseValueIfDtoHasInvalidValueForBooleanMetric(true);
+    verifyToMeasureReturnsFalseValueIfDtoHasInvalidValueForBooleanMetric(false);
   }
 
-  private void verify_toMeasure_returns_false_value_if_dto_has_invalid_value_for_Boolean_metric(boolean expected) {
+  private void verifyToMeasureReturnsFalseValueIfDtoHasInvalidValueForBooleanMetric(boolean expected) {
     Optional<Measure> measure = toMeasure(ScannerReport.Measure.newBuilder().setBooleanValue(BoolValue.newBuilder().setValue(expected)).build(), SOME_BOOLEAN_METRIC);
 
     assertThat(measure).isPresent();
@@ -234,7 +234,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_data_and_alert_properties_in_dto_for_Boolean_metric() {
+  public void toMeasureMapsDataAndAlertPropertiesInDtoForBooleanMetric() {
     ScannerReport.Measure batchMeasure = ScannerReport.Measure.newBuilder()
       .setBooleanValue(BoolValue.newBuilder().setValue(true).setData(SOME_DATA)).build();
 
@@ -247,7 +247,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_String_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForStringMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_BATCH_MEASURE, SOME_STRING_METRIC);
 
     assertThat(measure).isPresent();
@@ -255,7 +255,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_alert_properties_in_dto_for_String_Metric() {
+  public void toMeasureMapsAlertPropertiesInDtoForStringMetric() {
     ScannerReport.Measure batchMeasure = ScannerReport.Measure.newBuilder()
       .setStringValue(StringValue.newBuilder().setValue(SOME_DATA))
       .build();
@@ -269,7 +269,7 @@ public class BatchMeasureToMeasureTest {
   }
 
   @DataProvider
-  public static Object[][] all_types_batch_measure_builders() {
+  public static Object[][] allTypesBatchMeasureBuilders() {
     return new Object[][] {
       {ScannerReport.Measure.newBuilder().setBooleanValue(BoolValue.newBuilder().setValue(true)), SOME_BOOLEAN_METRIC},
       {ScannerReport.Measure.newBuilder().setIntValue(IntValue.newBuilder().setValue(1)), SOME_INT_METRIC},

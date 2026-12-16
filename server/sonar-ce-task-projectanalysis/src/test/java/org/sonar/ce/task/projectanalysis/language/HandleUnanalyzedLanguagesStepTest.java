@@ -88,7 +88,7 @@ public class HandleUnanalyzedLanguagesStepTest {
   }
 
   @Test
-  public void add_warning_and_measures_in_SQ_community_edition_if_there_are_c_or_cpp_files() {
+  public void addWarningAndMeasuresInSQCommunityEditionIfThereAreCOrCppFiles() {
     when(editionProvider.get()).thenReturn(Optional.of(EditionProvider.Edition.COMMUNITY));
     ScannerReport.AnalysisWarning warning1 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 1").build();
     ScannerReport.AnalysisWarning warning2 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 2").build();
@@ -116,7 +116,7 @@ public class HandleUnanalyzedLanguagesStepTest {
   }
 
   @Test
-  public void adds_warning_and_measures_in_SQ_community_edition_if_there_are_c_files() {
+  public void addsWarningAndMeasuresInSQCommunityEditionIfThereAreCFiles() {
     when(editionProvider.get()).thenReturn(Optional.of(EditionProvider.Edition.COMMUNITY));
     reportReader.setMetadata(ScannerReport.Metadata.newBuilder()
       .putNotAnalyzedIndexedFileCountPerType("c", 10)
@@ -135,7 +135,7 @@ public class HandleUnanalyzedLanguagesStepTest {
   }
 
   @Test
-  public void adds_warning_in_SQ_community_edition_if_there_are_cpp_files() {
+  public void addsWarningInSQCommunityEditionIfThereAreCppFiles() {
     when(editionProvider.get()).thenReturn(Optional.of(EditionProvider.Edition.COMMUNITY));
     reportReader.setMetadata(ScannerReport.Metadata.newBuilder()
       .putNotAnalyzedIndexedFileCountPerType("cpp", 1)
@@ -154,7 +154,7 @@ public class HandleUnanalyzedLanguagesStepTest {
   }
 
   @Test
-  public void do_nothing_SQ_community_edition_if_cpp_files_in_report_is_zero() {
+  public void doNothingSQCommunityEditionIfCppFilesInReportIsZero() {
     when(editionProvider.get()).thenReturn(Optional.of(EditionProvider.Edition.COMMUNITY));
     ScannerReport.AnalysisWarning warning1 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 1").build();
     ScannerReport.AnalysisWarning warning2 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 2").build();
@@ -171,7 +171,7 @@ public class HandleUnanalyzedLanguagesStepTest {
   }
 
   @Test
-  public void execute_does_not_add_a_warning_in_SQ_community_edition_if_no_c_or_cpp_files() {
+  public void executeDoesNotAddAWarningInSQCommunityEditionIfNoCOrCppFiles() {
     when(editionProvider.get()).thenReturn(Optional.of(EditionProvider.Edition.COMMUNITY));
     ScannerReport.AnalysisWarning warning1 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 1").build();
     ScannerReport.AnalysisWarning warning2 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 2").build();
@@ -187,7 +187,7 @@ public class HandleUnanalyzedLanguagesStepTest {
   }
 
   @Test
-  public void execute_does_not_add_a_warning_in_SQ_non_community_edition() {
+  public void executeDoesNotAddAWarningInSQNonCommunityEdition() {
     when(editionProvider.get()).thenReturn(Optional.of(EditionProvider.Edition.ENTERPRISE));
     ScannerReport.AnalysisWarning warning1 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 1").build();
     ScannerReport.AnalysisWarning warning2 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 2").build();

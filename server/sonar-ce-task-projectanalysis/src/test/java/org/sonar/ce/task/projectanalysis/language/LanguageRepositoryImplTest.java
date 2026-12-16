@@ -33,18 +33,18 @@ public class LanguageRepositoryImplTest {
   private static final Language SOME_LANGUAGE = createLanguage(SOME_LANGUAGE_KEY, "_name");
 
   @Test
-  public void constructor_fails_is_language_have_the_same_key() {
+  public void constructorFailsIsLanguageHaveTheSameKey() {
     assertThatThrownBy(() -> new LanguageRepositoryImpl(createLanguage(SOME_LANGUAGE_KEY, " 1"), createLanguage(SOME_LANGUAGE_KEY, " 2")))
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  public void find_on_empty_LanguageRepository_returns_absent() {
+  public void findOnEmptyLanguageRepositoryReturnsAbsent() {
     assertThat(new LanguageRepositoryImpl().find(ANY_KEY)).isEmpty();
   }
 
   @Test
-  public void find_by_key_returns_the_same_object() {
+  public void findByKeyReturnsTheSameObject() {
     LanguageRepositoryImpl languageRepository = new LanguageRepositoryImpl(SOME_LANGUAGE);
     Optional<Language> language = languageRepository.find(SOME_LANGUAGE_KEY);
     assertThat(language)
@@ -53,7 +53,7 @@ public class LanguageRepositoryImplTest {
   }
 
   @Test
-  public void find_by_other_key_returns_absent() {
+  public void findByOtherKeyReturnsAbsent() {
     LanguageRepositoryImpl languageRepository = new LanguageRepositoryImpl(SOME_LANGUAGE);
     Optional<Language> language = languageRepository.find(ANY_KEY);
     assertThat(language).isEmpty();
