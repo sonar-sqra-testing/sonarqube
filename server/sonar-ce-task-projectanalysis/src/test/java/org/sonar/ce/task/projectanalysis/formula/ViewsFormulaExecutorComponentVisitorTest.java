@@ -85,7 +85,7 @@ public class ViewsFormulaExecutorComponentVisitorTest {
   public MeasureRepositoryRule measureRepository = MeasureRepositoryRule.create(treeRootHolder, metricRepository);
 
   @Test
-  public void verify_aggregation_on_value() {
+  public void verifyAggregationOnValue() {
     treeRootHolder.setRoot(BALANCED_COMPONENT_TREE);
     addRawMeasure(PROJECT_VIEW_1_REF, 1, LINES_KEY);
     addRawMeasure(PROJECT_VIEW_2_REF, 2, LINES_KEY);
@@ -107,7 +107,7 @@ public class ViewsFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void verify_multi_metric_formula_support_and_aggregation() {
+  public void verifyMultiMetricFormulaSupportAndAggregation() {
     treeRootHolder.setRoot(BALANCED_COMPONENT_TREE);
     addRawMeasure(PROJECT_VIEW_1_REF, 1, LINES_KEY);
     addRawMeasure(PROJECT_VIEW_2_REF, 2, LINES_KEY);
@@ -125,7 +125,7 @@ public class ViewsFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void verify_no_measure_added_on_projectView() {
+  public void verifyNoMeasureAddedOnProjectView() {
     ViewsComponent project = ViewsComponent.builder(VIEW, ROOT_REF)
       .addChildren(
         ViewsComponent.builder(SUBVIEW, SUBVIEW_1_REF)
@@ -148,7 +148,7 @@ public class ViewsFormulaExecutorComponentVisitorTest {
   }
 
   @Test
-  public void add_measure_even_if_leaf_is_not_a_PROJECT_VIEW() {
+  public void addMeasureEvenIfLeafIsNotAProjectView() {
     ViewsComponent project = ViewsComponent.builder(VIEW, ROOT_REF)
       .addChildren(
         ViewsComponent.builder(SUBVIEW, SUBVIEW_1_REF)

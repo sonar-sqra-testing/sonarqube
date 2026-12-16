@@ -43,21 +43,21 @@ public class MutableMovedFilesRepositoryImplTest {
   private MutableMovedFilesRepositoryImpl underTest = new MutableMovedFilesRepositoryImpl();
 
   @Test
-  public void setOriginalFile_throws_NPE_when_file_is_null() {
+  public void setOriginalFileThrowsNPEWhenFileIsNull() {
     assertThatThrownBy(() -> underTest.setOriginalFile(null, SOME_ORIGINAL_FILE))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("file can't be null");
   }
 
   @Test
-  public void setOriginalFile_throws_NPE_when_originalFile_is_null() {
+  public void setOriginalFileThrowsNPEWhenOriginalFileIsNull() {
     assertThatThrownBy(() -> underTest.setOriginalFile(SOME_FILE, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("originalFile can't be null");
   }
 
   @Test
-  public void setOriginalFile_throws_IAE_when_type_is_no_FILE() {
+  public void setOriginalFileThrowsIAEWhenTypeIsNoFILE() {
     for (Component component : COMPONENTS_EXCEPT_FILE) {
       try {
         underTest.setOriginalFile(component, SOME_ORIGINAL_FILE);
@@ -71,7 +71,7 @@ public class MutableMovedFilesRepositoryImplTest {
   }
 
   @Test
-  public void setOriginalFile_throws_ISE_if_settings_another_originalFile() {
+  public void setOriginalFileThrowsISEIfSettingsAnotherOriginalFile() {
     underTest.setOriginalFile(SOME_FILE, SOME_ORIGINAL_FILE);
 
     assertThatThrownBy(() -> underTest.setOriginalFile(SOME_FILE, new MovedFilesRepository.OriginalFile("uudi", "key")))
@@ -81,7 +81,7 @@ public class MutableMovedFilesRepositoryImplTest {
   }
 
   @Test
-  public void setOriginalFile_does_not_fail_if_same_original_file_is_added_multiple_times_for_the_same_component() {
+  public void setOriginalFileDoesNotFailIfSameOriginalFileIsAddedMultipleTimesForTheSameComponent() {
     underTest.setOriginalFile(SOME_FILE, SOME_ORIGINAL_FILE);
 
     for (int i = 0; i < 1 + Math.abs(new Random().nextInt(10)); i++) {
@@ -90,20 +90,20 @@ public class MutableMovedFilesRepositoryImplTest {
   }
 
   @Test
-  public void setOriginalFile_does_not_fail_when_originalFile_is_added_twice_for_different_files() {
+  public void setOriginalFileDoesNotFailWhenOriginalFileIsAddedTwiceForDifferentFiles() {
     underTest.setOriginalFile(SOME_FILE, SOME_ORIGINAL_FILE);
     underTest.setOriginalFile(builder(Component.Type.FILE, 2).build(), SOME_ORIGINAL_FILE);
   }
 
   @Test
-  public void getOriginalFile_throws_NPE_when_file_is_null() {
+  public void getOriginalFileThrowsNPEWhenFileIsNull() {
     assertThatThrownBy(() -> underTest.getOriginalFile(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("file can't be null");
   }
 
   @Test
-  public void getOriginalFile_returns_absent_for_any_component_type_when_empty() {
+  public void getOriginalFileReturnsAbsentForAnyComponentTypeWhenEmpty() {
     assertThat(underTest.getOriginalFile(SOME_FILE)).isEmpty();
     for (Component component : COMPONENTS_EXCEPT_FILE) {
       assertThat(underTest.getOriginalFile(component)).isEmpty();
@@ -111,7 +111,7 @@ public class MutableMovedFilesRepositoryImplTest {
   }
 
   @Test
-  public void getOriginalFile_returns_absent_for_any_type_of_Component_but_file_when_non_empty() {
+  public void getOriginalFileReturnsAbsentForAnyTypeOfComponentButFileWhenNonEmpty() {
     underTest.setOriginalFile(SOME_FILE, SOME_ORIGINAL_FILE);
 
     for (Component component : COMPONENTS_EXCEPT_FILE) {
@@ -121,7 +121,7 @@ public class MutableMovedFilesRepositoryImplTest {
   }
 
   @Test
-  public void getOriginalFile_returns_originalFile_base_on_file_key() {
+  public void getOriginalFileReturnsOriginalFileBaseOnFileKey() {
     underTest.setOriginalFile(SOME_FILE, SOME_ORIGINAL_FILE);
 
     assertThat(underTest.getOriginalFile(SOME_FILE)).contains(SOME_ORIGINAL_FILE);

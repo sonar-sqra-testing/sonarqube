@@ -39,12 +39,12 @@ public class LongSumCounterTest {
   SumCounter sumCounter = new LongSumCounter(METRIC_KEY);
 
   @Test
-  public void no_value_when_no_aggregation() {
+  public void noValueWhenNoAggregation() {
     assertThat(sumCounter.getValue()).isNotPresent();
   }
 
   @Test
-  public void aggregate_from_context() {
+  public void aggregateFromContext() {
     when(counterInitializationContext.getMeasure(METRIC_KEY)).thenReturn(Optional.of(Measure.newMeasureBuilder().create(MEASURE_VALUE)));
 
     sumCounter.initialize(counterInitializationContext);
@@ -53,7 +53,7 @@ public class LongSumCounterTest {
   }
 
   @Test
-  public void no_value_when_aggregate_from_context_but_no_measure() {
+  public void noValueWhenAggregateFromContextButNoMeasure() {
     when(counterInitializationContext.getMeasure(anyString())).thenReturn(Optional.empty());
 
     sumCounter.initialize(counterInitializationContext);
@@ -62,7 +62,7 @@ public class LongSumCounterTest {
   }
 
   @Test
-  public void aggregate_from_counter() {
+  public void aggregateFromCounter() {
     when(counterInitializationContext.getMeasure(METRIC_KEY)).thenReturn(Optional.of(Measure.newMeasureBuilder().create(MEASURE_VALUE)));
     SumCounter anotherCounter = new LongSumCounter(METRIC_KEY);
     anotherCounter.initialize(counterInitializationContext);
@@ -73,7 +73,7 @@ public class LongSumCounterTest {
   }
 
   @Test
-  public void no_value_when_aggregate_from_empty_aggregator() {
+  public void noValueWhenAggregateFromEmptyAggregator() {
     SumCounter anotherCounter = new LongSumCounter(METRIC_KEY);
 
     sumCounter.aggregate(anotherCounter);

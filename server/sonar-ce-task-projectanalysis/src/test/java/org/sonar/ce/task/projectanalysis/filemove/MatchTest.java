@@ -31,27 +31,27 @@ public class MatchTest {
   private Match underTest = new Match(SOME_KEY, SOME_REPORT_KEY);
 
   @Test
-  public void constructor_key_argument_can_be_null() {
+  public void constructorKeyArgumentCanBeNull() {
     new Match(null, SOME_REPORT_KEY);
   }
 
   @Test
-  public void constructor_reportKey_argument_can_be_null() {
+  public void constructorReportKeyArgumentCanBeNull() {
     new Match(SOME_KEY, null);
   }
 
   @Test
-  public void getDbKey_returns_first_constructor_argument() {
+  public void getDbKeyReturnsFirstConstructorArgument() {
     assertThat(underTest.dbUuid()).isEqualTo(SOME_KEY);
   }
 
   @Test
-  public void getDbKey_returns_second_constructor_argument() {
+  public void getDbKeyReturnsSecondConstructorArgument() {
     assertThat(underTest.reportUuid()).isEqualTo(SOME_REPORT_KEY);
   }
 
   @Test
-  public void equals_is_based_on_both_properties() {
+  public void equalsIsBasedOnBothProperties() {
     assertThat(underTest)
       .isEqualTo(new Match(SOME_KEY, SOME_REPORT_KEY))
       .isNotEqualTo(new Match("other key", SOME_REPORT_KEY))
@@ -62,7 +62,7 @@ public class MatchTest {
   }
 
   @Test
-  public void hashcode_is_base_on_both_properties() {
+  public void hashcodeIsBaseOnBothProperties() {
     int hashCode = underTest.hashCode();
     assertThat(hashCode)
       .isEqualTo(new Match(SOME_KEY, SOME_REPORT_KEY).hashCode())
@@ -74,7 +74,7 @@ public class MatchTest {
   }
 
   @Test
-  public void toString_prints_both_properties() {
+  public void toStringPrintsBothProperties() {
     assertThat(underTest).hasToString("{key=>reportKey}");
   }
 }

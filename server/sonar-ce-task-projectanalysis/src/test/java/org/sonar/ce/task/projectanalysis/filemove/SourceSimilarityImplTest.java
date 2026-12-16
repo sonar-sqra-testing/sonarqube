@@ -33,27 +33,27 @@ public class SourceSimilarityImplTest {
   private SourceSimilarityImpl underTest = new SourceSimilarityImpl();
 
   @Test
-  public void zero_if_fully_different() {
+  public void zeroIfFullyDifferent() {
     List<String> left = asList("a", "b", "c");
     List<String> right = asList("d", "e");
     assertThat(underTest.score(left, right)).isZero();
   }
 
   @Test
-  public void one_hundred_if_same() {
+  public void oneHundredIfSame() {
     assertThat(underTest.score(asList("a", "b", "c"), asList("a", "b", "c"))).isEqualTo(100);
     assertThat(underTest.score(asList(""), asList(""))).isEqualTo(100);
   }
 
   @Test
-  public void partially_same() {
+  public void partiallySame() {
     assertThat(underTest.score(asList("a", "b", "c", "d"), asList("a", "b", "e", "f"))).isEqualTo(50);
     assertThat(underTest.score(asList("a"), asList("a", "b", "c"))).isEqualTo(33);
     assertThat(underTest.score(asList("a", "b", "c"), asList("a"))).isEqualTo(33);
   }
 
   @Test
-  public void finding_threshold_in_line_count_to_go_below_85_score() {
+  public void findingThresholdInLineCountToGoBelow85Score() {
     assertThat(underTest.score(listOf(100), listOf(115))).isEqualTo(86);
     assertThat(underTest.score(listOf(100), listOf(116))).isEqualTo(86);
     assertThat(underTest.score(listOf(100), listOf(117))).isEqualTo(85); // 85.47% - 117%
@@ -88,13 +88,13 @@ public class SourceSimilarityImplTest {
   }
 
   @Test
-  public void verify_84_percent_ratio_for_lower_bound() {
+  public void verify84PercentRatioForLowerBound() {
     IntStream.range(0, 1000)
       .forEach(ref -> lowerBoundGivesNonMeaningfulScore(ref, 0.84));
   }
 
   @Test
-  public void verify_118_percent_ratio_for_upper_bound() {
+  public void verify118PercentRatioForUpperBound() {
     IntStream.range(0, 1000)
       .forEach(ref -> upperBoundGivesNonMeaningfulScore(ref, 1.18));
   }
@@ -121,7 +121,7 @@ public class SourceSimilarityImplTest {
   }
 
   @Test
-  public void two_empty_lists_are_not_considered_as_equal() {
+  public void twoEmptyListsAreNotConsideredAsEqual() {
     assertThat(underTest.score(emptyList(), emptyList())).isZero();
   }
 }

@@ -35,7 +35,7 @@ public class MatchesByScoreTest {
   private static final List<Match> NO_MATCH = null;
 
   @Test
-  public void creates_returns_always_the_same_instance_of_maxScore_is_less_than_min_required_score() {
+  public void createsReturnsAlwaysTheSameInstanceOfMaxScoreIsLessThanMinRequiredScore() {
     ScoreFile[] doesNotMatterRemovedFiles = new ScoreFile[0];
     ScoreFile[] doesNotMatterNewFiles = new ScoreFile[0];
     int[][] doesNotMatterScores = new int[0][0];
@@ -51,7 +51,7 @@ public class MatchesByScoreTest {
   }
 
   @Test
-  public void creates_supports_score_with_same_value_as_min_required_score() {
+  public void createsSupportsScoreWithSameValueAsMinRequiredScore() {
     int maxScore = 92;
     int[][] scores = {
       {maxScore},
