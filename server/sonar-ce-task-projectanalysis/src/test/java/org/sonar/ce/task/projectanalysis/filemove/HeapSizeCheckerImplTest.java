@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class HeapSizeCheckerImplTest {
 
   @Test
-  void checkHeapLimits_shouldPass_whenEnoughHeap() {
+  void checkHeapLimitsShouldPassWhenEnoughHeap() {
     verifyPasses(1, 15000, 15000);
     verifyPasses(2, 15000, 15000);
     verifyPasses(4, 30000, 30000);
@@ -36,7 +36,7 @@ class HeapSizeCheckerImplTest {
   }
 
   @Test
-  void checkHeapLimits_shouldFail_whenNotEnoughHeap() {
+  void checkHeapLimitsShouldFailWhenNotEnoughHeap() {
     verifyFails(1, 18000, 18000, 1.2f);
     verifyFails(2, 25000, 22000, 2.0f);
     verifyFails(4, 35000, 36000, 4.7f);

@@ -94,7 +94,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_duplicated_blocks_one_for_original_one_for_each_InnerDuplicate() {
+  public void computeDuplicatedBlocksOneForOriginalOneForEachInnerDuplicate() {
     TextBlock original = new TextBlock(1, 1);
     duplicationRepository.addDuplication(FILE_1_REF, original, new TextBlock(2, 2), new TextBlock(3, 3), new TextBlock(2, 3));
 
@@ -104,7 +104,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void dont_compute_duplicated_blocks_for_test_files() {
+  public void dontComputeDuplicatedBlocksForTestFiles() {
     duplicationRepository.addDuplication(FILE_5_REF, new TextBlock(1, 1), new TextBlock(3, 3));
     duplicationRepository.addDuplication(FILE_5_REF, new TextBlock(2, 2), new TextBlock(3, 3));
 
@@ -116,7 +116,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_duplicated_blocks_does_not_count_blocks_only_once_it_assumes_consistency_from_duplication_data() {
+  public void computeDuplicatedBlocksDoesNotCountBlocksOnlyOnceItAssumesConsistencyFromDuplicationData() {
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(1, 1), new TextBlock(3, 3));
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(2, 2), new TextBlock(3, 3));
 
@@ -126,7 +126,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_duplicated_blocks_one_for_original_and_ignores_InProjectDuplicate() {
+  public void computeDuplicatedBlocksOneForOriginalAndIgnoresInProjectDuplicate() {
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(1, 1), FILE_2_REF, new TextBlock(2, 2));
 
     underTest.execute();
@@ -135,7 +135,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_duplicated_blocks_one_for_original_and_ignores_CrossProjectDuplicate() {
+  public void computeDuplicatedBlocksOneForOriginalAndIgnoresCrossProjectDuplicate() {
     duplicationRepository.addCrossProjectDuplication(FILE_1_REF, new TextBlock(1, 1), SOME_FILE_KEY, new TextBlock(2, 2));
 
     underTest.execute();
@@ -144,7 +144,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_blocks_from_single_duplication() {
+  public void computeAndAggregateDuplicatedBlocksFromSingleDuplication() {
     addDuplicatedBlock(FILE_1_REF, 10);
     addDuplicatedBlock(FILE_2_REF, 40);
     addDuplicatedBlock(FILE_4_REF, 5);
@@ -160,14 +160,14 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_blocks_to_zero_when_no_duplication() {
+  public void computeAndAggregateDuplicatedBlocksToZeroWhenNoDuplication() {
     underTest.execute();
 
     assertComputedAndAggregatedToZeroInt(DUPLICATED_BLOCKS_KEY);
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_InnerDuplicate_of_a_single_line() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndInnerDuplicateOfASingleLine() {
     TextBlock original = new TextBlock(1, 1);
     duplicationRepository.addDuplication(FILE_1_REF, original, new TextBlock(2, 2));
 
@@ -177,7 +177,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_ignores_InProjectDuplicate() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndIgnoresInProjectDuplicate() {
     TextBlock original = new TextBlock(1, 1);
     duplicationRepository.addDuplication(FILE_1_REF, original, FILE_2_REF, new TextBlock(2, 2));
 
@@ -187,7 +187,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_ignores_CrossProjectDuplicate() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndIgnoresCrossProjectDuplicate() {
     TextBlock original = new TextBlock(1, 1);
     duplicationRepository.addCrossProjectDuplication(FILE_1_REF, original, SOME_FILE_KEY, new TextBlock(2, 2));
 
@@ -197,7 +197,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_InnerDuplicate() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndInnerDuplicate() {
     TextBlock original = new TextBlock(1, 5);
     duplicationRepository.addDuplication(FILE_1_REF, original, new TextBlock(10, 11));
 
@@ -207,7 +207,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_InnerDuplicate_only_once() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndInnerDuplicateOnlyOnce() {
     TextBlock original = new TextBlock(1, 12);
     duplicationRepository.addDuplication(FILE_1_REF, original, new TextBlock(10, 11), new TextBlock(11, 15));
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(2, 2), new TextBlock(96, 96));
@@ -218,7 +218,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_files() {
+  public void computeAndAggregateDuplicatedFiles() {
     addDuplicatedBlock(FILE_1_REF, 2);
     addDuplicatedBlock(FILE_3_REF, 10);
     addDuplicatedBlock(FILE_4_REF, 50);
@@ -234,14 +234,14 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_and_aggregate_zero_duplicated_files_when_no_duplication_data() {
+  public void computeAndAggregateZeroDuplicatedFilesWhenNoDuplicationData() {
     underTest.execute();
 
     assertComputedAndAggregatedToZeroInt(DUPLICATED_FILES_KEY);
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_lines() {
+  public void computeAndAggregateDuplicatedLines() {
     addDuplicatedBlock(FILE_1_REF, 10);
     addDuplicatedBlock(FILE_2_REF, 9);
     addDuplicatedBlock(FILE_4_REF, 7);
@@ -257,14 +257,14 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_and_aggregate_zero_duplicated_line_when_no_duplication() {
+  public void computeAndAggregateZeroDuplicatedLineWhenNoDuplication() {
     underTest.execute();
 
     assertComputedAndAggregatedToZeroInt(DUPLICATED_LINES_KEY);
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_lines_density_using_lines() {
+  public void computeAndAggregateDuplicatedLinesDensityUsingLines() {
     addDuplicatedBlock(FILE_1_REF, 2);
     addDuplicatedBlock(FILE_2_REF, 3);
 
@@ -285,7 +285,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_zero_percent_duplicated_lines_density_when_there_is_no_duplication() {
+  public void computeZeroPercentDuplicatedLinesDensityWhenThereIsNoDuplication() {
     when(FILE_1_ATTRS.getLines()).thenReturn(10);
     when(FILE_2_ATTRS.getLines()).thenReturn(40);
 
@@ -300,7 +300,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void dont_compute_duplicated_lines_density_when_lines_is_zero() {
+  public void dontComputeDuplicatedLinesDensityWhenLinesIsZero() {
     when(FILE_1_ATTRS.getLines()).thenReturn(0);
     when(FILE_2_ATTRS.getLines()).thenReturn(0);
     underTest.execute();
@@ -308,7 +308,7 @@ public class DuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_100_percent_duplicated_lines_density() {
+  public void compute100PercentDuplicatedLinesDensity() {
     addDuplicatedBlock(FILE_1_REF, 2);
     addDuplicatedBlock(FILE_2_REF, 3);
 

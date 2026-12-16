@@ -84,7 +84,7 @@ public class ViewsDuplicationMeasuresTest {
   private DuplicationMeasures underTest = new DuplicationMeasures(treeRootHolder, metricRepository, measureRepository);
 
   @Test
-  public void aggregate_duplicated_blocks() {
+  public void aggregateDuplicatedBlocks() {
     addRawMeasure(PROJECT_VIEW_1_REF, DUPLICATED_BLOCKS_KEY, 10);
     addRawMeasure(PROJECT_VIEW_2_REF, DUPLICATED_BLOCKS_KEY, 40);
     addRawMeasure(PROJECT_VIEW_3_REF, DUPLICATED_BLOCKS_KEY, 60);
@@ -98,7 +98,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void aggregate_zero_duplicated_blocks() {
+  public void aggregateZeroDuplicatedBlocks() {
     addRawMeasure(PROJECT_VIEW_1_REF, DUPLICATED_BLOCKS_KEY, 0);
     addRawMeasure(PROJECT_VIEW_2_REF, DUPLICATED_BLOCKS_KEY, 0);
     // no raw measure for PROJECT_VIEW_3_REF
@@ -112,7 +112,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void aggregate_zero_duplicated_blocks_when_no_data() {
+  public void aggregateZeroDuplicatedBlocksWhenNoData() {
     underTest.execute();
 
     assertNoNewRawMeasuresOnProjectViews();
@@ -122,7 +122,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void aggregate_duplicated_files() {
+  public void aggregateDuplicatedFiles() {
     addRawMeasure(PROJECT_VIEW_1_REF, DUPLICATED_FILES_KEY, 10);
     addRawMeasure(PROJECT_VIEW_2_REF, DUPLICATED_FILES_KEY, 40);
     addRawMeasure(PROJECT_VIEW_3_REF, DUPLICATED_FILES_KEY, 70);
@@ -136,7 +136,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void aggregate_zero_duplicated_files() {
+  public void aggregateZeroDuplicatedFiles() {
     addRawMeasure(PROJECT_VIEW_1_REF, DUPLICATED_FILES_KEY, 0);
     addRawMeasure(PROJECT_VIEW_2_REF, DUPLICATED_FILES_KEY, 0);
     // no raw measure for PROJECT_VIEW_3_REF
@@ -150,7 +150,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void aggregate_zero_duplicated_files_when_no_data() {
+  public void aggregateZeroDuplicatedFilesWhenNoData() {
     underTest.execute();
 
     assertNoNewRawMeasuresOnProjectViews();
@@ -160,7 +160,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void aggregate_duplicated_lines() {
+  public void aggregateDuplicatedLines() {
     addRawMeasure(PROJECT_VIEW_1_REF, DUPLICATED_LINES_KEY, 10);
     addRawMeasure(PROJECT_VIEW_2_REF, DUPLICATED_LINES_KEY, 40);
     addRawMeasure(PROJECT_VIEW_3_REF, DUPLICATED_LINES_KEY, 50);
@@ -174,7 +174,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void aggregate_zero_duplicated_line() {
+  public void aggregateZeroDuplicatedLine() {
     addRawMeasure(PROJECT_VIEW_1_REF, DUPLICATED_LINES_KEY, 0);
     addRawMeasure(PROJECT_VIEW_2_REF, DUPLICATED_LINES_KEY, 0);
     // no raw measure for PROJECT_VIEW_3_REF
@@ -188,7 +188,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void aggregate_zero_duplicated_line_when_no_data() {
+  public void aggregateZeroDuplicatedLineWhenNoData() {
     underTest.execute();
 
     assertNoNewRawMeasuresOnProjectViews();
@@ -198,7 +198,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_lines_density_using_lines() {
+  public void computeAndAggregateDuplicatedLinesDensityUsingLines() {
     addRawMeasure(PROJECT_VIEW_1_REF, DUPLICATED_LINES_KEY, 2);
     addRawMeasure(PROJECT_VIEW_2_REF, DUPLICATED_LINES_KEY, 3);
     addRawMeasure(PROJECT_VIEW_3_REF, DUPLICATED_LINES_KEY, 4);
@@ -216,7 +216,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_zero_percent_duplicated_lines_density_when_duplicated_lines_are_zero() {
+  public void computeZeroPercentDuplicatedLinesDensityWhenDuplicatedLinesAreZero() {
     addRawMeasure(PROJECT_VIEW_1_REF, DUPLICATED_LINES_KEY, 0);
     addRawMeasure(PROJECT_VIEW_2_REF, DUPLICATED_LINES_KEY, 0);
     // no raw measure for PROJECT_VIEW_3_REF
@@ -233,7 +233,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void not_compute_duplicated_lines_density_when_lines_is_zero() {
+  public void notComputeDuplicatedLinesDensityWhenLinesIsZero() {
     addRawMeasure(PROJECT_VIEW_1_REF, LINES_KEY, 0);
     addRawMeasure(PROJECT_VIEW_2_REF, LINES_KEY, 0);
     // no raw measure for PROJECT_VIEW_3_REF
@@ -247,7 +247,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void not_compute_duplicated_lines_density_when_ncloc_and_comment_are_zero() {
+  public void notComputeDuplicatedLinesDensityWhenNclocAndCommentAreZero() {
     addRawMeasure(PROJECT_VIEW_1_REF, COMMENT_LINES_KEY, 0);
     addRawMeasure(PROJECT_VIEW_2_REF, COMMENT_LINES_KEY, 0);
     // no raw measure for PROJECT_VIEW_3_REF
@@ -267,7 +267,7 @@ public class ViewsDuplicationMeasuresTest {
   }
 
   @Test
-  public void compute_100_percent_duplicated_lines_density() {
+  public void compute100PercentDuplicatedLinesDensity() {
     addRawMeasure(PROJECT_VIEW_1_REF, DUPLICATED_LINES_KEY, 2);
     addRawMeasure(PROJECT_VIEW_2_REF, DUPLICATED_LINES_KEY, 3);
     // no raw measure for PROJECT_VIEW_3_REF

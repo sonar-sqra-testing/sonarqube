@@ -68,7 +68,7 @@ public class IntegrateCrossProjectDuplicationsTest {
     duplicationRepository, ceTaskMessages, system);
 
   @Test
-  public void add_duplications_from_two_blocks() {
+  public void addDuplicationsFromTwoBlocks() {
     settings.setProperty("sonar.cpd.xoo.minimumTokens", 10);
 
     Collection<Block> originBlocks = asList(
@@ -109,7 +109,7 @@ public class IntegrateCrossProjectDuplicationsTest {
   }
 
   @Test
-  public void add_duplications_from_a_single_block() {
+  public void addDuplicationsFromASingleBlock() {
     settings.setProperty("sonar.cpd.xoo.minimumTokens", 10);
 
     Collection<Block> originBlocks = singletonList(
@@ -138,7 +138,7 @@ public class IntegrateCrossProjectDuplicationsTest {
   }
 
   @Test
-  public void add_no_duplication_from_current_file() {
+  public void addNoDuplicationFromCurrentFile() {
     settings.setProperty("sonar.cpd.xoo.minimumTokens", 10);
 
     Collection<Block> originBlocks = asList(
@@ -172,7 +172,7 @@ public class IntegrateCrossProjectDuplicationsTest {
   }
 
   @Test
-  public void add_no_duplication_when_not_enough_tokens() {
+  public void addNoDuplicationWhenNotEnoughTokens() {
     settings.setProperty("sonar.cpd.xoo.minimumTokens", 10);
 
     Collection<Block> originBlocks = singletonList(
@@ -199,7 +199,7 @@ public class IntegrateCrossProjectDuplicationsTest {
   }
 
   @Test
-  public void add_no_duplication_when_no_duplicated_blocks() {
+  public void addNoDuplicationWhenNoDuplicatedBlocks() {
     settings.setProperty("sonar.cpd.xoo.minimumTokens", 10);
 
     Collection<Block> originBlocks = singletonList(
@@ -217,7 +217,7 @@ public class IntegrateCrossProjectDuplicationsTest {
   }
 
   @Test
-  public void add_duplication_for_java_even_when_no_token() {
+  public void addDuplicationForJavaEvenWhenNoToken() {
     Component javaFile = builder(FILE, 1)
       .setKey(ORIGIN_FILE_KEY)
       .setFileAttributes(new FileAttributes(false, "java", 10))
@@ -249,7 +249,7 @@ public class IntegrateCrossProjectDuplicationsTest {
   }
 
   @Test
-  public void default_minimum_tokens_is_one_hundred() {
+  public void defaultMinimumTokensIsOneHundred() {
     settings.setProperty("sonar.cpd.xoo.minimumTokens", (Integer) null);
 
     Collection<Block> originBlocks = singletonList(
@@ -277,7 +277,7 @@ public class IntegrateCrossProjectDuplicationsTest {
   }
 
   @Test
-  public void do_not_compute_more_than_one_hundred_duplications_when_too_many_duplicated_references() {
+  public void doNotComputeMoreThanOneHundredDuplicationsWhenTooManyDuplicatedReferences() {
     Collection<Block> originBlocks = new ArrayList<>();
     Collection<Block> duplicatedBlocks = new ArrayList<>();
 
@@ -307,7 +307,7 @@ public class IntegrateCrossProjectDuplicationsTest {
   }
 
   @Test
-  public void do_not_compute_more_than_one_hundred_duplications_when_too_many_duplications() {
+  public void doNotComputeMoreThanOneHundredDuplicationsWhenTooManyDuplications() {
     Collection<Block> originBlocks = new ArrayList<>();
     Collection<Block> duplicatedBlocks = new ArrayList<>();
 
@@ -338,7 +338,7 @@ public class IntegrateCrossProjectDuplicationsTest {
   }
 
   @Test
-  public void log_warning_if_this_deprecated_feature_is_enabled() {
+  public void logWarningIfThisDeprecatedFeatureIsEnabled() {
     when(crossProjectDuplicationStatusHolder.isEnabled()).thenReturn(true);
     system.setNow(1000L);
 

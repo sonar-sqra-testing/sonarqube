@@ -32,49 +32,49 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class TextBlockTest {
 
   @Test
-  public void constructor_throws_IAE_if_start_is_0() {
+  public void constructorThrowsIAEIfStartIs0() {
     assertThatThrownBy(() -> new TextBlock(0, 2))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("First line index must be >= 1");
   }
 
   @Test
-  public void constructor_throws_IAE_if_end_is_less_than_start() {
+  public void constructorThrowsIAEIfEndIsLessThanStart() {
     assertThatThrownBy(() -> new TextBlock(1, 0))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Last line index must be >= first line index");
   }
 
   @Test
-  public void getStart_returns_constructor_argument() {
+  public void getStartReturnsConstructorArgument() {
     TextBlock textBlock = new TextBlock(15, 300);
 
     assertThat(textBlock.getStart()).isEqualTo(15);
   }
 
   @Test
-  public void getEnd_returns_constructor_argument() {
+  public void getEndReturnsConstructorArgument() {
     TextBlock textBlock = new TextBlock(15, 300);
 
     assertThat(textBlock.getEnd()).isEqualTo(300);
   }
 
   @Test
-  public void equals_compares_on_start_and_end() {
+  public void equalsComparesOnStartAndEnd() {
     assertThat(new TextBlock(15, 15)).isEqualTo(new TextBlock(15, 15));
     assertThat(new TextBlock(15, 300)).isEqualTo(new TextBlock(15, 300));
     assertThat(new TextBlock(15, 300)).isNotEqualTo(new TextBlock(15, 15));
   }
 
   @Test
-  public void hashcode_is_based__on_start_and_end() {
+  public void hashcodeIsBasedOnStartAndEnd() {
     assertThat(new TextBlock(15, 15)).hasSameHashCodeAs(new TextBlock(15, 15));
     assertThat(new TextBlock(15, 300)).hasSameHashCodeAs(new TextBlock(15, 300));
     assertThat(new TextBlock(15, 300).hashCode()).isNotEqualTo(new TextBlock(15, 15).hashCode());
   }
 
   @Test
-  public void TextBlock_defines_natural_order_by_start_then_end() {
+  public void textBlockDefinesNaturalOrderByStartThenEnd() {
     TextBlock textBlock1 = new TextBlock(1, 1);
     TextBlock textBlock2 = new TextBlock(1, 2);
     TextBlock textBlock3 = new TextBlock(2, 3);
@@ -89,7 +89,7 @@ public class TextBlockTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     assertThat(new TextBlock(13, 400)).hasToString("TextBlock{start=13, end=400}");
 
   }

@@ -31,19 +31,19 @@ public class EventTest {
   private static final String SOME_DESCRIPTION = "some description";
 
   @Test
-  public void createAlert_fail_fast_null_check_on_null_name() {
+  public void createAlertFailFastNullCheckOnNullName() {
     assertThatThrownBy(() -> Event.createAlert(null, SOME_DATA, SOME_DESCRIPTION))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void createProfile_fail_fast_null_check_on_null_name() {
+  public void createProfileFailFastNullCheckOnNullName() {
     assertThatThrownBy(() -> Event.createProfile(null, SOME_DATA, SOME_DESCRIPTION))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void createAlert_verify_fields() {
+  public void createAlertVerifyFields() {
     Event event = Event.createAlert(SOME_NAME, SOME_DATA, SOME_DESCRIPTION);
     assertThat(event.getName()).isEqualTo(SOME_NAME);
     assertThat(event.getCategory()).isEqualTo(Event.Category.ALERT);
@@ -52,7 +52,7 @@ public class EventTest {
   }
 
   @Test
-  public void createProfile_verify_fields() {
+  public void createProfileVerifyFields() {
     Event event = Event.createProfile(SOME_NAME, SOME_DATA, SOME_DESCRIPTION);
     assertThat(event.getName()).isEqualTo(SOME_NAME);
     assertThat(event.getCategory()).isEqualTo(Event.Category.PROFILE);
@@ -61,7 +61,7 @@ public class EventTest {
   }
 
   @Test
-  public void same_name_and_category_make_equal_events() {
+  public void sameNameAndCategoryMakeEqualEvents() {
     Event source = Event.createAlert(SOME_NAME, null, null);
     assertThat(source)
       .isEqualTo(Event.createAlert(SOME_NAME, null, null))
@@ -70,7 +70,7 @@ public class EventTest {
   }
 
   @Test
-  public void createSqUpgradeEvents_verify_fields() {
+  public void createSqUpgradeEventsVerifyFields() {
     Event event = Event.createSqUpgrade(SOME_NAME);
     assertThat(event.getName()).isEqualTo(SOME_NAME);
     assertThat(event.getCategory()).isEqualTo(Event.Category.SQ_UPGRADE);

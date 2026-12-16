@@ -45,7 +45,7 @@ public class DuplicationRepositoryImplTest {
   private DuplicationRepository underTest = new DuplicationRepositoryImpl();
 
   @Test
-  public void getDuplications_throws_NPE_if_Component_argument_is_null() {
+  public void getDuplicationsThrowsNpeIfComponentArgumentIsNull() {
     assertThatThrownBy(() -> underTest.getDuplications(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("file can not be null");
@@ -53,7 +53,7 @@ public class DuplicationRepositoryImplTest {
 
   @Test
   @UseDataProvider("allComponentTypesButFile")
-  public void getDuplications_throws_IAE_if_Component_type_is_not_FILE(Component.Type type) {
+  public void getDuplicationsThrowsIaeIfComponentTypeIsNotFile(Component.Type type) {
     assertThatThrownBy(() -> {
       Component component = mockComponentGetType(type);
       underTest.getDuplications(component);
@@ -63,19 +63,19 @@ public class DuplicationRepositoryImplTest {
   }
 
   @Test
-  public void getDuplications_returns_empty_set_when_repository_is_empty() {
+  public void getDuplicationsReturnsEmptySetWhenRepositoryIsEmpty() {
     assertNoDuplication(FILE_COMPONENT_1);
   }
 
   @Test
-  public void add_throws_NPE_if_file_argument_is_null() {
+  public void addThrowsNpeIfFileArgumentIsNull() {
     assertThatThrownBy(() -> underTest.add(null, SOME_DUPLICATION))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("file can not be null");
   }
 
   @Test
-  public void addDuplication_inner_throws_NPE_if_duplication_argument_is_null() {
+  public void addDuplicationInnerThrowsNpeIfDuplicationArgumentIsNull() {
     assertThatThrownBy(() -> underTest.add(FILE_COMPONENT_1, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("duplication can not be null");
@@ -83,7 +83,7 @@ public class DuplicationRepositoryImplTest {
 
   @Test
   @UseDataProvider("allComponentTypesButFile")
-  public void addDuplication_inner_throws_IAE_if_file_type_is_not_FILE(Component.Type type) {
+  public void addDuplicationInnerThrowsIaeIfFileTypeIsNotFile(Component.Type type) {
     assertThatThrownBy(() -> {
       Component component = mockComponentGetType(type);
       underTest.add(component, SOME_DUPLICATION);
@@ -93,7 +93,7 @@ public class DuplicationRepositoryImplTest {
   }
 
   @Test
-  public void added_duplication_is_returned_as_is_by_getDuplications() {
+  public void addedDuplicationIsReturnedAsIsByGetDuplications() {
     underTest.add(FILE_COMPONENT_1, SOME_DUPLICATION);
 
     Iterable<Duplication> duplications = underTest.getDuplications(FILE_COMPONENT_1);
@@ -104,7 +104,7 @@ public class DuplicationRepositoryImplTest {
   }
 
   @Test
-  public void added_duplication_does_not_avoid_same_duplication_inserted_twice_but_only_one_is_returned() {
+  public void addedDuplicationDoesNotAvoidSameDuplicationInsertedTwiceButOnlyOneIsReturned() {
     underTest.add(FILE_COMPONENT_1, SOME_DUPLICATION);
     underTest.add(FILE_COMPONENT_1, SOME_DUPLICATION);
 
@@ -116,7 +116,7 @@ public class DuplicationRepositoryImplTest {
   }
 
   @Test
-  public void added_duplications_are_returned_in_any_order_and_associated_to_the_right_file() {
+  public void addedDuplicationsAreReturnedInAnyOrderAndAssociatedToTheRightFile() {
     underTest.add(FILE_COMPONENT_1, SOME_DUPLICATION);
     underTest.add(FILE_COMPONENT_1, createDuplication(2, 4));
     underTest.add(FILE_COMPONENT_1, createDuplication(2, 3));
