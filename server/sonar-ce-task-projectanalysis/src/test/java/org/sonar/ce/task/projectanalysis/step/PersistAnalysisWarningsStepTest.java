@@ -60,7 +60,7 @@ public class PersistAnalysisWarningsStepTest {
   }
 
   @Test
-  public void execute_persists_warnings_from_reportReader() {
+  public void executePersistsWarningsFromReportReader() {
     ScannerReport.AnalysisWarning warning1 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 1").build();
     ScannerReport.AnalysisWarning warning2 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 2").build();
     ImmutableList<ScannerReport.AnalysisWarning> warnings = of(warning1, warning2);
@@ -75,7 +75,7 @@ public class PersistAnalysisWarningsStepTest {
   }
 
   @Test
-  public void execute_does_not_persist_warnings_from_reportReader_when_empty() {
+  public void executeDoesNotPersistWarningsFromReportReaderWhenEmpty() {
     reportReader.setScannerLogs(emptyList());
 
     underTest.execute(new TestComputationStepContext());

@@ -112,7 +112,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void no_event_if_no_base_measure() {
+  public void noEventIfNoBaseMeasure() {
     when(measureRepository.getBaseMeasure(treeRootHolder.getRoot(), qualityProfileMetric)).thenReturn(Optional.empty());
 
     underTest.execute(new TestComputationStepContext());
@@ -121,7 +121,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void no_event_if_no_raw_measure() {
+  public void noEventIfNoRawMeasure() {
     when(measureRepository.getBaseMeasure(treeRootHolder.getRoot(), qualityProfileMetric)).thenReturn(Optional.of(newMeasure()));
     when(measureRepository.getRawMeasure(treeRootHolder.getRoot(), qualityProfileMetric)).thenReturn(Optional.empty());
 
@@ -131,7 +131,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void no_event_if_no_base_and_quality_profile_measure_is_empty() {
+  public void noEventIfNoBaseAndQualityProfileMeasureIsEmpty() {
     mockQualityProfileMeasures(treeRootHolder.getRoot(), null, null);
 
     underTest.execute(new TestComputationStepContext());
@@ -140,7 +140,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void added_event_if_qp_is_added() {
+  public void addedEventIfQpIsAdded() {
     QualityProfile qp = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(NOW));
     qProfileStatusRepository.register(qp.getQpKey(), ADDED);
 
@@ -155,7 +155,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void added_event_uses_language_key_in_message_if_language_not_found() {
+  public void addedEventUsesLanguageKeyInMessageIfLanguageNotFound() {
     QualityProfile qp = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(NOW));
     qProfileStatusRepository.register(qp.getQpKey(), ADDED);
 
@@ -170,7 +170,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void no_more_used_event_if_qp_is_removed() {
+  public void noMoreUsedEventIfQpIsRemoved() {
     QualityProfile qp = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(NOW));
     qProfileStatusRepository.register(qp.getQpKey(), REMOVED);
 
@@ -185,7 +185,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void no_more_used_event_uses_language_key_in_message_if_language_not_found() {
+  public void noMoreUsedEventUsesLanguageKeyInMessageIfLanguageNotFound() {
     QualityProfile qp = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(NOW));
     qProfileStatusRepository.register(qp.getQpKey(), REMOVED);
     mockQualityProfileMeasures(treeRootHolder.getRoot(), arrayOf(qp), null);
@@ -199,7 +199,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void no_event_if_qp_is_unchanged() {
+  public void noEventIfQpIsUnchanged() {
     QualityProfile qp = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(NOW));
     qProfileStatusRepository.register(qp.getQpKey(), UNCHANGED);
     mockQualityProfileMeasures(treeRootHolder.getRoot(), arrayOf(qp), arrayOf(qp));
@@ -210,7 +210,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void changed_event_if_qp_has_been_updated() {
+  public void changedEventIfQpHasBeenUpdated() {
     QualityProfile qp1 = qp(QP_NAME_1, LANGUAGE_KEY_1, BEFORE_DATE);
     QualityProfile qp2 = qp(QP_NAME_1, LANGUAGE_KEY_1, AFTER_DATE);
     qProfileStatusRepository.register(qp2.getQpKey(), UPDATED);
@@ -234,7 +234,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void givenRulesWhereAddedModifiedOrRemoved_whenEventStep_thenQPChangeEventIsAddedWithDetails() {
+  public void givenRulesWhereAddedModifiedOrRemovedWhenEventStepThenQPChangeEventIsAddedWithDetails() {
     QualityProfile qp1 = qp(QP_NAME_1, LANGUAGE_KEY_1, BEFORE_DATE);
     QualityProfile qp2 = qp(QP_NAME_1, LANGUAGE_KEY_1, AFTER_DATE);
 
@@ -261,7 +261,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void givenRuleTextResolverException_whenEventStep_thenLogAndContinue() {
+  public void givenRuleTextResolverExceptionWhenEventStepThenLogAndContinue() {
     // given
     logTester.setLevel(Level.ERROR);
     QualityProfile existingQP = qp(QP_NAME_1, LANGUAGE_KEY_1, BEFORE_DATE);
@@ -283,7 +283,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void givenNoChangesFound_whenEventStep_thenDebugLogAndSkipEvent() {
+  public void givenNoChangesFoundWhenEventStepThenDebugLogAndSkipEvent() {
     // given
     logTester.setLevel(Level.DEBUG);
     QualityProfile existingQP = qp(QP_NAME_1, LANGUAGE_KEY_1, BEFORE_DATE);
@@ -305,7 +305,7 @@ public class QualityProfileEventsStepTest {
   }
 
   @Test
-  public void verify_detection_with_complex_mix_of_qps() {
+  public void verifyDetectionWithComplexMixOfQps() {
     final Set<Event> events = new HashSet<>();
     doAnswer(invocationOnMock -> {
       events.add((Event) invocationOnMock.getArguments()[0]);

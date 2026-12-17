@@ -42,7 +42,7 @@ import static org.mockito.Mockito.mock;
 public class PersistComponentsStepTest {
 
   @Test
-  public void should_fail_if_project_is_not_stored_in_database_yet() {
+  public void shouldFailIfProjectIsNotStoredInDatabaseYet() {
     TreeRootHolder treeRootHolder = mock(TreeRootHolder.class);
     Component component = mock(Component.class);
     DbClient dbClient = mock(DbClient.class);

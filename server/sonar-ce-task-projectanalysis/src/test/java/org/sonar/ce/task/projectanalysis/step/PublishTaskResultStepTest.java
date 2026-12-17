@@ -40,12 +40,12 @@ public class PublishTaskResultStepTest {
   private PublishTaskResultStep underTest = new PublishTaskResultStep(taskResultHolder, analysisMetadataHolder);
 
   @Test
-  public void verify_getDescription() {
+  public void verifyGetDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Publish task results");
   }
 
   @Test
-  public void execute_populate_TaskResultHolder_with_a_TaskResult_with_snapshot_id_of_the_root_taken_from_DbIdsRepository() {
+  public void executePopulateTaskResultHolderWithATaskResultWithSnapshotIdOfTheRootTakenFromDbIdsRepository() {
     analysisMetadataHolder.setUuid(AN_ANALYSIS_UUID);
 
     underTest.execute(new TestComputationStepContext());

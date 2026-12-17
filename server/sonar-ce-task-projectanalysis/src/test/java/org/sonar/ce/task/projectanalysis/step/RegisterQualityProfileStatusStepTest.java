@@ -81,7 +81,7 @@ public class RegisterQualityProfileStatusStepTest {
   }
 
   @Test
-  public void register_nothing_if_no_base_measure() {
+  public void registerNothingIfNoBaseMeasure() {
     when(measureRepository.getBaseMeasure(treeRootHolder.getRoot(), qualityProfileMetric)).thenReturn(Optional.empty());
 
     underTest.execute(new TestComputationStepContext());
@@ -90,7 +90,7 @@ public class RegisterQualityProfileStatusStepTest {
   }
 
   @Test
-  public void register_nothing_if_no_base_and_quality_profile_measure_is_empty() {
+  public void registerNothingIfNoBaseAndQualityProfileMeasureIsEmpty() {
     mockBaseQPMeasures(treeRootHolder.getRoot(), null);
 
     underTest.execute(new TestComputationStepContext());
@@ -99,7 +99,7 @@ public class RegisterQualityProfileStatusStepTest {
   }
 
   @Test
-  public void register_removed_profile() {
+  public void registerRemovedProfile() {
     QualityProfile qp = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(1_704_067_200_000L));
 
     mockBaseQPMeasures(treeRootHolder.getRoot(), new QualityProfile[] {qp});
@@ -111,7 +111,7 @@ public class RegisterQualityProfileStatusStepTest {
   }
 
   @Test
-  public void register_added_profile() {
+  public void registerAddedProfile() {
     QualityProfile qp1 = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(1000L));
     QualityProfile qp2 = qp(QP_NAME_2, LANGUAGE_KEY_2, new Date(1000L));
 
@@ -125,7 +125,7 @@ public class RegisterQualityProfileStatusStepTest {
   }
 
   @Test
-  public void register_updated_profile() {
+  public void registerUpdatedProfile() {
     QualityProfile qp1 = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(1000L));
     QualityProfile qp2 = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(1200L));
 
@@ -138,7 +138,7 @@ public class RegisterQualityProfileStatusStepTest {
   }
 
   @Test
-  public void register_unchanged_profile() {
+  public void registerUnchangedProfile() {
     QualityProfile qp1 = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(1000L));
 
     mockBaseQPMeasures(treeRootHolder.getRoot(), arrayOf(qp1));

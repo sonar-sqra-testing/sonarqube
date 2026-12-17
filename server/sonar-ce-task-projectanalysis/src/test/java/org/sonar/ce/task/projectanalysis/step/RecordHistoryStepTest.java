@@ -69,14 +69,14 @@ class RecordHistoryStepTest {
   }
 
   @Test
-  void execute_delegatesHistoryRecording() {
+  void executeDelegatesHistoryRecording() {
     underTest.execute(new TestComputationStepContext());
 
     verify(delegate).recordHistory(ENTITY_UUID, EntityType.PROJECT_BRANCH, Set.of(ENTITY_UUID));
   }
 
   @Test
-  void execute_whenApplication_shouldAggregateReferencedProjectBranches() {
+  void executeWhenApplicationShouldAggregateReferencedProjectBranches() {
     givenViewRoot(ViewAttributes.Type.APPLICATION, projectView("branch-1"), projectView("branch-2"));
 
     underTest.execute(new TestComputationStepContext());
@@ -85,7 +85,7 @@ class RecordHistoryStepTest {
   }
 
   @Test
-  void execute_whenPortfolio_shouldMapToPortfolioEntityType() {
+  void executeWhenPortfolioShouldMapToPortfolioEntityType() {
     Component project = projectView("branch-1");
     when(root.getType()).thenReturn(Component.Type.VIEW);
     when(root.getViewAttributes()).thenReturn(new ViewAttributes(ViewAttributes.Type.PORTFOLIO));
@@ -97,7 +97,7 @@ class RecordHistoryStepTest {
   }
 
   @Test
-  void execute_whenPortfolioHasNestedSubportfolios_shouldRecordHistoryForEachPortfolioWithItsOwnProjectBranches() {
+  void executeWhenPortfolioHasNestedSubportfoliosShouldRecordHistoryForEachPortfolioWithItsOwnProjectBranches() {
     Component nestedSubportfolio = portfolioSubView("nested-subportfolio", "nested-subportfolio-uuid", projectView("branch-3"), projectView("branch-3"));
     Component subportfolio = portfolioSubView("subportfolio", "subportfolio-uuid", projectView("branch-2"), nestedSubportfolio);
     givenViewRoot(ViewAttributes.Type.PORTFOLIO, projectView("branch-1"), subportfolio);
@@ -111,7 +111,7 @@ class RecordHistoryStepTest {
   }
 
   @Test
-  void execute_whenPortfolioHasNestedSubportfolios_shouldTraverseEachComponentOnce() {
+  void executeWhenPortfolioHasNestedSubportfoliosShouldTraverseEachComponentOnce() {
     Component project = mockedProjectView("branch-1");
     Component nestedProject = mockedProjectView("branch-2");
     Component nestedSubportfolio = mockedPortfolioSubView("nested-subportfolio-uuid", nestedProject);
@@ -130,7 +130,7 @@ class RecordHistoryStepTest {
   }
 
   @Test
-  void execute_whenPortfolioHasApplicationAndLocalReferenceSubViews_shouldNotRecordHistoryForThem() {
+  void executeWhenPortfolioHasApplicationAndLocalReferenceSubViewsShouldNotRecordHistoryForThem() {
     Component nativeSubportfolio = portfolioSubView("native-subportfolio", "native-subportfolio-uuid", projectView("native-branch"));
     Component nestedSubportfolioInApplicationReference = portfolioSubView("nested-subportfolio", "nested-subportfolio-uuid", projectView("nested-branch"));
     Component applicationReference = subView("application-reference", "application-reference-uuid", ComponentQualifiers.APP, false,
@@ -150,7 +150,7 @@ class RecordHistoryStepTest {
   }
 
   @Test
-  void execute_doesNotFailWhenHistoryRecordingFails() {
+  void executeDoesNotFailWhenHistoryRecordingFails() {
     RuntimeException exception = new RuntimeException("history failure");
     doThrow(exception).when(delegate).recordHistory(ENTITY_UUID, EntityType.PROJECT_BRANCH, Set.of(ENTITY_UUID));
 
@@ -162,7 +162,7 @@ class RecordHistoryStepTest {
   }
 
   @Test
-  void execute_whenSubportfolioHistoryRecordingFails_shouldContinueRecordingOtherPortfolios() {
+  void executeWhenSubportfolioHistoryRecordingFailsShouldContinueRecordingOtherPortfolios() {
     Component subportfolio = portfolioSubView("subportfolio", "subportfolio-uuid", projectView("branch-2"));
     givenViewRoot(ViewAttributes.Type.PORTFOLIO, projectView("branch-1"), subportfolio);
     RuntimeException exception = new RuntimeException("history failure");
@@ -178,7 +178,7 @@ class RecordHistoryStepTest {
   }
 
   @Test
-  void execute_whenRootTypeIsUnsupported_shouldFail() {
+  void executeWhenRootTypeIsUnsupportedShouldFail() {
     when(root.getType()).thenReturn(Component.Type.FILE);
 
     assertThatException()

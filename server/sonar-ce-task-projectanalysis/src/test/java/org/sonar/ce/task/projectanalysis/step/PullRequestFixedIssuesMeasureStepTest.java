@@ -70,7 +70,7 @@ public class PullRequestFixedIssuesMeasureStepTest {
   }
 
   @Test
-  public void execute_whenComponentIsPullRequest_shouldCreateMeasure() {
+  public void executeWhenComponentIsPullRequestShouldCreateMeasure() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(true);
     when(pullRequestFixedIssueRepository.getFixedIssues()).thenReturn(List.of(new DefaultIssue(), new DefaultIssue()));
 
@@ -82,7 +82,7 @@ public class PullRequestFixedIssuesMeasureStepTest {
   }
 
   @Test
-  public void execute_whenComponentIsNotPullRequest_shouldNotCreateMeasure() {
+  public void executeWhenComponentIsNotPullRequestShouldNotCreateMeasure() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(false);
 
     underTest.execute(new TestComputationStepContext());
@@ -91,7 +91,7 @@ public class PullRequestFixedIssuesMeasureStepTest {
   }
 
   @Test
-  public void execute_whenPRHasNoTargetBranchAnalysis_shouldNotCreateMeasure() {
+  public void executeWhenPRHasNoTargetBranchAnalysisShouldNotCreateMeasure() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(true);
     when(targetBranchInputFactory.hasTargetBranchAnalysis()).thenReturn(false);
 
@@ -101,7 +101,7 @@ public class PullRequestFixedIssuesMeasureStepTest {
   }
 
   @Test
-  public void execute_whenNoFixedIssues_shouldCreateMeasureWithValueZero() {
+  public void executeWhenNoFixedIssuesShouldCreateMeasureWithValueZero() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(true);
     when(pullRequestFixedIssueRepository.getFixedIssues()).thenReturn(Collections.emptyList());
 

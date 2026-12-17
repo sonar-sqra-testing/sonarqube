@@ -120,7 +120,7 @@ class QualityGateMeasuresStepTest {
   }
 
   @Test
-  void no_measure_if_tree_has_no_project() {
+  void noMeasureIfTreeHasNoProject() {
     ReportComponent notAProjectComponent = ReportComponent.builder(Component.Type.DIRECTORY, 1).build();
 
     treeRootHolder.setRoot(notAProjectComponent);
@@ -131,7 +131,7 @@ class QualityGateMeasuresStepTest {
   }
 
   @Test
-  void no_measure_if_there_is_no_qualitygate() {
+  void noMeasureIfThereIsNoQualityGate() {
     qualityGateHolder.setQualityGate(null);
 
     underTest.execute(new TestComputationStepContext());
@@ -140,7 +140,7 @@ class QualityGateMeasuresStepTest {
   }
 
   @Test
-  void mutableQualityGateStatusHolder_is_not_populated_if_there_is_no_qualitygate() {
+  void mutableQualityGateStatusHolderIsNotPopulatedIfThereIsNoQualityGate() {
     qualityGateHolder.setQualityGate(null);
 
     underTest.execute(new TestComputationStepContext());
@@ -151,7 +151,7 @@ class QualityGateMeasuresStepTest {
   }
 
   @Test
-  void new_measures_are_created_even_if_there_is_no_rawMeasure_for_metric_of_condition() {
+  void newMeasuresAreCreatedEvenIfThereIsNoRawMeasureForMetricOfCondition() {
     Condition equals2Condition = createLessThanCondition(INT_METRIC_1, "2");
     qualityGateHolder.setQualityGate(new QualityGate(SOME_QG_UUID, SOME_QG_NAME, of(equals2Condition)));
 
@@ -173,7 +173,7 @@ class QualityGateMeasuresStepTest {
   }
 
   @Test
-  void rawMeasure_is_updated_if_present_and_new_measures_are_created_if_project_has_measure_for_metric_of_condition() {
+  void rawMeasureIsUpdatedIfPresentAndNewMeasuresAreCreatedIfProjectHasMeasureForMetricOfCondition() {
     int rawValue = 3;
     Condition equals2Condition = createLessThanCondition(INT_METRIC_1, "2");
     Measure rawMeasure = newMeasureBuilder().create(rawValue, null);
@@ -201,7 +201,7 @@ class QualityGateMeasuresStepTest {
   }
 
   @Test
-  void new_measures_have_ERROR_level_if_at_least_one_updated_measure_has_ERROR_level() {
+  void newMeasuresHaveErrorLevelIfAtLeastOneUpdatedMeasureHasErrorLevel() {
     int rawValue = 3;
     Condition equalsOneErrorCondition = createLessThanCondition(INT_METRIC_1, "4");
     Condition equalsOneOkCondition = createLessThanCondition(INT_METRIC_2, "2");
@@ -239,7 +239,7 @@ class QualityGateMeasuresStepTest {
   }
 
   @Test
-  void new_measure_has_ERROR_level_of_all_conditions_for_a_specific_metric_if_its_the_worst() {
+  void newMeasureHasErrorLevelOfAllConditionsForASpecificMetricIfItsTheWorst() {
     int rawValue = 3;
     Condition fixedCondition = createLessThanCondition(INT_METRIC_1, "4");
     Condition periodCondition = createLessThanCondition(INT_METRIC_1, "2");
@@ -257,7 +257,7 @@ class QualityGateMeasuresStepTest {
   }
 
   @Test
-  void new_measure_has_condition_on_leak_period_when_all_conditions_on_specific_metric_has_same_QG_level() {
+  void newMeasureHasConditionOnLeakPeriodWhenAllConditionsOnSpecificMetricHasSameQgLevel() {
     int rawValue = 0;
     Condition fixedCondition = createLessThanCondition(INT_METRIC_1, "1");
     Condition periodCondition = createLessThanCondition(INT_METRIC_1, "1");
