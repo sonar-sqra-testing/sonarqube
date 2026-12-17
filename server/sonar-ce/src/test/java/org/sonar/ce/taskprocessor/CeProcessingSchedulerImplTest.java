@@ -83,7 +83,7 @@ public class CeProcessingSchedulerImplTest {
   private CeProcessingSchedulerImpl underTest = new CeProcessingSchedulerImpl(ceConfiguration, processingExecutorService, ceWorkerFactory, ceWorkerController);
 
   @Test
-  public void polls_without_delay_when_CeWorkerCallable_returns_TASK_PROCESSED() throws Exception {
+  public void pollsWithoutDelayWhenCeWorkerCallableReturnsTaskProcessed() throws Exception {
     when(ceWorker.call())
       .thenReturn(TASK_PROCESSED)
       .thenThrow(ERROR_TO_INTERRUPT_CHAINING);
@@ -96,7 +96,7 @@ public class CeProcessingSchedulerImplTest {
   }
 
   @Test
-  public void polls_without_delay_when_CeWorkerCallable_throws_Exception_but_not_Error() throws Exception {
+  public void pollsWithoutDelayWhenCeWorkerCallableThrowsExceptionButNotError() throws Exception {
     when(ceWorker.call())
       .thenThrow(new Exception("Exception is followed by a poll without delay"))
       .thenThrow(ERROR_TO_INTERRUPT_CHAINING);
@@ -109,7 +109,7 @@ public class CeProcessingSchedulerImplTest {
   }
 
   @Test
-  public void polls_with_regular_delay_when_CeWorkerCallable_returns_NO_TASK() throws Exception {
+  public void pollsWithRegularDelayWhenCeWorkerCallableReturnsNoTask() throws Exception {
     when(ceWorker.call())
       .thenReturn(NO_TASK)
       .thenThrow(ERROR_TO_INTERRUPT_CHAINING);
@@ -122,7 +122,7 @@ public class CeProcessingSchedulerImplTest {
   }
 
   @Test
-  public void polls_with_extended_delay_when_CeWorkerCallable_returns_DISABLED() throws Exception {
+  public void pollsWithExtendedDelayWhenCeWorkerCallableReturnsDisabled() throws Exception {
     when(ceWorker.call())
       .thenReturn(DISABLED)
       .thenThrow(ERROR_TO_INTERRUPT_CHAINING);
@@ -135,7 +135,7 @@ public class CeProcessingSchedulerImplTest {
   }
 
   @Test
-  public void startScheduling_schedules_CeWorkerCallable_at_fixed_rate_run_head_of_queue() throws Exception {
+  public void startSchedulingSchedulesCeWorkerCallableAtFixedRateRunHeadOfQueue() throws Exception {
     when(ceWorker.call())
       .thenReturn(TASK_PROCESSED)
       .thenReturn(TASK_PROCESSED)
@@ -164,7 +164,7 @@ public class CeProcessingSchedulerImplTest {
   }
 
   @Test
-  public void gracefulStopScheduling_cancels_next_polling_and_does_not_add_any_new_one() throws Exception {
+  public void gracefulStopSchedulingCancelsNextPollingAndDoesNotAddAnyNewOne() throws Exception {
     when(ceWorker.call())
       .thenReturn(NO_TASK)
       .thenReturn(TASK_PROCESSED)
@@ -202,7 +202,7 @@ public class CeProcessingSchedulerImplTest {
   }
 
   @Test
-  public void stopScheduling_cancels_next_polling_and_does_not_add_any_new_one() throws Exception {
+  public void stopSchedulingCancelsNextPollingAndDoesNotAddAnyNewOne() throws Exception {
     when(ceWorker.call())
       .thenReturn(NO_TASK)
       .thenReturn(TASK_PROCESSED)
@@ -240,7 +240,7 @@ public class CeProcessingSchedulerImplTest {
   }
 
   @Test
-  public void when_workerCount_is_more_than_1_as_many_CeWorkerCallable_are_scheduled() throws Exception {
+  public void whenWorkerCountIsMoreThan1AsManyCeWorkerCallableAreScheduled() throws Exception {
     int workerCount = Math.abs(new Random().nextInt(10)) + 1;
     ceConfiguration.setWorkerThreadCount(workerCount);
 

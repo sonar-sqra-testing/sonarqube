@@ -33,12 +33,12 @@ public class CeTaskProcessorRepositoryImplTest {
   private static final String SOME_CE_TASK_TYPE = "some type";
   private static final String SOME_COMPONENT_KEY = "key";
   @Test
-  public void constructor_accepts_empty_array_argument() {
+  public void constructorAcceptsEmptyArrayArgument() {
     new CeTaskProcessorRepositoryImpl(new CeTaskProcessor[] {});
   }
 
   @Test
-  public void constructor_throws_IAE_if_two_TaskProcessor_handle_the_same_CeTask_type() {
+  public void constructorThrowsIaeIfTwoTaskProcessorHandleTheSameCeTaskType() {
     assertThatThrownBy(() -> {
       new CeTaskProcessorRepositoryImpl(new CeTaskProcessor[] {
         new SomeProcessor1(SOME_CE_TASK_TYPE),
@@ -52,7 +52,7 @@ public class CeTaskProcessorRepositoryImplTest {
   }
 
   @Test
-  public void constructor_throws_IAE_if_multiple_TaskProcessor_overlap_their_supported_CeTask_type() {
+  public void constructorThrowsIaeIfMultipleTaskProcessorOverlapTheirSupportedCeTaskType() {
     assertThatThrownBy(() -> {
       new CeTaskProcessorRepositoryImpl(new CeTaskProcessor[] {
         new SomeProcessor2(SOME_CE_TASK_TYPE + "_2", SOME_CE_TASK_TYPE),
@@ -66,14 +66,14 @@ public class CeTaskProcessorRepositoryImplTest {
   }
 
   @Test
-  public void getForTask_returns_absent_if_repository_is_empty() {
+  public void getForTaskReturnsAbsentIfRepositoryIsEmpty() {
     CeTaskProcessorRepositoryImpl underTest = new CeTaskProcessorRepositoryImpl(new CeTaskProcessor[] {});
 
     assertThat(underTest.getForCeTask(createCeTask(SOME_CE_TASK_TYPE, SOME_COMPONENT_KEY))).isEmpty();
   }
 
   @Test
-  public void getForTask_returns_absent_if_repository_does_not_contain_matching_TaskProcessor() {
+  public void getForTaskReturnsAbsentIfRepositoryDoesNotContainMatchingTaskProcessor() {
     CeTaskProcessorRepositoryImpl underTest = new CeTaskProcessorRepositoryImpl(new CeTaskProcessor[] {
       createCeTaskProcessor(SOME_CE_TASK_TYPE + "_1"),
       createCeTaskProcessor(SOME_CE_TASK_TYPE + "_2", SOME_CE_TASK_TYPE + "_3"),
@@ -83,7 +83,7 @@ public class CeTaskProcessorRepositoryImplTest {
   }
 
   @Test
-  public void getForTask_returns_TaskProcessor_based_on_CeTask_type_only() {
+  public void getForTaskReturnsTaskProcessorBasedOnCeTaskTypeOnly() {
     CeTaskProcessor taskProcessor = createCeTaskProcessor(SOME_CE_TASK_TYPE);
     CeTaskProcessorRepositoryImpl underTest = new CeTaskProcessorRepositoryImpl(new CeTaskProcessor[] {taskProcessor});
 
@@ -92,7 +92,7 @@ public class CeTaskProcessorRepositoryImplTest {
   }
 
   @Test
-  public void getForTask_returns_TaskProcessor_even_if_it_is_not_specific() {
+  public void getForTaskReturnsTaskProcessorEvenIfItIsNotSpecific() {
     CeTaskProcessor taskProcessor = createCeTaskProcessor(SOME_CE_TASK_TYPE + "_1", SOME_CE_TASK_TYPE, SOME_CE_TASK_TYPE + "_3");
     CeTaskProcessorRepositoryImpl underTest = new CeTaskProcessorRepositoryImpl(new CeTaskProcessor[] {taskProcessor});
 

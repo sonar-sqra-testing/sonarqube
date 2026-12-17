@@ -46,7 +46,7 @@ public class CeWorkerControllerImplTest {
   private CeWorkerControllerImpl underTest = new CeWorkerControllerImpl(ceConfigurationRule);
 
   @Test
-  public void isEnabled_returns_true_if_worker_ordinal_is_less_than_CeConfiguration_workerCount() {
+  public void isEnabledReturnsTrueIfWorkerOrdinalIsLessThanCeConfigurationWorkerCount() {
     int ordinal = randomWorkerCount + Math.min(-1, -random.nextInt(randomWorkerCount));
     when(ceWorker.getOrdinal()).thenReturn(ordinal);
 
@@ -56,14 +56,14 @@ public class CeWorkerControllerImplTest {
   }
 
   @Test
-  public void isEnabled_returns_false_if_worker_ordinal_is_equal_to_CeConfiguration_workerCount() {
+  public void isEnabledReturnsFalseIfWorkerOrdinalIsEqualToCeConfigurationWorkerCount() {
     when(ceWorker.getOrdinal()).thenReturn(randomWorkerCount);
 
     assertThat(underTest.isEnabled(ceWorker)).isFalse();
   }
 
   @Test
-  public void isEnabled_returns_true_if_ordinal_is_invalid() {
+  public void isEnabledReturnsTrueIfOrdinalIsInvalid() {
     int ordinal = -1 - random.nextInt(3);
     when(ceWorker.getOrdinal()).thenReturn(ordinal);
 
@@ -73,7 +73,7 @@ public class CeWorkerControllerImplTest {
   }
 
   @Test
-  public void constructor_writes_no_info_log_if_workerCount_is_1() {
+  public void constructorWritesNoInfoLogIfWorkerCountIs1() {
     ceConfigurationRule.setWorkerCount(1);
     logTester.clear();
 
@@ -83,7 +83,7 @@ public class CeWorkerControllerImplTest {
   }
 
   @Test
-  public void constructor_writes_info_log_if_workerCount_is_greater_than_1() {
+  public void constructorWritesInfoLogIfWorkerCountIsGreaterThan1() {
     int newWorkerCount = randomWorkerCount + 1;
     ceConfigurationRule.setWorkerCount(newWorkerCount);
     logTester.clear();
@@ -94,7 +94,7 @@ public class CeWorkerControllerImplTest {
   }
 
   @Test
-  public void workerCount_is_always_reloaded() {
+  public void workerCountIsAlwaysReloaded() {
     when(ceWorker.getOrdinal()).thenReturn(1);
 
     ceConfigurationRule.setWorkerCount(1);
@@ -105,7 +105,7 @@ public class CeWorkerControllerImplTest {
   }
 
   @Test
-  public void getCeWorkerIn_returns_empty_if_worker_is_unregistered_in_CeWorkerController() {
+  public void getCeWorkerInReturnsEmptyIfWorkerIsUnregisteredInCeWorkerController() {
     CeWorker ceWorker = mock(CeWorker.class);
     Thread currentThread = Thread.currentThread();
     Thread otherThread = new Thread();
@@ -124,7 +124,7 @@ public class CeWorkerControllerImplTest {
   }
 
   @Test
-  public void getCeWorkerIn_returns_empty_if_worker_registered_in_CeWorkerController_but_has_no_current_thread() {
+  public void getCeWorkerInReturnsEmptyIfWorkerRegisteredInCeWorkerControllerButHasNoCurrentThread() {
     CeWorker ceWorker = mock(CeWorker.class);
     Thread currentThread = Thread.currentThread();
     Thread otherThread = new Thread();
@@ -137,7 +137,7 @@ public class CeWorkerControllerImplTest {
   }
 
   @Test
-  public void getCeWorkerIn_returns_thread_if_worker_registered_in_CeWorkerController_but_has_a_current_thread() {
+  public void getCeWorkerInReturnsThreadIfWorkerRegisteredInCeWorkerControllerButHasACurrentThread() {
     CeWorker ceWorker = mock(CeWorker.class);
     Thread currentThread = Thread.currentThread();
     Thread otherThread = new Thread();

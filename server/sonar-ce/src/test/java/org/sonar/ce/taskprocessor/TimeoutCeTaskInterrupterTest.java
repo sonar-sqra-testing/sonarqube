@@ -49,14 +49,14 @@ public class TimeoutCeTaskInterrupterTest {
   private TimeoutCeTaskInterrupter underTest = new TimeoutCeTaskInterrupter(timeoutInMs, ceWorkerController, system2);
 
   @Test
-  public void constructor_fails_with_IAE_if_timeout_is_0() {
+  public void constructorFailsWithIaeIfTimeoutIs0() {
     assertThatThrownBy(() -> new TimeoutCeTaskInterrupter(0, ceWorkerController, system2))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("threshold must be >= 1");
   }
 
   @Test
-  public void constructor_fails_with_IAE_if_timeout_is_less_than_0() {
+  public void constructorFailsWithIaeIfTimeoutIsLessThan0() {
     long timeout = - (1 + new Random().nextInt(299));
 
     assertThatThrownBy(() -> new TimeoutCeTaskInterrupter(timeout, ceWorkerController, system2))
@@ -65,7 +65,7 @@ public class TimeoutCeTaskInterrupterTest {
   }
 
   @Test
-  public void constructor_log_timeout_in_ms_at_INFO_level() {
+  public void constructorLogTimeoutInMsAtInfoLevel() {
     int timeout = 1 + new Random().nextInt(9_999);
 
     new TimeoutCeTaskInterrupter(timeout, ceWorkerController, system2);
@@ -76,7 +76,7 @@ public class TimeoutCeTaskInterrupterTest {
   }
 
   @Test
-  public void check_fails_with_ISE_if_thread_is_not_running_a_CeWorker() {
+  public void checkFailsWithIseIfThreadIsNotRunningACeWorker() {
     Thread t = newThreadWithRandomName();
 
     assertThatThrownBy(() -> underTest.check(t))
@@ -85,7 +85,7 @@ public class TimeoutCeTaskInterrupterTest {
   }
 
   @Test
-  public void check_fails_with_ISE_if_thread_is_not_running_a_CeWorker_with_no_current_CeTask() {
+  public void checkFailsWithIseIfThreadIsNotRunningACeWorkerWithNoCurrentCeTask() {
     Thread t = newThreadWithRandomName();
     mockWorkerOnThread(t, ceWorker);
 
@@ -95,7 +95,7 @@ public class TimeoutCeTaskInterrupterTest {
   }
 
   @Test
-  public void check_fails_with_ISE_if_thread_is_executing_a_CeTask_but_on_start_has_not_been_called_on_it() {
+  public void checkFailsWithIseIfThreadIsExecutingACeTaskButOnStartHasNotBeenCalledOnIt() {
     String taskUuid = secure().nextAlphabetic(15);
     Thread t = new Thread();
     mockWorkerOnThread(t, ceWorker);
@@ -108,7 +108,7 @@ public class TimeoutCeTaskInterrupterTest {
   }
 
   @Test
-  public void check_fails_with_ISE_if_thread_is_executing_a_CeTask_but_on_start_and_on_end_have_not_been_called_on_it() {
+  public void checkFailsWithIseIfThreadIsExecutingACeTaskButOnStartAndOnEndHaveNotBeenCalledOnIt() {
     String taskUuid = secure().nextAlphabetic(15);
     Thread t = new Thread();
     mockWorkerOnThread(t, ceWorker);
@@ -123,7 +123,7 @@ public class TimeoutCeTaskInterrupterTest {
   }
 
   @Test
-  public void check_throws_CeTaskCanceledException_if_provided_thread_is_interrupted() throws InterruptedException {
+  public void checkThrowsCeTaskCanceledExceptionIfProvidedThreadIsInterrupted() throws InterruptedException {
     String threadName = secure().nextAlphabetic(30);
     ComputingThread t = new ComputingThread(threadName);
     mockWorkerOnThread(t, ceWorker);
@@ -148,7 +148,7 @@ public class TimeoutCeTaskInterrupterTest {
   }
 
   @Test
-  public void check_throws_CeTaskTimeoutException_if_check_called_later_than_timeout_milliseconds_after_on_start() {
+  public void checkThrowsCeTaskTimeoutExceptionIfCheckCalledLaterThanTimeoutMillisecondsAfterOnStart() {
     Thread thread = newThreadWithRandomName();
     mockWorkerOnThread(thread, ceWorker);
     mockWorkerWithTask(ceTask);
@@ -170,7 +170,7 @@ public class TimeoutCeTaskInterrupterTest {
   }
 
   @Test
-  public void check_throws_CeTaskCanceledException_if_provided_thread_is_interrupted_even_if_timed_out() throws InterruptedException {
+  public void checkThrowsCeTaskCanceledExceptionIfProvidedThreadIsInterruptedEvenIfTimedOut() throws InterruptedException {
     String threadName = secure().nextAlphabetic(30);
     ComputingThread t = new ComputingThread(threadName);
     mockWorkerOnThread(t, ceWorker);

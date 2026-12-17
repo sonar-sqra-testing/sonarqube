@@ -38,7 +38,7 @@ public class CeTaskInterrupterProviderTest {
   private final CeTaskInterrupterProvider underTest = new CeTaskInterrupterProvider();
 
   @Test
-  public void provide_returns_a_SimpleCeTaskInterrupter_instance_if_configuration_is_empty() {
+  public void provideReturnsASimpleCeTaskInterrupterInstanceIfConfigurationIsEmpty() {
     CeTaskInterrupter instance = underTest.provide(settings.asConfig(), ceWorkerController, system2);
 
     assertThat(instance)
@@ -46,7 +46,7 @@ public class CeTaskInterrupterProviderTest {
   }
 
   @Test
-  public void provide_returns_a_TimeoutCeTaskInterrupter_instance_if_property_taskTimeout_has_a_value() throws IllegalAccessException, NoSuchFieldException {
+  public void provideReturnsATimeoutCeTaskInterrupterInstanceIfPropertyTaskTimeoutHasAValue() throws IllegalAccessException, NoSuchFieldException {
     int timeout = 1 + new Random().nextInt(2222);
     settings.setProperty("sonar.ce.task.timeoutSeconds", timeout);
 
@@ -64,7 +64,7 @@ public class CeTaskInterrupterProviderTest {
   }
 
   @Test
-  public void provide_fails_with_ISE_if_property_is_not_a_long() {
+  public void provideFailsWithIseIfPropertyIsNotALong() {
     settings.setProperty("sonar.ce.task.timeoutSeconds", "foo");
 
     assertThatThrownBy(() -> underTest.provide(settings.asConfig(), ceWorkerController, system2))
@@ -73,7 +73,7 @@ public class CeTaskInterrupterProviderTest {
   }
 
   @Test
-  public void provide_fails_with_ISE_if_property_is_zero() {
+  public void provideFailsWithIseIfPropertyIsZero() {
     settings.setProperty("sonar.ce.task.timeoutSeconds", "0");
 
     assertThatThrownBy(() -> underTest.provide(settings.asConfig(), ceWorkerController, system2))
@@ -82,7 +82,7 @@ public class CeTaskInterrupterProviderTest {
   }
 
   @Test
-  public void provide_fails_with_ISE_if_property_is_less_than_zero() {
+  public void provideFailsWithIseIfPropertyIsLessThanZero() {
     int negativeValue = -(1 + new Random().nextInt(1_212));
     settings.setProperty("sonar.ce.task.timeoutSeconds", negativeValue);
 

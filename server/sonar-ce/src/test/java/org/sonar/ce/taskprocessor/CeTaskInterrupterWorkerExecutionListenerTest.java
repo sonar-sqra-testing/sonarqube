@@ -35,7 +35,7 @@ public class CeTaskInterrupterWorkerExecutionListenerTest {
   private CeTaskInterrupter ceTaskInterrupter = mock(CeTaskInterrupter.class);
   private CeTaskInterrupterWorkerExecutionListener underTest = new CeTaskInterrupterWorkerExecutionListener(ceTaskInterrupter);
   @Test
-  public void onStart_delegates_to_ceTaskInterrupter_onStart() {
+  public void onStartDelegatesToCeTaskInterrupterOnStart() {
     CeTask ceTask = mock(CeTask.class);
 
     underTest.onStart(ceTask);
@@ -44,7 +44,7 @@ public class CeTaskInterrupterWorkerExecutionListenerTest {
   }
 
   @Test
-  public void onEnd_delegates_to_ceTaskInterrupter_onEnd() {
+  public void onEndDelegatesToCeTaskInterrupterOnEnd() {
     CeTask ceTask = mock(CeTask.class);
     CeActivityDto.Status randomStatus = CeActivityDto.Status.values()[new Random().nextInt(CeActivityDto.Status.values().length)];
 

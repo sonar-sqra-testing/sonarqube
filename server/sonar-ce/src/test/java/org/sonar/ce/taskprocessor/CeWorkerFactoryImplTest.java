@@ -39,14 +39,14 @@ public class CeWorkerFactoryImplTest {
     mock(CeTaskProcessorRepository.class), UuidFactoryImpl.INSTANCE, mock(CeWorkerController.class), mock(EsClusterOperational.class));
 
   @Test
-  public void create_return_CeWorker_object_with_specified_ordinal() {
+  public void createReturnCeWorkerObjectWithSpecifiedOrdinal() {
     CeWorker ceWorker = underTest.create(randomOrdinal);
 
     assertThat(ceWorker.getOrdinal()).isEqualTo(randomOrdinal);
   }
 
   @Test
-  public void create_returns_CeWorker_with_listeners_passed_to_factory_constructor() throws NoSuchFieldException, IllegalAccessException {
+  public void createReturnsCeWorkerWithListenersPassedToFactoryConstructor() throws NoSuchFieldException, IllegalAccessException {
     CeWorker.ExecutionListener executionListener1 = mock(CeWorker.ExecutionListener.class);
     CeWorker.ExecutionListener executionListener2 = mock(CeWorker.ExecutionListener.class);
     CeWorkerFactoryImpl underTest = new CeWorkerFactoryImpl(mock(InternalCeQueue.class),
@@ -62,7 +62,7 @@ public class CeWorkerFactoryImplTest {
   }
 
   @Test
-  public void create_allows_multiple_calls_with_same_ordinal() {
+  public void createAllowsMultipleCallsWithSameOrdinal() {
     IntStream.range(0, new Random().nextInt(50)).forEach(ignored -> {
       CeWorker ceWorker = underTest.create(randomOrdinal);
 
@@ -71,7 +71,7 @@ public class CeWorkerFactoryImplTest {
   }
 
   @Test
-  public void each_call_must_return_a_new_ceworker_with_unique_uuid() {
+  public void eachCallMustReturnANewCeWorkerWithUniqueUuid() {
     Set<CeWorker> ceWorkers = new HashSet<>();
     Set<String> ceWorkerUUIDs = new HashSet<>();
 
@@ -86,18 +86,18 @@ public class CeWorkerFactoryImplTest {
   }
 
   @Test
-  public void ceworker_created_by_factory_must_contain_uuid() {
+  public void ceWorkerCreatedByFactoryMustContainUuid() {
     CeWorker ceWorker = underTest.create(randomOrdinal);
     assertThat(ceWorker.getUUID()).isNotEmpty();
   }
 
   @Test
-  public void getWorkers_returns_empty_if_create_has_not_been_called_before() {
+  public void getWorkersReturnsEmptyIfCreateHasNotBeenCalledBefore() {
     assertThat(underTest.getWorkers()).isEmpty();
   }
 
   @Test
-  public void CeWorkerFactory_must_returns_the_workers_returned_by_created() {
+  public void ceWorkerFactoryMustReturnsTheWorkersReturnedByCreated() {
     Set<CeWorker> expected = new HashSet<>();
     for (int i = 0; i < 1 + new Random().nextInt(10); i++) {
       expected.add(underTest.create(i));
