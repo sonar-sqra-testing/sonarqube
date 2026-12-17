@@ -43,7 +43,7 @@ public class QProfileStatusRepositoryImplTest {
 
   @Test
   @UseDataProvider("qualityProfileStatuses")
-  public void get_return_optional_of_status(QProfileStatusRepository.Status status) {
+  public void getReturnOptionalOfStatus(QProfileStatusRepository.Status status) {
     underTest.register("key", status);
 
     assertThat(underTest.get("key")).isEqualTo(Optional.of(status));
@@ -51,27 +51,27 @@ public class QProfileStatusRepositoryImplTest {
 
   @Test
   @UseDataProvider("qualityProfileStatuses")
-  public void get_return_empty_for_qp_not_registered(QProfileStatusRepository.Status status) {
+  public void getReturnEmptyForQpNotRegistered(QProfileStatusRepository.Status status) {
     underTest.register("key", status);
 
     assertThat(underTest.get("other_key")).isEmpty();
   }
 
   @Test
-  public void get_return_empty_for_null_qp_key() {
+  public void getReturnEmptyForNullQpKey() {
     assertThat(underTest.get(null)).isEmpty();
   }
 
   @Test
   @UseDataProvider("qualityProfileStatuses")
-  public void register_fails_with_NPE_if_qpKey_is_null(QProfileStatusRepository.Status status) {
+  public void registerFailsWithNpeIfQpKeyIsNull(QProfileStatusRepository.Status status) {
     assertThatThrownBy(() -> underTest.register(null, status))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("qpKey can't be null");
   }
 
   @Test
-  public void register_fails_with_NPE_if_status_is_null() {
+  public void registerFailsWithNpeIfStatusIsNull() {
     assertThatThrownBy(() -> underTest.register("key", null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("status can't be null");
@@ -79,7 +79,7 @@ public class QProfileStatusRepositoryImplTest {
 
   @Test
   @UseDataProvider("qualityProfileStatuses")
-  public void register_fails_with_ISE_if_qp_is_already_registered(QProfileStatusRepository.Status status) {
+  public void registerFailsWithIseIfQpIsAlreadyRegistered(QProfileStatusRepository.Status status) {
     underTest.register("key", status);
 
     assertThatThrownBy(() -> underTest.register("key", status))

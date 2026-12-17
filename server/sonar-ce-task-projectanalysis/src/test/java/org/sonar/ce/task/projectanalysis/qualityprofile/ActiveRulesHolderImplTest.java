@@ -43,14 +43,14 @@ public class ActiveRulesHolderImplTest {
   ActiveRulesHolderImpl underTest = new ActiveRulesHolderImpl();
 
   @Test
-  public void get_inactive_rule() {
+  public void getInactiveRule() {
     underTest.set(Collections.emptyList());
     Optional<ActiveRule> activeRule = underTest.get(RULE_KEY);
     assertThat(activeRule).isEmpty();
   }
 
   @Test
-  public void get_active_rule() {
+  public void getActiveRule() {
     underTest.set(asList(new ActiveRule(RULE_KEY, Severity.BLOCKER, Collections.emptyMap(), SOME_DATE, PLUGIN_KEY, QP_KEY, Map.of())));
 
     Optional<ActiveRule> activeRule = underTest.get(RULE_KEY);
@@ -60,7 +60,7 @@ public class ActiveRulesHolderImplTest {
   }
 
   @Test
-  public void can_not_set_twice() {
+  public void canNotSetTwice() {
     assertThatThrownBy(() -> {
       underTest.set(asList(new ActiveRule(RULE_KEY, Severity.BLOCKER, Collections.emptyMap(), SOME_DATE, PLUGIN_KEY, QP_KEY, Map.of())));
       underTest.set(Collections.emptyList());
@@ -70,14 +70,14 @@ public class ActiveRulesHolderImplTest {
   }
 
   @Test
-  public void can_not_get_if_not_initialized() {
+  public void canNotGetIfNotInitialized() {
     assertThatThrownBy(() -> underTest.get(RULE_KEY))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Active rules have not been initialized yet");
   }
 
   @Test
-  public void can_not_set_duplicated_rules() {
+  public void canNotSetDuplicatedRules() {
     assertThatThrownBy(() -> {
       underTest.set(asList(
         new ActiveRule(RULE_KEY, Severity.BLOCKER, Collections.emptyMap(), SOME_DATE, PLUGIN_KEY, QP_KEY, Map.of()),

@@ -28,13 +28,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class ScannerReportDirectoryHolderImplTest {
 
   @Test
-  public void getDirectory_throws_ISE_if_holder_is_empty() {
+  public void getDirectoryThrowsIseIfHolderIsEmpty() {
     assertThatThrownBy(() ->  new ScannerReportDirectoryHolderImpl().getDirectory())
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  public void getDirectory_returns_File_set_with_setDirectory() {
+  public void getDirectoryReturnsFileSetWithSetDirectory() {
     File file = new File("");
     ScannerReportDirectoryHolderImpl holder = new ScannerReportDirectoryHolderImpl();
     holder.setDirectory(file);

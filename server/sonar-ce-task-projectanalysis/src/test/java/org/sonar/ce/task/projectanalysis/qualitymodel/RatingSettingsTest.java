@@ -35,7 +35,7 @@ public class RatingSettingsTest {
   private MapSettings settings = new MapSettings(new PropertyDefinitions(System2.INSTANCE, CorePropertyDefinitions.all()));
 
   @Test
-  public void load_rating_grid() {
+  public void loadRatingGrid() {
     settings.setProperty(CoreProperties.RATING_GRID, "1,3.4,8,50");
     RatingSettings configurationLoader = new RatingSettings(settings.asConfig());
 
@@ -48,7 +48,7 @@ public class RatingSettingsTest {
   }
 
   @Test
-  public void load_dev_cost() {
+  public void loadDevCost() {
     settings.setProperty(DEVELOPMENT_COST, "50");
     RatingSettings configurationLoader = new RatingSettings(settings.asConfig());
 
@@ -56,7 +56,7 @@ public class RatingSettingsTest {
   }
 
   @Test
-  public void fail_on_invalid_rating_grid_configuration() {
+  public void failOnInvalidRatingGridConfiguration() {
     assertThatThrownBy(() -> {
       settings.setProperty(CoreProperties.RATING_GRID, "a b c");
       new RatingSettings(settings.asConfig());

@@ -32,7 +32,7 @@ import static org.mockito.Mockito.when;
 public class LineReaderIteratorTest {
 
   @Test
-  public void read_lines() {
+  public void readLines() {
     LineReaderIterator it = new LineReaderIterator(new StringReader("line1\nline2"));
     assertThat(it.hasNext()).isTrue();
     assertThat(it.next()).isEqualTo("line1");
@@ -42,7 +42,7 @@ public class LineReaderIteratorTest {
   }
 
   @Test
-  public void ignore_last_newline() {
+  public void ignoreLastNewline() {
     LineReaderIterator it = new LineReaderIterator(new StringReader("line1\nline2\n"));
     assertThat(it.hasNext()).isTrue();
     assertThat(it.next()).isEqualTo("line1");
@@ -52,13 +52,13 @@ public class LineReaderIteratorTest {
   }
 
   @Test
-  public void no_lines() {
+  public void noLines() {
     LineReaderIterator it = new LineReaderIterator(new StringReader(""));
     assertThat(it.hasNext()).isFalse();
   }
 
   @Test
-  public void do_not_wrap_BufferedReader_in_BufferedReader() {
+  public void doNotWrapBufferedReaderInBufferedReader() {
     // TODO how to verify that constructor does not build new BufferedReader(BufferedReader) ?
     LineReaderIterator it = new LineReaderIterator(new BufferedReader(new StringReader("line")));
     assertThat(it.next()).isEqualTo("line");
@@ -66,7 +66,7 @@ public class LineReaderIteratorTest {
   }
 
   @Test
-  public void fail_if_cannot_read() throws IOException {
+  public void failIfCannotRead() throws IOException {
     BufferedReader reader = mock(BufferedReader.class);
     when(reader.readLine()).thenThrow(new IOException());
     LineReaderIterator it = new LineReaderIterator(reader);
