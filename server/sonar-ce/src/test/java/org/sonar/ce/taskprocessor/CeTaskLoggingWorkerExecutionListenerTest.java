@@ -37,7 +37,7 @@ public class CeTaskLoggingWorkerExecutionListenerTest {
   private CeLoggingWorkerExecutionListener underTest = new CeLoggingWorkerExecutionListener(ceTaskLogging);
 
   @Test
-  public void onStart_calls_initForTask_with_method_argument() {
+  public void onStartCallsInitForTaskWithMethodArgument() {
     CeTask ceTask = Mockito.mock(CeTask.class);
 
     underTest.onStart(ceTask);
@@ -47,7 +47,7 @@ public class CeTaskLoggingWorkerExecutionListenerTest {
   }
 
   @Test
-  public void onEnd_calls_clearForTask() {
+  public void onEndCallsClearForTask() {
     underTest.onEnd(mock(CeTask.class),
       CeActivityDto.Status.values()[new Random().nextInt(CeActivityDto.Status.values().length)],
       Duration.of(1, ChronoUnit.SECONDS), null, null);

@@ -30,7 +30,7 @@ public class CeTaskProcessorModuleTest {
   private CeTaskProcessorModule underTest = new CeTaskProcessorModule();
 
   @Test
-  public void defines_module() {
+  public void definesModule() {
     var container = mock(ExtensionContainer.class);
 
     underTest.configure(container);

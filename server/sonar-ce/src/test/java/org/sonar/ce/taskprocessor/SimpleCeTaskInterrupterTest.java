@@ -33,7 +33,7 @@ public class SimpleCeTaskInterrupterTest {
   private SimpleCeTaskInterrupter underTest = new SimpleCeTaskInterrupter();
 
   @Test
-  public void check_throws_CeTaskCanceledException_if_provided_thread_is_interrupted() throws InterruptedException {
+  public void checkThrowsCeTaskCanceledExceptionIfProvidedThreadIsInterrupted() throws InterruptedException {
     String threadName = secure().nextAlphabetic(30);
     ComputingThread t = new ComputingThread(threadName);
 
@@ -55,7 +55,7 @@ public class SimpleCeTaskInterrupterTest {
   }
 
   @Test
-  public void onStart_has_no_effect() {
+  public void onStartHasNoEffect() {
     CeTask ceTask = mock(CeTask.class);
 
     underTest.onStart(ceTask);
@@ -64,7 +64,7 @@ public class SimpleCeTaskInterrupterTest {
   }
 
   @Test
-  public void onEnd_has_no_effect() {
+  public void onEndHasNoEffect() {
     CeTask ceTask = mock(CeTask.class);
 
     underTest.onEnd(ceTask);
