@@ -74,7 +74,7 @@ public interface I18n {
   /**
    * Reports the distance in time a date and now.
    *
-   * @see I18n#age(java.util.Locale, java.util.Date, java.util.Date)
+   * @see I18n#age(java.util.Locale, Date, Date)
    * @since 4.2
    */
   String ageFromNow(Locale locale, Date date);
