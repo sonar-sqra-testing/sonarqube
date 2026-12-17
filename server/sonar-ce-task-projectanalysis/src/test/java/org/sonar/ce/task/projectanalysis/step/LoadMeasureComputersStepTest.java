@@ -55,7 +55,7 @@ public class LoadMeasureComputersStepTest {
   private MeasureComputersHolderImpl holder = new MeasureComputersHolderImpl();
 
   @Test
-  public void support_core_metrics_as_input_metrics() {
+  public void supportCoreMetricsAsInputMetrics() {
     MeasureComputer[] computers = new MeasureComputer[] {newMeasureComputer(array(NCLOC_KEY), array(NEW_METRIC_1))};
     ComputationStep underTest = new LoadMeasureComputersStep(holder, array(new TestMetrics()), computers);
     underTest.execute(new TestComputationStepContext());
@@ -64,7 +64,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void support_plugin_metrics_as_input_metrics() {
+  public void supportPluginMetricsAsInputMetrics() {
     MeasureComputer[] computers = new MeasureComputer[] {newMeasureComputer(array(NEW_METRIC_1), array(NEW_METRIC_2))};
     ComputationStep underTest = new LoadMeasureComputersStep(holder, array(new TestMetrics()), computers);
     underTest.execute(new TestComputationStepContext());
@@ -73,7 +73,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void sort_computers() {
+  public void sortComputers() {
     // Should be the last to be executed
     MeasureComputer measureComputer1 = newMeasureComputer(array(NEW_METRIC_3), array(NEW_METRIC_4));
     // Should be the first to be executed
@@ -93,7 +93,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void sort_computers_when_one_computer_has_no_input_metric() {
+  public void sortComputersWhenOneComputerHasNoInputMetric() {
     // Should be the last to be executed
     MeasureComputer measureComputer1 = newMeasureComputer(array(NEW_METRIC_3), array(NEW_METRIC_4));
     // Should be the first to be executed
@@ -113,7 +113,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void fail_with_ISE_when_input_metric_is_unknown() {
+  public void failWithISEWhenInputMetricIsUnknown() {
     assertThatThrownBy(() -> {
       MeasureComputer[] computers = new MeasureComputer[] {newMeasureComputer(array("unknown"), array(NEW_METRIC_4))};
       ComputationStep underTest = new LoadMeasureComputersStep(holder, array(new TestMetrics()), computers);
@@ -124,7 +124,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void fail_with_ISE_when_output_metric_is_not_define_by_plugin() {
+  public void failWithISEWhenOutputMetricIsNotDefineByPlugin() {
     assertThatThrownBy(() -> {
       MeasureComputer[] computers = new MeasureComputer[] {newMeasureComputer(array(NEW_METRIC_4), array("unknown"))};
       ComputationStep underTest = new LoadMeasureComputersStep(holder, array(new TestMetrics()), computers);
@@ -135,7 +135,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void fail_with_ISE_when_output_metric_is_a_core_metric() {
+  public void failWithISEWhenOutputMetricIsACoreMetric() {
     assertThatThrownBy(() -> {
       MeasureComputer[] computers = new MeasureComputer[] {newMeasureComputer(array(NEW_METRIC_4), array(NCLOC_KEY))};
       ComputationStep underTest = new LoadMeasureComputersStep(holder, array(new TestMetrics()), computers);
@@ -146,7 +146,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void not_fail_if_input_metrics_are_same_as_output_metrics() {
+  public void notFailIfInputMetricsAreSameAsOutputMetrics() {
     MeasureComputer[] computers = new MeasureComputer[] {newMeasureComputer(array(NEW_METRIC_1), array(NEW_METRIC_1))};
     ComputationStep underTest = new LoadMeasureComputersStep(holder, array(new TestMetrics()), computers);
     underTest.execute(new TestComputationStepContext());
@@ -155,7 +155,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void return_empty_list_when_no_measure_computers() {
+  public void returnEmptyListWhenNoMeasureComputers() {
     ComputationStep underTest = new LoadMeasureComputersStep(holder, array(new TestMetrics()));
     underTest.execute(new TestComputationStepContext());
 
@@ -163,7 +163,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void return_empty_list_when_no_metrics_neither_measure_computers() {
+  public void returnEmptyListWhenNoMetricsNeitherMeasureComputers() {
     ComputationStep underTest = new LoadMeasureComputersStep(holder);
     underTest.execute(new TestComputationStepContext());
 
@@ -171,7 +171,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void fail_with_ISE_when_no_metrics_are_defined_by_plugin_but_measure_computer_use_a_new_metric() {
+  public void failWithISEWhenNoMetricsAreDefinedByPluginButMeasureComputerUseANewMetric() {
     assertThatThrownBy(() -> {
       MeasureComputer[] computers = new MeasureComputer[] {newMeasureComputer(array(NCLOC_KEY), array(NEW_METRIC_1))};
       ComputationStep underTest = new LoadMeasureComputersStep(holder, computers);
@@ -182,7 +182,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void fail_with_ISE_when_two_measure_computers_generate_the_same_output_metric() {
+  public void failWithISEWhenTwoMeasureComputersGenerateTheSameOutputMetric() {
     assertThatThrownBy(() -> {
       MeasureComputer[] computers = new MeasureComputer[] {newMeasureComputer(array(NCLOC_KEY), array(NEW_METRIC_1)), newMeasureComputer(array(CLASSES_KEY), array(NEW_METRIC_1))};
       ComputationStep underTest = new LoadMeasureComputersStep(holder, array(new TestMetrics()), computers);
@@ -193,7 +193,7 @@ public class LoadMeasureComputersStepTest {
   }
 
   @Test
-  public void fail_with_IAE_when_creating_measure_computer_definition_without_using_the_builder_and_with_invalid_output_metrics() {
+  public void failWithIAEWhenCreatingMeasureComputerDefinitionWithoutUsingTheBuilderAndWithInvalidOutputMetrics() {
     assertThatThrownBy(() -> {
       MeasureComputer measureComputer = new MeasureComputer() {
         @Override

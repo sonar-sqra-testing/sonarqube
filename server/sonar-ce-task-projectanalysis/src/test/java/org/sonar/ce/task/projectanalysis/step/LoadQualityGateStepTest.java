@@ -53,7 +53,7 @@ class LoadQualityGateStepTest {
   }
 
   @Test
-  void filter_conditions_on_pull_request() {
+  void filterConditionsOnPullRequest() {
     Metric newMetric = new MetricImpl("1", "new_key", "name", Metric.MetricType.INT);
     Metric metric = new MetricImpl("2", "key", "name", Metric.MetricType.INT);
     Condition variation = new Condition(newMetric, Condition.Operator.GREATER_THAN.getDbValue(), "1.0");
@@ -69,7 +69,7 @@ class LoadQualityGateStepTest {
   }
 
   @Test
-  void execute_sets_effective_quality_gate() {
+  void executeSetsEffectiveQualityGate() {
     QualityGate qg = mock(QualityGate.class);
     when(qualityGateService.findEffectiveQualityGate(project)).thenReturn(qg);
 

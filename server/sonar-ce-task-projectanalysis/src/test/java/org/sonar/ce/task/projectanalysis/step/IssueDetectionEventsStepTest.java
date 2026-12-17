@@ -87,7 +87,7 @@ public class IssueDetectionEventsStepTest {
   }
 
   @Test
-  public void execute_whenNoBaseMeasure_shouldNotRaiseEvent() {
+  public void executeWhenNoBaseMeasureShouldNotRaiseEvent() {
     when(measureRepository.getBaseMeasure(treeRootHolder.getRoot(), qualityProfileMetric)).thenReturn(Optional.empty());
 
     underTest.execute(new TestComputationStepContext());
@@ -96,7 +96,7 @@ public class IssueDetectionEventsStepTest {
   }
 
   @Test
-  public void execute_whenNoRawMeasure_shouldNotRaiseEvent() {
+  public void executeWhenNoRawMeasureShouldNotRaiseEvent() {
     when(measureRepository.getBaseMeasure(treeRootHolder.getRoot(), qualityProfileMetric)).thenReturn(Optional.of(newMeasure()));
     when(measureRepository.getRawMeasure(treeRootHolder.getRoot(), qualityProfileMetric)).thenReturn(Optional.empty());
 
@@ -106,7 +106,7 @@ public class IssueDetectionEventsStepTest {
   }
 
   @Test
-  public void execute_whenNoBaseMeasureAndQPMeasureIsEmpty_shouldNotRaiseEvent() {
+  public void executeWhenNoBaseMeasureAndQPMeasureIsEmptyShouldNotRaiseEvent() {
     when(measureRepository.getBaseMeasure(treeRootHolder.getRoot(), qualityProfileMetric)).thenReturn(Optional.empty());
     when(measureRepository.getRawMeasure(treeRootHolder.getRoot(), qualityProfileMetric)).thenReturn(Optional.of(newMeasure()));
 
@@ -116,7 +116,7 @@ public class IssueDetectionEventsStepTest {
   }
 
   @Test
-  public void execute_whenAnalyzerChangedAndLanguageNotSupported_shouldSkipRaisingEvent() {
+  public void executeWhenAnalyzerChangedAndLanguageNotSupportedShouldSkipRaisingEvent() {
     QualityProfile qp1 = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(NOW));
 
     mockLanguageInRepository(LANGUAGE_KEY_1);
@@ -132,7 +132,7 @@ public class IssueDetectionEventsStepTest {
   }
 
   @Test
-  public void execute_whenAnalyzerChanged_shouldRaiseEventForAllLanguages() {
+  public void executeWhenAnalyzerChangedShouldRaiseEventForAllLanguages() {
     QualityProfile qp1 = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(NOW));
     QualityProfile qp2 = qp(QP_NAME_2, LANGUAGE_KEY_2, new Date(NOW));
 
@@ -160,7 +160,7 @@ public class IssueDetectionEventsStepTest {
   }
 
   @Test
-  public void execute_whenAnalyzerChangedAndAnalyzerUpdateDateBeforeAnalysis_shouldNotRaiseEvent() {
+  public void executeWhenAnalyzerChangedAndAnalyzerUpdateDateBeforeAnalysisShouldNotRaiseEvent() {
     QualityProfile qp1 = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(NOW));
 
     mockLanguageInRepository(LANGUAGE_KEY_1);
@@ -179,7 +179,7 @@ public class IssueDetectionEventsStepTest {
   }
 
   @Test
-  public void execute_whenAnalyzerDidNotChange_shouldNotRaiseEvent() {
+  public void executeWhenAnalyzerDidNotChangeShouldNotRaiseEvent() {
     QualityProfile qp = qp(QP_NAME_1, LANGUAGE_KEY_1, new Date(NOW));
 
     mockLanguage1AsNotInRepository();
