@@ -91,7 +91,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void aggregate_comment_lines() {
+  public void aggregateCommentLines() {
     addRawMeasure(PROJECTVIEW_1_REF, COMMENT_LINES_KEY, 100);
     addRawMeasure(PROJECTVIEW_2_REF, COMMENT_LINES_KEY, 400);
     addRawMeasure(PROJECTVIEW_3_REF, COMMENT_LINES_KEY, 500);
@@ -105,7 +105,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_comment_density() {
+  public void computeCommentDensity() {
     addRawMeasure(PROJECTVIEW_1_REF, NCLOC_KEY, 100);
     addRawMeasure(PROJECTVIEW_1_REF, COMMENT_LINES_KEY, 150);
     addRawMeasure(PROJECTVIEW_2_REF, NCLOC_KEY, 200);
@@ -126,7 +126,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_zero_comment_density_when_zero_comment() {
+  public void computeZeroCommentDensityWhenZeroComment() {
     addRawMeasure(PROJECTVIEW_1_REF, NCLOC_KEY, 100);
     addRawMeasure(PROJECTVIEW_1_REF, COMMENT_LINES_KEY, 0);
     addRawMeasure(PROJECTVIEW_2_REF, NCLOC_KEY, 200);
@@ -145,7 +145,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_comment_density_when_zero_ncloc_and_zero_comment() {
+  public void notComputeCommentDensityWhenZeroNclocAndZeroComment() {
     addRawMeasure(PROJECTVIEW_1_REF, NCLOC_KEY, 0);
     addRawMeasure(PROJECTVIEW_1_REF, COMMENT_LINES_KEY, 0);
     addRawMeasure(PROJECTVIEW_2_REF, NCLOC_KEY, 0);
@@ -162,7 +162,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_comment_density_when_no_ncloc() {
+  public void notComputeCommentDensityWhenNoNcloc() {
     addRawMeasure(PROJECTVIEW_1_REF, COMMENT_LINES_KEY, 150);
     addRawMeasure(PROJECTVIEW_2_REF, COMMENT_LINES_KEY, 50);
 
@@ -172,7 +172,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_comment_density_when_no_comment() {
+  public void notComputeCommentDensityWhenNoComment() {
     addRawMeasure(PROJECTVIEW_1_REF, NCLOC_KEY, 100);
     addRawMeasure(PROJECTVIEW_2_REF, NCLOC_KEY, 100);
     addRawMeasure(SUB_MODULE_REF, NCLOC_KEY, 200);
@@ -185,7 +185,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void aggregate_public_api() {
+  public void aggregatePublicApi() {
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_API_KEY, 100);
     addRawMeasure(PROJECTVIEW_2_REF, PUBLIC_API_KEY, 400);
 
@@ -198,7 +198,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void aggregate_public_undocumented_api() {
+  public void aggregatePublicUndocumentedApi() {
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, 100);
     addRawMeasure(PROJECTVIEW_2_REF, PUBLIC_UNDOCUMENTED_API_KEY, 400);
 
@@ -212,7 +212,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_public_documented_api_density() {
+  public void computePublicDocumentedApiDensity() {
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_API_KEY, 100);
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, 50);
 
@@ -231,7 +231,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_public_documented_api_density_when_no_public_api() {
+  public void notComputePublicDocumentedApiDensityWhenNoPublicApi() {
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, 50);
     addRawMeasure(PROJECTVIEW_2_REF, PUBLIC_UNDOCUMENTED_API_KEY, 100);
 
@@ -241,7 +241,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_public_documented_api_density_when_no_public_undocumented_api() {
+  public void notComputePublicDocumentedApiDensityWhenNoPublicUndocumentedApi() {
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_API_KEY, 50);
     addRawMeasure(PROJECTVIEW_2_REF, PUBLIC_API_KEY, 100);
 
@@ -251,7 +251,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_public_documented_api_density_when_public_api_is_zero() {
+  public void notComputePublicDocumentedApiDensityWhenPublicApiIsZero() {
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_API_KEY, 0);
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, 50);
 
@@ -264,7 +264,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_100_percent_public_documented_api_density_when_public_undocumented_api_is_zero() {
+  public void compute100PercentPublicDocumentedApiDensityWhenPublicUndocumentedApiIsZero() {
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_API_KEY, 100);
     addRawMeasure(PROJECTVIEW_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, 0);
 
@@ -280,7 +280,7 @@ public class ViewsCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_nothing_when_no_data() {
+  public void computeNothingWhenNoData() {
     underTest.execute(new TestComputationStepContext());
 
     assertProjectViewsHasNoNewRawMeasure();

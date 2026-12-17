@@ -82,16 +82,16 @@ class ViewsComplexityMeasuresStepTest {
   private final ComputationStep underTest = new ComplexityMeasuresStep(treeRootHolder, metricRepository, measureRepository);
 
   @Test
-  void aggregate_complexity() {
-    verify_sum_aggregation(COMPLEXITY_KEY);
+  void aggregateComplexity() {
+    verifySumAggregation(COMPLEXITY_KEY);
   }
 
   @Test
-  void aggregate_cognitive_complexity_in_functions() {
-    verify_sum_aggregation(COGNITIVE_COMPLEXITY_KEY);
+  void aggregateCognitiveComplexityInFunctions() {
+    verifySumAggregation(COGNITIVE_COMPLEXITY_KEY);
   }
 
-  private void verify_sum_aggregation(String metricKey) {
+  private void verifySumAggregation(String metricKey) {
     addRawMeasureValue(PROJECT_VIEW_1_REF, metricKey, 10);
     addRawMeasureValue(PROJECT_VIEW_2_REF, metricKey, 40);
     addRawMeasureValue(PROJECT_VIEW_3_REF, metricKey, 20);

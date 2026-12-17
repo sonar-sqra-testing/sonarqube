@@ -84,32 +84,32 @@ public class ReportUnitTestMeasuresStepTest {
   ComputationStep underTest = new UnitTestMeasuresStep(treeRootHolder, metricRepository, measureRepository);
 
   @Test
-  public void aggregate_tests() {
+  public void aggregateTests() {
     checkMeasuresAggregation(TESTS_KEY, 100, 400, 500);
   }
 
   @Test
-  public void aggregate_tests_in_errors() {
+  public void aggregateTestsInErrors() {
     checkMeasuresAggregation(TEST_ERRORS_KEY, 100, 400, 500);
   }
 
   @Test
-  public void aggregate_tests_in_failures() {
+  public void aggregateTestsInFailures() {
     checkMeasuresAggregation(TEST_FAILURES_KEY, 100, 400, 500);
   }
 
   @Test
-  public void aggregate_tests_execution_time() {
+  public void aggregateTestsExecutionTime() {
     checkMeasuresAggregation(TEST_EXECUTION_TIME_KEY, 100L, 400L, 500L);
   }
 
   @Test
-  public void aggregate_skipped_tests() {
+  public void aggregateSkippedTests() {
     checkMeasuresAggregation(SKIPPED_TESTS_KEY, 100, 400, 500);
   }
 
   @Test
-  public void compute_test_success_density() {
+  public void computeTestSuccessDensity() {
     measureRepository.addRawMeasure(FILE_1_REF, TESTS_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, TESTS_KEY, newMeasureBuilder().create(20));
 
@@ -128,7 +128,7 @@ public class ReportUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void compute_test_success_density_when_zero_tests_in_errors() {
+  public void computeTestSuccessDensityWhenZeroTestsInErrors() {
     measureRepository.addRawMeasure(FILE_1_REF, TESTS_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, TESTS_KEY, newMeasureBuilder().create(20));
 
@@ -147,7 +147,7 @@ public class ReportUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void compute_test_success_density_when_zero_tests_in_failures() {
+  public void computeTestSuccessDensityWhenZeroTestsInFailures() {
     measureRepository.addRawMeasure(FILE_1_REF, TESTS_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, TESTS_KEY, newMeasureBuilder().create(20));
 
@@ -166,7 +166,7 @@ public class ReportUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void compute_100_percent_test_success_density_when_no_tests_in_errors_or_failures() {
+  public void compute100PercentTestSuccessDensityWhenNoTestsInErrorsOrFailures() {
     measureRepository.addRawMeasure(FILE_1_REF, TESTS_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, TESTS_KEY, newMeasureBuilder().create(20));
 
@@ -185,7 +185,7 @@ public class ReportUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void compute_0_percent_test_success_density() {
+  public void compute0PercentTestSuccessDensity() {
     measureRepository.addRawMeasure(FILE_1_REF, TESTS_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, TESTS_KEY, newMeasureBuilder().create(20));
 
@@ -204,7 +204,7 @@ public class ReportUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void do_not_compute_test_success_density_when_no_tests_in_errors() {
+  public void doNotComputeTestSuccessDensityWhenNoTestsInErrors() {
     measureRepository.addRawMeasure(FILE_1_REF, TESTS_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, TESTS_KEY, newMeasureBuilder().create(20));
 
@@ -220,7 +220,7 @@ public class ReportUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void do_not_compute_test_success_density_when_no_tests_in_failure() {
+  public void doNotComputeTestSuccessDensityWhenNoTestsInFailure() {
     measureRepository.addRawMeasure(FILE_1_REF, TESTS_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, TESTS_KEY, newMeasureBuilder().create(20));
 
@@ -236,7 +236,7 @@ public class ReportUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void aggregate_measures_when_tests_measures_are_defined_on_directory() {
+  public void aggregateMeasuresWhenTestsMeasuresAreDefinedOnDirectory() {
     treeRootHolder.setRoot(builder(PROJECT, ROOT_REF)
       .addChildren(
         builder(DIRECTORY, DIRECTORY_REF).build())
@@ -259,7 +259,7 @@ public class ReportUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void compute_test_success_density_measure_when_tests_measures_are_defined_at_project_level_and_no_children() {
+  public void computeTestSuccessDensityMeasureWhenTestsMeasuresAreDefinedAtProjectLevelAndNoChildren() {
     treeRootHolder.setRoot(builder(PROJECT, ROOT_REF).build());
     measureRepository.addRawMeasure(ROOT_REF, TESTS_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(ROOT_REF, TEST_ERRORS_KEY, newMeasureBuilder().create(2));

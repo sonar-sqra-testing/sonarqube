@@ -77,7 +77,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
   private final SmallChangesetQualityGateSpecialCase underTest = new SmallChangesetQualityGateSpecialCase(measureRepository, metricRepository, settings);
 
   @Test
-  public void ignore_errors_about_new_coverage_for_small_changesets() {
+  public void ignoreErrorsAboutNewCoverageForSmallChangesets() {
     mapSettings.setProperty(CoreProperties.QUALITY_GATE_IGNORE_SMALL_CHANGES, true);
     QualityGateMeasuresStep.MetricEvaluationResult metricEvaluationResult = generateEvaluationResult(NEW_COVERAGE_KEY, ERROR);
     Component project = generateNewRootProject();
@@ -89,7 +89,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
   }
 
   @Test
-  public void ignore_errors_about_new_duplications_for_small_changesets() {
+  public void ignoreErrorsAboutNewDuplicationsForSmallChangesets() {
     mapSettings.setProperty(CoreProperties.QUALITY_GATE_IGNORE_SMALL_CHANGES, true);
     QualityGateMeasuresStep.MetricEvaluationResult metricEvaluationResult = generateEvaluationResult(NEW_DUPLICATED_LINES_DENSITY_KEY, ERROR);
     Component project = generateNewRootProject();
@@ -101,7 +101,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
   }
 
   @Test
-  public void dont_ignore_errors_about_new_coverage_for_small_changesets_if_disabled() {
+  public void dontIgnoreErrorsAboutNewCoverageForSmallChangesetsIfDisabled() {
     mapSettings.setProperty(CoreProperties.QUALITY_GATE_IGNORE_SMALL_CHANGES, false);
     QualityGateMeasuresStep.MetricEvaluationResult metricEvaluationResult = generateEvaluationResult(NEW_COVERAGE_KEY, ERROR);
     Component project = generateNewRootProject();
@@ -113,7 +113,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
   }
 
   @Test
-  public void dont_ignore_errors_about_new_duplication_for_small_changesets_if_disabled() {
+  public void dontIgnoreErrorsAboutNewDuplicationForSmallChangesetsIfDisabled() {
     mapSettings.setProperty(CoreProperties.QUALITY_GATE_IGNORE_SMALL_CHANGES, false);
     QualityGateMeasuresStep.MetricEvaluationResult metricEvaluationResult = generateEvaluationResult(NEW_DUPLICATED_LINES_DENSITY_KEY, ERROR);
     Component project = generateNewRootProject();
@@ -126,7 +126,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
 
   @ParameterizedTest
   @MethodSource("coverageAndDuplication")
-  void should_not_change_for_bigger_changesets(String conditionKey, String measureKey) {
+  void shouldNotChangeForBiggerChangesets(String conditionKey, String measureKey) {
     QualityGateMeasuresStep.MetricEvaluationResult metricEvaluationResult = generateEvaluationResult(conditionKey, ERROR);
     Component project = generateNewRootProject();
     measureRepository.addRawMeasure(PROJECT_REF, measureKey, newMeasureBuilder().create(20));
@@ -138,7 +138,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
 
   @ParameterizedTest
   @ValueSource(strings = {NEW_LINES_TO_COVER_KEY, NEW_LINES_KEY})
-  void should_not_change_issue_related_metrics(String measureKey) {
+  void shouldNotChangeIssueRelatedMetrics(String measureKey) {
     QualityGateMeasuresStep.MetricEvaluationResult metricEvaluationResult = generateEvaluationResult(NEW_BUGS_KEY, ERROR);
     Component project = generateNewRootProject();
     measureRepository.addRawMeasure(PROJECT_REF, measureKey, newMeasureBuilder().create(19));
@@ -150,7 +150,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
 
   @ParameterizedTest
   @ValueSource(strings = {NEW_LINES_TO_COVER_KEY, NEW_LINES_KEY})
-  void should_not_change_green_conditions(String measureKey) {
+  void shouldNotChangeGreenConditions(String measureKey) {
     QualityGateMeasuresStep.MetricEvaluationResult metricEvaluationResult = generateEvaluationResult(NEW_BUGS_KEY, OK);
     Component project = generateNewRootProject();
     measureRepository.addRawMeasure(PROJECT_REF, measureKey, newMeasureBuilder().create(19));
@@ -161,7 +161,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
   }
 
   @Test
-  public void should_not_change_quality_gate_if_new_lines_to_cover_is_not_defined() {
+  public void shouldNotChangeQualityGateIfNewLinesToCoverIsNotDefined() {
     QualityGateMeasuresStep.MetricEvaluationResult metricEvaluationResult = generateEvaluationResult(NEW_COVERAGE_KEY, ERROR);
     Component project = generateNewRootProject();
     measureRepository.addRawMeasure(PROJECT_REF, NEW_LINES_KEY, newMeasureBuilder().create(19));
@@ -172,7 +172,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
   }
 
   @Test
-  public void should_not_change_quality_gate_if_new_lines_is_not_defined() {
+  public void shouldNotChangeQualityGateIfNewLinesIsNotDefined() {
     QualityGateMeasuresStep.MetricEvaluationResult metricEvaluationResult = generateEvaluationResult(NEW_DUPLICATED_LINES_DENSITY_KEY, ERROR);
     Component project = generateNewRootProject();
     measureRepository.addRawMeasure(PROJECT_REF, NEW_LINES_TO_COVER_KEY, newMeasureBuilder().create(19));
@@ -183,7 +183,7 @@ public class SmallChangesetQualityGateSpecialCaseTest {
   }
 
   @Test
-  public void should_silently_ignore_null_values() {
+  public void shouldSilentlyIgnoreNullValues() {
     boolean result = underTest.appliesTo(mock(Component.class), null);
 
     assertThat(result).isFalse();

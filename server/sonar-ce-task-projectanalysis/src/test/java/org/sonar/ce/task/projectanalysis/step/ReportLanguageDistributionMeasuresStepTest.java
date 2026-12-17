@@ -81,7 +81,7 @@ public class ReportLanguageDistributionMeasuresStepTest {
   }
 
   @Test
-  public void compute_ncloc_language_distribution() {
+  public void computeNclocLanguageDistribution() {
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, NCLOC_KEY, newMeasureBuilder().create(8));
     measureRepository.addRawMeasure(FILE_3_REF, NCLOC_KEY, newMeasureBuilder().create(6));
@@ -99,7 +99,7 @@ public class ReportLanguageDistributionMeasuresStepTest {
   }
 
   @Test
-  public void do_not_compute_ncloc_language_distribution_when_no_ncloc() {
+  public void doNotComputeNclocLanguageDistributionWhenNoNcloc() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(measureRepository.getAddedRawMeasure(FILE_1_REF, NCLOC_LANGUAGE_DISTRIBUTION_KEY)).isNotPresent();

@@ -119,7 +119,7 @@ public class ReportSizeMeasuresStepTest {
   private SizeMeasuresStep underTest = new SizeMeasuresStep(treeRootHolder, metricRepository, measureRepository);
 
   @Test
-  public void verify_LINES_and_FILE_and_DIRECTORY_computation_and_aggregation() {
+  public void verifyLinesAndFileAndDirectoryComputationAndAggregation() {
     underTest.execute(new TestComputationStepContext());
 
     verifyMeasuresOnFile(FILE_1_REF, 1, 1);
@@ -137,12 +137,12 @@ public class ReportSizeMeasuresStepTest {
   }
 
   @Test
-  public void verify_GENERATED_LINES_related_measures_aggregation() {
+  public void verifyGeneratedLinesRelatedMeasuresAggregation() {
     verifyMetricAggregation(GENERATED_LINES_KEY);
   }
 
   @Test
-  public void verify_NCLOC_measure_aggregation() {
+  public void verifyNclocMeasureAggregation() {
     verifyMetricAggregation(NCLOC_KEY);
   }
 
@@ -198,12 +198,12 @@ public class ReportSizeMeasuresStepTest {
   }
 
   @Test
-  public void verify_FUNCTIONS_and_STATEMENT_measure_aggregation() {
+  public void verifyFunctionsAndStatementMeasureAggregation() {
     verifyTwoMeasureAggregation(FUNCTIONS_KEY, STATEMENTS_KEY);
   }
 
   @Test
-  public void verify_CLASSES_measure_aggregation() {
+  public void verifyClassesMeasureAggregation() {
     verifyMetricAggregation(CLASSES_KEY);
   }
 

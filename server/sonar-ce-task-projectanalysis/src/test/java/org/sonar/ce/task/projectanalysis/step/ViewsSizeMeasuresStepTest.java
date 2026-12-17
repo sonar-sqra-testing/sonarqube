@@ -121,7 +121,7 @@ public class ViewsSizeMeasuresStepTest {
   private SizeMeasuresStep underTest = new SizeMeasuresStep(treeRootHolder, metricRepository, measureRepository);
 
   @Test
-  public void verify_FILE_and_DIRECTORY_computation_and_aggregation() {
+  public void verifyFileAndDirectoryComputationAndAggregation() {
     underTest.execute(new TestComputationStepContext());
 
     verifyNoMeasure(PROJECTVIEW_1_REF);
@@ -138,12 +138,12 @@ public class ViewsSizeMeasuresStepTest {
   }
 
   @Test
-  public void verify_GENERATED_LINES_related_measures_aggregation() {
+  public void verifyGeneratedLinesRelatedMeasuresAggregation() {
     verifyMetricAggregation(GENERATED_LINES_KEY);
   }
 
   @Test
-  public void verify_NCLOC_measure_aggregation() {
+  public void verifyNclocMeasureAggregation() {
     verifyMetricAggregation(NCLOC_KEY);
   }
 
@@ -200,12 +200,12 @@ public class ViewsSizeMeasuresStepTest {
   }
 
   @Test
-  public void verify_FUNCTIONS_and_STATEMENT_measure_aggregation() {
+  public void verifyFunctionsAndStatementMeasureAggregation() {
     verifyTwoMeasureAggregation(FUNCTIONS_KEY, STATEMENTS_KEY);
   }
 
   @Test
-  public void verify_CLASSES_measure_aggregation() {
+  public void verifyClassesMeasureAggregation() {
     verifyMetricAggregation(CLASSES_KEY);
   }
 

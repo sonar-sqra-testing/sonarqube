@@ -34,7 +34,7 @@ public class TriggerViewRefreshStepTest {
   private AnalysisMetadataHolder analysisMetadataHolder = mock(AnalysisMetadataHolder.class);
 
   @Test
-  public void execute_has_no_effect_if_constructor_without_delegate() {
+  public void executeHasNoEffectIfConstructorWithoutDelegate() {
     TriggerViewRefreshStep underTest = new TriggerViewRefreshStep(analysisMetadataHolder);
 
     underTest.execute(new TestComputationStepContext());
@@ -43,7 +43,7 @@ public class TriggerViewRefreshStepTest {
   }
 
   @Test
-  public void execute_has_no_effect_if_constructor_with_null_delegate() {
+  public void executeHasNoEffectIfConstructorWithNullDelegate() {
     TriggerViewRefreshStep underTest = new TriggerViewRefreshStep(analysisMetadataHolder);
 
     underTest.execute(new TestComputationStepContext());
@@ -52,7 +52,7 @@ public class TriggerViewRefreshStepTest {
   }
 
   @Test
-  public void execute_calls_delegate_with_project_from_holder_if_passed_to_constructor() {
+  public void executeCallsDelegateWithProjectFromHolderIfPassedToConstructor() {
     TriggerViewRefreshDelegate delegate = mock(TriggerViewRefreshDelegate.class);
     Project project = mock(Project.class);
     when(analysisMetadataHolder.getProject()).thenReturn(project);

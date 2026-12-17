@@ -161,7 +161,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenTelemetryDisabled_doesNotPublish() {
+  void executeWhenTelemetryDisabledDoesNotPublish() {
     when(configuration.getBoolean("sonar.telemetry.enable")).thenReturn(Optional.of(false));
     issueCountsByRuleHolder.increment(RULE_1, IssueStatus.OPEN);
 
@@ -171,7 +171,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenNoIssueCounted_doesNotPublish() {
+  void executeWhenNoIssueCountedDoesNotPublish() {
     when(branch.isMain()).thenReturn(true);
 
     underTest.execute(context);
@@ -180,7 +180,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenPurgableRegularBranch_doesNotPublish() {
+  void executeWhenPurgableRegularBranchDoesNotPublish() {
     when(branch.getName()).thenReturn("feature-branch");
     issueCountsByRuleHolder.increment(RULE_1, IssueStatus.OPEN);
 
@@ -190,7 +190,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenCountsPresent_publishesOneEventWithAllRules() {
+  void executeWhenCountsPresentPublishesOneEventWithAllRules() {
     when(branch.getName()).thenReturn("main-line");
     when(projectConfiguration.getStringArray(BRANCHES_TO_KEEP_WHEN_INACTIVE)).thenReturn(new String[] {"main-line"});
     issueCountsByRuleHolder.increment(RULE_1, IssueStatus.OPEN);
@@ -224,7 +224,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenPullRequestAnalysis_reflectsBranchTypeAndTargetBranchUuidInEvent() {
+  void executeWhenPullRequestAnalysisReflectsBranchTypeAndTargetBranchUuidInEvent() {
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     when(analysisMetadataHolder.isPullRequest()).thenReturn(true);
     when(targetBranchComponentUuids.getTargetBranchUuid()).thenReturn("target-branch-uuid");
@@ -241,7 +241,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenMainBranch_mergeBranchUuidIsNullAndReferenceBranchUuidIsNeverCalled() {
+  void executeWhenMainBranchMergeBranchUuidIsNullAndReferenceBranchUuidIsNeverCalled() {
     when(branch.isMain()).thenReturn(true);
     issueCountsByRuleHolder.increment(RULE_1, IssueStatus.OPEN);
 
@@ -255,7 +255,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenProtoIssueCacheEmpty_doesNotPublishDeltaEvent() {
+  void executeWhenProtoIssueCacheEmptyDoesNotPublishDeltaEvent() {
     when(branch.isMain()).thenReturn(true);
     issueCountsByRuleHolder.increment(RULE_1, IssueStatus.OPEN);
 
@@ -265,7 +265,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenPurgableRegularBranch_doesNotPublishDeltaEvent() {
+  void executeWhenPurgableRegularBranchDoesNotPublishDeltaEvent() {
     when(branch.getName()).thenReturn("feature-branch");
     protoIssueCache.newAppender().append(newOpenIssue(RULE_1)).close();
 
@@ -275,7 +275,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenCacheHasNewAndFixedIssues_publishesOneDeltaEventWithAllRules() {
+  void executeWhenCacheHasNewAndFixedIssuesPublishesOneDeltaEventWithAllRules() {
     when(branch.isMain()).thenReturn(true);
 
     protoIssueCache.newAppender()
@@ -307,7 +307,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenFixedIssueHasNoCloseDate_fallsBackToAnalysisDateAndStillPublishes() {
+  void executeWhenFixedIssueHasNoCloseDateFallsBackToAnalysisDateAndStillPublishes() {
     when(branch.isMain()).thenReturn(true);
     protoIssueCache.newAppender()
       .append(newFixedIssueWithoutCloseDate(RULE_1, 5))
@@ -322,7 +322,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenIssueIsClosedWithResolutionRemoved_isNotCountedAsFixed() {
+  void executeWhenIssueIsClosedWithResolutionRemovedIsNotCountedAsFixed() {
     when(branch.isMain()).thenReturn(true);
     protoIssueCache.newAppender()
       .append(newFixedIssue(RULE_1, 5))
@@ -338,7 +338,7 @@ class SendIssueTelemetryStepTest {
   }
 
   @Test
-  void execute_whenIssueIsCopied_isNotCountedAsNewOpen() {
+  void executeWhenIssueIsCopiedIsNotCountedAsNewOpen() {
     when(branch.isMain()).thenReturn(true);
     DefaultIssue copiedIssue = newBaseIssue("copied-issue", RULE_1)
       .setStatus(Issue.STATUS_OPEN)
