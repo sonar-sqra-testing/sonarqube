@@ -74,16 +74,16 @@ class ReportComplexityMeasuresStepTest {
   private final ComputationStep underTest = new ComplexityMeasuresStep(treeRootHolder, metricRepository, measureRepository);
 
   @Test
-  void aggregate_complexity() {
-    verify_sum_aggregation(COMPLEXITY_KEY);
+  void aggregateComplexity() {
+    verifySumAggregation(COMPLEXITY_KEY);
   }
 
   @Test
-  void aggregate_cognitive_complexity() {
-    verify_sum_aggregation(COGNITIVE_COMPLEXITY_KEY);
+  void aggregateCognitiveComplexity() {
+    verifySumAggregation(COGNITIVE_COMPLEXITY_KEY);
   }
 
-  private void verify_sum_aggregation(String metricKey) {
+  private void verifySumAggregation(String metricKey) {
     measureRepository.addRawMeasure(FILE_1_REF, metricKey, newMeasureBuilder().create(10));
     measureRepository.addRawMeasure(FILE_2_REF, metricKey, newMeasureBuilder().create(40));
 

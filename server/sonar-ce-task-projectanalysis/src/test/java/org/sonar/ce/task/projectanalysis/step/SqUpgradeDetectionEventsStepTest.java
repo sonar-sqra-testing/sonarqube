@@ -66,7 +66,7 @@ public class SqUpgradeDetectionEventsStepTest {
   }
 
   @Test
-  public void givenNoPreviousUpgradeEvents_whenStepIsExecuted_thenANewUpgradeEventIsCreated() {
+  public void givenNoPreviousUpgradeEventsWhenStepIsExecutedThenANewUpgradeEventIsCreated() {
     when(sonarQubeVersion.get()).thenReturn(Version.parse("10.3"));
     when(dbClient.eventDao()).thenReturn(mock());
     when(dbClient.eventDao().selectSqUpgradesByMostRecentFirst(any(), any())).thenReturn(Collections.emptyList());
@@ -82,7 +82,7 @@ public class SqUpgradeDetectionEventsStepTest {
   }
 
   @Test
-  public void givenUpgradeEventWithTheSameSqVersion_whenStepIsExecuted_thenNothingIsPersisted() {
+  public void givenUpgradeEventWithTheSameSqVersionWhenStepIsExecutedThenNothingIsPersisted() {
     when(sonarQubeVersion.get()).thenReturn(Version.parse("10.3"));
     when(dbClient.eventDao()).thenReturn(mock());
     when(dbClient.eventDao().selectSqUpgradesByMostRecentFirst(any(), any())).thenReturn(getUpgradeEvents("10.3", "10.2"));
@@ -99,7 +99,7 @@ public class SqUpgradeDetectionEventsStepTest {
   }
 
   @Test
-  public void givenUpgradeEventWithDifferentSqVersion_whenStepIsExecuted_thenANewUpgradeEventIsCreated() {
+  public void givenUpgradeEventWithDifferentSqVersionWhenStepIsExecutedThenANewUpgradeEventIsCreated() {
     when(sonarQubeVersion.get()).thenReturn(Version.parse("10.3"));
     when(dbClient.eventDao()).thenReturn(mock());
     when(dbClient.eventDao().selectSqUpgradesByMostRecentFirst(any(), any())).thenReturn(getUpgradeEvents("10.2", "10.1"));
@@ -115,7 +115,7 @@ public class SqUpgradeDetectionEventsStepTest {
   }
 
   @Test
-  public void whenGetDescriptionIsCalled_shouldReturnExpectedValue() {
+  public void whenGetDescriptionIsCalledShouldReturnExpectedValue() {
     assertThat(underTest.getDescription()).isEqualTo("Generate SQ Upgrade analysis events");
   }
 

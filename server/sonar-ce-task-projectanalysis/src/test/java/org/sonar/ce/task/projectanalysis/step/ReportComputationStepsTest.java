@@ -31,7 +31,7 @@ import static org.mockito.Mockito.mock;
 public class ReportComputationStepsTest {
 
   @Test
-  public void instances_throws_ISE_if_container_does_not_have_any_step() {
+  public void instancesThrowsIseIfContainerDoesNotHaveAnyStep() {
     TaskContainerImpl computeEngineContainer = new TaskContainerImpl(new SpringComponentContainer(), container -> {
       // do nothing
     });
@@ -42,7 +42,7 @@ public class ReportComputationStepsTest {
   }
 
   @Test
-  public void instances_throws_ISE_if_container_does_not_have_second_step() {
+  public void instancesThrowsIseIfContainerDoesNotHaveSecondStep() {
     ExtractReportStep reportExtractionStep = mock(ExtractReportStep.class);
     SpringComponentContainer componentContainer = new SpringComponentContainer() {
       {

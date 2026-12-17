@@ -90,7 +90,7 @@ class SendAnalysisTelemetryStepTest {
   }
 
   @Test
-  void execute_whenNoMetrics_sendPopulatedAnalyzedLinesOfCode() throws JsonProcessingException {
+  void executeWhenNoMetricsSendPopulatedAnalyzedLinesOfCode() throws JsonProcessingException {
     // analyzed_ncloc has populated value
     when(measureRepository.getRawMeasure(any(), any())).thenReturn(Optional.of(newMeasureBuilder().create(50)));
     when(scannerReportReader.readTelemetryEntries()).thenReturn(CloseableIterator.emptyCloseableIterator());
@@ -103,7 +103,7 @@ class SendAnalysisTelemetryStepTest {
   }
 
   @Test
-  void execute_whenNoMetrics_sendNotPopulatedAnalyzedLinesOfCode() throws JsonProcessingException {
+  void executeWhenNoMetricsSendNotPopulatedAnalyzedLinesOfCode() throws JsonProcessingException {
     // analyzed_ncloc has empty value
     when(measureRepository.getRawMeasure(any(), any())).thenReturn(Optional.empty());
     when(scannerReportReader.readTelemetryEntries()).thenReturn(CloseableIterator.emptyCloseableIterator());
@@ -123,7 +123,7 @@ class SendAnalysisTelemetryStepTest {
   }
 
   @Test
-  void execute_whenTwoScannerReportMetrics_callTelemetryClientOnce() {
+  void executeWhenTwoScannerReportMetricsCallTelemetryClientOnce() {
     Set<ScannerReport.TelemetryEntry> telemetryEntries = Set.of(
       ScannerReport.TelemetryEntry.newBuilder().setKey("key1").setValue("value1").build(),
       ScannerReport.TelemetryEntry.newBuilder().setKey("key2").setValue("value2").build());
@@ -135,7 +135,7 @@ class SendAnalysisTelemetryStepTest {
   }
 
   @Test
-  void execute_whenMetricsPresentAndTelemetryNotEnabled_dontCallTelemetryClient() {
+  void executeWhenMetricsPresentAndTelemetryNotEnabledDontCallTelemetryClient() {
     when(configuration.getBoolean("sonar.telemetry.enable")).thenReturn(Optional.of(false));
     Set<ScannerReport.TelemetryEntry> telemetryEntries = Set.of(
       ScannerReport.TelemetryEntry.newBuilder().setKey("key1").setValue("value1").build(),
@@ -152,7 +152,7 @@ class SendAnalysisTelemetryStepTest {
   }
 
   @Test
-  void execute_when2000entries_sendOnly1000entries() {
+  void executeWhen2000EntriesSendOnly1000Entries() {
     Set<ScannerReport.TelemetryEntry> scannerReportTelemetryEntries = new HashSet<>();
     for (int i = 0; i < 700; i++) {
       scannerReportTelemetryEntries.add(ScannerReport.TelemetryEntry.newBuilder().setKey(String.valueOf(i)).setValue("value" + i).build());
@@ -177,7 +177,7 @@ class SendAnalysisTelemetryStepTest {
   }
 
   @Test
-  void execute_whenIndexedFileCountMetrics_sendMetricsWithCorrectFormat() {
+  void executeWhenIndexedFileCountMetricsSendMetricsWithCorrectFormat() {
     ScannerReport.Metadata metadata = ScannerReport.Metadata.newBuilder()
       .putAnalyzedIndexedFileCountPerType("java", 150)
       .putAnalyzedIndexedFileCountPerType("js", 43)
@@ -201,7 +201,7 @@ class SendAnalysisTelemetryStepTest {
   }
 
   @Test
-  void execute_whenIndexedFileCountMetricsAndOtherMetrics_respectMaxLimit() {
+  void executeWhenIndexedFileCountMetricsAndOtherMetricsRespectMaxLimit() {
     ScannerReport.Metadata metadata = ScannerReport.Metadata.newBuilder()
       .putAnalyzedIndexedFileCountPerType("java", 150)
       .putNotAnalyzedIndexedFileCountPerType("js", 43)
@@ -233,7 +233,7 @@ class SendAnalysisTelemetryStepTest {
   }
 
   @Test
-  void execute_whenNotMainBranch_dontSendIndexedFileCountMetrics() {
+  void executeWhenNotMainBranchDontSendIndexedFileCountMetrics() {
     when(branch.isMain()).thenReturn(false);
 
     ScannerReport.Metadata metadata = ScannerReport.Metadata.newBuilder()
@@ -261,7 +261,7 @@ class SendAnalysisTelemetryStepTest {
   }
 
   @Test
-  void execute_sanitizesUnsafeKeysBeforeSendingToTelemetry() {
+  void executeSanitizesUnsafeKeysBeforeSendingToTelemetry() {
     ScannerReport.Metadata metadata = ScannerReport.Metadata.newBuilder()
       .putAnalyzedIndexedFileCountPerType("ja!v#a", 150)
       .putAnalyzedIndexedFileCountPerType("pYth-On", 12)

@@ -89,7 +89,7 @@ public class ReportCoverageMeasuresStepTest {
   }
 
   @Test
-  public void verify_aggregates_values_for_lines_and_conditions() {
+  public void verifyAggregatesValuesForLinesAndConditions() {
 
     reportReader.putCoverage(FILE_1_REF,
       asList(
@@ -123,7 +123,7 @@ public class ReportCoverageMeasuresStepTest {
   }
 
   @Test
-  public void verify_aggregates_values_for_code_line_and_branch_coverage() {
+  public void verifyAggregatesValuesForCodeLineAndBranchCoverage() {
     LinesAndConditionsWithUncoveredMetricKeys metricKeys = new LinesAndConditionsWithUncoveredMetricKeys(
       LINES_TO_COVER_KEY, CONDITIONS_TO_COVER_KEY,
       UNCOVERED_LINES_KEY, UNCOVERED_CONDITIONS_KEY);
@@ -131,10 +131,10 @@ public class ReportCoverageMeasuresStepTest {
     String lineCoverageKey = CoreMetrics.LINE_COVERAGE_KEY;
     String branchCoverageKey = CoreMetrics.BRANCH_COVERAGE_KEY;
 
-    verify_coverage_aggregates_values(metricKeys, codeCoverageKey, lineCoverageKey, branchCoverageKey);
+    verifyCoverageAggregatesValues(metricKeys, codeCoverageKey, lineCoverageKey, branchCoverageKey);
   }
 
-  private void verify_coverage_aggregates_values(LinesAndConditionsWithUncoveredMetricKeys metricKeys, String codeCoverageKey, String lineCoverageKey, String branchCoverageKey) {
+  private void verifyCoverageAggregatesValues(LinesAndConditionsWithUncoveredMetricKeys metricKeys, String codeCoverageKey, String lineCoverageKey, String branchCoverageKey) {
     measureRepository
       .addRawMeasure(FILE_1_REF, metricKeys.lines(), newMeasureBuilder().create(3000))
       .addRawMeasure(FILE_1_REF, metricKeys.conditions(), newMeasureBuilder().create(300))

@@ -82,14 +82,14 @@ public class ViewsCoverageMeasuresStepTest {
   }
 
   @Test
-  public void verify_aggregates_values_for_ut_lines_and_conditions() {
+  public void verifyAggregatesValuesForUtLinesAndConditions() {
     LinesAndConditionsWithUncoveredMetricKeys metricKeys = new LinesAndConditionsWithUncoveredMetricKeys(
       CoreMetrics.LINES_TO_COVER_KEY, CoreMetrics.CONDITIONS_TO_COVER_KEY,
       CoreMetrics.UNCOVERED_LINES_KEY, CoreMetrics.UNCOVERED_CONDITIONS_KEY);
-    verify_lines_and_conditions_aggregates_values(metricKeys);
+    verifyLinesAndConditionsAggregatesValues(metricKeys);
   }
 
-  private void verify_lines_and_conditions_aggregates_values(LinesAndConditionsWithUncoveredMetricKeys metricKeys) {
+  private void verifyLinesAndConditionsAggregatesValues(LinesAndConditionsWithUncoveredMetricKeys metricKeys) {
     measureRepository
       .addRawMeasure(PROJECTVIEW_1_REF, metricKeys.lines(), newMeasureBuilder().create(3000))
       .addRawMeasure(PROJECTVIEW_1_REF, metricKeys.conditions(), newMeasureBuilder().create(300))
@@ -125,7 +125,7 @@ public class ViewsCoverageMeasuresStepTest {
   }
 
   @Test
-  public void verify_aggregates_values_for_code_line_and_branch_coverage() {
+  public void verifyAggregatesValuesForCodeLineAndBranchCoverage() {
     LinesAndConditionsWithUncoveredMetricKeys metricKeys = new LinesAndConditionsWithUncoveredMetricKeys(
       CoreMetrics.LINES_TO_COVER_KEY, CoreMetrics.CONDITIONS_TO_COVER_KEY,
       CoreMetrics.UNCOVERED_LINES_KEY, CoreMetrics.UNCOVERED_CONDITIONS_KEY);
@@ -133,10 +133,10 @@ public class ViewsCoverageMeasuresStepTest {
     String lineCoverageKey = CoreMetrics.LINE_COVERAGE_KEY;
     String branchCoverageKey = CoreMetrics.BRANCH_COVERAGE_KEY;
 
-    verify_coverage_aggregates_values(metricKeys, codeCoverageKey, lineCoverageKey, branchCoverageKey);
+    verifyCoverageAggregatesValues(metricKeys, codeCoverageKey, lineCoverageKey, branchCoverageKey);
   }
 
-  private void verify_coverage_aggregates_values(LinesAndConditionsWithUncoveredMetricKeys metricKeys, String codeCoverageKey, String lineCoverageKey, String branchCoverageKey) {
+  private void verifyCoverageAggregatesValues(LinesAndConditionsWithUncoveredMetricKeys metricKeys, String codeCoverageKey, String lineCoverageKey, String branchCoverageKey) {
     measureRepository
       .addRawMeasure(PROJECTVIEW_1_REF, metricKeys.lines(), newMeasureBuilder().create(3000))
       .addRawMeasure(PROJECTVIEW_1_REF, metricKeys.conditions(), newMeasureBuilder().create(300))
