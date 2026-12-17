@@ -69,7 +69,7 @@ public class HistoryPurgeTaskProcessorTest {
   }
 
   @Test
-  public void newContainerPopulator_whenComponentProvidersArePresent_addsTheirComponents() {
+  public void newContainerPopulatorWhenComponentProvidersArePresentAddsTheirComponents() {
     CeTask task = new CeTask.Builder()
       .setUuid("TASK_UUID")
       .setType("Type")

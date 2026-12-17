@@ -53,7 +53,7 @@ public class ExportPluginsStepTest {
   }
 
   @Test
-  public void export_plugins() {
+  public void exportPlugins() {
     when(pluginRepository.getPluginInfos()).thenReturn(Arrays.asList(
       new PluginInfo("java"), new PluginInfo("cs")));
 
@@ -66,7 +66,7 @@ public class ExportPluginsStepTest {
   }
 
   @Test
-  public void export_zero_plugins() {
+  public void exportZeroPlugins() {
     when(pluginRepository.getPluginInfos()).thenReturn(Collections.emptyList());
 
     underTest.execute(new TestComputationStepContext());
@@ -76,7 +76,7 @@ public class ExportPluginsStepTest {
   }
 
   @Test
-  public void test_exported_fields() {
+  public void testExportedFields() {
     when(pluginRepository.getPluginInfos()).thenReturn(singletonList(
       new PluginInfo("java").setName("Java").setVersion(Version.create("1.2.3"))));
 
@@ -89,7 +89,7 @@ public class ExportPluginsStepTest {
   }
 
   @Test
-  public void test_nullable_exported_fields() {
+  public void testNullableExportedFields() {
     when(pluginRepository.getPluginInfos()).thenReturn(singletonList(
       new PluginInfo("java")));
 
@@ -103,7 +103,7 @@ public class ExportPluginsStepTest {
   }
 
   @Test
-  public void test_getDescription() {
+  public void testGetDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Export plugins");
   }
 }

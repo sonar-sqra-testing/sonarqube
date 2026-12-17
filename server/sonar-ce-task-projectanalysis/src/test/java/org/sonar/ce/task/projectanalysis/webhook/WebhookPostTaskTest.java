@@ -78,17 +78,17 @@ public class WebhookPostTaskTest {
   }
 
   @Test
-  public void has_description() {
+  public void hasDescription() {
     assertThat(underTest.getDescription()).isNotEmpty();
   }
 
   @Test
-  public void call_webhooks_when_no_analysis_not_qualitygate() {
+  public void callWebhooksWhenNoAnalysisNotQualitygate() {
     callWebHooks(null, null);
   }
 
   @Test
-  public void call_webhooks_with_analysis_and_qualitygate() {
+  public void callWebhooksWithAnalysisAndQualitygate() {
     QualityGate.Condition condition = newConditionBuilder()
       .setMetricKey(secure().nextAlphanumeric(96))
       .setOperator(QualityGate.Operator.LESS_THAN)

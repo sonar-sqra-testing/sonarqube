@@ -39,7 +39,7 @@ import static org.sonar.ce.task.projectexport.steps.DumpElement.SETTINGS;
 public class DumpElementTest {
 
   @Test
-  public void test_filename() {
+  public void testFilename() {
     assertThat(METADATA.filename()).isEqualTo("metadata.pb");
     assertThat(COMPONENTS.filename()).isEqualTo("components.pb");
     assertThat(MEASURES.filename()).isEqualTo("measures.pb");
@@ -55,7 +55,7 @@ public class DumpElementTest {
   }
 
   @Test
-  public void test_parser() {
+  public void testParser() {
     assertThat(METADATA.parser()).isSameAs(ProjectDump.Metadata.parser());
   }
 }

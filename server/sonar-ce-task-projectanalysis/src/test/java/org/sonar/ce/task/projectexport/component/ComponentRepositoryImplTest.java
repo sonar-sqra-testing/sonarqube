@@ -32,14 +32,14 @@ public class ComponentRepositoryImplTest {
   private ComponentRepositoryImpl underTest = new ComponentRepositoryImpl();
 
   @Test
-  public void register_throws_NPE_if_uuid_is_null() {
+  public void registerThrowsNPEIfUuidIsNull() {
     assertThatThrownBy(() -> underTest.register(SOME_REF, null, true))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("uuid can not be null");
   }
 
   @Test
-  public void register_throws_IAE_same_uuid_added_with_different_refs() {
+  public void registerThrowsIAESameUuidAddedWithDifferentRefs() {
     underTest.register(SOME_REF, SOME_UUID, true);
 
     assertThatThrownBy(() -> underTest.register(946512, SOME_UUID, true))
@@ -48,7 +48,7 @@ public class ComponentRepositoryImplTest {
   }
 
   @Test
-  public void register_throws_IAE_same_uuid_added_with_as_file() {
+  public void registerThrowsIAESameUuidAddedWithAsFile() {
     underTest.register(SOME_REF, SOME_UUID, true);
 
     assertThatThrownBy(() -> underTest.register(SOME_REF, SOME_UUID, false))
@@ -57,7 +57,7 @@ public class ComponentRepositoryImplTest {
   }
 
   @Test
-  public void register_throws_IAE_same_uuid_added_with_as_not_file() {
+  public void registerThrowsIAESameUuidAddedWithAsNotFile() {
     underTest.register(SOME_REF, SOME_UUID, false);
 
     assertThatThrownBy(() -> underTest.register(SOME_REF, SOME_UUID, true))
@@ -66,40 +66,40 @@ public class ComponentRepositoryImplTest {
   }
 
   @Test
-  public void getRef_throws_NPE_if_uuid_is_null() {
+  public void getRefThrowsNPEIfUuidIsNull() {
     assertThatThrownBy(() -> underTest.getRef(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("uuid can not be null");
   }
 
   @Test
-  public void getRef_throws_ISE_if_uuid_not_in_repository() {
+  public void getRefThrowsISEIfUuidNotInRepository() {
     assertThatThrownBy(() -> underTest.getRef(SOME_UUID))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("No reference registered in the repository for uuid '" + SOME_UUID + "'");
   }
 
   @Test
-  public void getRef_returns_ref_added_with_register_when_file() {
+  public void getRefReturnsRefAddedWithRegisterWhenFile() {
     underTest.register(SOME_REF, SOME_UUID, true);
 
     assertThat(underTest.getRef(SOME_UUID)).isEqualTo(SOME_REF);
   }
 
   @Test
-  public void getRef_returns_ref_added_with_register_when_not_file() {
+  public void getRefReturnsRefAddedWithRegisterWhenNotFile() {
     underTest.register(SOME_REF, SOME_UUID, false);
 
     assertThat(underTest.getRef(SOME_UUID)).isEqualTo(SOME_REF);
   }
 
   @Test
-  public void getFileUuids_returns_empty_when_repository_is_empty() {
+  public void getFileUuidsReturnsEmptyWhenRepositoryIsEmpty() {
     assertThat(underTest.getFileUuids()).isEmpty();
   }
 
   @Test
-  public void getFileUuids_returns_uuids_of_only_components_added_with_file_flag_is_true() {
+  public void getFileUuidsReturnsUuidsOfOnlyComponentsAddedWithFileFlagIsTrue() {
     underTest.register(SOME_REF, "file id 1", true);
     underTest.register(546, SOME_UUID, false);
     underTest.register(987, "file id 2", true);

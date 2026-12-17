@@ -45,7 +45,7 @@ public class WriteMetadataStepTest {
       new SonarQubeVersion(sqVersion));
 
   @Test
-  public void write_metadata() {
+  public void writeMetadata() {
     when(system2.now()).thenReturn(NOW);
     ProjectDto dto = new ProjectDto().setKey(PROJECT_KEY).setUuid(PROJECT_UUID);
     projectHolder.setProjectDto(dto);
@@ -59,7 +59,7 @@ public class WriteMetadataStepTest {
   }
 
   @Test
-  public void getDescription_is_defined() {
+  public void getDescriptionIsDefined() {
     assertThat(underTest.getDescription()).isNotEmpty();
   }
 

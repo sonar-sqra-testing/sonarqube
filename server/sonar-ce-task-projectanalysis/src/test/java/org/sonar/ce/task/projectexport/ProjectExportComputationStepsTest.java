@@ -39,12 +39,12 @@ public class ProjectExportComputationStepsTest {
   private final ProjectExportComputationSteps underTest = new ProjectExportComputationSteps(container);
 
   @Test
-  public void count_step_classes() {
+  public void countStepClasses() {
     assertThat(copyOf(underTest.orderedStepClasses())).hasSize(19);
   }
 
   @Test
-  public void instances_throws_ISE_if_steps_do_not_exist_in_container() {
+  public void instancesThrowsISEIfStepsDoNotExistInContainer() {
     when(container.getComponentByType(any())).thenThrow(new IllegalStateException("Error"));
     Iterable<ComputationStep> instances = underTest.instances();
     assertThatThrownBy(() -> copyOf(instances))
@@ -53,7 +53,7 @@ public class ProjectExportComputationStepsTest {
   }
 
   @Test
-  public void instances_throws_ISE_if_container_does_not_have_second_step() {
+  public void instancesThrowsISEIfContainerDoesNotHaveSecondStep() {
     ComplexityMeasuresStep reportExtractionStep = mock(ComplexityMeasuresStep.class);
 
     SpringComponentContainer componentContainer = new SpringComponentContainer() {

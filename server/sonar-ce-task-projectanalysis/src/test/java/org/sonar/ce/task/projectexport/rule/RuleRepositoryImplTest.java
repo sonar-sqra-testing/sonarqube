@@ -40,14 +40,14 @@ public class RuleRepositoryImplTest {
   private RuleRepositoryImpl underTest = new RuleRepositoryImpl();
 
   @Test
-  public void register_throws_NPE_if_ruleKey_is_null() {
+  public void registerThrowsNpeIfRuleKeyIsNull() {
     assertThatThrownBy(() -> underTest.register(SOME_UUID, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("ruleKey can not be null");
   }
 
   @Test
-  public void register_does_not_enforce_some_RuleKey_is_registered_under_a_single_id() {
+  public void registerDoesNotEnforceSomeRuleKeyIsRegisteredUnderASingleId() {
     underTest.register(SOME_UUID, RuleKey.of(SOME_REPOSITORY, SOME_RULE_KEY));
     for (int i = 0; i < someRandomInt(); i++) {
       Rule otherRule = underTest.register(Integer.toString(i), RuleKey.of(SOME_REPOSITORY, SOME_RULE_KEY));
@@ -58,7 +58,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void register_fails_IAE_if_RuleKey_is_not_the_same_repository_for_a_specific_ref() {
+  public void registerFailsIaeIfRuleKeyIsNotTheSameRepositoryForASpecificRef() {
     underTest.register(SOME_UUID, RuleKey.of(SOME_REPOSITORY, SOME_RULE_KEY));
 
     assertThatThrownBy(() -> underTest.register(SOME_UUID, RuleKey.of("other repo", SOME_RULE_KEY)))
@@ -67,7 +67,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void register_fails_IAE_if_RuleKey_is_not_the_same_key_for_a_specific_ref() {
+  public void registerFailsIaeIfRuleKeyIsNotTheSameKeyForASpecificRef() {
     underTest.register(SOME_UUID, RuleKey.of(SOME_REPOSITORY, SOME_RULE_KEY));
 
     assertThatThrownBy(() -> underTest.register(SOME_UUID, RuleKey.of(SOME_REPOSITORY, "other key")))
@@ -76,7 +76,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void register_returns_the_same_object_for_every_call_with_equals_RuleKey_objects() {
+  public void registerReturnsTheSameObjectForEveryCallWithEqualsRuleKeyObjects() {
     Rule rule = underTest.register(SOME_UUID, RuleKey.of(SOME_REPOSITORY, SOME_RULE_KEY));
     for (int i = 0; i < someRandomInt(); i++) {
       assertThat(underTest.register(Uuids.createFast(), RuleKey.of(SOME_REPOSITORY, SOME_RULE_KEY)).ref()).isNotEqualTo(rule.ref());
@@ -84,7 +84,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void register_returns_Rule_object_created_from_arguments() {
+  public void registerReturnsRuleObjectCreatedFromArguments() {
     for (int i = 0; i < someRandomInt(); i++) {
       String repository = SOME_REPOSITORY + i;
       String ruleKey = String.valueOf(i);
@@ -96,7 +96,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void getAll_returns_immutable_empty_collection_when_register_was_never_called() {
+  public void getAllReturnsImmutableEmptyCollectionWhenRegisterWasNeverCalled() {
     Collection<Rule> all = underTest.getAll();
     assertThat(all).isEmpty();
 
@@ -105,7 +105,7 @@ public class RuleRepositoryImplTest {
   }
 
   @Test
-  public void getAll_returns_immutable_collection_with_one_Rule_for_each_distinct_RuleKey() {
+  public void getAllReturnsImmutableCollectionWithOneRuleForEachDistinctRuleKey() {
     int size = someRandomInt();
     String[] repositories = new String[size];
     String[] keys = new String[size];

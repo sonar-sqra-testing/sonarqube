@@ -56,7 +56,7 @@ public class MemoryCacheTest {
   }
 
   @Test
-  public void get_throws_exception_if_not_exists() {
+  public void getThrowsExceptionIfNotExists() {
     when(loader.load("foo")).thenReturn("bar");
     assertThat(cache.get("foo")).isEqualTo("bar");
     assertThat(cache.get("foo")).isEqualTo("bar");
