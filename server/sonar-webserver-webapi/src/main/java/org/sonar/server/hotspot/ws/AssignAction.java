@@ -169,7 +169,7 @@ public class AssignAction implements HotspotsWsAction {
       .setProjectKey(defaultIssue.projectKey())
       .setStatus(defaultIssue.status())
       .setResolution(defaultIssue.resolution())
-      .setUpdateDate(defaultIssue.updateDate())
+      .setUpdateDate(defaultIssue.updateDate() == null ? null : defaultIssue.updateDate().toInstant())
       .setAssignee(assignee == null ? null : assignee.getLogin())
       .setFilePath(filePath)
       .build();
