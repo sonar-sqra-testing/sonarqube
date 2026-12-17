@@ -48,72 +48,72 @@ public class ProjectMeasureDtoToMeasureTest {
   private static final ProjectMeasureDto EMPTY_MEASURE_DTO = new ProjectMeasureDto();
 
   @Test
-  public void toMeasure_returns_absent_for_null_argument() {
+  public void toMeasureReturnsAbsentForNullArgument() {
     assertThat(toMeasure(null, SOME_INT_METRIC)).isNotPresent();
   }
 
   @Test
-  public void toMeasure_throws_NPE_if_metric_argument_is_null() {
+  public void toMeasureThrowsNpeIfMetricArgumentIsNull() {
     assertThatThrownBy(() -> toMeasure(EMPTY_MEASURE_DTO, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void toMeasure_throws_NPE_if_both_arguments_are_null() {
+  public void toMeasureThrowsNpeIfBothArgumentsAreNull() {
     assertThatThrownBy(() -> toMeasure(null, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_data_for_Level_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoDataForLevelMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_MEASURE_DTO, SOME_LEVEL_METRIC);
     assertThat(measure).isPresent();
     assertThat(measure.get().getValueType()).isEqualTo(ValueType.NO_VALUE);
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_invalid_data_for_Level_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasInvalidDataForLevelMetric() {
     Optional<Measure> measure = toMeasure(new ProjectMeasureDto().setData("trololo"), SOME_LEVEL_METRIC);
     assertThat(measure).isPresent();
     assertThat(measure.get().getValueType()).isEqualTo(ValueType.NO_VALUE);
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dta_has_data_in_wrong_case_for_Level_Metric() {
+  public void toMeasureReturnsNoValueIfDtaHasDataInWrongCaseForLevelMetric() {
     Optional<Measure> measure = toMeasure(new ProjectMeasureDto().setData("waRn"), SOME_LEVEL_METRIC);
     assertThat(measure).isPresent();
     assertThat(measure.get().getValueType()).isEqualTo(ValueType.NO_VALUE);
   }
 
   @Test
-  public void toMeasure_returns_no_QualityGateStatus_if_dto_has_no_alertStatus_for_Level_Metric() {
+  public void toMeasureReturnsNoQualityGateStatusIfDtoHasNoAlertStatusForLevelMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_MEASURE_DTO, SOME_STRING_METRIC);
     assertThat(measure).isPresent();
     assertThat(measure.get().hasQualityGateStatus()).isFalse();
   }
 
   @Test
-  public void toMeasure_returns_no_QualityGateStatus_if_alertStatus_has_invalid_data_for_Level_Metric() {
+  public void toMeasureReturnsNoQualityGateStatusIfAlertStatusHasInvalidDataForLevelMetric() {
     Optional<Measure> measure = toMeasure(new ProjectMeasureDto().setData("trololo"), SOME_STRING_METRIC);
     assertThat(measure).isPresent();
     assertThat(measure.get().hasQualityGateStatus()).isFalse();
   }
 
   @Test
-  public void toMeasure_returns_no_QualityGateStatus_if_alertStatus_has_data_in_wrong_case_for_Level_Metric() {
+  public void toMeasureReturnsNoQualityGateStatusIfAlertStatusHasDataInWrongCaseForLevelMetric() {
     Optional<Measure> measure = toMeasure(new ProjectMeasureDto().setData("waRn"), SOME_STRING_METRIC);
     assertThat(measure).isPresent();
     assertThat(measure.get().hasQualityGateStatus()).isFalse();
   }
 
   @Test
-  public void toMeasure_returns_value_for_LEVEL_Metric() {
+  public void toMeasureReturnsValueForLevelMetric() {
     for (Level level : Level.values()) {
-      verify_toMeasure_returns_value_for_LEVEL_Metric(level);
+      verifyToMeasureReturnsValueForLevelMetric(level);
     }
   }
 
-  private void verify_toMeasure_returns_value_for_LEVEL_Metric(Level expectedLevel) {
+  private void verifyToMeasureReturnsValueForLevelMetric(Level expectedLevel) {
     Optional<Measure> measure = toMeasure(new ProjectMeasureDto().setData(expectedLevel.name()), SOME_LEVEL_METRIC);
     assertThat(measure).isPresent();
     assertThat(measure.get().getValueType()).isEqualTo(ValueType.LEVEL);
@@ -121,7 +121,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_for_LEVEL_Metric_can_have_an_qualityGateStatus() {
+  public void toMeasureForLevelMetricCanHaveAnQualityGateStatus() {
     ProjectMeasureDto projectMeasureDto = new ProjectMeasureDto().setData(Level.OK.name()).setAlertStatus(Level.ERROR.name()).setAlertText(SOME_ALERT_TEXT);
 
     Optional<Measure> measure = toMeasure(projectMeasureDto, SOME_LEVEL_METRIC);
@@ -134,7 +134,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_for_LEVEL_Metric_ignores_data() {
+  public void toMeasureForLevelMetricIgnoresData() {
     ProjectMeasureDto projectMeasureDto = new ProjectMeasureDto().setAlertStatus(Level.ERROR.name()).setData(SOME_DATA);
 
     Optional<Measure> measure = toMeasure(projectMeasureDto, SOME_LEVEL_METRIC);
@@ -146,7 +146,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_Int_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForIntMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_MEASURE_DTO, SOME_INT_METRIC);
 
     assertThat(measure).isPresent();
@@ -154,7 +154,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_int_part_of_value_in_dto_for_Int_Metric() {
+  public void toMeasureReturnsIntPartOfValueInDtoForIntMetric() {
     Optional<Measure> measure = toMeasure(new ProjectMeasureDto().setValue(1.5d), SOME_INT_METRIC);
 
     assertThat(measure).isPresent();
@@ -163,7 +163,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_data_and_alert_properties_in_dto_for_Int_Metric() {
+  public void toMeasureMapsDataAndAlertPropertiesInDtoForIntMetric() {
     ProjectMeasureDto projectMeasureDto = new ProjectMeasureDto().setValue(10d).setData(SOME_DATA).setAlertStatus(Level.OK.name()).setAlertText(SOME_ALERT_TEXT);
 
     Optional<Measure> measure = toMeasure(projectMeasureDto, SOME_INT_METRIC);
@@ -177,7 +177,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_Long_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForLongMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_MEASURE_DTO, SOME_LONG_METRIC);
 
     assertThat(measure).isPresent();
@@ -185,7 +185,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_long_part_of_value_in_dto_for_Long_Metric() {
+  public void toMeasureReturnsLongPartOfValueInDtoForLongMetric() {
     Optional<Measure> measure = toMeasure(new ProjectMeasureDto().setValue(1.5d), SOME_LONG_METRIC);
 
     assertThat(measure).isPresent();
@@ -194,7 +194,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_data_and_alert_properties_in_dto_for_Long_Metric() {
+  public void toMeasureMapsDataAndAlertPropertiesInDtoForLongMetric() {
     ProjectMeasureDto projectMeasureDto = new ProjectMeasureDto().setValue(10d).setData(SOME_DATA).setAlertStatus(Level.OK.name()).setAlertText(SOME_ALERT_TEXT);
 
     Optional<Measure> measure = toMeasure(projectMeasureDto, SOME_LONG_METRIC);
@@ -208,7 +208,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_Double_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForDoubleMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_MEASURE_DTO, SOME_DOUBLE_METRIC);
 
     assertThat(measure).isPresent();
@@ -216,7 +216,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_data_and_alert_properties_in_dto_for_Double_Metric() {
+  public void toMeasureMapsDataAndAlertPropertiesInDtoForDoubleMetric() {
     ProjectMeasureDto projectMeasureDto = new ProjectMeasureDto().setValue(10.6395d).setData(SOME_DATA).setAlertStatus(Level.OK.name()).setAlertText(SOME_ALERT_TEXT);
 
     Optional<Measure> measure = toMeasure(projectMeasureDto, SOME_DOUBLE_METRIC);
@@ -230,7 +230,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_Boolean_metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForBooleanMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_MEASURE_DTO, SOME_BOOLEAN_METRIC);
 
     assertThat(measure).isPresent();
@@ -238,7 +238,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_false_value_if_dto_has_invalid_value_for_Boolean_metric() {
+  public void toMeasureReturnsFalseValueIfDtoHasInvalidValueForBooleanMetric() {
     Optional<Measure> measure = toMeasure(new ProjectMeasureDto().setValue(1.987d), SOME_BOOLEAN_METRIC);
 
     assertThat(measure).isPresent();
@@ -247,7 +247,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_data_and_alert_properties_in_dto_for_Boolean_metric() {
+  public void toMeasureMapsDataAndAlertPropertiesInDtoForBooleanMetric() {
     ProjectMeasureDto projectMeasureDto = new ProjectMeasureDto().setValue(1d).setData(SOME_DATA).setAlertStatus(Level.OK.name()).setAlertText(SOME_ALERT_TEXT);
 
     Optional<Measure> measure = toMeasure(projectMeasureDto, SOME_BOOLEAN_METRIC);
@@ -261,7 +261,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_returns_no_value_if_dto_has_no_value_for_String_Metric() {
+  public void toMeasureReturnsNoValueIfDtoHasNoValueForStringMetric() {
     Optional<Measure> measure = toMeasure(EMPTY_MEASURE_DTO, SOME_STRING_METRIC);
 
     assertThat(measure).isPresent();
@@ -269,7 +269,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_maps_alert_properties_in_dto_for_String_Metric() {
+  public void toMeasureMapsAlertPropertiesInDtoForStringMetric() {
     ProjectMeasureDto projectMeasureDto = new ProjectMeasureDto().setData(SOME_DATA).setAlertStatus(Level.OK.name()).setAlertText(SOME_ALERT_TEXT);
 
     Optional<Measure> measure = toMeasure(projectMeasureDto, SOME_STRING_METRIC);
@@ -283,7 +283,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @DataProvider
-  public static Object[][] all_types_MeasureDtos() {
+  public static Object[][] allTypesMeasureDtos() {
     return new Object[][] {
       {new ProjectMeasureDto().setValue(1d), SOME_BOOLEAN_METRIC},
       {new ProjectMeasureDto().setValue(1d), SOME_INT_METRIC},
@@ -295,7 +295,7 @@ public class ProjectMeasureDtoToMeasureTest {
   }
 
   @Test
-  public void toMeasure_should_not_loose_decimals_of_float_values() {
+  public void toMeasureShouldNotLooseDecimalsOfFloatValues() {
     MetricImpl metric = new MetricImpl("42", "double", "name", Metric.MetricType.FLOAT, 5, null, false, false);
     ProjectMeasureDto projectMeasureDto = new ProjectMeasureDto()
       .setValue(0.12345);

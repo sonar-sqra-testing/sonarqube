@@ -29,19 +29,19 @@ public class QualityGateStatusTest {
   private static final String SOME_TEXT = "some text";
 
   @Test
-  public void one_arg_constructor_throws_NPE_if_Level_arg_is_null() {
+  public void oneArgConstructorThrowsNPEIfLevelArgIsNull() {
     assertThatThrownBy(() -> new QualityGateStatus(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void two_args_constructor_throws_NPE_if_Level_arg_is_null() {
+  public void twoArgsConstructorThrowsNPEIfLevelArgIsNull() {
     assertThatThrownBy(() -> new QualityGateStatus(null, SOME_TEXT))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void one_arg_constructor_sets_a_null_text() {
+  public void oneArgConstructorSetsANullText() {
     QualityGateStatus qualityGateStatus = new QualityGateStatus(Measure.Level.OK);
 
     assertThat(qualityGateStatus.getStatus()).isEqualTo(Measure.Level.OK);
@@ -49,7 +49,7 @@ public class QualityGateStatusTest {
   }
 
   @Test
-  public void two_args_constructor_sets_text() {
+  public void twoArgsConstructorSetsText() {
     QualityGateStatus qualityGateStatus = new QualityGateStatus(Measure.Level.OK, SOME_TEXT);
 
     assertThat(qualityGateStatus.getStatus()).isEqualTo(Measure.Level.OK);
@@ -59,12 +59,12 @@ public class QualityGateStatusTest {
   }
 
   @Test
-  public void two_args_constructor_supports_null_text_arg() {
+  public void twoArgsConstructorSupportsNullTextArg() {
     assertThat(new QualityGateStatus(Measure.Level.OK, null).getText()).isNull();
   }
 
   @Test
-  public void verify_equals() {
+  public void verifyEquals() {
     for (Measure.Level level : Measure.Level.values()) {
       QualityGateStatus status = new QualityGateStatus(level, null);
       assertThat(status).isEqualTo(status);
@@ -76,7 +76,7 @@ public class QualityGateStatusTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     assertThat(new QualityGateStatus(Measure.Level.OK, "foo")).hasToString("QualityGateStatus{status=OK, text=foo}");
   }
 }

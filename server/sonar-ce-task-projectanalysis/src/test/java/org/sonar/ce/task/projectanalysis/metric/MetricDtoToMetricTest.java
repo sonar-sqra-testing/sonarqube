@@ -32,13 +32,13 @@ public class MetricDtoToMetricTest {
   private MetricDtoToMetric underTest = MetricDtoToMetric.INSTANCE;
 
   @Test
-  public void apply_throws_NPE_if_arg_is_null() {
+  public void applyThrowsNPEIfArgIsNull() {
     assertThatThrownBy(() -> underTest.apply(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void verify_mapping_from_dto() {
+  public void verifyMappingFromDto() {
     for (Metric.MetricType metricType : Metric.MetricType.values()) {
       MetricDto metricDto = createMetricDto(metricType);
       Metric metric = underTest.apply(metricDto);
@@ -55,12 +55,12 @@ public class MetricDtoToMetricTest {
   }
 
   @Test
-  public void verify_mapping_of_isBestValueOptimized() {
+  public void verifyMappingOfIsBestValueOptimized() {
     assertThat(underTest.apply(createMetricDto(Metric.MetricType.INT).setOptimizedBestValue(true)).isBestValueOptimized()).isTrue();
   }
 
   @Test
-  public void apply_throws_IAE_if_valueType_can_not_be_parsed() {
+  public void applyThrowsIAEIfValueTypeCanNotBeParsed() {
     assertThatThrownBy(() -> underTest.apply(new MetricDto().setUuid("1").setKey("key").setValueType("trololo")))
       .isInstanceOf(IllegalArgumentException.class);
   }
