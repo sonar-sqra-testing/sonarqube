@@ -40,34 +40,34 @@ public class EvaluatedConditionTest {
   private static final String SOME_VALUE = "some value";
 
   @Test
-  public void constructor_throws_NPE_if_Condition_arg_is_null() {
+  public void constructorThrowsNPEIfConditionArgIsNull() {
     assertThatThrownBy(() -> new EvaluatedCondition(null, SOME_LEVEL, SOME_VALUE))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void constructor_throws_NPE_if_Level_arg_is_null() {
+  public void constructorThrowsNPEIfLevelArgIsNull() {
     assertThatThrownBy(() -> new EvaluatedCondition(SOME_CONDITION, null, SOME_VALUE))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void getCondition_returns_object_passed_in_constructor() {
+  public void getConditionReturnsObjectPassedInConstructor() {
     assertThat(new EvaluatedCondition(SOME_CONDITION, SOME_LEVEL, SOME_VALUE).getCondition()).isSameAs(SOME_CONDITION);
   }
 
   @Test
-  public void getLevel_returns_object_passed_in_constructor() {
+  public void getLevelReturnsObjectPassedInConstructor() {
     assertThat(new EvaluatedCondition(SOME_CONDITION, SOME_LEVEL, SOME_VALUE).getLevel()).isSameAs(SOME_LEVEL);
   }
 
   @Test
-  public void getValue_returns_empty_string_if_null_was_passed_in_constructor() {
+  public void getValueReturnsEmptyStringIfNullWasPassedInConstructor() {
     assertThat(new EvaluatedCondition(SOME_CONDITION, SOME_LEVEL, null).getActualValue()).isEmpty();
   }
 
   @Test
-  public void getValue_returns_toString_of_Object_passed_in_constructor() {
+  public void getValueReturnsToStringOfObjectPassedInConstructor() {
     assertThat(new EvaluatedCondition(SOME_CONDITION, SOME_LEVEL, new A()).getActualValue()).isEqualTo("A string");
   }
 

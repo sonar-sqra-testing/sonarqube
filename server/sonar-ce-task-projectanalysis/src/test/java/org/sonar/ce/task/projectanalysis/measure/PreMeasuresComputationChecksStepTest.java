@@ -50,7 +50,7 @@ public class PreMeasuresComputationChecksStepTest {
   public ConfigurationRepository configurationRepository = mock();
 
   @Test
-  public void execute_extensions() throws PreMeasuresComputationCheckException {
+  public void executeExtensions() throws PreMeasuresComputationCheckException {
     PreMeasuresComputationCheck check1 = mock(PreMeasuresComputationCheck.class);
     PreMeasuresComputationCheck check2 = mock(PreMeasuresComputationCheck.class);
 
@@ -62,7 +62,7 @@ public class PreMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void context_contains_project_uuid_from_analysis_metadata_holder() throws PreMeasuresComputationCheckException {
+  public void contextContainsProjectUuidFromAnalysisMetadataHolder() throws PreMeasuresComputationCheckException {
     Project project = Project.fromProjectDtoWithTags(newProjectDto().setPrivate(true));
     when(analysisMetadataHolder.getProject()).thenReturn(project);
     PreMeasuresComputationCheck check = mock(PreMeasuresComputationCheck.class);
@@ -75,7 +75,7 @@ public class PreMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void context_contains_pullRequest_key_from_analysis_metadata_holder() throws PreMeasuresComputationCheckException {
+  public void contextContainsPullRequestKeyFromAnalysisMetadataHolder() throws PreMeasuresComputationCheckException {
     mockPr("pr1");
     PreMeasuresComputationCheck check = mock(PreMeasuresComputationCheck.class);
 
@@ -87,7 +87,7 @@ public class PreMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void context_contains_branch_from_analysis_metadata_holder() throws PreMeasuresComputationCheckException {
+  public void contextContainsBranchFromAnalysisMetadataHolder() throws PreMeasuresComputationCheckException {
     mockBranch("branchName");
     PreMeasuresComputationCheck check = mock(PreMeasuresComputationCheck.class);
 
@@ -99,7 +99,7 @@ public class PreMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void whenCheckThrows_thenLogCeMessage() throws PreMeasuresComputationCheckException {
+  public void whenCheckThrowsThenLogCeMessage() throws PreMeasuresComputationCheckException {
     PreMeasuresComputationCheck check = mock(PreMeasuresComputationCheck.class);
     doThrow(new PreMeasuresComputationCheckException("error"))
       .when(check).onCheck(any());
@@ -112,7 +112,7 @@ public class PreMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void test_getDescription() {
+  public void testGetDescription() {
     assertThat(newStep().getDescription()).isNotEmpty();
   }
 

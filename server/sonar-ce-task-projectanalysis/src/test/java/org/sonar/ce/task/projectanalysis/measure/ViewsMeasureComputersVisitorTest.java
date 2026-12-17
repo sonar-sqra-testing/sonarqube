@@ -115,7 +115,7 @@ class ViewsMeasureComputersVisitorTest {
   private final ComponentIssuesRepository componentIssuesRepository = mock(ComponentIssuesRepository.class);
 
   @Test
-  void compute_plugin_measure() {
+  void computePluginMeasure() {
     treeRootHolder.setRoot(TREE_WITH_SUB_VIEWS);
 
     addRawMeasure(PROJECT_VIEW_1_REF, NCLOC_KEY, 10);
@@ -142,7 +142,7 @@ class ViewsMeasureComputersVisitorTest {
   }
 
   @Test
-  void compute_plugin_measure_on_views_tree_having_only_one_view_with_a_project_view() {
+  void computePluginMeasureOnViewsTreeHavingOnlyOneViewWithAProjectView() {
     treeRootHolder.setRoot(TREE_WITH_DIRECT_PROJECT_VIEW);
 
     addRawMeasure(PROJECT_VIEW_1_REF, NCLOC_KEY, 10);
@@ -163,7 +163,7 @@ class ViewsMeasureComputersVisitorTest {
   }
 
   @Test
-  void nothing_to_compute_when_no_project_view() {
+  void nothingToComputeWhenNoProjectView() {
     treeRootHolder.setRoot(builder(VIEW, ROOT_REF)
       .addChildren(
         builder(SUBVIEW, VIEW_REF)
@@ -186,7 +186,7 @@ class ViewsMeasureComputersVisitorTest {
   }
 
   @Test
-  void nothing_to_compute_when_no_measure_computers() {
+  void nothingToComputeWhenNoMeasureComputers() {
     treeRootHolder.setRoot(TREE_WITH_SUB_VIEWS);
 
     addRawMeasure(PROJECT_VIEW_1_REF, NCLOC_KEY, 10);

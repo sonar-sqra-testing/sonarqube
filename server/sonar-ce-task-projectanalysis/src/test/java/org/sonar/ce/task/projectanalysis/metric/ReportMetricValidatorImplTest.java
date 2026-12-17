@@ -51,7 +51,7 @@ public class ReportMetricValidatorImplTest {
   }
 
   @Test
-  public void validate_metric() {
+  public void validateMetric() {
     when(scannerMetrics.getMetrics()).thenReturn(ImmutableSet.of(new Builder(METRIC_KEY, "name", ValueType.INT).create()));
     ReportMetricValidator validator = new ReportMetricValidatorImpl(scannerMetrics);
 
@@ -60,7 +60,7 @@ public class ReportMetricValidatorImplTest {
   }
 
   @Test
-  public void not_validate_metric() {
+  public void notValidateMetric() {
     when(scannerMetrics.getMetrics()).thenReturn(Collections.emptySet());
     ReportMetricValidator validator = new ReportMetricValidatorImpl(scannerMetrics);
 
@@ -70,7 +70,7 @@ public class ReportMetricValidatorImplTest {
   }
 
   @Test
-  public void not_generate_new_log_when_validating_twice_the_same_metric() {
+  public void notGenerateNewLogWhenValidatingTwiceTheSameMetric() {
     when(scannerMetrics.getMetrics()).thenReturn(Collections.emptySet());
     ReportMetricValidator validator = new ReportMetricValidatorImpl(scannerMetrics);
 

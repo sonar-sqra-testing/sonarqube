@@ -32,19 +32,19 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class QualityGateDetailsDataTest {
   @Test
-  public void constructor_throws_NPE_if_Level_arg_is_null() {
+  public void constructorThrowsNPEIfLevelArgIsNull() {
     assertThatThrownBy(() -> new QualityGateDetailsData(null, Collections.emptyList(), false))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void constructor_throws_NPE_if_Iterable_arg_is_null() {
+  public void constructorThrowsNPEIfIterableArgIsNull() {
     assertThatThrownBy(() -> new QualityGateDetailsData(Measure.Level.OK, null, false))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void verify_json_when_there_is_no_condition() {
+  public void verifyJsonWhenThereIsNoCondition() {
     String actualJson = new QualityGateDetailsData(Measure.Level.OK, Collections.emptyList(), false).toJson();
 
     JsonAssert.assertJson(actualJson).isSimilarTo("{" +
@@ -54,7 +54,7 @@ public class QualityGateDetailsDataTest {
   }
 
   @Test
-  public void verify_json_for_each_type_of_condition() {
+  public void verifyJsonForEachTypeOfCondition() {
     String value = "actualValue";
     Condition condition = new Condition(new MetricImpl("1", "key1", "name1", Metric.MetricType.STRING), Condition.Operator.GREATER_THAN.getDbValue(), "errorTh");
     ImmutableList<EvaluatedCondition> evaluatedConditions = ImmutableList.of(
@@ -84,7 +84,7 @@ public class QualityGateDetailsDataTest {
   }
 
   @Test
-  public void verify_json_for_condition_on_leak_metric() {
+  public void verifyJsonForConditionOnLeakMetric() {
     String value = "actualValue";
     Condition condition = new Condition(new MetricImpl("1", "new_key1", "name1", Metric.MetricType.STRING), Condition.Operator.GREATER_THAN.getDbValue(), "errorTh");
     ImmutableList<EvaluatedCondition> evaluatedConditions = ImmutableList.of(
@@ -116,7 +116,7 @@ public class QualityGateDetailsDataTest {
   }
 
   @Test
-  public void verify_json_for_small_leak() {
+  public void verifyJsonForSmallLeak() {
     String actualJson = new QualityGateDetailsData(Measure.Level.OK, Collections.emptyList(), false).toJson();
     JsonAssert.assertJson(actualJson).isSimilarTo("{\"ignoredConditions\": false}");
 

@@ -87,7 +87,7 @@ public class ReportMeasureComputersVisitorTest {
   MeasureComputersHolderImpl measureComputersHolder = new MeasureComputersHolderImpl();
 
   @Test
-  public void compute_plugin_measure() {
+  public void computePluginMeasure() {
     addRawMeasure(FILE_1_REF, NCLOC_KEY, 10);
     addRawMeasure(FILE_1_REF, COMMENT_LINES_KEY, 2);
     addRawMeasure(FILE_2_REF, NCLOC_KEY, 40);
@@ -131,7 +131,7 @@ public class ReportMeasureComputersVisitorTest {
   }
 
   @Test
-  public void nothing_to_compute() {
+  public void nothingToCompute() {
     addRawMeasure(FILE_1_REF, NCLOC_KEY, 10);
     addRawMeasure(FILE_1_REF, COMMENT_LINES_KEY, 2);
     addRawMeasure(FILE_2_REF, NCLOC_KEY, 40);

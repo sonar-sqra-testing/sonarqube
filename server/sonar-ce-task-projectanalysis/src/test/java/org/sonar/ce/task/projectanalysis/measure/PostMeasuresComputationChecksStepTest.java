@@ -59,7 +59,7 @@ public class PostMeasuresComputationChecksStepTest {
   private ScannerReportReader reportReader = mock(ScannerReportReader.class);
 
   @Test
-  public void execute_extensions() {
+  public void executeExtensions() {
     PostMeasuresComputationCheck check1 = mock(PostMeasuresComputationCheck.class);
     PostMeasuresComputationCheck check2 = mock(PostMeasuresComputationCheck.class);
 
@@ -71,7 +71,7 @@ public class PostMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void context_contains_project_uuid_from_analysis_metada_holder() {
+  public void contextContainsProjectUuidFromAnalysisMetadaHolder() {
     Project project = Project.from(newPrivateProjectDto());
     analysisMetadataHolder.setProject(project);
     PostMeasuresComputationCheck check = mock(PostMeasuresComputationCheck.class);
@@ -84,7 +84,7 @@ public class PostMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void context_contains_ncloc_when_available() {
+  public void contextContainsNclocWhenAvailable() {
     PostMeasuresComputationCheck check = mock(PostMeasuresComputationCheck.class);
     measureRepository.addRawMeasure(DUMB_PROJECT.getReportAttributes().getRef(), CoreMetrics.NCLOC_KEY, Measure.newMeasureBuilder().create(10));
 
@@ -96,7 +96,7 @@ public class PostMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void ncloc_is_zero_in_context_when_not_available() {
+  public void nclocIsZeroInContextWhenNotAvailable() {
     PostMeasuresComputationCheck check = mock(PostMeasuresComputationCheck.class);
 
     newStep(check).execute(new TestComputationStepContext());
@@ -107,7 +107,7 @@ public class PostMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void whenOnCheck_thenAnalysisUuidIsPresent() {
+  public void whenOnCheckThenAnalysisUuidIsPresent() {
     String analysisUuid = "analysisUuid";
     PostMeasuresComputationCheck check = mock(PostMeasuresComputationCheck.class);
     analysisMetadataHolder.setUuid(analysisUuid);
@@ -120,13 +120,13 @@ public class PostMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void do_nothing_if_no_extensions() {
+  public void doNothingIfNoExtensions() {
     // no failure
     newStep().execute(new TestComputationStepContext());
   }
 
   @Test
-  public void fail_if_an_extension_throws_an_exception() {
+  public void failIfAnExtensionThrowsAnException() {
     PostMeasuresComputationCheck check1 = mock(PostMeasuresComputationCheck.class);
     PostMeasuresComputationCheck check2 = mock(PostMeasuresComputationCheck.class);
     doThrow(new IllegalStateException("BOOM")).when(check2).onCheck(any(Context.class));
@@ -143,7 +143,7 @@ public class PostMeasuresComputationChecksStepTest {
   }
 
   @Test
-  public void test_getDescription() {
+  public void testGetDescription() {
     assertThat(newStep().getDescription()).isNotEmpty();
   }
 
