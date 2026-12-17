@@ -68,12 +68,12 @@ public class QualityGateServiceImplTest {
   }
 
   @Test
-  public void findDefaultQualityGate_by_property_not_found() {
+  public void findDefaultQualityGateByPropertyNotFound() {
     assertThatThrownBy(() -> underTest.findEffectiveQualityGate(mock(Project.class))).isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  public void findDefaultQualityGate_by_property_found() {
+  public void findDefaultQualityGateByPropertyFound() {
     QualityGateDto qualityGateDto = new QualityGateDto();
     qualityGateDto.setUuid(QUALITY_GATE_DTO.getUuid());
     qualityGateDto.setName(QUALITY_GATE_DTO.getName());
@@ -91,7 +91,7 @@ public class QualityGateServiceImplTest {
   }
 
   @Test
-  public void findQualityGate_by_project_found() {
+  public void findQualityGateByProjectFound() {
     QualityGateDto qualityGateDto = new QualityGateDto();
     qualityGateDto.setUuid(QUALITY_GATE_DTO.getUuid());
     qualityGateDto.setName(QUALITY_GATE_DTO.getName());

@@ -32,19 +32,19 @@ public class QualityGateHolderImplTest {
   private static final QualityGate QUALITY_GATE = new QualityGate("4612", "name", emptyList());
 
   @Test
-  public void getQualityGate_throws_ISE_if_QualityGate_not_set() {
+  public void getQualityGateThrowsIseIfQualityGateNotSet() {
     assertThatThrownBy(() -> new QualityGateHolderImpl().getQualityGate())
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  public void setQualityGate_throws_NPE_if_argument_is_null() {
+  public void setQualityGateThrowsNpeIfArgumentIsNull() {
     assertThatThrownBy(() -> new QualityGateHolderImpl().setQualityGate(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void setQualityGate_throws_ISE_if_called_twice() {
+  public void setQualityGateThrowsIseIfCalledTwice() {
     assertThatThrownBy(() -> {
       QualityGateHolderImpl holder = new QualityGateHolderImpl();
 
@@ -55,7 +55,7 @@ public class QualityGateHolderImplTest {
   }
 
   @Test
-  public void getQualityGate_returns_QualityGate_set_by_setQualityGate() {
+  public void getQualityGateReturnsQualityGateSetBySetQualityGate() {
     QualityGateHolderImpl holder = new QualityGateHolderImpl();
 
     holder.setQualityGate(QUALITY_GATE);
@@ -64,19 +64,19 @@ public class QualityGateHolderImplTest {
   }
 
   @Test
-  public void getEvaluation_throws_ISE_if_QualityGate_not_set() {
+  public void getEvaluationThrowsIseIfQualityGateNotSet() {
     assertThatThrownBy(() -> new QualityGateHolderImpl().getEvaluation())
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  public void setEvaluation_throws_NPE_if_argument_is_null() {
+  public void setEvaluationThrowsNpeIfArgumentIsNull() {
     assertThatThrownBy(() -> new QualityGateHolderImpl().setEvaluation(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void setEvaluation_throws_ISE_if_called_twice() {
+  public void setEvaluationThrowsIseIfCalledTwice() {
     assertThatThrownBy(() -> {
       QualityGateHolderImpl holder = new QualityGateHolderImpl();
 
@@ -88,7 +88,7 @@ public class QualityGateHolderImplTest {
   }
 
   @Test
-  public void getEvaluation_returns_QualityGate_set_by_setQualityGate() {
+  public void getEvaluationReturnsQualityGateSetBySetQualityGate() {
     QualityGateHolderImpl holder = new QualityGateHolderImpl();
 
     EvaluatedQualityGate evaluation = mock(EvaluatedQualityGate.class);

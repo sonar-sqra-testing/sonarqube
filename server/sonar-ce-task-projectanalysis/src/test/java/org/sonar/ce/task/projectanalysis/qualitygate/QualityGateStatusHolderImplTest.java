@@ -41,21 +41,21 @@ public class QualityGateStatusHolderImplTest {
   private QualityGateStatusHolderImpl underTest = new QualityGateStatusHolderImpl();
 
   @Test
-  public void setStatus_throws_NPE_if_globalStatus_is_null() {
+  public void setStatusThrowsNpeIfGlobalStatusIsNull() {
     assertThatThrownBy(() -> underTest.setStatus(null, SOME_STATUS_PER_CONDITION))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("global status can not be null");
   }
 
   @Test
-  public void setStatus_throws_NPE_if_statusPerCondition_is_null() {
+  public void setStatusThrowsNpeIfStatusPerConditionIsNull() {
     assertThatThrownBy(() -> underTest.setStatus(QualityGateStatus.OK, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("status per condition can not be null");
   }
 
   @Test
-  public void setStatus_throws_ISE_if_called_twice() {
+  public void setStatusThrowsIseIfCalledTwice() {
     underTest.setStatus(QualityGateStatus.OK, SOME_STATUS_PER_CONDITION);
 
     assertThatThrownBy(() -> underTest.setStatus(null, null))
@@ -64,25 +64,25 @@ public class QualityGateStatusHolderImplTest {
   }
 
   @Test
-  public void getStatus_throws_ISE_if_setStatus_not_called_yet() {
+  public void getStatusThrowsIseIfSetStatusNotCalledYet() {
     expectQGNotSetYetISE(() -> underTest.getStatus());
   }
 
   @Test
   @UseDataProvider("qualityGateStatusValue")
-  public void getStatus_returns_status_argument_from_setStatus(QualityGateStatus status) {
+  public void getStatusReturnsStatusArgumentFromSetStatus(QualityGateStatus status) {
     underTest.setStatus(status, SOME_STATUS_PER_CONDITION);
 
     assertThat(underTest.getStatus()).isEqualTo(status);
   }
 
   @Test
-  public void getStatusPerConditions_throws_ISE_if_setStatus_not_called_yet() {
+  public void getStatusPerConditionsThrowsIseIfSetStatusNotCalledYet() {
     expectQGNotSetYetISE(() ->  underTest.getStatusPerConditions());
   }
 
   @Test
-  public void getStatusPerConditions_returns_statusPerCondition_argument_from_setStatus() {
+  public void getStatusPerConditionsReturnsStatusPerConditionArgumentFromSetStatus() {
     underTest.setStatus(QualityGateStatus.ERROR, SOME_STATUS_PER_CONDITION);
 
     assertThat(underTest.getStatusPerConditions()).isEqualTo(SOME_STATUS_PER_CONDITION);

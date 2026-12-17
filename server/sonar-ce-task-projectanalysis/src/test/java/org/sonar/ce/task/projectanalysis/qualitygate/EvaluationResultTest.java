@@ -27,13 +27,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class EvaluationResultTest {
   @Test
-  public void constructor_throws_NPE_if_Level_arg_is_null() {
+  public void constructorThrowsNPEIfLevelArgIsNull() {
     assertThatThrownBy(() -> new EvaluationResult(null, 11))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void verify_getters() {
+  public void verifyGetters() {
     String value = "toto";
     Measure.Level level = Measure.Level.OK;
 
@@ -43,7 +43,7 @@ public class EvaluationResultTest {
   }
 
   @Test
-  public void toString_is_defined() {
+  public void toStringIsDefined() {
     assertThat(new EvaluationResult(Measure.Level.OK, "toto"))
       .hasToString("EvaluationResult{level=OK, value=toto}");
   }

@@ -52,24 +52,24 @@ public class EvaluationResultTextConverterTest {
   private EvaluationResultTextConverter underTest = new EvaluationResultTextConverterImpl(i18n, durations);
 
   @Test
-  public void evaluate_throws_NPE_if_Condition_arg_is_null() {
+  public void evaluateThrowsNpeIfConditionArgIsNull() {
     assertThatThrownBy(() ->  underTest.asText(null, OK_EVALUATION_RESULT))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void evaluate_throws_NPE_if_EvaluationResult_arg_is_null() {
+  public void evaluateThrowsNpeIfEvaluationResultArgIsNull() {
     assertThatThrownBy(() -> underTest.asText(LT_10_CONDITION, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void evaluate_returns_null_if_EvaluationResult_has_level_OK() {
+  public void evaluateReturnsNullIfEvaluationResultHasLevelOk() {
     assertThat(underTest.asText(LT_10_CONDITION, OK_EVALUATION_RESULT)).isNull();
   }
 
   @DataProvider
-  public static Object[][] all_operators_for_error_levels() {
+  public static Object[][] allOperatorsForErrorLevels() {
     List<Object[]> res = new ArrayList<>();
     for (Condition.Operator operator : Condition.Operator.values()) {
       res.add(new Object[] {operator, ERROR});
@@ -78,8 +78,8 @@ public class EvaluationResultTextConverterTest {
   }
 
   @Test
-  @UseDataProvider("all_operators_for_error_levels")
-  public void evaluate_returns_msg_of_metric_plus_operator_plus_threshold_for_level_argument(Condition.Operator operator, Measure.Level level) {
+  @UseDataProvider("allOperatorsForErrorLevels")
+  public void evaluateReturnsMsgOfMetricPlusOperatorPlusThresholdForLevelArgument(Condition.Operator operator, Measure.Level level) {
     String metricMsg = "int_metric_msg";
 
     when(i18n.message(Locale.ENGLISH, "metric." + INT_METRIC.getKey() + ".name", INT_METRIC.getName()))
@@ -92,8 +92,8 @@ public class EvaluationResultTextConverterTest {
   }
 
   @Test
-  @UseDataProvider("all_operators_for_error_levels")
-  public void evaluate_does_not_add_variation_if_metric_starts_with_variation_prefix_but_period_is_null(Condition.Operator operator, Measure.Level level) {
+  @UseDataProvider("allOperatorsForErrorLevels")
+  public void evaluateDoesNotAddVariationIfMetricStartsWithVariationPrefixButPeriodIsNull(Condition.Operator operator, Measure.Level level) {
     String metricMsg = "trololo_metric_msg";
 
     when(i18n.message(Locale.ENGLISH, "metric." + SOME_VARIATION_METRIC.getKey() + ".name", SOME_VARIATION_METRIC.getName()))
