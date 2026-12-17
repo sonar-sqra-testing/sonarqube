@@ -36,7 +36,7 @@ public class JavaSerializationDiskCacheTest {
   public TemporaryFolder temp = new TemporaryFolder();
 
   @Test
-  public void write_and_read() throws Exception {
+  public void writeAndRead() throws Exception {
     DiskCache<String> cache = new JavaSerializationDiskCache<>(temp.newFile(), System2.INSTANCE);
     try (CloseableIterator<String> traverse = cache.traverse()) {
       assertThat(traverse).isExhausted();
@@ -52,7 +52,7 @@ public class JavaSerializationDiskCacheTest {
   }
 
   @Test
-  public void fail_if_file_is_not_writable() throws Exception {
+  public void failIfFileIsNotWritable() throws Exception {
     try {
       new JavaSerializationDiskCache<>(temp.newFolder(), System2.INSTANCE);
       fail();
@@ -62,7 +62,7 @@ public class JavaSerializationDiskCacheTest {
   }
 
   @Test
-  public void fail_to_serialize() throws Exception {
+  public void failToSerialize() throws Exception {
     class Unserializable implements Serializable {
       private void writeObject(ObjectOutputStream out) {
         throw new UnsupportedOperationException("expected error");

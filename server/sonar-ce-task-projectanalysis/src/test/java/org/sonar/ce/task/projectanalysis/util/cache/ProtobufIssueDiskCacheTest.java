@@ -36,7 +36,7 @@ public class ProtobufIssueDiskCacheTest {
   private static final String TEST_CONTEXT_KEY = "test_context_key";
 
   @Test
-  public void toDefaultIssue_whenRuleDescriptionContextKeyPresent_shouldSetItInDefaultIssue() {
+  public void toDefaultIssueWhenRuleDescriptionContextKeyPresentShouldSetItInDefaultIssue() {
     IssueCache.Issue issue = prepareIssueWithCompulsoryFields()
       .setRuleDescriptionContextKey(TEST_CONTEXT_KEY)
       .build();
@@ -47,7 +47,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toDefaultIssue_whenRuleDescriptionContextKeyAbsent_shouldNotSetItInDefaultIssue() {
+  public void toDefaultIssueWhenRuleDescriptionContextKeyAbsentShouldNotSetItInDefaultIssue() {
     IssueCache.Issue issue = prepareIssueWithCompulsoryFields()
       .build();
 
@@ -57,7 +57,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toDefaultIssue_whenImpactIsSet_shouldSetItInDefaultIssue() {
+  public void toDefaultIssueWhenImpactIsSetShouldSetItInDefaultIssue() {
     IssueCache.Issue issue = prepareIssueWithCompulsoryFields()
       .addImpacts(toImpact(SoftwareQuality.MAINTAINABILITY, Severity.HIGH, true))
       .addImpacts(toImpact(SoftwareQuality.RELIABILITY, Severity.LOW, false))
@@ -72,7 +72,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toDefaultIssue_whenCleanCodeAttributeIsSet_shouldSetItInDefaultIssue() {
+  public void toDefaultIssueWhenCleanCodeAttributeIsSetShouldSetItInDefaultIssue() {
     IssueCache.Issue issue = prepareIssueWithCompulsoryFields()
       .setCleanCodeAttribute(CleanCodeAttribute.FOCUSED.name())
       .build();
@@ -83,7 +83,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toDefaultIssue_whenDetectionDatePresent_shouldSetItInDefaultIssue() {
+  public void toDefaultIssueWhenDetectionDatePresentShouldSetItInDefaultIssue() {
     IssueCache.Issue issue = prepareIssueWithCompulsoryFields()
       .setDetectionDate(1_704_067_200_000L)
       .build();
@@ -94,7 +94,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toDefaultIssue_whenDetectionDateAbsent_shouldNotSetItInDefaultIssue() {
+  public void toDefaultIssueWhenDetectionDateAbsentShouldNotSetItInDefaultIssue() {
     IssueCache.Issue issue = prepareIssueWithCompulsoryFields()
       .build();
 
@@ -104,7 +104,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toDefaultIssue_whenDeferralDatePresent_shouldSetItInDefaultIssue() {
+  public void toDefaultIssueWhenDeferralDatePresentShouldSetItInDefaultIssue() {
     IssueCache.Issue issue = prepareIssueWithCompulsoryFields()
       .setDeferralDate(1_704_067_200_000L)
       .build();
@@ -115,7 +115,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toDefaultIssue_whenDeferralDateAbsent_shouldNotSetItInDefaultIssue() {
+  public void toDefaultIssueWhenDeferralDateAbsentShouldNotSetItInDefaultIssue() {
     IssueCache.Issue issue = prepareIssueWithCompulsoryFields()
       .build();
 
@@ -125,7 +125,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toProto_whenRuleDescriptionContextKeySet_shouldCopyToIssueProto() {
+  public void toProtoWhenRuleDescriptionContextKeySetShouldCopyToIssueProto() {
     DefaultIssue defaultIssue = createDefaultIssueWithMandatoryFields();
     defaultIssue.setRuleDescriptionContextKey(TEST_CONTEXT_KEY);
 
@@ -136,7 +136,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toProto_whenRuleDescriptionContextKeyNotSet_shouldCopyToIssueProto() {
+  public void toProtoWhenRuleDescriptionContextKeyNotSetShouldCopyToIssueProto() {
     DefaultIssue defaultIssue = createDefaultIssueWithMandatoryFields();
     defaultIssue.setRuleDescriptionContextKey(null);
 
@@ -146,7 +146,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toProto_whenRuleDescriptionContextKeyIsSet_shouldCopyToIssueProto() {
+  public void toProtoWhenRuleDescriptionContextKeyIsSetShouldCopyToIssueProto() {
     DefaultIssue defaultIssue = createDefaultIssueWithMandatoryFields();
     defaultIssue.addImpact(SoftwareQuality.MAINTAINABILITY, Severity.HIGH, true);
     defaultIssue.addImpact(SoftwareQuality.RELIABILITY, Severity.LOW, false);
@@ -159,7 +159,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toProto_whenCleanCodeAttributeIsSet_shouldCopyToIssueProto() {
+  public void toProtoWhenCleanCodeAttributeIsSetShouldCopyToIssueProto() {
     DefaultIssue defaultIssue = createDefaultIssueWithMandatoryFields();
     defaultIssue.setCleanCodeAttribute(CleanCodeAttribute.FOCUSED);
 
@@ -169,7 +169,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toProto_whenDetectionDateSet_shouldCopyToIssueProto() {
+  public void toProtoWhenDetectionDateSetShouldCopyToIssueProto() {
     DefaultIssue defaultIssue = createDefaultIssueWithMandatoryFields();
     defaultIssue.setDetectionDate(new Date(1_704_067_200_000L));
 
@@ -180,7 +180,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toProto_whenDetectionDateNotSet_shouldCopyToIssueProto() {
+  public void toProtoWhenDetectionDateNotSetShouldCopyToIssueProto() {
     DefaultIssue defaultIssue = createDefaultIssueWithMandatoryFields();
 
     IssueCache.Issue issue = ProtobufIssueDiskCache.toProto(IssueCache.Issue.newBuilder(), defaultIssue);
@@ -189,7 +189,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toProto_whenDeferralDateSet_shouldCopyToIssueProto() {
+  public void toProtoWhenDeferralDateSetShouldCopyToIssueProto() {
     DefaultIssue defaultIssue = createDefaultIssueWithMandatoryFields();
     defaultIssue.setDeferralDate(1_704_067_200_000L);
 
@@ -200,7 +200,7 @@ public class ProtobufIssueDiskCacheTest {
   }
 
   @Test
-  public void toProto_whenDeferralDateNotSet_shouldCopyToIssueProto() {
+  public void toProtoWhenDeferralDateNotSetShouldCopyToIssueProto() {
     DefaultIssue defaultIssue = createDefaultIssueWithMandatoryFields();
 
     IssueCache.Issue issue = ProtobufIssueDiskCache.toProto(IssueCache.Issue.newBuilder(), defaultIssue);

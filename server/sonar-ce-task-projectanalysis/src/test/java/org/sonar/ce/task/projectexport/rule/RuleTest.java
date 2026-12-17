@@ -33,33 +33,33 @@ public class RuleTest {
   private Rule underTest = new Rule(SOME_DUMP_UUID, SOME_REPOSITORY, SOME_KEY);
 
   @Test
-  public void constructor_throws_NPE_if_repository_is_null() {
+  public void constructorThrowsNpeIfRepositoryIsNull() {
     assertThatThrownBy(() -> new Rule(SOME_DUMP_UUID, null, SOME_KEY))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("repository can not be null");
   }
 
   @Test
-  public void constructor_throws_NPE_if_key_is_null() {
+  public void constructorThrowsNpeIfKeyIsNull() {
     assertThatThrownBy(() -> new Rule(SOME_DUMP_UUID, SOME_REPOSITORY, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("key can not be null");
   }
 
   @Test
-  public void equals_compares_repository_and_key() {
+  public void equalsComparesRepositoryAndKey() {
     assertThat(underTest).isNotEqualTo(new Rule(SOME_DUMP_UUID, SOME_KEY, SOME_REPOSITORY));
     assertThat(underTest).isNotEqualTo(new Rule(SOME_DUMP_UUID, "other repository", SOME_KEY));
     assertThat(underTest).isNotEqualTo(new Rule(SOME_DUMP_UUID, SOME_REPOSITORY, "other key"));
   }
 
   @Test
-  public void equals_ignores_dump_id() {
+  public void equalsIgnoresDumpId() {
     assertThat(underTest).isEqualTo(new Rule("uuid-8888", SOME_REPOSITORY, SOME_KEY));
   }
 
   @Test
-  public void hashcode_is_based_on_repository_and_key() {
+  public void hashcodeIsBasedOnRepositoryAndKey() {
     assertThat(underTest).hasSameHashCodeAs(new Rule(SOME_DUMP_UUID, SOME_REPOSITORY, SOME_KEY));
     assertThat(underTest.hashCode()).isNotEqualTo(new Rule(SOME_DUMP_UUID, SOME_KEY, SOME_REPOSITORY).hashCode());
     assertThat(underTest.hashCode()).isNotEqualTo(new Rule(SOME_DUMP_UUID, "other repository", SOME_KEY).hashCode());
@@ -67,12 +67,12 @@ public class RuleTest {
   }
 
   @Test
-  public void hashcode_ignores_dump_id() {
+  public void hashcodeIgnoresDumpId() {
     assertThat(underTest).hasSameHashCodeAs(new Rule("uuid-8888", SOME_REPOSITORY, SOME_KEY));
   }
 
   @Test
-  public void toString_displays_all_fields() {
+  public void toStringDisplaysAllFields() {
     assertThat(underTest).hasToString("Rule{ref='uuid-12334', repository='some repository', key='some key'}");
 
   }

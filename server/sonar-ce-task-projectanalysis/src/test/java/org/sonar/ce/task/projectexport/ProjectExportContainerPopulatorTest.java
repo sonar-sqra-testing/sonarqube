@@ -31,7 +31,7 @@ public class ProjectExportContainerPopulatorTest {
   private final ProjectExportContainerPopulator underTest = new ProjectExportContainerPopulator(descriptor);
 
   @Test
-  public void test_populateContainer() {
+  public void testPopulateContainer() {
     ListTaskContainer container = new ListTaskContainer();
     underTest.populateContainer(container);
     assertThat(container.getAddedComponents())

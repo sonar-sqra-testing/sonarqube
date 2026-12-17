@@ -32,7 +32,7 @@ import static org.junit.Assert.fail;
 public class ObjectInputStreamIteratorTest {
 
   @Test
-  public void read_objects() throws Exception {
+  public void readObjects() throws Exception {
     ByteArrayOutputStream bytesOutput = new ByteArrayOutputStream();
     ObjectOutputStream objectOutputStream = new ObjectOutputStream(bytesOutput);
     objectOutputStream.writeObject(new SimpleSerializable("first"));
@@ -54,7 +54,7 @@ public class ObjectInputStreamIteratorTest {
   }
 
   @Test
-  public void test_error() throws Exception {
+  public void testError() throws Exception {
     ByteArrayOutputStream bytesOutput = new ByteArrayOutputStream();
     ObjectOutputStream objectOutputStream = new ObjectOutputStream(bytesOutput);
     objectOutputStream.writeObject(new SimpleSerializable("first"));

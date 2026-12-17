@@ -31,13 +31,13 @@ public class PublishDumpStepTest {
   PublishDumpStep underTest = new PublishDumpStep(dumpWriter);
 
   @Test
-  public void archives_dump() {
+  public void archivesDump() {
     underTest.execute(new TestComputationStepContext());
     verify(dumpWriter).publish();
   }
 
   @Test
-  public void getDescription_is_defined() {
+  public void getDescriptionIsDefined() {
     assertThat(underTest.getDescription()).isEqualTo("Publish dump file");
   }
 }

@@ -69,14 +69,14 @@ public class DumpWriterImplTest {
   }
 
   @Test
-  public void writeMetadata_writes_to_file() {
+  public void writeMetadataWritesToFile() {
     underTest.write(newMetadata());
 
     assertThat(dumpReader.metadata().getProjectKey()).isEqualTo("foo");
   }
 
   @Test
-  public void writeMetadata_fails_if_called_twice() {
+  public void writeMetadataFailsIfCalledTwice() {
     underTest.write(newMetadata());
 
     assertThatThrownBy(() -> underTest.write(newMetadata()))
@@ -85,7 +85,7 @@ public class DumpWriterImplTest {
   }
 
   @Test
-  public void publish_zips_directory_then_deletes_the_temp_directory() {
+  public void publishZipsDirectoryThenDeletesTheTempDirectory() {
     underTest.write(newMetadata());
     underTest.publish();
 
@@ -96,7 +96,7 @@ public class DumpWriterImplTest {
   }
 
   @Test
-  public void publish_fails_if_called_twice() {
+  public void publishFailsIfCalledTwice() {
     underTest.write(newMetadata());
     underTest.publish();
 
@@ -106,14 +106,14 @@ public class DumpWriterImplTest {
   }
 
   @Test
-  public void publish_fails_if_metadata_is_missing() {
+  public void publishFailsIfMetadataIsMissing() {
     assertThatThrownBy(() -> underTest.publish())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Metadata is missing");
   }
 
   @Test
-  public void ensure_written_fields_can_be_read() {
+  public void ensureWrittenFieldsCanBeRead() {
     try (StreamWriter<ProjectDump.Component> writer = underTest.newStreamWriter(COMPONENTS)) {
       writer.write(ProjectDump.Component.newBuilder()
         .setKey("abc")
@@ -132,7 +132,7 @@ public class DumpWriterImplTest {
   }
 
   @Test
-  public void create_empty_file_if_stream_is_empty() {
+  public void createEmptyFileIfStreamIsEmpty() {
     try (StreamWriter<ProjectDump.Component> writer = underTest.newStreamWriter(COMPONENTS)) {
       // no components
     }

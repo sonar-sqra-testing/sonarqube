@@ -34,32 +34,32 @@ class TextRangeUtilsTest {
   }
 
   @Test
-  void containsLine_whenLineIsBeforeRange_returnsFalse() {
+  void containsLineWhenLineIsBeforeRangeReturnsFalse() {
     assertThat(TextRangeUtils.containsLine(range(5, 10), 4)).isFalse();
   }
 
   @Test
-  void containsLine_whenLineIsAfterRange_returnsFalse() {
+  void containsLineWhenLineIsAfterRangeReturnsFalse() {
     assertThat(TextRangeUtils.containsLine(range(5, 10), 11)).isFalse();
   }
 
   @Test
-  void containsLine_whenLineIsAtStartOfRange_returnsTrue() {
+  void containsLineWhenLineIsAtStartOfRangeReturnsTrue() {
     assertThat(TextRangeUtils.containsLine(range(5, 10), 5)).isTrue();
   }
 
   @Test
-  void containsLine_whenLineIsAtEndOfRange_returnsTrue() {
+  void containsLineWhenLineIsAtEndOfRangeReturnsTrue() {
     assertThat(TextRangeUtils.containsLine(range(5, 10), 10)).isTrue();
   }
 
   @Test
-  void containsLine_whenLineIsInsideRange_returnsTrue() {
+  void containsLineWhenLineIsInsideRangeReturnsTrue() {
     assertThat(TextRangeUtils.containsLine(range(5, 10), 7)).isTrue();
   }
 
   @Test
-  void containsLine_whenRangeIsSingleLine_returnsTrueOnlyForThatLine() {
+  void containsLineWhenRangeIsSingleLineReturnsTrueOnlyForThatLine() {
     assertThat(TextRangeUtils.containsLine(range(5, 5), 5)).isTrue();
     assertThat(TextRangeUtils.containsLine(range(5, 5), 4)).isFalse();
     assertThat(TextRangeUtils.containsLine(range(5, 5), 6)).isFalse();

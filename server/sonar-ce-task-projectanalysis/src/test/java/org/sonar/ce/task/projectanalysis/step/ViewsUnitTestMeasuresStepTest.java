@@ -86,32 +86,32 @@ public class ViewsUnitTestMeasuresStepTest {
   ComputationStep underTest = new UnitTestMeasuresStep(treeRootHolder, metricRepository, measureRepository);
 
   @Test
-  public void aggregate_tests() {
+  public void aggregateTests() {
     checkMeasuresAggregation(TESTS_KEY, 100, 400, 500);
   }
 
   @Test
-  public void aggregate_tests_in_errors() {
+  public void aggregateTestsInErrors() {
     checkMeasuresAggregation(TEST_ERRORS_KEY, 100, 400, 500);
   }
 
   @Test
-  public void aggregate_tests_in_failures() {
+  public void aggregateTestsInFailures() {
     checkMeasuresAggregation(TEST_FAILURES_KEY, 100, 400, 500);
   }
 
   @Test
-  public void aggregate_tests_execution_time() {
+  public void aggregateTestsExecutionTime() {
     checkMeasuresAggregation(TEST_EXECUTION_TIME_KEY, 100L, 400L, 500L);
   }
 
   @Test
-  public void aggregate_skipped_tests_time() {
+  public void aggregateSkippedTestsTime() {
     checkMeasuresAggregation(SKIPPED_TESTS_KEY, 100, 400, 500);
   }
 
   @Test
-  public void compute_test_success_density() {
+  public void computeTestSuccessDensity() {
     addedRawMeasure(PROJECT_VIEW_1_REF, TESTS_KEY, 10);
     addedRawMeasure(PROJECT_VIEW_2_REF, TESTS_KEY, 20);
 
@@ -130,7 +130,7 @@ public class ViewsUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void compute_test_success_density_when_zero_tests_in_errors() {
+  public void computeTestSuccessDensityWhenZeroTestsInErrors() {
     addedRawMeasure(PROJECT_VIEW_1_REF, TESTS_KEY, 10);
     addedRawMeasure(PROJECT_VIEW_2_REF, TESTS_KEY, 20);
 
@@ -150,7 +150,7 @@ public class ViewsUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void compute_test_success_density_when_zero_tests_in_failures() {
+  public void computeTestSuccessDensityWhenZeroTestsInFailures() {
     addedRawMeasure(PROJECT_VIEW_1_REF, TESTS_KEY, 10);
     addedRawMeasure(PROJECT_VIEW_2_REF, TESTS_KEY, 20);
 
@@ -170,7 +170,7 @@ public class ViewsUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void compute_100_percent_test_success_density_when_no_tests_in_errors_or_failures() {
+  public void compute100PercentTestSuccessDensityWhenNoTestsInErrorsOrFailures() {
     addedRawMeasure(PROJECT_VIEW_1_REF, TESTS_KEY, 10);
     addedRawMeasure(PROJECT_VIEW_2_REF, TESTS_KEY, 20);
 
@@ -190,7 +190,7 @@ public class ViewsUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void compute_0_percent_test_success_density() {
+  public void compute0PercentTestSuccessDensity() {
     int value = 10;
     String metricKey = TESTS_KEY;
     int componentRef = PROJECT_VIEW_1_REF;
@@ -213,7 +213,7 @@ public class ViewsUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void do_not_compute_test_success_density_when_no_tests_in_errors() {
+  public void doNotComputeTestSuccessDensityWhenNoTestsInErrors() {
     addedRawMeasure(PROJECT_VIEW_1_REF, TESTS_KEY, 10);
     addedRawMeasure(PROJECT_VIEW_2_REF, TESTS_KEY, 20);
 
@@ -229,7 +229,7 @@ public class ViewsUnitTestMeasuresStepTest {
   }
 
   @Test
-  public void do_not_compute_test_success_density_when_no_tests_in_failure() {
+  public void doNotComputeTestSuccessDensityWhenNoTestsInFailure() {
     addedRawMeasure(PROJECT_VIEW_1_REF, TESTS_KEY, 10);
     addedRawMeasure(PROJECT_VIEW_2_REF, TESTS_KEY, 20);
 

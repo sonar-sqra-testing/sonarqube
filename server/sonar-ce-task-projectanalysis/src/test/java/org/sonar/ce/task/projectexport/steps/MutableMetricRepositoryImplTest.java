@@ -29,7 +29,7 @@ public class MutableMetricRepositoryImplTest {
   MutableMetricRepository underTest = new MutableMetricRepositoryImpl();
 
   @Test
-  public void add_ref() {
+  public void addRef() {
     underTest.add("10");
     underTest.add("12");
 
@@ -37,7 +37,7 @@ public class MutableMetricRepositoryImplTest {
   }
 
   @Test
-  public void add_multiple_times_the_same_ref() {
+  public void addMultipleTimesTheSameRef() {
     underTest.add("10");
     underTest.add("10");
 
@@ -45,7 +45,7 @@ public class MutableMetricRepositoryImplTest {
   }
 
   @Test
-  public void getAll_returns_empty_set() {
+  public void getAllReturnsEmptySet() {
     assertThat(underTest.getRefByUuid()).isEmpty();
   }
 }

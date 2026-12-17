@@ -46,19 +46,19 @@ public class ExportRuleStepTest {
   private ExportRuleStep underTest = new ExportRuleStep(ruleRepository, dumpWriter);
 
   @Test
-  public void getDescription_is_set() {
+  public void getDescriptionIsSet() {
     assertThat(underTest.getDescription()).isEqualTo("Export rules");
   }
 
   @Test
-  public void execute_writes_no_rules_when_repository_is_empty() {
+  public void executeWritesNoRulesWhenRepositoryIsEmpty() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(dumpWriter.getWrittenMessagesOf(DumpElement.RULES)).isEmpty();
   }
 
   @Test
-  public void execute_writes_all_rules_in_order_returned_by_repository() {
+  public void executeWritesAllRulesInOrderReturnedByRepository() {
     String[] keys = new String[10];
     for (int i = 0; i < 10; i++) {
       String key = "key_" + i;
@@ -74,7 +74,7 @@ public class ExportRuleStepTest {
   }
 
   @Test
-  public void execute_logs_number_total_exported_rules_count_when_successful() {
+  public void executeLogsNumberTotalExportedRulesCountWhenSuccessful() {
     logTester.setLevel(Level.DEBUG);
     ruleRepository.add("A").add("B").add("C").add("D");
 
@@ -84,7 +84,7 @@ public class ExportRuleStepTest {
   }
 
   @Test
-  public void excuse_throws_ISE_exception_with_number_of_successfully_exported_rules() {
+  public void excuseThrowsISEExceptionWithNumberOfSuccessfullyExportedRules() {
     ruleRepository.add("A").add("B").add("C")
       // will cause NPE
       .addNull();
