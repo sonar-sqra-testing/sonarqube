@@ -3,6 +3,7 @@ package org.sonar.build
 import groovy.json.JsonOutput
 import groovy.xml.XmlSlurper
 import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.result.ResolvedDependencyResult
 import org.gradle.api.file.DirectoryProperty
@@ -10,6 +11,7 @@ import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.TaskAction
+import org.xml.sax.SAXException
 
 /**
  * Resolves a named project Configuration and writes a `dependency-license.json` matching
@@ -103,7 +105,7 @@ abstract class WriteDependencyLicensesTask extends DefaultTask {
         }
       }
       return [packaging: packaging, licenses: licenses]
-    } catch (Exception e) {
+    } catch (IOException | SAXException | GradleException | IllegalStateException e) {
       logger.warn("Could not read POM for ${group}:${name}:${version}: ${e.message}")
       return [packaging: '', licenses: []]
     }
