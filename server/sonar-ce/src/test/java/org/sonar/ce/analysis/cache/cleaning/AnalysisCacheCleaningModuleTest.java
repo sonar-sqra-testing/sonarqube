@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class AnalysisCacheCleaningModuleTest {
   @Test
-  public void verify_count_of_added_components() {
+  public void verifyCountOfAddedComponents() {
     ListContainer container = new ListContainer();
     new AnalysisCacheCleaningModule().configure(container);
     assertThat(container.getAddedObjects()).hasSize(2);

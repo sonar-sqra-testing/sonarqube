@@ -40,7 +40,7 @@ import static org.mockito.Mockito.when;
 public class StandaloneCeDistributedInformationTest {
 
   @Test
-  public void broadcastWorkerUUIDs_must_retrieve_from_ceworkerfactory() {
+  public void broadcastWorkerUUIDsMustRetrieveFromCeworkerfactory() {
     CeWorkerFactory ceWorkerFactory = mock(CeWorkerFactory.class);
     StandaloneCeDistributedInformation ceCluster = new StandaloneCeDistributedInformation(ceWorkerFactory);
 
@@ -50,7 +50,7 @@ public class StandaloneCeDistributedInformationTest {
   }
 
   @Test
-  public void getWorkerUUIDs_must_be_retrieved_from_ceworkerfactory() {
+  public void getWorkerUUIDsMustBeRetrievedFromCeworkerfactory() {
     CeWorkerFactory ceWorkerFactory = mock(CeWorkerFactory.class);
     CeWorker[] ceWorkers = IntStream.range(0, new Random().nextInt(10))
       .mapToObj(i -> {
@@ -67,7 +67,7 @@ public class StandaloneCeDistributedInformationTest {
   }
 
   @Test
-  public void getWorkerUUIDs_throws_ISE_if_broadcastWorkerUUIDs_has_not_been_called_before() {
+  public void getWorkerUUIDsThrowsISEIfBroadcastWorkerUUIDsHasNotBeenCalledBefore() {
     CeWorkerFactory ceWorkerFactory = mock(CeWorkerFactory.class);
     StandaloneCeDistributedInformation ceCluster = new StandaloneCeDistributedInformation(ceWorkerFactory);
 
@@ -77,7 +77,7 @@ public class StandaloneCeDistributedInformationTest {
   }
 
   @Test
-  public void acquireCleanJobLock_returns_a_non_current_lock() {
+  public void acquireCleanJobLockReturnsANonCurrentLock() {
     StandaloneCeDistributedInformation underTest = new StandaloneCeDistributedInformation(mock(CeWorkerFactory.class));
 
     Lock lock = underTest.acquireCleanJobLock();

@@ -67,7 +67,7 @@ public class CeDistributedInformationImplTest {
   private final HazelcastMember hzClientWrapper = mock(HazelcastMember.class);
 
   @Test
-  public void getWorkerUUIDs_returns_union_of_workers_uuids_of_local_and_cluster_worker_uuids() {
+  public void getWorkerUUIDsReturnsUnionOfWorkersUuidsOfLocalAndClusterWorkerUuids() {
     when(hzClientWrapper.getUuid()).thenReturn(clientUUID1);
     when(hzClientWrapper.getMemberUuids()).thenReturn(ImmutableSet.of(clientUUID1, clientUUID2, clientUUID3));
     when(hzClientWrapper.<UUID, Set<String>>getReplicatedMap(WORKER_UUIDS)).thenReturn(workerMap);
@@ -77,7 +77,7 @@ public class CeDistributedInformationImplTest {
   }
 
   @Test
-  public void getWorkerUUIDs_must_filter_absent_client() {
+  public void getWorkerUUIDsMustFilterAbsentClient() {
     when(hzClientWrapper.getUuid()).thenReturn(clientUUID1);
     when(hzClientWrapper.getMemberUuids()).thenReturn(ImmutableSet.of(clientUUID1, clientUUID2));
     when(hzClientWrapper.<UUID, Set<String>>getReplicatedMap(WORKER_UUIDS)).thenReturn(workerMap);
@@ -87,7 +87,7 @@ public class CeDistributedInformationImplTest {
   }
 
   @Test
-  public void broadcastWorkerUUIDs_adds_local_workerUUIDs_to_shared_map_under_key_of_localendpoint_uuid() {
+  public void broadcastWorkerUUIDsAddsLocalWorkerUUIDsToSharedMapUnderKeyOfLocalendpointUuid() {
     Set<UUID> connectedClients = new HashSet<>();
     Map<UUID, Set<String>> modifiableWorkerMap = new HashMap<>();
     connectedClients.add(clientUUID1);
@@ -116,7 +116,7 @@ public class CeDistributedInformationImplTest {
   }
 
   @Test
-  public void stop_must_remove_local_workerUUIDs() {
+  public void stopMustRemoveLocalWorkerUUIDs() {
     Set<UUID> connectedClients = new HashSet<>();
     connectedClients.add(clientUUID1);
     connectedClients.add(clientUUID2);
@@ -134,7 +134,7 @@ public class CeDistributedInformationImplTest {
   }
 
   @Test
-  public void stop_whenThrowHazelcastInactiveException_shouldSilenceError() {
+  public void stopWhenThrowHazelcastInactiveExceptionShouldSilenceError() {
     logTester.setLevel(Level.DEBUG);
     when(hzClientWrapper.getReplicatedMap(any())).thenThrow(new HazelcastInstanceNotActiveException("Hazelcast is not active"));
 

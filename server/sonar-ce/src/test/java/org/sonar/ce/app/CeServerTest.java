@@ -68,14 +68,14 @@ public class CeServerTest {
   }
 
   @Test
-  public void constructor_does_not_start_a_new_Thread() {
+  public void constructorDoesNotStartANewThread() {
     assertThat(ceThreadExists()).isFalse();
     newCeServer();
     assertThat(ceThreadExists()).isFalse();
   }
 
   @Test
-  public void awaitStop_throws_ISE_if_called_before_start() {
+  public void awaitStopThrowsISEIfCalledBeforeStart() {
     CeServer ceServer = newCeServer();
 
     assertThatThrownBy(ceServer::awaitStop)
@@ -84,14 +84,14 @@ public class CeServerTest {
   }
 
   @Test
-  public void start_starts_a_new_Thread() {
+  public void startStartsANewThread() {
     assertThat(ceThreadExists()).isFalse();
     newCeServer().start();
     assertThat(ceThreadExists()).isTrue();
   }
 
   @Test
-  public void stop_stops_Thread() {
+  public void stopStopsThread() {
     CeServer ceServer = newCeServer();
     assertThat(ceThreadExists()).isFalse();
     ceServer.start();
@@ -101,7 +101,7 @@ public class CeServerTest {
   }
 
   @Test
-  public void stop_dontDoAnythingIfThreadDoesntExist() {
+  public void stopDontDoAnythingIfThreadDoesntExist() {
     CeServer ceServer = newCeServer();
     assertThat(ceThreadExists()).isFalse();
 
@@ -119,7 +119,7 @@ public class CeServerTest {
   }
 
   @Test
-  public void start_throws_ISE_when_called_twice() {
+  public void startThrowsISEWhenCalledTwice() {
     CeServer ceServer = newCeServer();
 
     ceServer.start();
@@ -130,7 +130,7 @@ public class CeServerTest {
   }
 
   @Test
-  public void getStatus_throws_ISE_when_called_before_start() {
+  public void getStatusThrowsISEWhenCalledBeforeStart() {
     CeServer ceServer = newCeServer();
 
     assertThatThrownBy(ceServer::getStatus)
@@ -139,7 +139,7 @@ public class CeServerTest {
   }
 
   @Test
-  public void getStatus_does_not_return_OPERATIONAL_until_ComputeEngine_startup_returns() {
+  public void getStatusDoesNotReturnOPERATIONALUntilComputeEngineStartupReturns() {
     BlockingStartupComputeEngine computeEngine = new BlockingStartupComputeEngine(null);
     CeServer ceServer = newCeServer(computeEngine);
 
@@ -155,7 +155,7 @@ public class CeServerTest {
 
   @Test
   @UseDataProvider("exceptions")
-  public void getStatus_returns_FAILED_when_ComputeEngine_startup_throws_any_Exception_or_Error(RuntimeException exception) {
+  public void getStatusReturnsFAILEDWhenComputeEngineStartupThrowsAnyExceptionOrError(RuntimeException exception) {
     BlockingStartupComputeEngine computeEngine = new BlockingStartupComputeEngine(exception);
     CeServer ceServer = newCeServer(computeEngine);
 
@@ -175,7 +175,7 @@ public class CeServerTest {
   }
 
   @Test
-  public void awaitStop_keeps_blocking_calling_thread_even_if_calling_thread_is_interrupted_but_until_stop_is_called() throws Exception {
+  public void awaitStopKeepsBlockingCallingThreadEvenIfCallingThreadIsInterruptedButUntilStopIsCalled() throws Exception {
     final CeServer ceServer = newCeServer();
     Thread waitingThread = newWaitingThread(ceServer::awaitStop);
 
@@ -196,7 +196,7 @@ public class CeServerTest {
   }
 
   @Test
-  public void awaitStop_unblocks_when_waiting_for_ComputeEngine_startup_fails() {
+  public void awaitStopUnblocksWhenWaitingForComputeEngineStartupFails() {
     CeServer ceServer = newCeServer(new ComputeEngine() {
       @Override
       public void startup() {
@@ -220,7 +220,7 @@ public class CeServerTest {
   }
 
   @Test
-  public void staticMain_withoutAnyArguments_expectException() {
+  public void staticMainWithoutAnyArgumentsExpectException() {
     String[] emptyArray = {};
 
     assertThatThrownBy(() -> CeServer.main(emptyArray))
@@ -228,7 +228,7 @@ public class CeServerTest {
   }
 
   @Test
-  public void stop_releases_thread_in_awaitStop_even_when_ComputeEngine_shutdown_fails() throws InterruptedException {
+  public void stopReleasesThreadInAwaitStopEvenWhenComputeEngineShutdownFails() throws InterruptedException {
     final CeServer ceServer = newCeServer(new ComputeEngine() {
       @Override
       public void startup() {

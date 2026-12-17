@@ -36,17 +36,17 @@ public class CeConfigurationImplTest {
   private SimpleWorkerCountProvider workerCountProvider = new SimpleWorkerCountProvider();
 
   @Test
-  public void getWorkerCount_returns_1_when_there_is_no_WorkerCountProvider() {
+  public void getWorkerCountReturns1WhenThereIsNoWorkerCountProvider() {
     assertThat(new CeConfigurationImpl(EMPTY_CONFIGURATION).getWorkerCount()).isOne();
   }
 
   @Test
-  public void getWorkerMaxCount_returns_1_when_there_is_no_WorkerCountProvider() {
+  public void getWorkerMaxCountReturns1WhenThereIsNoWorkerCountProvider() {
     assertThat(new CeConfigurationImpl(EMPTY_CONFIGURATION).getWorkerMaxCount()).isOne();
   }
 
   @Test
-  public void getWorkerCount_returns_value_returned_by_WorkerCountProvider_when_available() {
+  public void getWorkerCountReturnsValueReturnedByWorkerCountProviderWhenAvailable() {
     int value = randomValidWorkerCount();
     workerCountProvider.set(value);
 
@@ -54,7 +54,7 @@ public class CeConfigurationImplTest {
   }
 
   @Test
-  public void getWorkerMaxCount_returns_10_whichever_the_value_returned_by_WorkerCountProvider() {
+  public void getWorkerMaxCountReturns10WhicheverTheValueReturnedByWorkerCountProvider() {
     int value = randomValidWorkerCount();
     workerCountProvider.set(value);
 
@@ -62,7 +62,7 @@ public class CeConfigurationImplTest {
   }
 
   @Test
-  public void constructor_throws_MessageException_when_WorkerCountProvider_returns_0() {
+  public void constructorThrowsMessageExceptionWhenWorkerCountProviderReturns0() {
     workerCountProvider.set(0);
 
     assertThatThrownBy(() -> new CeConfigurationImpl(EMPTY_CONFIGURATION, workerCountProvider))
@@ -72,7 +72,7 @@ public class CeConfigurationImplTest {
   }
 
   @Test
-  public void constructor_throws_MessageException_when_WorkerCountProvider_returns_less_than_0() {
+  public void constructorThrowsMessageExceptionWhenWorkerCountProviderReturnsLessThan0() {
     int value = -1 - abs(new Random().nextInt());
     workerCountProvider.set(value);
 
@@ -83,7 +83,7 @@ public class CeConfigurationImplTest {
   }
 
   @Test
-  public void constructor_throws_MessageException_when_WorkerCountProvider_returns_more_then_10() {
+  public void constructorThrowsMessageExceptionWhenWorkerCountProviderReturnsMoreThen10() {
     int value = 10 + abs(new Random().nextInt());
     workerCountProvider.set(value);
 
@@ -94,13 +94,13 @@ public class CeConfigurationImplTest {
   }
 
   @Test
-  public void getQueuePollingDelay_returns_2000_by_default() {
+  public void getQueuePollingDelayReturns2000ByDefault() {
     assertThat(new CeConfigurationImpl(EMPTY_CONFIGURATION).getQueuePollingDelay())
       .isEqualTo(2_000L);
   }
 
   @Test
-  public void getQueuePollingDelay_returns_configured_value_when_set() {
+  public void getQueuePollingDelayReturnsConfiguredValueWhenSet() {
     Configuration configuration = new ConfigurationBridge(new MapSettings()
       .setProperty(CeConfigurationImpl.PROPERTY_QUEUE_POLLING_DELAY, 100L));
 
@@ -109,7 +109,7 @@ public class CeConfigurationImplTest {
   }
 
   @Test
-  public void getCleanCeTasksInitialDelay_returns_0() {
+  public void getCleanCeTasksInitialDelayReturns0() {
     assertThat(new CeConfigurationImpl(EMPTY_CONFIGURATION).getCleanTasksInitialDelay())
       .isZero();
     workerCountProvider.set(1);
@@ -118,7 +118,7 @@ public class CeConfigurationImplTest {
   }
 
   @Test
-  public void getCleanCeTasksDelay_returns_120_by_default() {
+  public void getCleanCeTasksDelayReturns120ByDefault() {
     assertThat(new CeConfigurationImpl(EMPTY_CONFIGURATION).getCleanTasksDelay())
       .isEqualTo(120L);
     workerCountProvider.set(1);
@@ -127,7 +127,7 @@ public class CeConfigurationImplTest {
   }
 
   @Test
-  public void getCleanCeTasksDelay_returns_configured_value_when_set() {
+  public void getCleanCeTasksDelayReturnsConfiguredValueWhenSet() {
     Configuration configuration = new ConfigurationBridge(new MapSettings()
       .setProperty(CeConfigurationImpl.PROPERTY_CLEAN_TASKS_DELAY, 2L));
 

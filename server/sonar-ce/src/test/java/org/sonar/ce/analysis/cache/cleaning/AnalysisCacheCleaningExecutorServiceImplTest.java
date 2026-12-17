@@ -26,7 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class AnalysisCacheCleaningExecutorServiceImplTest {
 
   @Test
-  public void constructor_createsExecutorDelegateThatIsReadyToAct() {
+  public void constructorCreatesExecutorDelegateThatIsReadyToAct() {
     AnalysisCacheCleaningExecutorServiceImpl underTest = new AnalysisCacheCleaningExecutorServiceImpl();
 
     assertThat(underTest.isShutdown()).isFalse();

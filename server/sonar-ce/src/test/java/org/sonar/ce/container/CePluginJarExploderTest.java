@@ -47,7 +47,7 @@ public class CePluginJarExploderTest {
   CePluginJarExploder underTest = new CePluginJarExploder(fs);
 
   @Test
-  public void explode_jar_to_temp_directory() {
+  public void explodeJarToTempDirectory() {
     PluginInfo info = PluginInfo.create(plugin1Jar());
 
     ExplodedPlugin exploded = underTest.explode(info);
@@ -62,7 +62,7 @@ public class CePluginJarExploderTest {
   }
 
   @Test
-  public void plugins_do_not_overlap() {
+  public void pluginsDoNotOverlap() {
     PluginInfo info1 = PluginInfo.create(plugin1Jar());
     PluginInfo info2 = PluginInfo.create(plugin2Jar());
 
@@ -76,7 +76,7 @@ public class CePluginJarExploderTest {
   }
 
   @Test
-  public void explode_is_reentrant() throws Exception {
+  public void explodeIsReentrant() throws Exception {
     PluginInfo info = PluginInfo.create(plugin1Jar());
 
     ExplodedPlugin exploded1 = underTest.explode(info);
@@ -97,7 +97,7 @@ public class CePluginJarExploderTest {
   }
 
   @Test
-  public void explode_zip_packaged_plugin_to_temp_directory() throws Exception {
+  public void explodeZipPackagedPluginToTempDirectory() throws Exception {
     PluginInfo info = PluginInfo.create(createZipPlugin("zipplugin"));
 
     ExplodedPlugin exploded = underTest.explode(info);
