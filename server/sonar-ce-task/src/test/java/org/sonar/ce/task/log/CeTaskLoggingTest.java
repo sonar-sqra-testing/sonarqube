@@ -44,7 +44,7 @@ public class CeTaskLoggingTest {
   }
 
   @Test
-  public void initForTask_stores_task_uuid_in_MDC() {
+  public void initForTaskStoresTaskUuidInMdc() {
     String uuid = "ce_task_uuid";
 
     underTest.initForTask(createCeTask(uuid));
@@ -59,7 +59,7 @@ public class CeTaskLoggingTest {
   }
 
   @Test
-  public void clearForTask_removes_task_uuid_from_MDC() {
+  public void clearForTaskRemovesTaskUuidFromMdc() {
     MDC.put(MDC_CE_TASK_UUID, "some_value");
 
     underTest.clearForTask();

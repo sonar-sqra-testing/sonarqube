@@ -31,7 +31,7 @@ public class SettingsLoaderTest {
   private SettingsLoader underTest = new SettingsLoader(threadLocalSettings);
 
   @Test
-  public void start_calls_ThreadLocalSettings_load() {
+  public void startCallsThreadLocalSettingsLoad() {
     underTest.start();
 
     verify(threadLocalSettings).load();
@@ -39,7 +39,7 @@ public class SettingsLoaderTest {
   }
 
   @Test
-  public void stop_calls_ThreadLocalSettings_remove() {
+  public void stopCallsThreadLocalSettingsRemove() {
     underTest.stop();
 
     verify(threadLocalSettings).unload();

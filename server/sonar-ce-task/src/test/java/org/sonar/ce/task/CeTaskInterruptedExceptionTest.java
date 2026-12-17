@@ -30,7 +30,7 @@ import static org.sonar.ce.task.CeTaskInterruptedException.isTaskInterruptedExce
 public class CeTaskInterruptedExceptionTest {
 
   @Test
-  public void isCauseInterruptedException_returns_CeTaskInterruptedException_or_subclass() {
+  public void isCauseInterruptedExceptionReturnsCeTaskInterruptedExceptionOrSubclass() {
     String message = secure().nextAlphabetic(50);
     CeActivityDto.Status status = randomStatus();
     CeTaskInterruptedException e1 = new CeTaskInterruptedException(message, status) {
@@ -45,7 +45,7 @@ public class CeTaskInterruptedExceptionTest {
   }
 
   @Test
-  public void isCauseInterruptedException_returns_CeTaskInterruptedException_or_subclass_in_cause_chain() {
+  public void isCauseInterruptedExceptionReturnsCeTaskInterruptedExceptionOrSubclassInCauseChain() {
     String message = secure().nextAlphabetic(50);
     CeActivityDto.Status status = randomStatus();
     CeTaskInterruptedException e1 = new CeTaskInterruptedException(message, status) {

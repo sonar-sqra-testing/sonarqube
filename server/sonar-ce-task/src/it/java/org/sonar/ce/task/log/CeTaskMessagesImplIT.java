@@ -60,14 +60,14 @@ public class CeTaskMessagesImplIT {
   private CeTaskMessagesImpl underTest = new CeTaskMessagesImpl(dbClient, uuidFactory, ceTask);
 
   @Test
-  public void add_fails_with_NPE_if_arg_is_null() {
+  public void addFailsWithNpeIfArgIsNull() {
     assertThatThrownBy(() -> underTest.add(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("message can't be null");
   }
 
   @Test
-  public void add_persist_message_to_DB() {
+  public void addPersistMessageToDb() {
     CeTaskMessages.Message message = new CeTaskMessages.Message(secure().nextAlphabetic(20), 2_999L);
     String uuid = secure().nextAlphanumeric(40);
     when(uuidFactory.create()).thenReturn(uuid);
@@ -80,13 +80,13 @@ public class CeTaskMessagesImplIT {
   }
 
   @Test
-  public void addAll_fails_with_NPE_if_arg_is_null() {
+  public void addAllFailsWithNpeIfArgIsNull() {
     assertThatThrownBy(() -> underTest.addAll(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void addAll_fails_with_NPE_if_any_message_in_list_is_null() {
+  public void addAllFailsWithNpeIfAnyMessageInListIsNull() {
     Random random = new Random();
     List<CeTaskMessages.Message> messages = Stream.of(
       // some (or none) non null Message before null one
@@ -103,7 +103,7 @@ public class CeTaskMessagesImplIT {
   }
 
   @Test
-  public void addAll_has_no_effect_if_arg_is_empty() {
+  public void addAllHasNoEffectIfArgIsEmpty() {
     DbClient dbClientMock = mock(DbClient.class);
     UuidFactory uuidFactoryMock = mock(UuidFactory.class);
     CeTask ceTaskMock = mock(CeTask.class);
@@ -115,7 +115,7 @@ public class CeTaskMessagesImplIT {
   }
 
   @Test
-  public void addAll_persists_all_messages_to_DB() {
+  public void addAllPersistsAllMessagesToDb() {
     int messageCount = 5;
     String[] uuids = IntStream.range(0, messageCount).mapToObj(i -> "UUId_" + i).toArray(String[]::new);
     CeTaskMessages.Message[] messages = IntStream.range(0, messageCount)

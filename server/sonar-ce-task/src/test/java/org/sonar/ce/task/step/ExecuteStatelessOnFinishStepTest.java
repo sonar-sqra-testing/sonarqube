@@ -30,14 +30,14 @@ import static org.mockito.Mockito.verify;
 public class ExecuteStatelessOnFinishStepTest {
 
   @Test
-  public void execute_whenNoExtensionsRegistered_shouldNotThrowExeption() {
+  public void executeWhenNoExtensionsRegisteredShouldNotThrowExeption() {
     ExecuteStatelessOnFinishStep step = new ExecuteStatelessOnFinishStep();
 
     assertDoesNotThrow(() -> step.execute(mock(ComputationStep.Context.class)));
   }
 
   @Test
-  public void execute_whenTwoExtensionsRegistered_shouldCallTwoOfThem() {
+  public void executeWhenTwoExtensionsRegisteredShouldCallTwoOfThem() {
     StatelessFinishExtension firstMock = mock(StatelessFinishExtension.class);
     StatelessFinishExtension secondMock = mock(StatelessFinishExtension.class);
     StatelessFinishExtension[] extensions = new StatelessFinishExtension[]{firstMock, secondMock};
@@ -51,7 +51,7 @@ public class ExecuteStatelessOnFinishStepTest {
   }
 
   @Test
-  public void getDescription_shouldReturnNotEmptyString() {
+  public void getDescriptionShouldReturnNotEmptyString() {
     ExecuteStatelessOnFinishStep step = new ExecuteStatelessOnFinishStep();
 
     assertThat(step.getDescription()).isNotEmpty();

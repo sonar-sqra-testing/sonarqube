@@ -43,7 +43,7 @@ public class Files2Test {
   Files2 underTest = spy(Files2.FILES2);
 
   @Test
-  public void deleteIfExists_does_nothing_if_file_does_not_exist() throws Exception {
+  public void deleteIfExistsDoesNothingIfFileDoesNotExist() throws Exception {
     File file = temp.newFile();
     assertThat(file.delete()).isTrue();
 
@@ -52,7 +52,7 @@ public class Files2Test {
   }
 
   @Test
-  public void deleteIfExists_deletes_directory() throws Exception {
+  public void deleteIfExistsDeletesDirectory() throws Exception {
     File dir = temp.newFolder();
 
     underTest.deleteIfExists(dir);
@@ -60,7 +60,7 @@ public class Files2Test {
   }
 
   @Test
-  public void deleteIfExists_deletes_file() throws Exception {
+  public void deleteIfExistsDeletesFile() throws Exception {
     File file = temp.newFile();
 
     underTest.deleteIfExists(file);
@@ -68,7 +68,7 @@ public class Files2Test {
   }
 
   @Test
-  public void deleteIfExists_throws_ISE_on_error() throws Exception {
+  public void deleteIfExistsThrowsIseOnError() throws Exception {
     File file = temp.newFile();
     doThrow(new IOException("failure")).when(underTest).deleteIfExistsOrThrowIOE(file);
 
@@ -77,7 +77,7 @@ public class Files2Test {
   }
 
   @Test
-  public void openInputStream_opens_existing_file() throws Exception {
+  public void openInputStreamOpensExistingFile() throws Exception {
     File file = temp.newFile();
     FileUtils.write(file, "foo");
 
@@ -87,7 +87,7 @@ public class Files2Test {
   }
 
   @Test
-  public void openInputStream_throws_ISE_if_file_does_not_exist() throws Exception {
+  public void openInputStreamThrowsIseIfFileDoesNotExist() throws Exception {
     final File file = temp.newFile();
     assertThat(file.delete()).isTrue();
 
@@ -98,7 +98,7 @@ public class Files2Test {
   }
 
   @Test
-  public void openInputStream_throws_ISE_if_file_is_a_directory() throws Exception {
+  public void openInputStreamThrowsIseIfFileIsADirectory() throws Exception {
     File dir = temp.newFolder();
 
     assertThatThrownBy(() -> underTest.openInputStream(dir))
@@ -108,7 +108,7 @@ public class Files2Test {
   }
 
   @Test
-  public void openOutputStream_creates_file() throws Exception {
+  public void openOutputStreamCreatesFile() throws Exception {
     File file = temp.newFile();
     assertThat(file.delete()).isTrue();
 
@@ -119,7 +119,7 @@ public class Files2Test {
   }
 
   @Test
-  public void openOutputStream_appends_bytes_to_existing_file() throws Exception {
+  public void openOutputStreamAppendsBytesToExistingFile() throws Exception {
     File file = temp.newFile();
     FileUtils.write(file, "foo");
 
@@ -130,7 +130,7 @@ public class Files2Test {
   }
 
   @Test
-  public void openOutputStream_overwrites_existing_file() throws Exception {
+  public void openOutputStreamOverwritesExistingFile() throws Exception {
     File file = temp.newFile();
     FileUtils.write(file, "foo");
 
@@ -141,7 +141,7 @@ public class Files2Test {
   }
 
   @Test
-  public void openOutputStream_throws_ISE_if_file_is_a_directory() throws Exception {
+  public void openOutputStreamThrowsIseIfFileIsADirectory() throws Exception {
     File dir = temp.newFolder();
 
     assertThatThrownBy(() -> underTest.openOutputStream(dir, false))
@@ -151,7 +151,7 @@ public class Files2Test {
   }
 
   @Test
-  public void zipDir_an_existing_directory_then_unzipToDir() throws Exception {
+  public void zipDirAnExistingDirectoryThenUnzipToDir() throws Exception {
     File dir = temp.newFolder();
     FileUtils.write(new File(dir, "foo.txt"), "foo");
 
@@ -165,7 +165,7 @@ public class Files2Test {
   }
 
   @Test
-  public void zipDir_throws_ISE_if_directory_does_not_exist() throws Exception {
+  public void zipDirThrowsIseIfDirectoryDoesNotExist() throws Exception {
     File dir = temp.newFolder();
     underTest.deleteIfExists(dir);
 
@@ -176,7 +176,7 @@ public class Files2Test {
   }
 
   @Test
-  public void zipDir_throws_ISE_if_directory_is_a_file() throws Exception {
+  public void zipDirThrowsIseIfDirectoryIsAFile() throws Exception {
     File file = temp.newFile();
 
     assertThatThrownBy(() -> underTest.zipDir(file, temp.newFile()))
@@ -186,7 +186,7 @@ public class Files2Test {
   }
 
   @Test
-  public void createDir_creates_specified_directory() throws IOException {
+  public void createDirCreatesSpecifiedDirectory() throws IOException {
     File dir = new File(temp.newFolder(), "someDir");
 
     assertThat(dir).doesNotExist();
@@ -197,7 +197,7 @@ public class Files2Test {
   }
 
   @Test
-  public void createDir_creates_specified_directory_and_missing_parents() throws IOException {
+  public void createDirCreatesSpecifiedDirectoryAndMissingParents() throws IOException {
     File dir1 = new File(temp.newFolder(), "dir1");
     File dir2 = new File(dir1, "dir2");
     File dir = new File(dir2, "someDir");
@@ -214,7 +214,7 @@ public class Files2Test {
   }
 
   @Test
-  public void createDir_throws_ISE_if_File_is_an_existing_file() throws IOException {
+  public void createDirThrowsIseIfFileIsAnExistingFile() throws IOException {
     File file = temp.newFile();
 
     assertThatThrownBy(() -> underTest.createDir(file))
@@ -223,7 +223,7 @@ public class Files2Test {
   }
 
   @Test
-  public void createDir_throws_ISE_if_File_is_an_existing_link() throws IOException {
+  public void createDirThrowsIseIfFileIsAnExistingLink() throws IOException {
     File file = Files.createLink(new File(temp.newFolder(), "toto.lnk").toPath(), temp.newFile().toPath()).toFile();
 
     assertThatThrownBy(() -> underTest.createDir(file))

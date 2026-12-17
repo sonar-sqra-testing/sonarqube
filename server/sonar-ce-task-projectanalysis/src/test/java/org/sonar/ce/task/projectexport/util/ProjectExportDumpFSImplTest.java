@@ -50,7 +50,7 @@ public class ProjectExportDumpFSImplTest {
   }
 
   @Test
-  public void start_creates_import_and_export_directories_including_missing_parents() throws IOException {
+  public void startCreatesImportAndExportDirectoriesIncludingMissingParents() throws IOException {
     dataDir = new File(temp.newFolder(), "data");
     File importDir = new File(dataDir, "governance/project_dumps/import");
     File exportDir = new File(dataDir, "governance/project_dumps/export");
@@ -69,12 +69,12 @@ public class ProjectExportDumpFSImplTest {
   }
 
   @Test
-  public void exportDumpOf_is_located_in_governance_project_dump_out() {
+  public void exportDumpOfIsLocatedInGovernanceProjectDumpOut() {
     assertThat(underTest.exportDumpOf(projectDescriptor)).isEqualTo(new File(dataDir, "governance/project_dumps/export/project_key.zip"));
   }
 
   @Test
-  public void exportDumpOf_slugifies_project_key() {
+  public void exportDumpOfSlugifiesProjectKey() {
     assertThat(underTest.exportDumpOf(descriptorWithUglyKey))
       .isEqualTo(new File(dataDir, "governance/project_dumps/export/so-me-a9c-key.zip"));
   }

@@ -68,7 +68,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_call_execute_on_each_ComputationStep_in_order_returned_by_instances_method() {
+  public void executeCallExecuteOnEachComputationStepInOrderReturnedByInstancesMethod() {
     new ComputationStepExecutor(mockComputationSteps(computationStep1, computationStep2, computationStep3), taskInterrupter)
       .execute();
 
@@ -83,7 +83,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_call_execute_on_ComputationStepWithTelemetryMetricOnly() {
+  public void executeCallExecuteOnComputationStepWithTelemetryMetricOnly() {
     ComputationStep step = new StepWithTelemetryMetricOnly("Step", "step.foo", "100", "step.bar", "20");
 
     new ComputationStepExecutor(mockComputationSteps(step), taskInterrupter, stepsTelemetryHolder, listener)
@@ -94,7 +94,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_call_execute_on_ComputationStepWithTelemetryWithStatistic() {
+  public void executeCallExecuteOnComputationStepWithTelemetryWithStatistic() {
     ComputationStep step = new StepWithTelemetrywithStatistic("Step", "step.foo", "100", "step.bar", "20");
 
     new ComputationStepExecutor(mockComputationSteps(step), taskInterrupter, stepsTelemetryHolder, listener)
@@ -108,7 +108,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_let_exception_thrown_by_ComputationStep_go_up_as_is() {
+  public void executeLetExceptionThrownByComputationStepGoUpAsIs() {
     String message = "Exception should go up";
 
     ComputationStep computationStep = mockComputationStep("step1");
@@ -124,7 +124,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_logs_end_timing_and_statistics_for_each_ComputationStep_in_INFO_level() {
+  public void executeLogsEndTimingAndStatisticsForEachComputationStepInInfoLevel() {
     ComputationStep step1 = new StepWithStatistics("Step One", "foo", "100", "bar", "20");
     ComputationStep step2 = new StepWithStatistics("Step Two", "foo", "50", "baz", "10");
     ComputationStep step3 = new StepWithStatistics("Step Three");
@@ -144,7 +144,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_logs_end_timing_and_statistics_for_each_ComputationStep_in_INFO_level_even_if_failed() {
+  public void executeLogsEndTimingAndStatisticsForEachComputationStepInInfoLevelEvenIfFailed() {
     RuntimeException expected = new RuntimeException("faking step failing with RuntimeException");
     ComputationStep step1 = new StepWithStatistics("Step One", "foo", "100", "bar", "20");
     ComputationStep step2 = new StepWithStatistics("Step Two", "foo", "50", "baz", "10");
@@ -175,7 +175,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_throws_IAE_if_step_adds_time_statistic() {
+  public void executeThrowsIaeIfStepAddsTimeStatistic() {
     ComputationStep step = new StepWithStatistics("A Step", "foo", "100", "time", "20");
 
     try (ChangeLogLevel executor = new ChangeLogLevel(ComputationStepExecutor.class, LoggerLevel.INFO)) {
@@ -186,7 +186,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_throws_IAE_if_step_adds_statistic_multiple_times() {
+  public void executeThrowsIaeIfStepAddsStatisticMultipleTimes() {
     ComputationStep step = new StepWithStatistics("A Step", "foo", "100", "foo", "20");
 
     try (ChangeLogLevel executor = new ChangeLogLevel(ComputationStepExecutor.class, LoggerLevel.INFO)) {
@@ -197,7 +197,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_throws_NPE_if_step_adds_statistic_with_null_key() {
+  public void executeThrowsNpeIfStepAddsStatisticWithNullKey() {
     ComputationStep step = new StepWithStatistics("A Step", "foo", "100", null, "bar");
 
     try (ChangeLogLevel executor = new ChangeLogLevel(ComputationStepExecutor.class, LoggerLevel.INFO)) {
@@ -208,7 +208,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_throws_NPE_if_step_adds_statistic_with_null_value() {
+  public void executeThrowsNpeIfStepAddsStatisticWithNullValue() {
     ComputationStep step = new StepWithStatistics("A Step", "foo", "100", "bar", null);
 
     try (ChangeLogLevel executor = new ChangeLogLevel(ComputationStepExecutor.class, LoggerLevel.INFO)) {
@@ -219,7 +219,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_calls_listener_finished_method_with_all_step_runs() {
+  public void executeCallsListenerFinishedMethodWithAllStepRuns() {
     new ComputationStepExecutor(mockComputationSteps(computationStep1, computationStep2), taskInterrupter, stepsTelemetryHolder, listener)
       .execute();
 
@@ -228,7 +228,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_calls_listener_finished_method_even_if_a_step_throws_an_exception() {
+  public void executeCallsListenerFinishedMethodEvenIfAStepThrowsAnException() {
     RuntimeException toBeThrown = new RuntimeException("simulating failing execute Step method");
     doThrow(toBeThrown)
       .when(computationStep1)
@@ -246,7 +246,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_does_not_fail_if_listener_throws_Throwable() {
+  public void executeDoesNotFailIfListenerThrowsThrowable() {
     ComputationStepExecutor.Listener listener = mock(ComputationStepExecutor.Listener.class);
     doThrow(new Error("Facking error thrown by Listener"))
       .when(listener)
@@ -256,7 +256,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_fails_with_exception_thrown_by_interrupter() throws Throwable {
+  public void executeFailsWithExceptionThrownByInterrupterTest() throws Throwable {
     executeFailsWithExceptionThrownByInterrupter();
 
     reset(computationStep1, computationStep2, computationStep3, taskInterrupter);
@@ -282,7 +282,7 @@ public class ComputationStepExecutorTest {
   }
 
   @Test
-  public void execute_calls_interrupter_with_current_thread_before_each_step() throws Throwable {
+  public void executeCallsInterrupterWithCurrentThreadBeforeEachStepTest() throws Throwable {
     executeCallsInterrupterWithCurrentThreadBeforeEachStep();
 
     reset(computationStep1, computationStep2, computationStep3, taskInterrupter);
