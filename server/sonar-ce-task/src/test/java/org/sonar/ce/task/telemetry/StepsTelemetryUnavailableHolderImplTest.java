@@ -28,12 +28,12 @@ class StepsTelemetryUnavailableHolderImplTest {
   private final StepsTelemetryUnavailableHolderImpl stepsTelemetryUnavailableHolderImpl = new StepsTelemetryUnavailableHolderImpl();
 
   @Test
-  void getTelemetryMetrics_shouldThrowUnsupportedOperationException() {
+  void getTelemetryMetricsShouldThrowUnsupportedOperationException() {
     assertThrows(UnsupportedOperationException.class, stepsTelemetryUnavailableHolderImpl::getTelemetryMetrics);
   }
 
   @Test
-  void add_shouldThrowUnsupportedOperationException() {
+  void addShouldThrowUnsupportedOperationException() {
     assertThrows(UnsupportedOperationException.class, () -> stepsTelemetryUnavailableHolderImpl.add("key", "value"));
   }
 }

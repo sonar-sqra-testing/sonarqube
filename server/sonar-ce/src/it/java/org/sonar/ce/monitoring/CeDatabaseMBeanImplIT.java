@@ -48,7 +48,7 @@ public class CeDatabaseMBeanImplIT {
   }
 
   @Test
-  public void register_and_unregister() throws Exception {
+  public void registerAndUnregister() throws Exception {
     assertThat(getMBean()).isNull();
 
     underTest.start();
@@ -59,7 +59,7 @@ public class CeDatabaseMBeanImplIT {
   }
 
   @Test
-  public void export_system_info() {
+  public void exportSystemInfo() {
     ProtobufSystemInfo.Section section = underTest.toProtobuf();
     assertThat(section.getName()).isEqualTo("Compute Engine Database Connection");
     assertThat(section.getAttributesCount()).isEqualTo(7);

@@ -77,12 +77,12 @@ class ComputeEngineContainerImplIT {
   }
 
   @Test
-  void constructor_does_not_create_container() {
+  void constructorDoesNotCreateContainer() {
     assertThat(underTest.getComponentContainer()).isNull();
   }
 
   @Test
-  void whenStartingCeContainer_thenBeansAndExtensionsLoadTogether() throws IOException {
+  void whenStartingCeContainerThenBeansAndExtensionsLoadTogether() throws IOException {
     Properties properties = getProperties();
 
     // required persisted properties

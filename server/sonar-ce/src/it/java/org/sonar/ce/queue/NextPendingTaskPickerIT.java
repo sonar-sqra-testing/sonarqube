@@ -67,14 +67,14 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_whenNoTasksPending_returnsEmpty() {
+  public void findPendingTaskWhenNoTasksPendingReturnsEmpty() {
     Optional<CeQueueDto> ceQueueDto = underTest.findPendingTask("workerUuid", db.getSession(), true);
 
     assertThat(ceQueueDto).isEmpty();
   }
 
   @Test
-  public void findPendingTask_whenTwoTasksPending_returnsTheOlderOne() {
+  public void findPendingTaskWhenTwoTasksPendingReturnsTheOlderOne() {
     // both the 'eligibleTask' and 'parallelEligibleTask' will point to this one
     insertPending("1");
     insertPending("2");
@@ -85,7 +85,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_whenTwoTasksPendingWithSameCreationDate_returnsLowestUuid() {
+  public void findPendingTaskWhenTwoTasksPendingWithSameCreationDateReturnsLowestUuid() {
     insertPending("d", c -> c.setCreatedAt(1L).setUpdatedAt(1L));
     insertPending("c", c -> c.setCreatedAt(1L).setUpdatedAt(1L));
     Optional<CeQueueDto> ceQueueDto = underTest.findPendingTask("workerUuid", db.getSession(), true);
@@ -95,7 +95,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_givenBranchInProgressAndPropertySet_returnQueuedPR() {
+  public void findPendingTaskGivenBranchInProgressAndPropertySetReturnQueuedPR() {
     insertInProgress("1");
     insertPendingPullRequest("2");
     Optional<CeQueueDto> ceQueueDto = underTest.findPendingTask("workerUuid", db.getSession(), true);
@@ -107,7 +107,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_givenBranchInProgressAndPropertyNotSet_dontReturnQueuedPR() {
+  public void findPendingTaskGivenBranchInProgressAndPropertyNotSetDontReturnQueuedPR() {
     when(config.getBoolean(ComputeEngineProperties.CE_PARALLEL_PROJECT_TASKS_ENABLED)).thenReturn(Optional.of(false));
     insertInProgress("1");
     insertPendingPullRequest("2");
@@ -117,7 +117,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_given2PRsQueued_returnBothQueuedPR() {
+  public void findPendingTaskGiven2PRsQueuedReturnBothQueuedPR() {
     insertPendingPullRequest("1");
     insertPendingPullRequest("2");
     Optional<CeQueueDto> ceQueueDto = underTest.findPendingTask("workerUuid", db.getSession(), true);
@@ -131,7 +131,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_given1MainBranch_2PRsQueued_returnMainBranchAndPRs() {
+  public void findPendingTaskGiven1MainBranch2PRsQueuedReturnMainBranchAndPRs() {
     insertPending("1");
     insertPendingPullRequest("2");
     insertPendingPullRequest("3");
@@ -151,7 +151,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_given1MainBranch_2BranchesQueued_returnOnyMainBranch() {
+  public void findPendingTaskGiven1MainBranch2BranchesQueuedReturnOnyMainBranch() {
     insertPending("1", null);
     insertPendingBranch("2");
     insertPendingBranch("3");
@@ -165,7 +165,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_given2BranchesQueued_returnOnlyFirstQueuedBranch() {
+  public void findPendingTaskGiven2BranchesQueuedReturnOnlyFirstQueuedBranch() {
     insertPending("1");
     insertPendingBranch("2");
     Optional<CeQueueDto> ceQueueDto = underTest.findPendingTask("workerUuid", db.getSession(), true);
@@ -177,7 +177,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_given2SamePRsQueued_returnOnlyFirstQueuedPR() {
+  public void findPendingTaskGiven2SamePRsQueuedReturnOnlyFirstQueuedPR() {
     insertPendingPullRequest("1", c -> c.setComponentUuid("pr1"));
     insertPendingPullRequest("2", c -> c.setComponentUuid("pr1"));
     Optional<CeQueueDto> ceQueueDto = underTest.findPendingTask("workerUuid", db.getSession(), true);
@@ -189,7 +189,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_givenBranchInTheQueueOlderThanPrInTheQueue_dontJumpAheadOfBranch() {
+  public void findPendingTaskGivenBranchInTheQueueOlderThanPrInTheQueueDontJumpAheadOfBranch() {
     // we have branch task in progress. Next branch task needs to wait for this one to finish. We dont allow PRs to jump ahead of this branch
     insertInProgress("1");
     insertPending("2");
@@ -201,7 +201,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_givenDifferentProjectAndPrInTheQueue_dontJumpAheadOfDifferentProject() {
+  public void findPendingTaskGivenDifferentProjectAndPrInTheQueueDontJumpAheadOfDifferentProject() {
     // we have branch task in progress.
     insertInProgress("1");
     // The PR can run in parallel, but needs to wait for this other project to finish. We dont allow PRs to jump ahead
@@ -215,7 +215,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_givenDifferentProjectAndPrInTheQueue_prCanRunFirst() {
+  public void findPendingTaskGivenDifferentProjectAndPrInTheQueuePrCanRunFirst() {
     // we have branch task in progress.
     insertInProgress("1");
     // The PR can run in parallel and is ahead of the other project
@@ -229,7 +229,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_givenFivePrsInProgress_branchCanBeScheduled() {
+  public void findPendingTaskGivenFivePrsInProgressBranchCanBeScheduled() {
     insertInProgressPullRequest("1");
     insertInProgressPullRequest("2");
     insertInProgressPullRequest("3");
@@ -244,7 +244,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void findPendingTask_excludingViewPickUpOrphanBranches() {
+  public void findPendingTaskExcludingViewPickUpOrphanBranches() {
     insertPending("1", dto -> dto
       .setComponentUuid("1")
       .setEntityUuid("non-existing-uuid")
@@ -258,7 +258,7 @@ public class NextPendingTaskPickerIT {
   }
 
   @Test
-  public void exclude_portfolios_computation_when_indexing_issues() {
+  public void excludePortfoliosComputationWhenIndexingIssues() {
     String taskUuid1 = "1", taskUuid2 = "2";
     String branchUuid = "1";
     insertBranch(branchUuid);

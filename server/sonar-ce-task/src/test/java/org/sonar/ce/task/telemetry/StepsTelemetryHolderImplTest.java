@@ -29,32 +29,32 @@ class StepsTelemetryHolderImplTest {
   private final StepsTelemetryHolderImpl stepsTelemetryHolderImpl = new StepsTelemetryHolderImpl();
 
   @Test
-  void getTelemetryMetrics_shouldReturnEmptyMap() {
+  void getTelemetryMetricsShouldReturnEmptyMap() {
     assertThat(stepsTelemetryHolderImpl.getTelemetryMetrics()).isEmpty();
   }
 
   @Test
-  void add_shouldAddValue() {
+  void addShouldAddValue() {
     stepsTelemetryHolderImpl.add("key", "value");
     assertThat(stepsTelemetryHolderImpl.getTelemetryMetrics()).containsEntry("key", "value");
   }
 
   @Test
-  void add_shouldThrowNPEIfKeyIsNull() {
+  void addShouldThrowNPEIfKeyIsNull() {
     assertThatThrownBy(() -> stepsTelemetryHolderImpl.add(null, "value"))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Metric has null key");
   }
 
   @Test
-  void add_shouldThrowNPEIfValueIsNull() {
+  void addShouldThrowNPEIfValueIsNull() {
     assertThatThrownBy(() -> stepsTelemetryHolderImpl.add("key", null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Metric with key [key] has null value");
   }
 
   @Test
-  void add_shouldThrowIAEIfKeyIsAlreadyPresent() {
+  void addShouldThrowIAEIfKeyIsAlreadyPresent() {
     stepsTelemetryHolderImpl.add("key", "value");
     assertThatThrownBy(() -> stepsTelemetryHolderImpl.add("key", "value"))
       .isInstanceOf(IllegalArgumentException.class)

@@ -96,7 +96,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void submit_returns_task_populated_from_CeTaskSubmit_and_creates_CeQueue_row() {
+  public void submitReturnsTaskPopulatedFromCeTaskSubmitAndCreatesCeQueueRow() {
     CeTaskSubmit taskSubmit = createTaskSubmit(CeTaskTypes.REPORT, "entity", "component", "rob", 3);
     CeTask task = underTest.submit(taskSubmit);
     UserDto userDto = db.getDbClient().userDao().selectByUuid(db.getSession(), taskSubmit.getSubmitterUuid());
@@ -105,7 +105,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void submit_populates_component_name_and_key_of_CeTask_if_component_exists() {
+  public void submitPopulatesComponentNameAndKeyOfCeTaskIfComponentExists() {
     ProjectData projectData = newProject("PROJECT_1");
     CeTaskSubmit taskSubmit = createTaskSubmit(CeTaskTypes.REPORT, projectData, null);
 
@@ -115,7 +115,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void submit_returns_task_without_component_info_when_submit_has_none() {
+  public void submitReturnsTaskWithoutComponentInfoWhenSubmitHasNone() {
     CeTaskSubmit taskSubmit = createTaskSubmit("not cpt related");
 
     CeTask task = underTest.submit(taskSubmit);
@@ -124,7 +124,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_returns_tasks_for_each_CeTaskSubmit_populated_from_CeTaskSubmit_and_creates_CeQueue_row_for_each() {
+  public void massSubmitReturnsTasksForEachCeTaskSubmitPopulatedFromCeTaskSubmitAndCreatesCeQueueRowForEach() {
     CeTaskSubmit taskSubmit1 = createTaskSubmit(CeTaskTypes.REPORT, "entity", "component", "rob");
     CeTaskSubmit taskSubmit2 = createTaskSubmit("some type");
 
@@ -139,7 +139,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void massSubmit_populates_component_name_and_key_of_CeTask_if_component_exists() {
+  public void massSubmitPopulatesComponentNameAndKeyOfCeTaskIfComponentExists() {
     ProjectData project = newProject("PROJECT_1");
     CeTaskSubmit taskSubmit1 = createTaskSubmit(CeTaskTypes.REPORT, project, null);
     CeTaskSubmit taskSubmit2 = createTaskSubmit("something", project.projectUuid(), "non-existing", null);
@@ -152,14 +152,14 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void peek_throws_NPE_if_workerUUid_is_null() {
+  public void peekThrowsNpeIfWorkerUuidIsNull() {
     assertThatThrownBy(() -> underTest.peek(null, true))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("workerUuid can't be null");
   }
 
   @Test
-  public void test_remove() {
+  public void testRemove() {
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
     Optional<CeTask> peek = underTest.peek(WORKER_UUID_1, true);
     underTest.remove(peek.get(), CeActivityDto.Status.SUCCESS, null, null);
@@ -177,21 +177,21 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void remove_throws_IAE_if_exception_is_provided_but_status_is_SUCCESS() {
+  public void removeThrowsIaeIfExceptionIsProvidedButStatusIsSuccess() {
     assertThatThrownBy(() -> underTest.remove(mock(CeTask.class), CeActivityDto.Status.SUCCESS, null, new RuntimeException("Some error")))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Error can be provided only when status is FAILED");
   }
 
   @Test
-  public void remove_throws_IAE_if_exception_is_provided_but_status_is_CANCELED() {
+  public void removeThrowsIaeIfExceptionIsProvidedButStatusIsCanceled() {
     assertThatThrownBy(() -> underTest.remove(mock(CeTask.class), CeActivityDto.Status.CANCELED, null, new RuntimeException("Some error")))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Error can be provided only when status is FAILED");
   }
 
   @Test
-  public void remove_does_not_set_analysisUuid_in_CeActivity_when_CeTaskResult_has_no_analysis_uuid() {
+  public void removeDoesNotSetAnalysisUuidInCeActivityWhenCeTaskResultHasNoAnalysisUuid() {
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
     Optional<CeTask> peek = underTest.peek(WORKER_UUID_1, true);
     underTest.remove(peek.get(), CeActivityDto.Status.SUCCESS, newTaskResult(null), null);
@@ -203,7 +203,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void remove_sets_analysisUuid_in_CeActivity_when_CeTaskResult_has_analysis_uuid() {
+  public void removeSetsAnalysisUuidInCeActivityWhenCeTaskResultHasAnalysisUuid() {
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
 
     Optional<CeTask> peek = underTest.peek(WORKER_UUID_2, true);
@@ -216,7 +216,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void remove_sets_nodeName_in_CeActivity_when_nodeInformation_defines_node_name() {
+  public void removeSetsNodeNameInCeActivityWhenNodeInformationDefinesNodeName() {
     when(nodeInformation.getNodeName()).thenReturn(Optional.of(NODE_NAME));
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
 
@@ -229,7 +229,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void remove_do_not_set_nodeName_in_CeActivity_when_nodeInformation_does_not_define_node_name() {
+  public void removeDoesNotSetNodeNameInCeActivityWhenNodeInformationDoesNotDefineNodeName() {
     when(nodeInformation.getNodeName()).thenReturn(Optional.empty());
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
 
@@ -242,7 +242,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void remove_saves_error_message_and_stacktrace_when_exception_is_provided() {
+  public void removeSavesErrorMessageAndStacktraceWhenExceptionIsProvided() {
     Throwable error = new NullPointerException("Fake NPE to test persistence to DB");
 
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
@@ -258,7 +258,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void remove_saves_error_when_TypedMessageException_is_provided() {
+  public void removeSavesErrorWhenTypedMessageExceptionIsProvided() {
     Throwable error = new TypedExceptionImpl("aType", "aMessage");
 
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
@@ -272,7 +272,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void remove_updates_queueStatus_success_even_if_task_does_not_exist_in_DB() {
+  public void removeUpdatesQueueStatusSuccessEvenIfTaskDoesNotExistInDb() {
     CEQueueStatus queueStatus = mock(CEQueueStatus.class);
 
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
@@ -290,7 +290,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void remove_updates_queueStatus_failure_even_if_task_does_not_exist_in_DB() {
+  public void removeUpdatesQueueStatusFailureEvenIfTaskDoesNotExistInDb() {
     CEQueueStatus queueStatusMock = mock(CEQueueStatus.class);
 
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
@@ -307,7 +307,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void cancelWornOuts_does_not_update_queueStatus() {
+  public void cancelWornOutsDoesNotUpdateQueueStatus() {
 
     CEQueueStatus queueStatusMock = mock(CEQueueStatus.class);
 
@@ -339,7 +339,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void remove_copies_workerUuid() {
+  public void removeCopiesWorkerUuid() {
     CeQueueDto ceQueueDto = db.getDbClient().ceQueueDao().insert(session, new CeQueueDto()
       .setUuid("uuid")
       .setTaskType("foo")
@@ -357,7 +357,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void fail_to_remove_if_not_in_queue() {
+  public void failToRemoveIfNotInQueue() {
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
     underTest.remove(task, CeActivityDto.Status.SUCCESS, null, null);
 
@@ -366,7 +366,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void test_peek() {
+  public void peek() {
     ProjectData projectData = newProject("PROJECT_1");
     ComponentDto mainBranchComponent = projectData.getMainBranchComponent();
     CeTask task = submit(CeTaskTypes.REPORT, projectData);
@@ -384,7 +384,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void peek_populates_name_and_key_for_existing_component_and_main_component() {
+  public void peekPopulatesNameAndKeyForExistingComponentAndMainComponent() {
     ProjectDto project = db.components().insertPrivateProject().getProjectDto();
     BranchDto branch = db.components().insertProjectBranch(project);
     CeTask task = submit(CeTaskTypes.REPORT, branch);
@@ -402,7 +402,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void peek_is_paused_then_resumed() {
+  public void peekIsPausedThenResumed() {
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
     underTest.pauseWorkers();
 
@@ -416,7 +416,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void peek_ignores_in_progress_tasks() {
+  public void peekIgnoresInProgressTasks() {
     CeQueueDto dto = db.getDbClient().ceQueueDao().insert(session, new CeQueueDto()
       .setUuid("uuid")
       .setTaskType("foo")
@@ -428,7 +428,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void peek_nothing_if_application_status_stopping() {
+  public void peekNothingIfApplicationStatusStopping() {
     submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
     when(computeEngineStatus.getStatus()).thenReturn(STOPPING);
 
@@ -437,7 +437,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void peek_peeks_pending_task() {
+  public void peekPeeksPendingTask() {
     db.getDbClient().ceQueueDao().insert(session, new CeQueueDto()
       .setUuid("uuid")
       .setTaskType("foo")
@@ -448,7 +448,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void peek_resets_to_pending_any_task_in_progress_for_specified_worker_uuid_and_updates_updatedAt() {
+  public void peekResetsToPendingAnyTaskInProgressForSpecifiedWorkerUuidAndUpdatesUpdatedAt() {
     insertPending("u0"); // add a pending one that will be picked so that u1 isn't peek and status reset is visible in DB
     CeQueueDto u1 = insertPending("u1");// will be picked-because older than any of the reset ones
     CeQueueDto u2 = insertInProgress("u2", WORKER_UUID_1);// will be reset
@@ -460,7 +460,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void peek_resets_to_pending_any_task_in_progress_for_specified_worker_uuid_and_only_this_uuid() {
+  public void peekResetsToPendingAnyTaskInProgressForSpecifiedWorkerUuidAndOnlyThisUuid() {
     insertPending("u0"); // add a pending one that will be picked so that u1 isn't peek and status reset is visible in DB
     CeQueueDto u1 = insertInProgress("u1", WORKER_UUID_1);
     CeQueueDto u2 = insertInProgress("u2", WORKER_UUID_2);
@@ -511,7 +511,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void cancel_pending() {
+  public void cancelPending() {
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
     CeQueueDto queueDto = db.getDbClient().ceQueueDao().selectByUuid(db.getSession(), task.getUuid()).get();
 
@@ -523,7 +523,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void fail_to_cancel_if_in_progress() {
+  public void failToCancelIfInProgress() {
     CeTask task = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
     underTest.peek(WORKER_UUID_2, true);
     CeQueueDto queueDto = db.getDbClient().ceQueueDao().selectByUuid(db.getSession(), task.getUuid()).get();
@@ -534,7 +534,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void cancelAll_pendings_but_not_in_progress() {
+  public void cancelAllPendingsButNotInProgress() {
     CeTask inProgressTask = submit(CeTaskTypes.REPORT, newProject("PROJECT_1"));
     CeTask pendingTask1 = submit(CeTaskTypes.REPORT, newProject("PROJECT_2"));
     CeTask pendingTask2 = submit(CeTaskTypes.REPORT, newProject("PROJECT_3"));
@@ -552,7 +552,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void resetTasksWithUnknownWorkerUUIDs_reset_only_in_progress_tasks() {
+  public void resetTasksWithUnknownWorkerUuidsResetOnlyInProgressTasks() {
     CeQueueDto u1 = insertCeQueueDto("u1");
     CeQueueDto u2 = insertCeQueueDto("u2");
     CeQueueDto u6 = insertInProgress("u6", "worker1");
@@ -574,7 +574,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void resetTasksWithUnknownWorkerUUIDs_with_empty_set_will_reset_all_in_progress_tasks() {
+  public void resetTasksWithUnknownWorkerUuidsWithEmptySetWillResetAllInProgressTasks() {
     CeQueueDto u1 = insertCeQueueDto("u1");
     CeQueueDto u2 = insertCeQueueDto("u2");
     CeQueueDto u6 = insertInProgress("u6", "worker1");
@@ -594,7 +594,7 @@ public class InternalCeQueueImplIT {
   }
 
   @Test
-  public void resetTasksWithUnknownWorkerUUIDs_with_worker_without_tasks_will_reset_all_in_progress_tasks() {
+  public void resetTasksWithUnknownWorkerUuidsWithWorkerWithoutTasksWillResetAllInProgressTasks() {
     CeQueueDto u1 = insertCeQueueDto("u1");
     CeQueueDto u2 = insertCeQueueDto("u2");
     CeQueueDto u6 = insertInProgress("u6", "worker1");

@@ -71,7 +71,7 @@ class AnalysisCacheCleaningSchedulerImplIT {
   }
 
   @Test
-  void clean_data_older_than_configured_days() {
+  void cleanDataOlderThanConfiguredDays() {
     settings.setProperty(PurgeConstants.DAYS_BEFORE_DELETING_SCANNER_CACHE, 5);
 
     var snapshotDao = dbTester.getDbClient().snapshotDao();
@@ -101,7 +101,7 @@ class AnalysisCacheCleaningSchedulerImplIT {
 
   @ParameterizedTest
   @ValueSource(ints = {0, -1})
-  void use_default_if_configured_value_is_invalid(int value) {
+  void useDefaultIfConfiguredValueIsInvalid(int value) {
     settings.setProperty(PurgeConstants.DAYS_BEFORE_DELETING_SCANNER_CACHE, value);
 
     var snapshotDao = dbTester.getDbClient().snapshotDao();
