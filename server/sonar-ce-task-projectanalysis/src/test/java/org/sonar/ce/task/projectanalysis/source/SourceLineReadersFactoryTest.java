@@ -54,7 +54,7 @@ public class SourceLineReadersFactoryTest {
   private SourceLineReadersFactory underTest = new SourceLineReadersFactory(reportReader, scmInfoRepository, duplicationRepository, newLinesRepository);
 
   @Test
-  public void should_create_readers() {
+  public void shouldCreateReaders() {
     initBasicReport(10);
     LineReadersImpl lineReaders = (LineReadersImpl) underTest.getLineReaders(fileComponent());
 

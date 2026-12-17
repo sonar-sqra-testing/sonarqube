@@ -64,13 +64,13 @@ public class ReportIteratorTest {
   }
 
   @Test
-  public void read_report() {
+  public void readReport() {
     underTest = new ReportIterator<>(file, ScannerReport.LineCoverage.parser());
     assertThat(underTest.next().getLine()).isOne();
   }
 
   @Test
-  public void do_not_fail_when_calling_has_next_with_iterator_already_closed() {
+  public void doNotFailWhenCallingHasNextWithIteratorAlreadyClosed() {
     underTest = new ReportIterator<>(file, ScannerReport.LineCoverage.parser());
     assertThat(underTest.next().getLine()).isOne();
     assertThat(underTest.hasNext()).isFalse();
@@ -80,7 +80,7 @@ public class ReportIteratorTest {
   }
 
   @Test
-  public void test_error() {
+  public void testError() {
     underTest = new ReportIterator<>(file, ScannerReport.LineCoverage.parser());
     underTest.next();
 

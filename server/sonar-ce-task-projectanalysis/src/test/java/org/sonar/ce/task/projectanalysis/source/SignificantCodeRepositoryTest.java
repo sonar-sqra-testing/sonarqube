@@ -45,12 +45,12 @@ public class SignificantCodeRepositoryTest {
   private SignificantCodeRepository underTest = new SignificantCodeRepository(reportReader);
 
   @Test
-  public void return_empty_if_information_not_available() {
+  public void returnEmptyIfInformationNotAvailable() {
     assertThat(underTest.getRangesPerLine(createComponent(3))).isEmpty();
   }
 
   @Test
-  public void return_null_for_lines_without_information() {
+  public void returnNullForLinesWithoutInformation() {
     Component component = createComponent(5);
     List<ScannerReport.LineSgnificantCode> significantCode = new ArrayList<>();
 
@@ -71,7 +71,7 @@ public class SignificantCodeRepositoryTest {
   }
 
   @Test
-  public void translate_offset_for_each_line() {
+  public void translateOffsetForEachLine() {
     Component component = createComponent(1);
     List<ScannerReport.LineSgnificantCode> significantCode = new ArrayList<>();
 

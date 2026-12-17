@@ -67,7 +67,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_return_with_significant_code_if_report_contains_it() {
+  public void shouldReturnWithSignificantCodeIfReportContainsIt() {
     when(significantCodeRepository.getRangesPerLine(file)).thenReturn(Optional.of(new LineRange[0]));
     assertThat(underTest.getLineHashesVersion(file)).isEqualTo(LineHashVersion.WITH_SIGNIFICANT_CODE.getDbValue());
 
@@ -77,7 +77,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_return_without_significant_code_if_report_does_not_contain_it() {
+  public void shouldReturnWithoutSignificantCodeIfReportDoesNotContainIt() {
     when(significantCodeRepository.getRangesPerLine(file)).thenReturn(Optional.empty());
     assertThat(underTest.getLineHashesVersion(file)).isEqualTo(LineHashVersion.WITHOUT_SIGNIFICANT_CODE.getDbValue());
 
@@ -87,7 +87,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_create_hash_without_significant_code_if_db_has_no_significant_code() {
+  public void shouldCreateHashWithoutSignificantCodeIfDbHasNoSignificantCode() {
     when(dbLineHashVersion.hasLineHashesWithoutSignificantCode(file)).thenReturn(true);
     List<String> lineHashes = underTest.getLineHashesMatchingDBVersion(file);
 
@@ -98,7 +98,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_create_hash_without_significant_code_if_report_has_no_significant_code() {
+  public void shouldCreateHashWithoutSignificantCodeIfReportHasNoSignificantCode() {
     when(dbLineHashVersion.hasLineHashesWithoutSignificantCode(file)).thenReturn(false);
     when(significantCodeRepository.getRangesPerLine(file)).thenReturn(Optional.empty());
 
@@ -112,7 +112,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_create_hash_with_significant_code() {
+  public void shouldCreateHashWithSignificantCode() {
     LineRange[] lineRanges = {new LineRange(0, 1), null, new LineRange(1, 5)};
 
     when(dbLineHashVersion.hasLineHashesWithSignificantCode(file)).thenReturn(true);
@@ -128,7 +128,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_return_version_of_line_hashes_with_significant_code_in_the_report() {
+  public void shouldReturnVersionOfLineHashesWithSignificantCodeInTheReport() {
     LineRange[] lineRanges = {new LineRange(0, 1), null, new LineRange(1, 5)};
     when(significantCodeRepository.getRangesPerLine(file)).thenReturn(Optional.of(lineRanges));
     assertThat(underTest.getLineHashesVersion(file)).isEqualTo(LineHashVersion.WITH_SIGNIFICANT_CODE.getDbValue());
@@ -139,7 +139,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_return_version_of_line_hashes_without_significant_code_in_the_report() {
+  public void shouldReturnVersionOfLineHashesWithoutSignificantCodeInTheReport() {
     when(significantCodeRepository.getRangesPerLine(file)).thenReturn(Optional.empty());
     assertThat(underTest.getLineHashesVersion(file)).isEqualTo(LineHashVersion.WITHOUT_SIGNIFICANT_CODE.getDbValue());
 
@@ -149,7 +149,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_persist_with_significant_code_from_cache_if_possible() {
+  public void shouldPersistWithSignificantCodeFromCacheIfPossible() {
     List<String> lineHashes = Lists.newArrayList("line1", "line2", "line3");
     LineRange[] lineRanges = {new LineRange(0, 1), null, new LineRange(1, 5)};
     sourceLinesHashCache.computeIfAbsent(file, c -> lineHashes);
@@ -164,7 +164,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_persist_without_significant_code_from_cache_if_possible() {
+  public void shouldPersistWithoutSignificantCodeFromCacheIfPossible() {
     List<String> lineHashes = Lists.newArrayList("line1", "line2", "line3");
     sourceLinesHashCache.computeIfAbsent(file, c -> lineHashes);
 
@@ -178,7 +178,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void should_generate_to_persist_if_needed() {
+  public void shouldGenerateToPersistIfNeeded() {
     List<String> lineHashes = Lists.newArrayList("line1", "line2", "line3");
     LineRange[] lineRanges = {new LineRange(0, 1), null, new LineRange(1, 5)};
 
@@ -194,7 +194,7 @@ public class SourceLinesHashRepositoryImplTest {
   }
 
   @Test
-  public void SignificantCodeLineHashesComputer_delegates_after_taking_ranges_into_account() {
+  public void significantCodeLineHashesComputerDelegatesAfterTakingRangesIntoAccount() {
     LineRange[] lineRanges = {
       new LineRange(0, 1),
       null,

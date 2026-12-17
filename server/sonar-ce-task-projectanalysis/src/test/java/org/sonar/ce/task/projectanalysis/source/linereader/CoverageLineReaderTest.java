@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class CoverageLineReaderTest {
 
   @Test
-  public void set_coverage() {
+  public void setCoverage() {
     CoverageLineReader computeCoverageLine = new CoverageLineReader(newArrayList(ScannerReport.LineCoverage.newBuilder()
       .setLine(1)
       .setConditions(10)
@@ -48,7 +48,7 @@ public class CoverageLineReaderTest {
 
   // Some tools are only able to report condition coverage
   @Test
-  public void set_coverage_only_conditions() {
+  public void setCoverageOnlyConditions() {
     CoverageLineReader computeCoverageLine = new CoverageLineReader(newArrayList(ScannerReport.LineCoverage.newBuilder()
       .setLine(1)
       .setConditions(10)
@@ -63,7 +63,7 @@ public class CoverageLineReaderTest {
   }
 
   @Test
-  public void set_coverage_on_uncovered_lines() {
+  public void setCoverageOnUncoveredLines() {
     CoverageLineReader computeCoverageLine = new CoverageLineReader(newArrayList(ScannerReport.LineCoverage.newBuilder()
       .setLine(1)
       .setHits(false)
@@ -77,7 +77,7 @@ public class CoverageLineReaderTest {
   }
 
   @Test
-  public void nothing_to_do_when_no_coverage_info() {
+  public void nothingToDoWhenNoCoverageInfo() {
     CoverageLineReader computeCoverageLine = new CoverageLineReader(Collections.<ScannerReport.LineCoverage>emptyList().iterator());
 
     DbFileSources.Line.Builder lineBuilder = DbFileSources.Data.newBuilder().addLinesBuilder().setLine(1);
@@ -89,7 +89,7 @@ public class CoverageLineReaderTest {
   }
 
   @Test
-  public void nothing_to_do_when_no_coverage_info_for_current_line() {
+  public void nothingToDoWhenNoCoverageInfoForCurrentLine() {
     CoverageLineReader computeCoverageLine = new CoverageLineReader(newArrayList(
       ScannerReport.LineCoverage.newBuilder()
         .setLine(1)
@@ -109,7 +109,7 @@ public class CoverageLineReaderTest {
   }
 
   @Test
-  public void nothing_to_do_when_no_coverage_info_for_next_line() {
+  public void nothingToDoWhenNoCoverageInfoForNextLine() {
     CoverageLineReader computeCoverageLine = new CoverageLineReader(newArrayList(
       ScannerReport.LineCoverage.newBuilder()
         .setLine(1)
@@ -132,7 +132,7 @@ public class CoverageLineReaderTest {
   }
 
   @Test
-  public void does_not_set_deprecated_coverage_fields() {
+  public void doesNotSetDeprecatedCoverageFields() {
     CoverageLineReader computeCoverageLine = new CoverageLineReader(newArrayList(ScannerReport.LineCoverage.newBuilder()
       .setLine(1)
       .setConditions(10)

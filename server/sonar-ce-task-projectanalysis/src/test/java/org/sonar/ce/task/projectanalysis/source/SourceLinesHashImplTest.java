@@ -39,7 +39,7 @@ public class SourceLinesHashImplTest {
   private SourceLinesHashRepositoryImpl underTest = new SourceLinesHashRepositoryImpl(sourceLinesRepository, significantCodeRepository, cache, dbLineHashVersion);
 
   @Test
-  public void should_generate_correct_version_of_line_hashes() {
+  public void shouldGenerateCorrectVersionOfLineHashes() {
     Component component = createComponent(1);
 
     underTest.getLineHashesMatchingDBVersion(component);

@@ -81,7 +81,7 @@ class SourceLinesDiffImplTest {
   }
 
   @Test
-  void should_find_diff_with_reference_branch_for_prs() {
+  void shouldFindDiffWithReferenceBranchForPrs() {
     periodHolder.setPeriod(null);
     Component component = fileComponent(FILE_REF);
 
@@ -95,7 +95,7 @@ class SourceLinesDiffImplTest {
   }
 
   @Test
-  void all_file_is_modified_if_no_source_in_db() {
+  void allFileIsModifiedIfNoSourceInDb() {
     periodHolder.setPeriod(null);
     Component component = fileComponent(FILE_REF);
 
@@ -105,7 +105,7 @@ class SourceLinesDiffImplTest {
   }
 
   @Test
-  void should_find_no_diff_when_report_and_db_content_are_identical() {
+  void shouldFindNoDiffWhenReportAndDbContentAreIdentical() {
     periodHolder.setPeriod(null);
     Component component = fileComponent(FILE_REF);
 
@@ -116,7 +116,7 @@ class SourceLinesDiffImplTest {
   }
 
   @Test
-  void useReferenceBranchForNcd_flag_loads_hashes_from_reference_branch_uuid() {
+  void useReferenceBranchForNcdFlagLoadsHashesFromReferenceBranchUuid() {
     // SONAR-27766: when ScmInfoRepositoryImpl passes useReferenceBranchForNcd=true (REFERENCE_BRANCH NCD,
     // no SCM in report), DB line hashes must come from the reference-branch file so that the resulting
     // matchingLines stay consistent with the DbScmInfo loaded by ScmInfoDbLoader on the same call.
@@ -132,7 +132,7 @@ class SourceLinesDiffImplTest {
   }
 
   @Test
-  void useReferenceBranchForNcd_flag_returns_empty_diff_when_reference_branch_does_not_have_the_file() {
+  void useReferenceBranchForNcdFlagReturnsEmptyDiffWhenReferenceBranchDoesNotHaveTheFile() {
     Component component = fileComponent(FILE_REF);
     setLineHashesInReport(component, CONTENT);
 

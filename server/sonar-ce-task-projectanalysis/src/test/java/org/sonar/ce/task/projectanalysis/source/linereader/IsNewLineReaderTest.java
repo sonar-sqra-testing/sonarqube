@@ -37,7 +37,7 @@ public class IsNewLineReaderTest {
   private Component component = mock(Component.class);
 
   @Test
-  public void should_set_isNewLines_in_builder() {
+  public void shouldSetIsNewLinesInBuilder() {
     Set<Integer> newLines = new HashSet<>(Arrays.asList(1, 3));
     when(repository.getNewLines(component)).thenReturn(Optional.of(newLines));
 
@@ -50,7 +50,7 @@ public class IsNewLineReaderTest {
   }
 
   @Test
-  public void should_set_isNewLines_false_if_no_new_lines_available() {
+  public void shouldSetIsNewLinesFalseIfNoNewLinesAvailable() {
     when(repository.getNewLines(component)).thenReturn(Optional.empty());
 
     IsNewLineReader reader = new IsNewLineReader(repository, component);

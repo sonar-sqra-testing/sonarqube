@@ -56,7 +56,7 @@ class SourceHashRepositoryImplTest {
   private final SourceHashRepositoryImpl mockedUnderTest = new SourceHashRepositoryImpl(mockedSourceLinesRepository);
 
   @Test
-  void getRawSourceHash_throws_NPE_if_Component_argument_is_null() {
+  void getRawSourceHashThrowsNpeIfComponentArgumentIsNull() {
     assertThatThrownBy(() -> underTest.getRawSourceHash(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Specified component can not be null");
@@ -64,7 +64,7 @@ class SourceHashRepositoryImplTest {
 
   @ParameterizedTest
   @MethodSource("componentsOfAllTypesButFile")
-  void getRawSourceHash_throws_IAE_if_Component_argument_is_not_FILE(Component component) {
+  void getRawSourceHashThrowsIaeIfComponentArgumentIsNotFile(Component component) {
     assertThatThrownBy(() -> underTest.getRawSourceHash(component))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("File source information can only be retrieved from FILE components (got " + component.getType() + ")");
@@ -104,7 +104,7 @@ class SourceHashRepositoryImplTest {
   }
 
   @Test
-  void getRawSourceHash_returns_hash_of_lines_from_SourceLinesRepository() {
+  void getRawSourceHashReturnsHashOfLinesFromSourceLinesRepository() {
     sourceLinesRepository.addLines(FILE_REF, SOME_LINES);
 
     String rawSourceHash = underTest.getRawSourceHash(FILE_COMPONENT);
@@ -118,7 +118,7 @@ class SourceHashRepositoryImplTest {
   }
 
   @Test
-  void getRawSourceHash_reads_lines_from_SourceLinesRepository_only_the_first_time() {
+  void getRawSourceHashReadsLinesFromSourceLinesRepositoryOnlyTheFirstTime() {
     when(mockedSourceLinesRepository.readLines(FILE_COMPONENT)).thenReturn(CloseableIterator.from(Arrays.asList(SOME_LINES).iterator()));
 
     String rawSourceHash = mockedUnderTest.getRawSourceHash(FILE_COMPONENT);
@@ -129,7 +129,7 @@ class SourceHashRepositoryImplTest {
   }
 
   @Test
-  void getRawSourceHash_let_exception_go_through() {
+  void getRawSourceHashLetExceptionGoThrough() {
     IllegalArgumentException thrown = new IllegalArgumentException("this IAE will cause the hash computation to fail");
     when(mockedSourceLinesRepository.readLines(FILE_COMPONENT)).thenThrow(thrown);
 

@@ -44,7 +44,7 @@ public class DuplicationLineReaderTest {
   DbFileSources.Line.Builder line4 = sourceData.addLinesBuilder().setSource("line4").setLine(4);
 
   @Test
-  public void read_nothing() {
+  public void readNothing() {
     DuplicationLineReader reader = new DuplicationLineReader(Collections.emptySet());
 
     assertThat(reader.read(line1)).isEmpty();
@@ -53,7 +53,7 @@ public class DuplicationLineReaderTest {
   }
 
   @Test
-  public void read_duplication_with_duplicates_on_same_file() {
+  public void readDuplicationWithDuplicatesOnSameFile() {
     DuplicationLineReader reader = duplicationLineReader(duplication(1, 2, innerDuplicate(3, 4)));
 
     assertThat(reader.read(line1)).isEmpty();
@@ -68,7 +68,7 @@ public class DuplicationLineReaderTest {
   }
 
   @Test
-  public void read_duplication_with_repeated_text_blocks() {
+  public void readDuplicationWithRepeatedTextBlocks() {
     DuplicationLineReader reader = duplicationLineReader(
       duplication(1, 2, innerDuplicate(3, 4)),
       duplication(3, 4, innerDuplicate(1, 2)));
@@ -85,7 +85,7 @@ public class DuplicationLineReaderTest {
   }
 
   @Test
-  public void read_duplication_with_duplicates_on_other_file() {
+  public void readDuplicationWithDuplicatesOnOtherFile() {
     DuplicationLineReader reader = duplicationLineReader(
       duplication(
         1, 2,
@@ -103,7 +103,7 @@ public class DuplicationLineReaderTest {
   }
 
   @Test
-  public void read_duplication_with_duplicates_on_other_file_from_other_project() {
+  public void readDuplicationWithDuplicatesOnOtherFileFromOtherProject() {
     DuplicationLineReader reader = duplicationLineReader(
       duplication(
         1, 2,
@@ -121,7 +121,7 @@ public class DuplicationLineReaderTest {
   }
 
   @Test
-  public void read_many_duplications() {
+  public void readManyDuplications() {
     DuplicationLineReader reader = duplicationLineReader(
       duplication(
         1, 1,
@@ -142,7 +142,7 @@ public class DuplicationLineReaderTest {
   }
 
   @Test
-  public void should_be_sorted_by_line_block() {
+  public void shouldBeSortedByLineBlock() {
     DuplicationLineReader reader = duplicationLineReader(
       duplication(
         2, 2,
@@ -163,7 +163,7 @@ public class DuplicationLineReaderTest {
   }
 
   @Test
-  public void should_be_sorted_by_line_length() {
+  public void shouldBeSortedByLineLength() {
     DuplicationLineReader reader = duplicationLineReader(
       duplication(
         1, 2,

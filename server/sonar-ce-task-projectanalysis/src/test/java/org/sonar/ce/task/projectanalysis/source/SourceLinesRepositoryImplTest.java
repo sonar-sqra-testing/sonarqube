@@ -43,21 +43,21 @@ public class SourceLinesRepositoryImplTest {
   private SourceLinesRepositoryImpl underTest = new SourceLinesRepositoryImpl(reportReader);
 
   @Test
-  public void read_lines_from_report() {
+  public void readLinesFromReport() {
     reportReader.putFileSourceLines(FILE_REF, "line1", "line2");
 
     assertThat(underTest.readLines(createComponent(2))).toIterable().containsOnly("line1", "line2");
   }
 
   @Test
-  public void read_lines_adds_one_extra_empty_line_when_sourceLine_has_elements_count_equals_to_lineCount_minus_1() {
+  public void readLinesAddsOneExtraEmptyLineWhenSourceLineHasElementsCountEqualsToLineCountMinus1() {
     reportReader.putFileSourceLines(FILE_REF, "line1", "line2");
 
     assertThat(underTest.readLines(createComponent(3))).toIterable().containsOnly("line1", "line2", "");
   }
 
   @Test
-  public void read_lines_throws_ISE_when_sourceLine_has_less_elements_then_lineCount_minus_1() {
+  public void readLinesThrowsIseWhenSourceLineHasLessElementsThenLineCountMinus1() {
     reportReader.putFileSourceLines(FILE_REF, "line1", "line2");
 
     assertThatThrownBy(() -> consume(underTest.readLines(createComponent(10))))
@@ -66,7 +66,7 @@ public class SourceLinesRepositoryImplTest {
   }
 
   @Test
-  public void read_lines_throws_ISE_when_sourceLines_has_more_elements_then_lineCount() {
+  public void readLinesThrowsIseWhenSourceLinesHasMoreElementsThenLineCount() {
     reportReader.putFileSourceLines(FILE_REF, "line1", "line2", "line3");
 
     assertThatThrownBy(() -> consume(underTest.readLines(createComponent(2))))
@@ -75,7 +75,7 @@ public class SourceLinesRepositoryImplTest {
   }
 
   @Test
-  public void fail_with_ISE_when_file_has_no_source() {
+  public void failWithIseWhenFileHasNoSource() {
     assertThatThrownBy(() -> {
       underTest.readLines(builder(Component.Type.FILE, FILE_REF)
         .setKey(FILE_KEY)
@@ -87,14 +87,14 @@ public class SourceLinesRepositoryImplTest {
   }
 
   @Test
-  public void fail_with_NPE_to_read_lines_on_null_component() {
+  public void failWithNpeToReadLinesOnNullComponent() {
     assertThatThrownBy(() -> underTest.readLines(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Component should not be null");
   }
 
   @Test
-  public void fail_with_IAE_to_read_lines_on_not_file_component() {
+  public void failWithIaeToReadLinesOnNotFileComponent() {
     assertThatThrownBy(() -> underTest.readLines(builder(Component.Type.PROJECT, 123).setKey("NotFile").build()))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Component 'ReportComponent{ref=123, key='NotFile', type=PROJECT}' is not a file");

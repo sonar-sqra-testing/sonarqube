@@ -45,63 +45,63 @@ public class RangeOffsetConverterTest {
   RangeOffsetConverter underTest = new RangeOffsetConverter();
 
   @Test
-  public void return_range() {
+  public void returnRange() {
     assertThat(underTest.offsetToString(createTextRange(LINE_1, LINE_1, OFFSET_2, OFFSET_3),
       LINE_1, DEFAULT_LINE_LENGTH))
         .isEqualTo(OFFSET_2 + "," + OFFSET_3);
   }
 
   @Test
-  public void return_range_not_finishing_in_current_line() {
+  public void returnRangeNotFinishingInCurrentLine() {
     assertThat(underTest.offsetToString(createTextRange(LINE_1, LINE_3, OFFSET_2, OFFSET_3),
       LINE_1, DEFAULT_LINE_LENGTH))
         .isEqualTo(OFFSET_2 + "," + DEFAULT_LINE_LENGTH);
   }
 
   @Test
-  public void return_range_that_began_in_previous_line_and_finish_in_current_line() {
+  public void returnRangeThatBeganInPreviousLineAndFinishInCurrentLine() {
     assertThat(underTest.offsetToString(createTextRange(LINE_1, LINE_3, OFFSET_2, OFFSET_3),
       LINE_3, DEFAULT_LINE_LENGTH))
         .isEqualTo(OFFSET_0 + "," + OFFSET_3);
   }
 
   @Test
-  public void return_range_that_began_in_previous_line_and_not_finishing_in_current_line() {
+  public void returnRangeThatBeganInPreviousLineAndNotFinishingInCurrentLine() {
     assertThat(underTest.offsetToString(createTextRange(LINE_1, LINE_1, OFFSET_2, OFFSET_3),
       LINE_2, DEFAULT_LINE_LENGTH))
         .isEqualTo(OFFSET_0 + "," + DEFAULT_LINE_LENGTH);
   }
 
   @Test
-  public void return_empty_string_when_offset_is_empty() {
+  public void returnEmptyStringWhenOffsetIsEmpty() {
     assertThat(underTest.offsetToString(createTextRange(LINE_1, LINE_1, OFFSET_0, OFFSET_0),
       LINE_1, DEFAULT_LINE_LENGTH))
         .isEmpty();
   }
 
   @Test
-  public void return_whole_line_offset_when_range_begin_at_first_character_and_ends_at_first_character_of_next_line() {
+  public void returnWholeLineOffsetWhenRangeBeginAtFirstCharacterAndEndsAtFirstCharacterOfNextLine() {
     assertThat(underTest.offsetToString(createTextRange(LINE_1, LINE_2, OFFSET_0, OFFSET_0),
       LINE_1, DEFAULT_LINE_LENGTH))
         .isEqualTo(OFFSET_0 + "," + DEFAULT_LINE_LENGTH);
   }
 
   @Test
-  public void fail_when_end_offset_is_before_start_offset() {
+  public void failWhenEndOffsetIsBeforeStartOffset() {
     assertThatThrownBy(() -> underTest.offsetToString(createTextRange(LINE_1, LINE_1, OFFSET_4, OFFSET_2), LINE_1, DEFAULT_LINE_LENGTH))
       .isInstanceOf(RangeOffsetConverterException.class)
       .hasMessage("End offset 2 cannot be defined before start offset 4 on line 1");
   }
 
   @Test
-  public void fail_when_end_offset_is_higher_than_line_length() {
+  public void failWhenEndOffsetIsHigherThanLineLength() {
     assertThatThrownBy(() -> underTest.offsetToString(createTextRange(LINE_1, LINE_1, OFFSET_4, BIG_OFFSET), LINE_1, DEFAULT_LINE_LENGTH))
       .isInstanceOf(RangeOffsetConverterException.class)
       .hasMessage("End offset 10 is defined outside the length (5) of the line 1");
   }
 
   @Test
-  public void fail_when_start_offset_is_higher_than_line_length() {
+  public void failWhenStartOffsetIsHigherThanLineLength() {
     assertThatThrownBy(() -> underTest.offsetToString(createTextRange(LINE_1, LINE_1, BIG_OFFSET, BIG_OFFSET + 1), LINE_1, DEFAULT_LINE_LENGTH))
       .isInstanceOf(RangeOffsetConverterException.class)
       .hasMessage("Start offset 10 is defined outside the length (5) of the line 1");
