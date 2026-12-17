@@ -75,7 +75,7 @@ public class CeTasksMBeanImplTest {
   }
 
   @Test
-  public void register_and_unregister() throws Exception {
+  public void registerAndUnregister() throws Exception {
     assertThat(getMBean()).isNull();
 
     underTest.start();
@@ -99,7 +99,7 @@ public class CeTasksMBeanImplTest {
   }
 
   @Test
-  public void get_methods_delegate_to_the_CEQueueStatus_instance() {
+  public void getMethodsDelegateToTheCeQueueStatusInstance() {
     assertThat(underTest.getPendingCount()).isEqualTo(PENDING_COUNT);
     assertThat(underTest.getLongestTimePending()).isEqualTo(PENDING_TIME);
     assertThat(underTest.getInProgressCount()).isEqualTo(IN_PROGRESS_COUNT);
@@ -109,17 +109,17 @@ public class CeTasksMBeanImplTest {
   }
 
   @Test
-  public void getWorkerCount_delegates_to_the_CEConfiguration_instance() {
+  public void getWorkerCountDelegatesToTheCeConfigurationInstance() {
     assertThat(underTest.getWorkerCount()).isEqualTo(WORKER_COUNT);
   }
 
   @Test
-  public void getWorkerMaxCount_delegates_to_the_CEConfiguration_instance() {
+  public void getWorkerMaxCountDelegatesToTheCeConfigurationInstance() {
     assertThat(underTest.getWorkerMaxCount()).isEqualTo(WORKER_MAX_COUNT);
   }
 
   @Test
-  public void getWorkerUuids_returns_ordered_list_of_uuids_of_worker_from_CeWorkerFactory_instance() {
+  public void getWorkerUuidsReturnsOrderedListOfUuidsOfWorkerFromCeWorkerFactoryInstance() {
     List<String> workerUuids = underTest.getWorkerUuids();
 
     assertThat(workerUuids).
@@ -129,7 +129,7 @@ public class CeTasksMBeanImplTest {
   }
 
   @Test
-  public void getEnabledWorkerUuids_returns_ordered_list_of_uuids_of_worker_from_CeWorkerFactory_instance_filtered_on_enabled_ones() {
+  public void getEnabledWorkerUuidsReturnsOrderedListOfUuidsOfWorkerFromCeWorkerFactoryInstanceFilteredOnEnabledOnes() {
     int enabledWorkerCount = new Random().nextInt(WORKERS.size());
     int i = 0;
     CeWorker[] enabledWorkers = new CeWorker[enabledWorkerCount];
@@ -152,7 +152,7 @@ public class CeTasksMBeanImplTest {
   }
 
   @Test
-  public void export_system_info() {
+  public void exportSystemInfo() {
     ProtobufSystemInfo.Section section = underTest.toProtobuf();
     assertThat(section.getName()).isEqualTo("Compute Engine Tasks");
     assertThat(section.getAttributesCount()).isEqualTo(9);

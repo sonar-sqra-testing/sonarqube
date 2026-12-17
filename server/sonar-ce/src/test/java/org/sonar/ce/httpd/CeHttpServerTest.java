@@ -73,26 +73,26 @@ public class CeHttpServerTest {
   }
 
   @Test
-  public void start_publishes_URL_in_IPC() {
+  public void startPublishesUrlInIpc() {
     try (DefaultProcessCommands commands = DefaultProcessCommands.secondary(this.sharedDir, 1)) {
       assertThat(commands.getHttpUrl()).matches("http://(127\\.0\\.0\\.1|\\[.*]):\\d+");
     }
   }
 
   @Test
-  public void toUrl_formats_ipv4_address_without_brackets() throws Exception {
+  public void toUrlFormatsIpv4AddressWithoutBrackets() throws Exception {
     InetAddress ipv4 = InetAddress.getByName("127.0.0.1");
     assertThat(CeHttpServer.toUrl(ipv4, 9000)).isEqualTo("http://127.0.0.1:9000");
   }
 
   @Test
-  public void toUrl_wraps_ipv6_address_in_brackets() throws Exception {
+  public void toUrlWrapsIpv6AddressInBrackets() throws Exception {
     InetAddress ipv6 = InetAddress.getByName("::1");
     assertThat(CeHttpServer.toUrl(ipv6, 9000)).isEqualTo("http://[0:0:0:0:0:0:0:1]:9000");
   }
 
   @Test
-  public void return_http_response_with_code_404_and_exception_message_as_body_when_url_has_no_matching_action() throws IOException {
+  public void returnHttpResponseWithCode404AndExceptionMessageAsBodyWhenUrlHasNoMatchingAction() throws IOException {
     String action = "/dfdsfdsfsdsd";
     Response response = call(underTest.getUrl() + action);
 
@@ -100,31 +100,31 @@ public class CeHttpServerTest {
   }
 
   @Test
-  public void action_is_matched_on_exact_URL() throws IOException {
+  public void actionIsMatchedOnExactUrl() throws IOException {
     Response response = call(underTest.getUrl() + "/pompom");
     assertIsPomPomResponse(response);
   }
 
   @Test
-  public void action_is_matched_on_URL_ignoring_case() throws IOException {
+  public void actionIsMatchedOnUrlIgnoringCase() throws IOException {
     Response response = call(underTest.getUrl() + "/pOMpoM");
     assertThat(response.code()).isEqualTo(404);
   }
 
   @Test
-  public void action_is_matched_on_URL_with_parameters() throws IOException {
+  public void actionIsMatchedOnUrlWithParameters() throws IOException {
     Response response = call(underTest.getUrl() + "/pompom?toto=2");
     assertIsPomPomResponse(response);
   }
 
   @Test
-  public void start_starts_http_server_and_publishes_URL_in_IPC() throws Exception {
+  public void startStartsHttpServerAndPublishesUrlInIpc() throws Exception {
     Response response = call(underTest.getUrl() + "/pompom?toto=2");
     assertIsPomPomResponse(response);
   }
 
   @Test
-  public void stop_stops_http_server() {
+  public void stopStopsHttpServer() {
     underTest.stop();
     
     assertThatThrownBy(() -> call(underTest.getUrl()))
@@ -132,7 +132,7 @@ public class CeHttpServerTest {
   }
 
   @Test
-  public void return_http_response_with_code_500_and_exception_message_as_body_when_action_throws_exception() throws IOException {
+  public void returnHttpResponseWithCode500AndExceptionMessageAsBodyWhenActionThrowsException() throws IOException {
     Response response = call(underTest.getUrl() + "/failing");
 
     assertThat(response.code()).isEqualTo(500);

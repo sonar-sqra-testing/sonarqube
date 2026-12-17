@@ -48,7 +48,7 @@ public class CECoreExtensionsInstallerTest {
   private CECoreExtensionsInstaller underTest = new CECoreExtensionsInstaller(sonarRuntime, coreExtensionRepository);
 
   @Test
-  public void install_only_adds_ComputeEngineSide_annotated_extension_to_container() {
+  public void installOnlyAddsComputeEngineSideAnnotatedExtensionToContainer() {
     when(coreExtensionRepository.loadedCoreExtensions()).thenReturn(Stream.of(
       new CoreExtension() {
         @Override

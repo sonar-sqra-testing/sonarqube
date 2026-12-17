@@ -62,7 +62,7 @@ public class CePluginRepositoryTest {
   }
 
   @Test
-  public void empty_plugins() throws Exception {
+  public void emptyPlugins() throws Exception {
     // empty folder
     when(fs.getInstalledExternalPluginsDir()).thenReturn(temp.newFolder());
 
@@ -73,7 +73,7 @@ public class CePluginRepositoryTest {
   }
 
   @Test
-  public void load_plugins() throws IOException {
+  public void loadPlugins() throws IOException {
     String pluginKey = "test";
     when(fs.getTempDir()).thenReturn(temp.newFolder());
     when(fs.getInstalledExternalPluginsDir()).thenReturn(new File("src/test/plugins/sonar-test-plugin/target"));
@@ -88,7 +88,7 @@ public class CePluginRepositoryTest {
   }
 
   @Test
-  public void getPluginInfo_fails_if_plugin_does_not_exist() throws Exception {
+  public void getPluginInfoFailsIfPluginDoesNotExist() throws Exception {
     // empty folder
     when(fs.getInstalledExternalPluginsDir()).thenReturn(temp.newFolder());
     underTest.start();
@@ -98,7 +98,7 @@ public class CePluginRepositoryTest {
   }
 
   @Test
-  public void getPluginInstance_fails_if_plugin_does_not_exist() throws Exception {
+  public void getPluginInstanceFailsIfPluginDoesNotExist() throws Exception {
     // empty folder
     when(fs.getInstalledExternalPluginsDir()).thenReturn(temp.newFolder());
     underTest.start();
@@ -108,35 +108,35 @@ public class CePluginRepositoryTest {
   }
 
   @Test
-  public void getPluginInstance_throws_ISE_if_repo_is_not_started() {
+  public void getPluginInstanceThrowsIseIfRepoIsNotStarted() {
     assertThatThrownBy(() -> underTest.getPluginInstance("foo"))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("not started yet");
   }
 
   @Test
-  public void getPluginInfo_throws_ISE_if_repo_is_not_started() {
+  public void getPluginInfoThrowsIseIfRepoIsNotStarted() {
     assertThatThrownBy(() -> underTest.getPluginInfo("foo"))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("not started yet");
   }
 
   @Test
-  public void hasPlugin_throws_ISE_if_repo_is_not_started() {
+  public void hasPluginThrowsIseIfRepoIsNotStarted() {
     assertThatThrownBy(() -> underTest.hasPlugin("foo"))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("not started yet");
   }
 
   @Test
-  public void getPluginInfos_throws_ISE_if_repo_is_not_started() {
+  public void getPluginInfosThrowsIseIfRepoIsNotStarted() {
     assertThatThrownBy(() -> underTest.getPluginInfos())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("not started yet");
   }
 
   @Test
-  public void load_zip_packaged_plugin() throws Exception {
+  public void loadZipPackagedPlugin() throws Exception {
     String pluginKey = "zipplugin";
     File pluginsDir = temp.newFolder();
     when(fs.getTempDir()).thenReturn(temp.newFolder());
