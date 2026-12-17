@@ -83,7 +83,7 @@ class TelemetryQGOnMergedPRProviderTest {
   private TelemetryQGOnMergedPRProvider underTest;
 
   @Test
-  void sendTelemetry_whenTelemetryEnabled_sendsMessageWithCorrectStructure() throws JsonProcessingException {
+  void sendTelemetryWhenTelemetryEnabledSendsMessageWithCorrectStructure() throws JsonProcessingException {
     when(configuration.getBoolean(SONAR_TELEMETRY_ENABLE.getKey())).thenReturn(Optional.of(true));
     when(server.getId()).thenReturn("test-server-id");
     when(uuidFactory.create()).thenReturn("test-message-uuid");
@@ -112,7 +112,7 @@ class TelemetryQGOnMergedPRProviderTest {
 
   @ParameterizedTest
   @MethodSource("sonarTelemetryDisabled")
-  void sendTelemetry_whenTelemetryDisabled_doesNotSendMessage(Boolean disabledPropertyValue) {
+  void sendTelemetryWhenTelemetryDisabledDoesNotSendMessage(Boolean disabledPropertyValue) {
     when(configuration.getBoolean(SONAR_TELEMETRY_ENABLE.getKey())).thenReturn(Optional.ofNullable(disabledPropertyValue));
 
     underTest.sendTelemetry();
@@ -126,7 +126,7 @@ class TelemetryQGOnMergedPRProviderTest {
   }
 
   @Test
-  void sendTelemetry_whenTelemetryEnabledWithEmptyMetrics_doesNotSendMessage() {
+  void sendTelemetryWhenTelemetryEnabledWithEmptyMetricsDoesNotSendMessage() {
     when(configuration.getBoolean(SONAR_TELEMETRY_ENABLE.getKey())).thenReturn(Optional.of(true));
     when(telemetryQGOnMergedPRDataLoader.getMetrics()).thenReturn(Collections.emptySet());
 
@@ -137,7 +137,7 @@ class TelemetryQGOnMergedPRProviderTest {
   }
 
   @Test
-  void sendTelemetry_whenTelemetryEnabledWithMultipleMetrics_includesAllMetrics() throws JsonProcessingException {
+  void sendTelemetryWhenTelemetryEnabledWithMultipleMetricsIncludesAllMetrics() throws JsonProcessingException {
     when(configuration.getBoolean(SONAR_TELEMETRY_ENABLE.getKey())).thenReturn(Optional.of(true));
     when(server.getId()).thenReturn("test-server-id");
     when(uuidFactory.create()).thenReturn("test-message-uuid");

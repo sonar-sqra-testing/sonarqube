@@ -30,7 +30,7 @@ public class PeriodHolderImplTest {
   private PeriodHolderImpl underTest = new PeriodHolderImpl();
 
   @Test
-  public void get_period() {
+  public void getPeriod() {
     Period period = createPeriod();
     underTest.setPeriod(period);
 
@@ -38,14 +38,14 @@ public class PeriodHolderImplTest {
   }
 
   @Test
-  public void get_period_throws_illegal_state_exception_if_not_initialized() {
+  public void getPeriodThrowsIllegalStateExceptionIfNotInitialized() {
     assertThatThrownBy(() ->  new PeriodHolderImpl().getPeriod())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Period have not been initialized yet");
   }
 
   @Test
-  public void setPeriod_throws_ISE_if_already_initialized() {
+  public void setPeriodThrowsIseIfAlreadyInitialized() {
     assertThatThrownBy(() -> {
       underTest.setPeriod(createPeriod());
       underTest.setPeriod(createPeriod());
@@ -55,27 +55,27 @@ public class PeriodHolderImplTest {
   }
 
   @Test
-  public void hasPeriod_returns_false_if_holder_is_empty() {
+  public void hasPeriodReturnsFalseIfHolderIsEmpty() {
     underTest.setPeriod(null);
     assertThat(underTest.hasPeriod()).isFalse();
   }
 
   @Test
-  public void hasPeriodDate_returns_false_if_date_is_null() {
+  public void hasPeriodDateReturnsFalseIfDateIsNull() {
     underTest.setPeriod(createPeriodWithoutDate());
     assertThat(underTest.hasPeriod()).isTrue();
     assertThat(underTest.hasPeriodDate()).isFalse();
   }
 
   @Test
-  public void hasPeriod_returns_true_only_if_period_exists_in_holder() {
+  public void hasPeriodReturnsTrueOnlyIfPeriodExistsInHolder() {
     underTest.setPeriod(createPeriod());
     assertThat(underTest.hasPeriod()).isTrue();
     assertThat(underTest.hasPeriodDate()).isTrue();
   }
 
   @Test
-  public void hasPeriod_throws_ISE_if_not_initialized() {
+  public void hasPeriodThrowsIseIfNotInitialized() {
     assertThatThrownBy(() -> underTest.hasPeriod())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("Period have not been initialized yet");

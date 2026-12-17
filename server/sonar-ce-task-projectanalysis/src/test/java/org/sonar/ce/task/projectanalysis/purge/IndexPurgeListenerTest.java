@@ -32,7 +32,7 @@ public class IndexPurgeListenerTest {
   private IndexPurgeListener underTest = new IndexPurgeListener(issueIndexer);
 
   @Test
-  public void test_onIssuesRemoval() {
+  public void testOnIssuesRemoval() {
     underTest.onIssuesRemoval("P1", asList("ISSUE1", "ISSUE2"));
 
     verify(issueIndexer).deleteByKeys("P1", asList("ISSUE1", "ISSUE2"));

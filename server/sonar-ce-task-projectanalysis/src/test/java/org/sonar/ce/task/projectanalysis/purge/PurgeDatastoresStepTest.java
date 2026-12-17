@@ -77,17 +77,17 @@ public class PurgeDatastoresStepTest extends BaseStepTest {
   public void call_purge_method_of_the_purge_task_for_project() {
     Component project = ReportComponent.builder(Component.Type.PROJECT, 1).setUuid(PROJECT_UUID).setKey(PROJECT_KEY).build();
 
-    verify_call_purge_method_of_the_purge_task(project);
+    verifyCallPurgeMethodOfThePurgeTask(project);
   }
 
   @Test
   public void call_purge_method_of_the_purge_task_for_view() {
     Component project = ViewsComponent.builder(Component.Type.VIEW, PROJECT_KEY).setUuid(PROJECT_UUID).build();
 
-    verify_call_purge_method_of_the_purge_task(project);
+    verifyCallPurgeMethodOfThePurgeTask(project);
   }
   
-  private void verify_call_purge_method_of_the_purge_task(Component project) {
+  private void verifyCallPurgeMethodOfThePurgeTask(Component project) {
     treeRootHolder.setRoot(project);
     when(settingsRepository.getConfiguration()).thenReturn(new MapSettings().asConfig());
 

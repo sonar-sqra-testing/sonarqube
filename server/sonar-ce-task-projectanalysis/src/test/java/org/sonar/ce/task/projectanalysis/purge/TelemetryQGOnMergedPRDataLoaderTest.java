@@ -96,7 +96,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
 
   @ParameterizedTest
   @MethodSource("sonarTelemetryDisabled")
-  void sendTelemetry_whenTelemetryDisabled_doesNotSendMessage(Boolean disabledPropertyValue) {
+  void sendTelemetryWhenTelemetryDisabledDoesNotSendMessage(Boolean disabledPropertyValue) {
     when(configuration.getBoolean(SONAR_TELEMETRY_ENABLE.getKey())).thenReturn(Optional.ofNullable(disabledPropertyValue));
 
     underTest.calculateMetrics(session, conf);
@@ -112,7 +112,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
 
   @ParameterizedTest
   @MethodSource("provideQgStatusScenarios")
-  void calculateMetrics_whenSinglePullRequestWithQgStatus_correctMetricCreated(MeasureDto qgMeasure, String expectedMetricKey,
+  void calculateMetricsWhenSinglePullRequestWithQgStatusCorrectMetricCreated(MeasureDto qgMeasure, String expectedMetricKey,
     long expectedValue) {
     BranchDto prBranch = createBranchDto(PR_UUID, BranchType.PULL_REQUEST);
     when(purgeDao.getStaleBranchesToPurge(conf, purgeMapper, ROOT_UUID)).thenReturn(singletonList(prBranch));
@@ -132,7 +132,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
 
   @ParameterizedTest
   @MethodSource("provideInvalidQgDataScenarios")
-  void calculateMetrics_whenPullRequestHasInvalidOrMissingQgData_noMetricsCreated(List<MeasureDto> measures) {
+  void calculateMetricsWhenPullRequestHasInvalidOrMissingQgDataNoMetricsCreated(List<MeasureDto> measures) {
     BranchDto prBranch = createBranchDto(PR_UUID, BranchType.PULL_REQUEST);
     when(purgeDao.getStaleBranchesToPurge(conf, purgeMapper, ROOT_UUID)).thenReturn(singletonList(prBranch));
     when(measureDao.selectByComponentUuidsAndMetricKeys(session, List.of(PR_UUID), singletonList(ALERT_STATUS_KEY))).thenReturn(measures);
@@ -143,7 +143,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
   }
 
   @Test
-  void calculateMetrics_whenNoStaleBranchesExist_noMetricsCreated() {
+  void calculateMetricsWhenNoStaleBranchesExistNoMetricsCreated() {
     when(purgeDao.getStaleBranchesToPurge(conf, purgeMapper, ROOT_UUID)).thenReturn(Collections.emptyList());
 
     underTest.calculateMetrics(session, conf);
@@ -152,7 +152,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
   }
 
   @Test
-  void calculateMetrics_whenStaleBranchesAreNotPullRequests_noMetricsCreated() {
+  void calculateMetricsWhenStaleBranchesAreNotPullRequestsNoMetricsCreated() {
     BranchDto branch1 = createBranchDto(BRANCH_UUID, BranchType.BRANCH);
     BranchDto branch2 = createBranchDto("branch-uuid-2", BranchType.BRANCH);
     when(purgeDao.getStaleBranchesToPurge(conf, purgeMapper, ROOT_UUID)).thenReturn(List.of(branch1, branch2));
@@ -163,7 +163,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
   }
 
   @Test
-  void calculateMetrics_whenMultiplePullRequestsAndBranchesWithMixedStatuses_bothMetricsCreatedWithCorrectCounts() {
+  void calculateMetricsWhenMultiplePullRequestsAndBranchesWithMixedStatusesBothMetricsCreatedWithCorrectCounts() {
     BranchDto regularBranch = createBranchDto(BRANCH_UUID, BranchType.BRANCH);
     BranchDto prBranch1 = createBranchDto(PR_UUID, BranchType.PULL_REQUEST);
     BranchDto prBranch2 = createBranchDto(PR_UUID_2, BranchType.PULL_REQUEST);
@@ -192,7 +192,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
   }
 
   @Test
-  void resetMetrics_whenCalled_clearsAllMetrics() {
+  void resetMetricsWhenCalledClearsAllMetrics() {
     BranchDto prBranch = createBranchDto(PR_UUID, BranchType.PULL_REQUEST);
     when(purgeDao.getStaleBranchesToPurge(conf, purgeMapper, ROOT_UUID)).thenReturn(singletonList(prBranch));
     when(measureDao.selectByComponentUuidsAndMetricKeys(session, List.of(PR_UUID), singletonList(ALERT_STATUS_KEY))).thenReturn(List.of(OK_QG_MEASURE));
@@ -206,7 +206,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
   }
 
   @Test
-  void calculateMetrics_whenProjectHasAgenticQGAndHasFailedPRs_emitsAgenticFailedMetric() {
+  void calculateMetricsWhenProjectHasAgenticQGAndHasFailedPRsEmitsAgenticFailedMetric() {
     when(agenticQGProjectResolver.isAgenticQGProject(session, PROJECT_UUID)).thenReturn(true);
     BranchDto prBranch = createBranchDto(PR_UUID, BranchType.PULL_REQUEST);
     when(purgeDao.getStaleBranchesToPurge(conf, purgeMapper, ROOT_UUID)).thenReturn(singletonList(prBranch));
@@ -222,7 +222,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
   }
 
   @Test
-  void calculateMetrics_whenProjectDoesNotHaveAgenticQG_doesNotEmitAgenticMetric() {
+  void calculateMetricsWhenProjectDoesNotHaveAgenticQGDoesNotEmitAgenticMetric() {
     when(agenticQGProjectResolver.isAgenticQGProject(session, PROJECT_UUID)).thenReturn(false);
     BranchDto prBranch = createBranchDto(PR_UUID, BranchType.PULL_REQUEST);
     when(purgeDao.getStaleBranchesToPurge(conf, purgeMapper, ROOT_UUID)).thenReturn(singletonList(prBranch));
@@ -236,7 +236,7 @@ class TelemetryQGOnMergedPRDataLoaderTest {
   }
 
   @Test
-  void calculateMetrics_whenProjectHasAgenticQGButAllPRsPassed_doesNotEmitAgenticFailedMetric() {
+  void calculateMetricsWhenProjectHasAgenticQGButAllPRsPassedDoesNotEmitAgenticFailedMetric() {
     lenient().when(agenticQGProjectResolver.isAgenticQGProject(session, PROJECT_UUID)).thenReturn(true);
     BranchDto prBranch = createBranchDto(PR_UUID, BranchType.PULL_REQUEST);
     when(purgeDao.getStaleBranchesToPurge(conf, purgeMapper, ROOT_UUID)).thenReturn(singletonList(prBranch));
