@@ -37,29 +37,29 @@ public class ConditionStatusTest {
 
 
   @Test
-  public void create_throws_NPE_if_status_argument_is_null() {
+  public void createThrowsNPEIfStatusArgumentIsNull() {
     assertThatThrownBy(() -> ConditionStatus.create(null, SOME_VALUE))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("status can not be null");
   }
 
   @Test
-  public void create_throws_IAE_if_status_argument_is_NO_VALUE() {
+  public void createThrowsIAEIfStatusArgumentIsNoValue() {
     assertThatThrownBy(() -> ConditionStatus.create(NO_VALUE, SOME_VALUE))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("EvaluationStatus 'NO_VALUE' can not be used with this method, use constant ConditionStatus.NO_VALUE_STATUS instead.");
   }
 
   @Test
-  @UseDataProvider("allStatusesButNO_VALUE")
-  public void create_throws_NPE_if_value_is_null_and_status_argument_is_not_NO_VALUE(ConditionStatus.EvaluationStatus status) {
+  @UseDataProvider("allStatusesButNoValue")
+  public void createThrowsNPEIfValueIsNullAndStatusArgumentIsNotNoValue(ConditionStatus.EvaluationStatus status) {
     assertThatThrownBy(() -> ConditionStatus.create(status, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("value can not be null");
   }
 
   @Test
-  public void verify_getters() {
+  public void verifyGetters() {
     ConditionStatus underTest = ConditionStatus.create(OK, SOME_VALUE);
 
     assertThat(underTest.getStatus()).isEqualTo(OK);
@@ -67,19 +67,19 @@ public class ConditionStatusTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     assertThat(ConditionStatus.create(OK, SOME_VALUE)).hasToString("ConditionStatus{status=OK, value='value'}");
     assertThat(ConditionStatus.NO_VALUE_STATUS).hasToString("ConditionStatus{status=NO_VALUE, value='null'}");
   }
 
   @Test
-  public void constant_NO_VALUE_STATUS_has_status_NO_VALUE_and_null_value() {
+  public void constantNoValueStatusHasStatusNoValueAndNullValue() {
     assertThat(ConditionStatus.NO_VALUE_STATUS.getStatus()).isEqualTo(NO_VALUE);
     assertThat(ConditionStatus.NO_VALUE_STATUS.getValue()).isNull();
   }
 
   @DataProvider
-  public static Object[][] allStatusesButNO_VALUE() {
+  public static Object[][] allStatusesButNoValue() {
     Object[][] res = new Object[values().length - 1][1];
     int i = 0;
     for (ConditionStatus.EvaluationStatus status : values()) {

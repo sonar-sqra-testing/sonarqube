@@ -122,7 +122,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void project_has_new_measures(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void projectHasNewMeasures(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     when(newLinesRepository.newLinesAvailable()).thenReturn(true);
     treeRootHolder.setRoot(builder(PROJECT, ROOT_REF).build());
 
@@ -134,7 +134,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void project_has_no_measure_if_new_lines_not_available(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void projectHasNoMeasureIfNewLinesNotAvailable(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     when(newLinesRepository.newLinesAvailable()).thenReturn(false);
     treeRootHolder.setRoot(builder(PROJECT, ROOT_REF).build());
 
@@ -146,7 +146,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void file_has_no_new_debt_ratio_variation_if_new_lines_not_available(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void fileHasNoNewDebtRatioVariationIfNewLinesNotAvailable(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     when(newLinesRepository.newLinesAvailable()).thenReturn(false);
     setupOneFileAloneInAProject(remediationEffortKey,50, Flag.SRC_FILE, Flag.WITH_NCLOC, Flag.NO_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(50));
@@ -159,7 +159,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void file_has_0_new_debt_ratio_if_no_line_is_new(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void fileHas0NewDebtRatioIfNoLineIsNew(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     ReportComponent file = builder(FILE, LANGUAGE_1_FILE_REF).setFileAttributes(new FileAttributes(false, LANGUAGE_1_KEY, 1)).build();
     treeRootHolder.setRoot(
       builder(PROJECT, ROOT_REF)
@@ -177,7 +177,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void file_has_new_debt_ratio_if_some_lines_are_new(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void fileHasNewDebtRatioIfSomeLinesAreNew(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     when(newLinesRepository.newLinesAvailable()).thenReturn(true);
     setupOneFileAloneInAProject(remediationEffortKey,50, Flag.SRC_FILE, Flag.WITH_NCLOC, Flag.WITH_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(50));
@@ -190,7 +190,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void new_debt_ratio_changes_with_language_cost(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void newDebtRatioChangesWithLanguageCost(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     when(ratingSettings.getDevCost()).thenReturn(DEV_COST * 10);
     setupOneFileAloneInAProject(remediationEffortKey,50, Flag.SRC_FILE, Flag.WITH_NCLOC, Flag.WITH_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(50));
@@ -203,7 +203,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void new_debt_ratio_changes_with_new_technical_debt(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void newDebtRatioChangesWithNewTechnicalDebt(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     setupOneFileAloneInAProject(remediationEffortKey, 500, Flag.SRC_FILE, Flag.WITH_NCLOC, Flag.WITH_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(500));
 
@@ -215,7 +215,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void new_debt_ratio_on_non_file_level_is_based_on_new_technical_debt_of_that_level(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void newDebtRatioOnNonFileLevelIsBasedOnNewTechnicalDebtOfThatLevel(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     setupOneFileAloneInAProject(remediationEffortKey, 500, Flag.SRC_FILE, Flag.WITH_NCLOC, Flag.WITH_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(1200));
 
@@ -227,7 +227,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void new_debt_ratio_when_file_is_unit_test(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void newDebtRatioWhenFileIsUnitTest(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     setupOneFileAloneInAProject(remediationEffortKey, 500, Flag.UT_FILE, Flag.WITH_NCLOC, Flag.WITH_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(1200));
 
@@ -239,7 +239,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void new_debt_ratio_is_0_when_file_has_no_new_lines(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void newDebtRatioIs0WhenFileHasNoNewLines(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     when(newLinesRepository.newLinesAvailable()).thenReturn(true);
     setupOneFileAloneInAProject(remediationEffortKey,50, Flag.SRC_FILE, Flag.WITH_NCLOC, Flag.NO_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(50));
@@ -252,7 +252,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void new_debt_ratio_is_0_on_non_file_level_when_no_file_has_new_lines(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void newDebtRatioIs0OnNonFileLevelWhenNoFileHasNewLines(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     when(newLinesRepository.newLinesAvailable()).thenReturn(true);
     setupOneFileAloneInAProject(remediationEffortKey,50, Flag.SRC_FILE, Flag.WITH_NCLOC, Flag.NO_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(200));
@@ -265,7 +265,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void new_debt_ratio_is_0_when_there_is_no_ncloc_in_file(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void newDebtRatioIs0WhenThereIsNoNclocInFile(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     setupOneFileAloneInAProject(remediationEffortKey, 50, Flag.SRC_FILE, Flag.NO_NCLOC, Flag.WITH_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(50));
 
@@ -277,7 +277,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void new_debt_ratio_is_0_on_non_file_level_when_one_file_has_zero_new_debt_because_of_no_changeset(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void newDebtRatioIs0OnNonFileLevelWhenOneFileHasZeroNewDebtBecauseOfNoChangeset(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     setupOneFileAloneInAProject(remediationEffortKey, 50, Flag.SRC_FILE, Flag.NO_NCLOC, Flag.WITH_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(200));
 
@@ -289,7 +289,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void new_debt_ratio_is_0_when_ncloc_measure_is_missing(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void newDebtRatioIs0WhenNclocMeasureIsMissing(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     setupOneFileAloneInAProject(remediationEffortKey, 50, Flag.SRC_FILE, Flag.MISSING_MEASURE_NCLOC, Flag.WITH_NEW_LINES);
     measureRepository.addRawMeasure(ROOT_REF, remediationEffortKey, createNewDebtMeasure(50));
 
@@ -301,7 +301,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void leaf_components_always_have_a_measure_when_at_least_one_period_exist_and_ratio_is_computed_from_current_level_new_debt(String remediationEffortKey, String debtRatioKey,
+  void leafComponentsAlwaysHaveAMeasureWhenAtLeastOnePeriodExistAndRatioIsComputedFromCurrentLevelNewDebt(String remediationEffortKey, String debtRatioKey,
     String ratingKey) {
     Component file = builder(FILE, LANGUAGE_1_FILE_REF).setFileAttributes(new FileAttributes(false, LANGUAGE_1_KEY, 1)).build();
     treeRootHolder.setRoot(
@@ -329,7 +329,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void compute_new_maintainability_rating(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void computeNewMaintainabilityRating(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     ReportComponent file = builder(FILE, LANGUAGE_1_FILE_REF).setFileAttributes(new FileAttributes(false, LANGUAGE_1_KEY, 1)).build();
     treeRootHolder.setRoot(
       builder(PROJECT, ROOT_REF)
@@ -358,7 +358,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void compute_new_maintainability_rating_map_to_E(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void computeNewMaintainabilityRatingMapToE(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     ReportComponent file = builder(FILE, LANGUAGE_1_FILE_REF).setFileAttributes(new FileAttributes(false, LANGUAGE_1_KEY, 1)).build();
     treeRootHolder.setRoot(
       builder(PROJECT, ROOT_REF)
@@ -379,7 +379,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
   }
 
   @Test
-  void compute_new_development_cost() {
+  void computeNewDevelopmentCost() {
     ReportComponent file1 = builder(FILE, LANGUAGE_1_FILE_REF).setFileAttributes(new FileAttributes(false, LANGUAGE_1_KEY, 4)).build();
     ReportComponent file2 = builder(FILE, 22_222).setFileAttributes(new FileAttributes(false, LANGUAGE_1_KEY, 6)).build();
     treeRootHolder.setRoot(
@@ -409,7 +409,7 @@ public class NewMaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void compute_new_maintainability_rating_to_A_when_no_debt(String remediationEffortKey, String debtRatioKey, String ratingKey) {
+  void computeNewMaintainabilityRatingToAWhenNoDebt(String remediationEffortKey, String debtRatioKey, String ratingKey) {
     when(newLinesRepository.newLinesAvailable()).thenReturn(true);
     treeRootHolder.setRoot(
       builder(PROJECT, ROOT_REF)

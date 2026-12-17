@@ -40,26 +40,26 @@ public class ConditionTest {
   }
 
   @Test
-  public void constructor_throws_NPE_for_null_metric_argument() {
+  public void constructorThrowsNPEForNullMetricArgument() {
     assertThatThrownBy(() -> new Condition(null, SOME_OPERATOR, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void constructor_throws_NPE_for_null_operator_argument() {
+  public void constructorThrowsNPEForNullOperatorArgument() {
     assertThatThrownBy(() -> new Condition(SOME_METRIC, null, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void constructor_throws_IAE_if_operator_is_not_valid() {
+  public void constructorThrowsIAEIfOperatorIsNotValid() {
     assertThatThrownBy(() ->  new Condition(SOME_METRIC, "troloto", null))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Unsupported operator value: 'troloto'");
   }
 
   @Test
-  public void verify_getters() {
+  public void verifyGetters() {
     String error = "error threshold";
 
     Condition condition = new Condition(SOME_METRIC, SOME_OPERATOR, error);
@@ -70,7 +70,7 @@ public class ConditionTest {
   }
 
   @Test
-  public void all_fields_are_displayed_in_toString() {
+  public void allFieldsAreDisplayedInToString() {
     when(SOME_METRIC.toString()).thenReturn("metric1");
 
     assertThat(new Condition(SOME_METRIC, SOME_OPERATOR, "error_l"))

@@ -129,7 +129,7 @@ class MaintainabilityMeasuresVisitorTest {
   }
 
   @Test
-  void measures_created_for_project_are_all_zero_when_they_have_no_FILE_child() {
+  void measuresCreatedForProjectAreAllZeroWhenTheyHaveNoFileChild() {
     ReportComponent root = builder(PROJECT, 1).build();
     treeRootHolder.setRoot(root);
 
@@ -147,7 +147,7 @@ class MaintainabilityMeasuresVisitorTest {
   }
 
   @Test
-  void compute_development_cost() {
+  void computeDevelopmentCost() {
     ReportComponent root = builder(PROJECT, 1).addChildren(
       builder(DIRECTORY, 111).addChildren(
         createFileComponent(LANGUAGE_KEY_1, 1111),
@@ -212,7 +212,7 @@ class MaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void compute_maintainability_debt_ratio_measure(String remediationEffortKey, String debtRatioKey) {
+  void computeMaintainabilityDebtRatioMeasure(String remediationEffortKey, String debtRatioKey) {
     treeRootHolder.setRoot(ROOT_PROJECT);
 
     int file1Ncloc = 10;
@@ -240,7 +240,7 @@ class MaintainabilityMeasuresVisitorTest {
   }
 
   @Test
-  void compute_maintainability_rating_measure() {
+  void computeMaintainabilityRatingMeasure() {
     treeRootHolder.setRoot(ROOT_PROJECT);
 
     addRawMeasure(NCLOC_KEY, FILE_1_REF, 10);
@@ -261,7 +261,7 @@ class MaintainabilityMeasuresVisitorTest {
   }
 
   @Test
-  void compute_software_quality_maintainability_rating_measure() {
+  void computeSoftwareQualityMaintainabilityRatingMeasure() {
     treeRootHolder.setRoot(ROOT_PROJECT);
 
     addRawMeasure(NCLOC_KEY, FILE_1_REF, 10);
@@ -283,7 +283,7 @@ class MaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void compute_effort_to_maintainability_rating_A_measure(String remediationEffortKey, String debtRatioKey,
+  void computeEffortToMaintainabilityRatingAMeasure(String remediationEffortKey, String debtRatioKey,
     String ratingKey, String effortReachRatingAKey) {
     treeRootHolder.setRoot(ROOT_PROJECT);
 
@@ -317,7 +317,7 @@ class MaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void compute_0_effort_to_maintainability_rating_A_when_effort_is_lower_than_dev_cost(String remediationEffortKey, String debtRatioKey,
+  void computeZeroEffortToMaintainabilityRatingAWhenEffortIsLowerThanDevCost(String remediationEffortKey, String debtRatioKey,
     String ratingKey, String effortReachRatingAKey) {
     treeRootHolder.setRoot(ROOT_PROJECT);
 
@@ -331,7 +331,7 @@ class MaintainabilityMeasuresVisitorTest {
 
   @ParameterizedTest
   @MethodSource("metrics")
-  void effort_to_maintainability_rating_A_is_same_as_effort_when_no_dev_cost(String remediationEffortKey, String debtRatioKey,
+  void effortToMaintainabilityRatingAIsSameAsEffortWhenNoDevCost(String remediationEffortKey, String debtRatioKey,
     String ratingKey, String effortReachRatingAKey) {
     treeRootHolder.setRoot(ROOT_PROJECT);
 

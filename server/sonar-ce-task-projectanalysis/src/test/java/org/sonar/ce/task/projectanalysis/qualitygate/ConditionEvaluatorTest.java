@@ -59,7 +59,7 @@ public class ConditionEvaluatorTest {
   private ConditionEvaluator underTest = new ConditionEvaluator();
 
   @Test
-  public void test_input_numbers() {
+  public void testInputNumbers() {
     try {
       Metric metric = createMetric(FLOAT);
       Measure measure = newMeasureBuilder().create(10.2d, 1, null);
@@ -106,7 +106,7 @@ public class ConditionEvaluatorTest {
   }
 
   @Test
-  public void getLevel_throws_IEA_if_error_threshold_is_not_parsable_long() {
+  public void getLevelThrowsIEAIfErrorThresholdIsNotParsableLong() {
     Metric metric = createMetric(WORK_DUR);
     Measure measure = newMeasureBuilder().create(60L, null);
 
@@ -127,7 +127,7 @@ public class ConditionEvaluatorTest {
   }
 
   @Test
-  public void condition_is_always_ok_when_measure_is_noValue() {
+  public void conditionIsAlwaysOkWhenMeasureIsNoValue() {
     for (MetricType metricType : from(asList(values())).filter(not(in(ImmutableSet.of(BOOL, DATA, DISTRIB, STRING))))) {
       Metric metric = createMetric(metricType);
       Measure measure = newMeasureBuilder().createNoValue();
@@ -138,7 +138,7 @@ public class ConditionEvaluatorTest {
 
   @Test
   @UseDataProvider("unsupportedMetricTypes")
-  public void fail_when_metric_is_not_supported(MetricType metricType) {
+  public void failWhenMetricIsNotSupported(MetricType metricType) {
     Metric metric = createMetric(metricType);
     Measure measure = newMeasureBuilder().create("3.14159265358");
 
@@ -158,7 +158,7 @@ public class ConditionEvaluatorTest {
   }
 
   @Test
-  public void test_condition_on_rating() {
+  public void testConditionOnRating() {
     Metric metric = createMetric(RATING);
     Measure measure = newMeasureBuilder().create(4, "D");
 

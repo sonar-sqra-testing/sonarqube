@@ -80,7 +80,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenNewTaintVulnerability_shouldCreateRaisedEvent() {
+  public void raiseEventOnIssueWhenNewTaintVulnerabilityShouldCreateRaisedEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setNew(true)
       .setRuleDescriptionContextKey(secure().nextAlphabetic(6));
@@ -122,7 +122,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenNewTaintVulnerabilityWithImpactAtRuleAndIssueLevel_shouldMergeImpacts() {
+  public void raiseEventOnIssueWhenNewTaintVulnerabilityWithImpactAtRuleAndIssueLevelShouldMergeImpacts() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setNew(true)
       .addImpact(SoftwareQuality.MAINTAINABILITY, Severity.HIGH)
@@ -141,7 +141,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenReopenedTaintVulnerability_shouldCreateRaisedEvent() {
+  public void raiseEventOnIssueWhenReopenedTaintVulnerabilityShouldCreateRaisedEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setChanged(true)
       .setNew(false)
@@ -159,7 +159,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenTaintVulnerabilityStatusChange_shouldSkipEvent() {
+  public void raiseEventOnIssueWhenTaintVulnerabilityStatusChangeShouldSkipEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setChanged(true)
       .setNew(false)
@@ -172,7 +172,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenCopiedTaintVulnerability_shouldCreateRaisedEvent() {
+  public void raiseEventOnIssueWhenCopiedTaintVulnerabilityShouldCreateRaisedEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setCopied(true);
 
@@ -187,7 +187,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenClosedTaintVulnerability_shouldCreateClosedEvent() {
+  public void raiseEventOnIssueWhenClosedTaintVulnerabilityShouldCreateClosedEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setNew(false)
       .setCopied(false)
@@ -204,7 +204,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenChangedTaintVulnerability_shouldSkipEvent() {
+  public void raiseEventOnIssueWhenChangedTaintVulnerabilityShouldSkipEvent() {
     DefaultIssue defaultIssue = new DefaultIssue()
       .setComponentUuid("issue-component-uuid")
       .setNew(false)
@@ -220,7 +220,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenIssueNotFromTaintVulnerabilityRepository_shouldSkipEvent() {
+  public void raiseEventOnIssueWhenIssueNotFromTaintVulnerabilityRepositoryShouldSkipEvent() {
     DefaultIssue defaultIssue = new DefaultIssue()
       .setComponentUuid("issue-component-uuid")
       .setChanged(true)
@@ -243,7 +243,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenIssueDoesNotHaveLocations_shouldSkipEvent() {
+  public void raiseEventOnIssueWhenIssueDoesNotHaveLocationsShouldSkipEvent() {
     DefaultIssue defaultIssue = new DefaultIssue()
       .setComponentUuid("issue-component-uuid")
       .setChanged(true)
@@ -256,7 +256,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenNewHotspot_shouldCreateRaisedEvent() {
+  public void raiseEventOnIssueWhenNewHotspotShouldCreateRaisedEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setType(RuleType.SECURITY_HOTSPOT)
       .setStatus(Issue.STATUS_TO_REVIEW)
@@ -274,7 +274,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenNewReviewedHotspot_shouldCreateRaisedEventWithResolution() {
+  public void raiseEventOnIssueWhenNewReviewedHotspotShouldCreateRaisedEventWithResolution() {
     DefaultIssue defaultIssue = createDefaultIssue()
             .setType(RuleType.SECURITY_HOTSPOT)
             .setStatus(Issue.STATUS_REVIEWED)
@@ -313,7 +313,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenReopenedHotspot_shouldCreateRaisedEvent() {
+  public void raiseEventOnIssueWhenReopenedHotspotShouldCreateRaisedEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setType(RuleType.SECURITY_HOTSPOT)
       .setChanged(true)
@@ -330,7 +330,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenCopiedHotspot_shouldCreateRaisedEvent() {
+  public void raiseEventOnIssueWhenCopiedHotspotShouldCreateRaisedEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setType(RuleType.SECURITY_HOTSPOT)
       .setCopied(true);
@@ -344,7 +344,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenClosedHotspot_shouldCreateClosedEvent() {
+  public void raiseEventOnIssueWhenClosedHotspotShouldCreateClosedEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setType(RuleType.SECURITY_HOTSPOT)
       .setNew(false)
@@ -375,7 +375,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenChangedHotspot_shouldSkipEvent() {
+  public void raiseEventOnIssueWhenChangedHotspotShouldSkipEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setType(RuleType.SECURITY_HOTSPOT)
       .setChanged(true)
@@ -386,7 +386,7 @@ public class PushEventFactoryTest {
   }
 
   @Test
-  public void raiseEventOnIssue_whenComponentUuidNull_shouldSkipEvent() {
+  public void raiseEventOnIssueWhenComponentUuidNullShouldSkipEvent() {
     DefaultIssue defaultIssue = createDefaultIssue()
       .setComponentUuid(null);
 
