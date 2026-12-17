@@ -22,7 +22,6 @@ package org.sonar.server.ce.ws;
 import com.google.common.collect.Multimap;
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -88,7 +87,7 @@ public class TaskFormatter {
     builder.setStatus(Ce.TaskStatus.valueOf(dto.getStatus().name()));
     builder.setType(dto.getTaskType());
     cache.getUser(dto.getSubmitterUuid()).ifPresent(user -> builder.setSubmitterLogin(user.getLogin()));
-    builder.setSubmittedAt(formatDateTime(new Date(dto.getCreatedAt())));
+    builder.setSubmittedAt(formatDateTime(dto.getCreatedAt()));
     ofNullable(dto.getStartedAt()).map(DateUtils::formatDateTime).ifPresent(builder::setStartedAt);
     ofNullable(computeExecutionTimeMs(dto)).ifPresent(builder::setExecutionTimeMs);
     setBranchOrPullRequest(builder, dto.getUuid(), cache);
@@ -118,7 +117,7 @@ public class TaskFormatter {
     setBranchOrPullRequest(builder, activityDto.getUuid(), cache);
     ofNullable(analysisUuid).ifPresent(builder::setAnalysisId);
     cache.getUser(activityDto.getSubmitterUuid()).ifPresent(user -> builder.setSubmitterLogin(user.getLogin()));
-    builder.setSubmittedAt(formatDateTime(new Date(activityDto.getSubmittedAt())));
+    builder.setSubmittedAt(formatDateTime(activityDto.getSubmittedAt()));
     ofNullable(activityDto.getStartedAt()).map(DateUtils::formatDateTime).ifPresent(builder::setStartedAt);
     ofNullable(activityDto.getExecutedAt()).map(DateUtils::formatDateTime).ifPresent(builder::setExecutedAt);
     ofNullable(activityDto.getExecutionTimeMs()).ifPresent(builder::setExecutionTimeMs);

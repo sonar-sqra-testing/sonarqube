@@ -200,7 +200,7 @@ public class ChangeStatusAction implements HotspotsWsAction {
       .setProjectKey(defaultIssue.projectKey())
       .setStatus(defaultIssue.status())
       .setResolution(defaultIssue.resolution())
-      .setUpdateDate(defaultIssue.updateDate())
+      .setUpdateDate(defaultIssue.updateDate() == null ? null : defaultIssue.updateDate().toInstant())
       .setAssignee(issueDto.getAssigneeLogin())
       .setFilePath(issueDto.getFilePath())
       .build();

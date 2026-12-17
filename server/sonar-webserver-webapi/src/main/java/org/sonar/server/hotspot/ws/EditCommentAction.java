@@ -19,7 +19,6 @@
  */
 package org.sonar.server.hotspot.ws;
 
-import java.util.Date;
 import java.util.Objects;
 import java.util.Optional;
 import org.sonar.api.server.ws.Change;
@@ -123,7 +122,7 @@ public class EditCommentAction implements HotspotsWsAction {
     commentBuilder.clear()
       .setKey(hotspotComment.getKey())
       .setUpdatable(true)
-      .setCreatedAt(DateUtils.formatDateTime(new Date(hotspotComment.getIssueChangeCreationDate())));
+      .setCreatedAt(DateUtils.formatDateTime(hotspotComment.getIssueChangeCreationDate()));
     getUserByUuid(dbSession, hotspotComment.getUserUuid()).ifPresent(user -> commentBuilder.setLogin(user.getLogin()));
     String markdown = hotspotComment.getChangeData();
     commentBuilder

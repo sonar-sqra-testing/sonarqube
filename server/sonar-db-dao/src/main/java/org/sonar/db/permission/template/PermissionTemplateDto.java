@@ -19,6 +19,7 @@
  */
 package org.sonar.db.permission.template;
 
+import java.time.Instant;
 import java.util.Date;
 import javax.annotation.CheckForNull;
 import javax.annotation.Nullable;
@@ -84,12 +85,22 @@ public class PermissionTemplateDto {
     return this;
   }
 
+  public PermissionTemplateDto setCreatedAt(Instant createdAt) {
+    this.createdAt = Date.from(createdAt);
+    return this;
+  }
+
   public Date getUpdatedAt() {
     return updatedAt;
   }
 
   public PermissionTemplateDto setUpdatedAt(Date updatedAt) {
     this.updatedAt = updatedAt;
+    return this;
+  }
+
+  public PermissionTemplateDto setUpdatedAt(Instant updatedAt) {
+    this.updatedAt = Date.from(updatedAt);
     return this;
   }
 }

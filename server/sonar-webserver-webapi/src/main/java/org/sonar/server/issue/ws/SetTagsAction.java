@@ -22,7 +22,6 @@ package org.sonar.server.issue.ws;
 import com.google.common.base.MoreObjects;
 import com.google.common.io.Resources;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 import org.sonar.api.issue.impact.Severity;
 import org.sonar.api.server.ws.Change;
@@ -112,7 +111,7 @@ public class SetTagsAction implements IssuesWsAction {
     try (DbSession session = dbClient.openSession(false)) {
       IssueDto issueDto = issueFinder.getByKey(session, issueKey);
       DefaultIssue issue = issueDto.toDefaultIssue();
-      IssueChangeContext context = issueChangeContextByUserBuilder(new Date(), userSession.getUuid()).build();
+      IssueChangeContext context = issueChangeContextByUserBuilder(System.currentTimeMillis(), userSession.getUuid()).build();
       if (issueFieldsSetter.setTags(issue, tags, context)) {
         return issueUpdater.saveIssueAndPreloadSearchResponseData(session, issueDto, issue, context);
       }

@@ -35,10 +35,10 @@ public class DateCollectorTest {
 
   @Test
   public void max() {
-    collector.add(DateUtils.parseDate("2013-06-01"));
+    collector.add(DateUtils.parseDate("2013-06-01").toInstant());
     collector.add(null);
-    collector.add(DateUtils.parseDate("2014-01-01"));
-    collector.add(DateUtils.parseDate("2013-08-01"));
+    collector.add(DateUtils.parseDate("2014-01-01").toInstant());
+    collector.add(DateUtils.parseDate("2013-08-01").toInstant());
 
     assertThat(collector.getMax()).isEqualTo(DateUtils.parseDateQuietly("2014-01-01").getTime());
   }

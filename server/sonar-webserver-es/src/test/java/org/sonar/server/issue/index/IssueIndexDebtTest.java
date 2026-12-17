@@ -192,7 +192,7 @@ class IssueIndexDebtTest extends IssueIndexTestCommon {
   void facet_on_created_at() {
     SearchOptions searchOptions = fixtureForCreatedAtFacet();
 
-    Builder query = newQueryBuilder().createdBefore(parseDateTime("2016-01-01T00:00:00+0100"));
+    Builder query = newQueryBuilder().createdBefore(parseDateTime("2016-01-01T00:00:00+0100").toInstant());
     Map<String, Long> createdAt = new Facets(underTest.search(query.build(), searchOptions), system2.getDefaultTimeZone().toZoneId()).get("createdAt");
     assertThat(createdAt).containsOnly(
       entry("2011-01-01", 10L),

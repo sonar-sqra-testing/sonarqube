@@ -23,6 +23,7 @@ import com.google.common.base.Joiner;
 import com.google.common.collect.ImmutableList;
 import java.time.Clock;
 import java.time.DateTimeException;
+import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.Period;
 import java.time.ZoneId;
@@ -30,7 +31,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -72,7 +72,6 @@ import static org.sonar.api.issue.Issue.STATUSES;
 import static org.sonar.api.issue.Issue.STATUS_REVIEWED;
 import static org.sonar.api.issue.Issue.STATUS_TO_REVIEW;
 import static org.sonar.api.measures.CoreMetrics.ANALYSIS_FROM_SONARQUBE_9_4_KEY;
-import static org.sonar.api.utils.DateUtils.longToDate;
 import static org.sonar.api.utils.DateUtils.parseEndingDateOrDateTime;
 import static org.sonar.api.utils.DateUtils.parseStartingDateOrDateTime;
 import static org.sonar.db.newcodeperiod.NewCodePeriodType.REFERENCE_BRANCH;
@@ -165,8 +164,8 @@ public class IssueQueryFactory {
         .cwe(request.getCwe())
         .sonarsourceSecurity(request.getSonarsourceSecurity())
         .assigned(request.getAssigned())
-        .createdAt(parseStartingDateOrDateTime(request.getCreatedAt(), timeZone))
-        .createdBefore(parseEndingDateOrDateTime(request.getCreatedBefore(), timeZone))
+        .createdAt(parseStartingInstant(request.getCreatedAt(), timeZone))
+        .createdBefore(parseEndingInstant(request.getCreatedBefore(), timeZone))
         .facetMode(request.getFacetMode())
         .timeZone(timeZone)
         .codeVariants(request.getCodeVariants());
@@ -244,21 +243,30 @@ public class IssueQueryFactory {
     }
   }
 
-  private void setCreatedAfterFromDates(IssueQuery.Builder builder, @Nullable Date createdAfter, @Nullable String createdInLast,
+  @Nullable
+  private static Instant parseStartingInstant(@Nullable String date, ZoneId zone) {
+    return parseStartingDateOrDateTime(date, zone) == null ? null : parseStartingDateOrDateTime(date, zone).toInstant();
+  }
+
+  @Nullable
+  private static Instant parseEndingInstant(@Nullable String date, ZoneId zone) {
+    return parseEndingDateOrDateTime(date, zone) == null ? null : parseEndingDateOrDateTime(date, zone).toInstant();
+  }
+
+  private void setCreatedAfterFromDates(IssueQuery.Builder builder, @Nullable Instant createdAfter, @Nullable String createdInLast,
     boolean createdAfterInclusive) {
-    Date actualCreatedAfter = createdAfter;
+    Instant actualCreatedAfter = createdAfter;
     if (createdInLast != null) {
-      actualCreatedAfter = Date.from(
-        OffsetDateTime.now(clock)
-          .minus(Period.parse("P" + createdInLast.toUpperCase(Locale.ENGLISH)))
-          .toInstant());
+      actualCreatedAfter = OffsetDateTime.now(clock)
+        .minus(Period.parse("P" + createdInLast.toUpperCase(Locale.ENGLISH)))
+        .toInstant();
     }
     builder.createdAfter(actualCreatedAfter, createdAfterInclusive);
   }
 
   private void setCreatedAfterFromRequest(DbSession dbSession, IssueQuery.Builder builder, SearchRequest request,
     List<ComponentDto> componentUuids, ZoneId timeZone) {
-    Date createdAfter = parseStartingDateOrDateTime(request.getCreatedAfter(), timeZone);
+    Instant createdAfter = parseStartingInstant(request.getCreatedAfter(), timeZone);
     String createdInLast = request.getCreatedInLast();
 
     if (notInNewCodePeriod(request)) {
@@ -288,7 +296,7 @@ public class IssueQueryFactory {
       return;
     }
     // if last analysis has no period date, then no issue should be considered new.
-    Date createdAfterFromSnapshot = findCreatedAfterFromComponentUuid(snapshot);
+    Instant createdAfterFromSnapshot = findCreatedAfterFromComponentUuid(snapshot);
     setCreatedAfterFromDates(builder, createdAfterFromSnapshot, null, false);
   }
 
@@ -298,8 +306,8 @@ public class IssueQueryFactory {
     return !inNewCodePeriod;
   }
 
-  private Date findCreatedAfterFromComponentUuid(Optional<SnapshotDto> snapshot) {
-    return snapshot.map(s -> longToDate(s.getPeriodDate())).orElseGet(() -> new Date(clock.millis()));
+  private Instant findCreatedAfterFromComponentUuid(Optional<SnapshotDto> snapshot) {
+    return snapshot.map(SnapshotDto::getPeriodDate).map(Instant::ofEpochMilli).orElseGet(clock::instant);
   }
 
   private static boolean isLastAnalysisUsingReferenceBranch(SnapshotDto snapshot) {
@@ -475,7 +483,7 @@ public class IssueQueryFactory {
     Map<String, PeriodStart> leakByProjects = snapshots
       .stream()
       .filter(s -> s.getPeriodDate() != null && !isLastAnalysisFromReAnalyzedReferenceBranch(dbSession, s))
-      .collect(Collectors.toMap(SnapshotDto::getRootComponentUuid, s1 -> new PeriodStart(longToDate(s1.getPeriodDate()), false)));
+      .collect(Collectors.toMap(SnapshotDto::getRootComponentUuid, s1 -> new PeriodStart(Instant.ofEpochMilli(s1.getPeriodDate()), false)));
 
     builder.createdAfterByProjectUuids(leakByProjects);
     builder.newCodeOnReferenceByProjectUuids(newCodeReferenceByProjects);

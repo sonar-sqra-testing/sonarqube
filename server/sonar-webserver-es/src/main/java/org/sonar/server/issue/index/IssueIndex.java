@@ -39,7 +39,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -351,10 +350,10 @@ public class IssueIndex {
       }).collect(Collectors.toSet());
   }
 
-  private void validateCreationDateBounds(@Nullable Date createdBefore, @Nullable Date createdAfter) {
-    Preconditions.checkArgument(createdAfter == null || createdAfter.compareTo(new Date(system.now())) <= 0,
+  private void validateCreationDateBounds(@Nullable Long createdBefore, @Nullable Long createdAfter) {
+    Preconditions.checkArgument(createdAfter == null || createdAfter <= system.now(),
       "Start bound cannot be in the future");
-    Preconditions.checkArgument(createdAfter == null || createdBefore == null || createdAfter.before(createdBefore),
+    Preconditions.checkArgument(createdAfter == null || createdBefore == null || createdAfter < createdBefore,
       "Start bound cannot be larger or equal to end bound");
   }
 
@@ -693,25 +692,25 @@ public class IssueIndex {
 
   private void addDatesFilter(AllFilters filters, IssueQuery query) {
     PeriodStart createdAfter = query.createdAfter();
-    Date createdBefore = query.createdBefore();
+    Long createdBeforeMillis = query.createdBefore() == null ? null : query.createdBefore().toEpochMilli();
 
-    validateCreationDateBounds(createdBefore, createdAfter != null ? createdAfter.date() : null);
+    validateCreationDateBounds(createdBeforeMillis, createdAfter != null ? createdAfter.date().toEpochMilli() : null);
 
     if (createdAfter != null) {
-      long after = createdAfter.date().getTime();
+      long after = createdAfter.date().toEpochMilli();
       Query q = createdAfter.inclusive()
         ? ES8QueryHelper.untypedRangeQueryGte(FIELD_ISSUE_FUNC_CREATED_AT, after)
         : ES8QueryHelper.untypedRangeQueryGt(FIELD_ISSUE_FUNC_CREATED_AT, after);
       filters.addFilterV2("__createdAfter", CREATED_AT.getFilterScope(), q);
     }
-    if (createdBefore != null) {
+    if (createdBeforeMillis != null) {
       filters.addFilterV2("__createdBefore", CREATED_AT.getFilterScope(),
-        ES8QueryHelper.untypedRangeQueryLt(FIELD_ISSUE_FUNC_CREATED_AT, createdBefore.getTime()));
+        ES8QueryHelper.untypedRangeQueryLt(FIELD_ISSUE_FUNC_CREATED_AT, createdBeforeMillis));
     }
-    Date createdAt = query.createdAt();
-    if (createdAt != null) {
+    Long createdAtMillis = query.createdAt() == null ? null : query.createdAt().toEpochMilli();
+    if (createdAtMillis != null) {
       filters.addFilterV2("__createdAt", CREATED_AT.getFilterScope(),
-        ES8QueryHelper.termQuery(FIELD_ISSUE_FUNC_CREATED_AT, createdAt.getTime()));
+        ES8QueryHelper.termQuery(FIELD_ISSUE_FUNC_CREATED_AT, createdAtMillis));
     }
   }
 
@@ -729,7 +728,7 @@ public class IssueIndex {
     Query boolQ = ES8QueryHelper.boolQuery(b -> {
       createdAfterByProjectUuids.forEach((projectOrProjectBranchUuid, createdAfterDate) -> b.should(ES8QueryHelper.boolQuery(bb -> {
         bb.filter(ES8QueryHelper.termQuery(FIELD_ISSUE_BRANCH_UUID, projectOrProjectBranchUuid));
-        long after = createdAfterDate.date().getTime();
+        long after = createdAfterDate.date().toEpochMilli();
         bb.filter(createdAfterDate.inclusive()
           ? ES8QueryHelper.untypedRangeQueryGte(FIELD_ISSUE_FUNC_CREATED_AT, after)
           : ES8QueryHelper.untypedRangeQueryGt(FIELD_ISSUE_FUNC_CREATED_AT, after));
@@ -986,11 +985,10 @@ public class IssueIndex {
       startTime = minDate.getAsLong();
       startInclusive = true;
     } else {
-      startTime = createdAfter.date().getTime();
+      startTime = createdAfter.date().toEpochMilli();
       startInclusive = createdAfter.inclusive();
     }
-    Date createdBefore = query.createdBefore();
-    long endTime = createdBefore == null ? system.now() : createdBefore.getTime();
+    long endTime = query.createdBefore() == null ? system.now() : query.createdBefore().toEpochMilli();
 
     Duration timeSpan = new Duration(startTime, endTime);
     CalendarInterval bucketSize = computeDateHistogramBucketSize(timeSpan);

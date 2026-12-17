@@ -19,10 +19,10 @@
  */
 package org.sonar.server.issue.index;
 
+import java.time.Instant;
 import java.time.ZoneId;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -103,9 +103,9 @@ public class IssueQuery {
   private final Boolean prioritizedRule;
   private final Collection<String> linkedTicketStatuses;
   private final Boolean fromSonarQubeUpdate;
-  private final Date createdAt;
+  private final Instant createdAt;
   private final PeriodStart createdAfter;
-  private final Date createdBefore;
+  private final Instant createdBefore;
   private final String sort;
   private final Boolean asc;
   private final String facetMode;
@@ -345,13 +345,13 @@ public class IssueQuery {
   }
 
   @CheckForNull
-  public Date createdAt() {
-    return createdAt == null ? null : new Date(createdAt.getTime());
+  public Instant createdAt() {
+    return createdAt;
   }
 
   @CheckForNull
-  public Date createdBefore() {
-    return createdBefore == null ? null : new Date(createdBefore.getTime());
+  public Instant createdBefore() {
+    return createdBefore;
   }
 
   @CheckForNull
@@ -453,9 +453,9 @@ public class IssueQuery {
     private Boolean prioritizedRule = null;
     private Collection<String> linkedTicketStatuses;
     private Boolean fromSonarQubeUpdate = null;
-    private Date createdAt;
+    private Instant createdAt;
     private PeriodStart createdAfter;
-    private Date createdBefore;
+    private Instant createdBefore;
     private String sort;
     private Boolean asc = false;
     private String facetMode;
@@ -684,23 +684,23 @@ public class IssueQuery {
     }
 
 
-    public Builder createdAt(@Nullable Date d) {
-      this.createdAt = d == null ? null : new Date(d.getTime());
+    public Builder createdAt(@Nullable Instant instant) {
+      this.createdAt = instant;
       return this;
     }
 
-    public Builder createdAfter(@Nullable Date d) {
-      this.createdAfter(d, true);
+    public Builder createdAfter(@Nullable Instant instant) {
+      this.createdAfter(instant, true);
       return this;
     }
 
-    public Builder createdAfter(@Nullable Date d, boolean inclusive) {
-      this.createdAfter = d == null ? null : new PeriodStart(new Date(d.getTime()), inclusive);
+    public Builder createdAfter(@Nullable Instant instant, boolean inclusive) {
+      this.createdAfter = instant == null ? null : new PeriodStart(instant, inclusive);
       return this;
     }
 
-    public Builder createdBefore(@Nullable Date d) {
-      this.createdBefore = d == null ? null : new Date(d.getTime());
+    public Builder createdBefore(@Nullable Instant instant) {
+      this.createdBefore = instant;
       return this;
     }
 
@@ -780,16 +780,16 @@ public class IssueQuery {
   }
 
   public static class PeriodStart {
-    private final Date date;
+    private final Instant date;
     private final boolean inclusive;
 
-    public PeriodStart(Date date, boolean inclusive) {
+    public PeriodStart(Instant date, boolean inclusive) {
       this.date = date;
       this.inclusive = inclusive;
 
     }
 
-    public Date date() {
+    public Instant date() {
       return date;
     }
 
