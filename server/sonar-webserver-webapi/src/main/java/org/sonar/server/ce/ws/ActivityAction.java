@@ -22,7 +22,6 @@ package org.sonar.server.ce.ws;
 import com.google.common.base.Joiner;
 import com.google.common.collect.ImmutableList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
@@ -298,9 +297,9 @@ public class ActivityAction implements CeWsAction {
     CeTaskQuery query = new CeTaskQuery();
     query.setType(request.getType());
     query.setOnlyCurrents(parseBoolean(request.getOnlyCurrents()));
-    Date minSubmittedAt = parseStartingDateOrDateTime(request.getMinSubmittedAt());
+    var minSubmittedAt = parseStartingDateOrDateTime(request.getMinSubmittedAt());
     query.setMinSubmittedAt(minSubmittedAt == null ? null : minSubmittedAt.getTime());
-    Date maxExecutedAt = parseEndingDateOrDateTime(request.getMaxExecutedAt());
+    var maxExecutedAt = parseEndingDateOrDateTime(request.getMaxExecutedAt());
     query.setMaxExecutedAt(maxExecutedAt == null ? null : maxExecutedAt.getTime());
 
     List<String> statuses = request.getStatus();

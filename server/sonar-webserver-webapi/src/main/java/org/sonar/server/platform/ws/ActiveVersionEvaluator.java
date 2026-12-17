@@ -23,9 +23,7 @@ import com.google.common.collect.Lists;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.Calendar;
 import java.util.Comparator;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.SortedSet;
@@ -53,23 +51,23 @@ public class ActiveVersionEvaluator {
 
   public boolean evaluateIfActiveVersion(UpdateCenter updateCenter) {
     String supportType = licenseSupportTypeReader.getSupportType();
-    Function<Release, Date> eolDateSelector = SupportType.PREMIUM.equals(supportType)
+    Function<Release, Instant> eolDateSelector = SupportType.PREMIUM.equals(supportType)
       ? ActiveVersionEvaluator::getPremiumEolDateOrFallback
-      : Release::getEolDate;
+      : ActiveVersionEvaluator::getEolDateOrNull;
     return evaluateIfActiveVersion(updateCenter, eolDateSelector);
   }
 
-  private boolean evaluateIfActiveVersion(UpdateCenter updateCenter, Function<Release, Date> eolDateSelector) {
+  private boolean evaluateIfActiveVersion(UpdateCenter updateCenter, Function<Release, Instant> eolDateSelector) {
     final Version installedVersion = Version.create(sonarQubeVersion.get().toString());
     if (updateCenter.getInstalledSonarProduct() == Product.SONARQUBE_COMMUNITY_BUILD) {
       return true;
     }
 
-    Date effectiveEolDate = findMatchingLtaLine(updateCenter, installedVersion, eolDateSelector)
+    Instant effectiveEolDate = findMatchingLtaLine(updateCenter, installedVersion, eolDateSelector)
       .map(eolDateSelector)
       .orElse(null);
     if (effectiveEolDate != null) {
-      return !today().isAfter(effectiveEolDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
+      return !today().isAfter(effectiveEolDate.atZone(ZoneId.systemDefault()).toLocalDate());
     }
 
     if (compareWithoutPatchVersion(installedVersion, updateCenter.getSonar().getLtaVersion().getVersion()) == 0) {
@@ -78,16 +76,13 @@ public class ActiveVersionEvaluator {
     SortedSet<Release> allReleases = updateCenter.getSonar().getAllReleases(updateCenter.getInstalledSonarProduct());
     if (compareWithoutPatchVersion(installedVersion, updateCenter.getSonar().getPastLtaVersion().getVersion()) == 0) {
       Release initialLtaRelease = findInitialVersionOfMajorRelease(allReleases, updateCenter.getSonar().getLtaVersion().getVersion());
-      Date initialLtaReleaseDate = initialLtaRelease.getDate();
-      if (initialLtaReleaseDate == null) {
+      if (initialLtaRelease.getDate() == null) {
         throw new IllegalStateException("Initial Major release date is missing in releases");
       }
       // date of the latest major release should be within 6 months
-      Calendar c = Calendar.getInstance();
-      c.setTime(new Date(system2.now()));
-      c.add(Calendar.MONTH, -6);
+      Instant sixMonthsAgo = Instant.ofEpochMilli(system2.now()).atZone(ZoneId.systemDefault()).minusMonths(6).toInstant();
 
-      return initialLtaReleaseDate.after(c.getTime());
+      return initialLtaRelease.getDate().toInstant().isAfter(sixMonthsAgo);
     } else {
       return compareWithoutPatchVersion(installedVersion, findPreviousReleaseIgnoringPatch(allReleases).getVersion()) >= 0;
     }
@@ -95,19 +90,25 @@ public class ActiveVersionEvaluator {
 
 
   private static Optional<Release> findMatchingLtaLine(UpdateCenter updateCenter, Version installedVersion,
-    Function<Release, Date> eolDateSelector) {
+    Function<Release, Instant> eolDateSelector) {
     return updateCenter.getSonar().getLtaVersions().stream()
       .filter(release -> compareWithoutPatchVersion(installedVersion, release.getVersion()) == 0)
       .filter(release -> eolDateSelector.apply(release) != null)
       .findFirst();
   }
 
-  private static Date getPremiumEolDateOrFallback(Release release) {
-    Date premiumEol = release.getPremiumEolDate();
-    if (premiumEol != null) {
-      return premiumEol;
+  private static Instant getEolDateOrNull(Release release) {
+    if (release.getEolDate() == null) {
+      return null;
     }
-    return release.getEolDate();
+    return release.getEolDate().toInstant();
+  }
+
+  private static Instant getPremiumEolDateOrFallback(Release release) {
+    if (release.getPremiumEolDate() != null) {
+      return release.getPremiumEolDate().toInstant();
+    }
+    return getEolDateOrNull(release);
   }
 
   private LocalDate today() {

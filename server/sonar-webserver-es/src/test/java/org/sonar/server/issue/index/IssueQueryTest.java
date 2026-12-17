@@ -20,7 +20,7 @@
 package org.sonar.server.issue.index;
 
 import com.google.common.collect.ImmutableMap;
-import java.util.Date;
+import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.sonar.api.issue.Issue;
@@ -40,7 +40,7 @@ class IssueQueryTest {
   @Test
   void build_query() {
     RuleDto rule = new RuleDto().setUuid(Uuids.createFast());
-    PeriodStart filterDate = new IssueQuery.PeriodStart(new Date(10_000_000_000L), false);
+    PeriodStart filterDate = new IssueQuery.PeriodStart(Instant.ofEpochMilli(10_000_000_000L), false);
     IssueQuery query = IssueQuery.builder()
       .issueKeys(List.of("ABCDE"))
       .severities(List.of(Severity.BLOCKER))
@@ -58,9 +58,9 @@ class IssueQueryTest {
       .branchUuid("my_branch")
       .createdAfterByProjectUuids(ImmutableMap.of("PROJECT", filterDate))
       .assigned(true)
-      .createdAfter(new Date(NOW))
-      .createdBefore(new Date(NOW))
-      .createdAt(new Date(NOW))
+      .createdAfter(Instant.ofEpochMilli(NOW))
+      .createdBefore(Instant.ofEpochMilli(NOW))
+      .createdAt(Instant.ofEpochMilli(NOW))
       .resolved(true)
       .newCodeOnReference(true)
       .newCodeOnReferenceByProjectUuids(List.of("PROJECT"))

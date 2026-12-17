@@ -21,7 +21,7 @@ package org.sonar.server.developers.ws;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
-import java.util.Date;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -58,7 +58,7 @@ import static java.lang.String.join;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Comparator.comparing;
 import static org.sonar.api.utils.DateUtils.formatDateTime;
-import static org.sonar.api.utils.DateUtils.parseDateTimeQuietly;
+import static org.sonar.api.utils.DateUtils.parseOffsetDateTimeQuietly;
 import static org.sonar.db.component.BranchType.BRANCH;
 import static org.sonar.db.component.BranchType.PULL_REQUEST;
 import static org.sonar.server.developers.ws.UuidFromPairs.fromDates;
@@ -236,9 +236,9 @@ public class SearchEventsAction implements DevelopersWsAction {
   private static List<Long> mandatoryParamAsDateTimes(Request request, String param) {
     return request.mandatoryParamAsStrings(param).stream()
       .map(stringDate -> {
-        Date date = parseDateTimeQuietly(stringDate);
+        OffsetDateTime date = parseOffsetDateTimeQuietly(stringDate);
         checkArgument(date != null, "'%s' cannot be parsed as either a date or date+time", stringDate);
-        return date.getTime() + 1_000L;
+        return date.toInstant().toEpochMilli() + 1_000L;
       })
       .toList();
   }

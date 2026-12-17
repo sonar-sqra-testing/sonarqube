@@ -19,7 +19,7 @@
  */
 package org.sonar.server.platform.ws;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.Locale;
 import java.util.MissingResourceException;
 import org.sonar.api.platform.Server;
@@ -66,8 +66,8 @@ public class IndexAction implements WsAction {
 
   @Override
   public void handle(Request request, Response response) throws Exception {
-    Date timestamp = request.paramAsDateTime(TS_PARAM);
-    if (timestamp != null && timestamp.after(server.getStartedAt())) {
+    Instant timestamp = paramAsInstant(request, TS_PARAM);
+    if (timestamp != null && timestamp.isAfter(server.getStartedAt().toInstant())) {
       response.stream().setStatus(HTTP_NOT_MODIFIED).output().close();
       return;
     }
@@ -88,5 +88,9 @@ public class IndexAction implements WsAction {
       json.endObject();
       json.endObject();
     }
+  }
+
+  private static Instant paramAsInstant(Request request, String paramName) {
+    return request.paramAsDateTime(paramName) == null ? null : request.paramAsDateTime(paramName).toInstant();
   }
 }

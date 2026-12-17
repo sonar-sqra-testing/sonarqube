@@ -22,7 +22,6 @@ package org.sonar.server.hotspot.ws;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.Lists;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -131,7 +130,7 @@ public class HotspotsToIssuesMigrator {
    */
   public MigrationResult migrate(@Nullable String projectKey, boolean dryRun) {
     Set<String> scopeProjectUuids = resolveScope(projectKey);
-    IssueChangeContext context = issueChangeContextByUserBuilder(new Date(system2.now()), userSession.getUuid()).build();
+    IssueChangeContext context = issueChangeContextByUserBuilder(system2.now(), userSession.getUuid()).build();
     MigrationRun run = new MigrationRun(dryRun, context);
     long startedAt = system2.now();
     // Sanitize the user-provided project key before logging it (strip line breaks) to prevent log injection.

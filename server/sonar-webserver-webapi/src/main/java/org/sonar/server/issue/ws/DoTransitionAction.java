@@ -20,7 +20,6 @@
 package org.sonar.server.issue.ws;
 
 import com.google.common.io.Resources;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -170,7 +169,7 @@ public class DoTransitionAction implements IssuesWsAction {
     IssueStatus originalIssueStatus = issueDto.getIssueStatus();
     DefaultIssue defaultIssue = issueDto.toDefaultIssue();
     IssueChangeContext context =
-      issueChangeContextByUserBuilder(new Date(system2.now()), userSession.getUuid()).withRefreshMeasures().build();
+      issueChangeContextByUserBuilder(system2.now(), userSession.getUuid()).withRefreshMeasures().build();
     transitionService.checkTransitionPermission(transitionKey, defaultIssue);
     if (transitionService.doTransition(defaultIssue, context, transitionKey)) {
       BranchDto branch = issueUpdater.getBranch(session, defaultIssue);

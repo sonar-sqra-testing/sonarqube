@@ -19,6 +19,7 @@
  */
 package org.sonar.server.issue.index;
 
+import java.time.Instant;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -380,27 +381,27 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
 
     // Search for issues of project 1 having less than 15 days
     assertThatSearchReturnsOnly(IssueQuery.builder()
-      .createdAfterByProjectUuids(Map.of(project1.uuid(), new IssueQuery.PeriodStart(addDays(now, -15), true))),
+      .createdAfterByProjectUuids(Map.of(project1.uuid(), new IssueQuery.PeriodStart(addDays(now, -15).toInstant(), true))),
       project1Issue1.key());
 
     // Search for issues of project 1 having less than 14 days and project 2 having less then 25 days
     assertThatSearchReturnsOnly(IssueQuery.builder()
       .createdAfterByProjectUuids(Map.of(
-        project1.uuid(), new IssueQuery.PeriodStart(addDays(now, -14), true),
-        project2.uuid(), new IssueQuery.PeriodStart(addDays(now, -25), true))),
+        project1.uuid(), new IssueQuery.PeriodStart(addDays(now, -14).toInstant(), true),
+        project2.uuid(), new IssueQuery.PeriodStart(addDays(now, -25).toInstant(), true))),
       project1Issue1.key(), project2Issue1.key());
 
     // Search for issues of project 1 having less than 30 days
     assertThatSearchReturnsOnly(IssueQuery.builder()
       .createdAfterByProjectUuids(Map.of(
-        project1.uuid(), new IssueQuery.PeriodStart(addDays(now, -30), true))),
+        project1.uuid(), new IssueQuery.PeriodStart(addDays(now, -30).toInstant(), true))),
       project1Issue1.key(), project1Issue2.key());
 
     // Search for issues of project 1 and project 2 having less than 5 days
     assertThatSearchReturnsOnly(IssueQuery.builder()
       .createdAfterByProjectUuids(Map.of(
-        project1.uuid(), new IssueQuery.PeriodStart(addDays(now, -5), true),
-        project2.uuid(), new IssueQuery.PeriodStart(addDays(now, -5), true))));
+        project1.uuid(), new IssueQuery.PeriodStart(addDays(now, -5).toInstant(), true),
+        project2.uuid(), new IssueQuery.PeriodStart(addDays(now, -5).toInstant(), true))));
   }
 
   @Test
@@ -430,30 +431,30 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
     // Search for issues of project 1 branch 1 having less than 15 days
     assertThatSearchReturnsOnly(IssueQuery.builder()
       .mainBranch(false)
-      .createdAfterByProjectUuids(Map.of(project1Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -15), true))),
+      .createdAfterByProjectUuids(Map.of(project1Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -15).toInstant(), true))),
       project1Branch1Issue1.key());
 
     // Search for issues of project 1 branch 1 having less than 14 days and project 2 branch 1 having less then 25 days
     assertThatSearchReturnsOnly(IssueQuery.builder()
       .mainBranch(false)
       .createdAfterByProjectUuids(Map.of(
-        project1Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -14), true),
-        project2Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -25), true))),
+        project1Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -14).toInstant(), true),
+        project2Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -25).toInstant(), true))),
       project1Branch1Issue1.key(), project2Branch1Issue1.key());
 
     // Search for issues of project 1 branch 1 having less than 30 days
     assertThatSearchReturnsOnly(IssueQuery.builder()
       .mainBranch(false)
       .createdAfterByProjectUuids(Map.of(
-        project1Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -30), true))),
+        project1Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -30).toInstant(), true))),
       project1Branch1Issue1.key(), project1Branch1Issue2.key());
 
     // Search for issues of project 1 branch 1 and project 2 branch 2 having less than 5 days
     assertThatSearchReturnsOnly(IssueQuery.builder()
       .mainBranch(false)
       .createdAfterByProjectUuids(Map.of(
-        project1Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -5), true),
-        project2Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -5), true))));
+        project1Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -5).toInstant(), true),
+        project2Branch1.uuid(), new IssueQuery.PeriodStart(addDays(now, -5).toInstant(), true))));
   }
 
   @Test
@@ -503,7 +504,7 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
     assertThatSearchReturnsOnly(IssueQuery.builder()
       .mainBranch(false)
       .newCodeOnReferenceByProjectUuids(Set.of(project1Branch1.uuid(), project2Branch1.uuid()))
-      .createdAfterByProjectUuids(Map.of(project3Branch1.uuid(), new IssueQuery.PeriodStart(new Date(1500), false))),
+      .createdAfterByProjectUuids(Map.of(project3Branch1.uuid(), new IssueQuery.PeriodStart(new Date(1500).toInstant(), false))),
         project1Branch1Issue2.key(), project2Branch1Issue2.key(), project3Issue2.key());
   }
 
@@ -690,11 +691,11 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
       newDoc("I1", project.uuid(), file).setFuncCreationDate(parseDate("2014-09-20")),
       newDoc("I2", project.uuid(), file).setFuncCreationDate(parseDate("2014-09-23")));
 
-    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDate("2014-09-19")), "I1", "I2");
+    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDate("2014-09-19").toInstant()), "I1", "I2");
     // Lower bound is included
-    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDate("2014-09-20")), "I1", "I2");
-    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDate("2014-09-21")), "I2");
-    assertThatSearchReturnsEmpty(IssueQuery.builder().createdAfter(parseDate("2014-09-25")));
+    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDate("2014-09-20").toInstant()), "I1", "I2");
+    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDate("2014-09-21").toInstant()), "I2");
+    assertThatSearchReturnsEmpty(IssueQuery.builder().createdAfter(parseDate("2014-09-25").toInstant()));
   }
 
   @Test
@@ -706,11 +707,11 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
       newDoc("I1", project.uuid(), file).setFuncCreationDate(parseDate("2014-09-20")),
       newDoc("I2", project.uuid(), file).setFuncCreationDate(parseDate("2014-09-23")));
 
-    assertThatSearchReturnsEmpty(IssueQuery.builder().createdBefore(parseDate("2014-09-19")));
+    assertThatSearchReturnsEmpty(IssueQuery.builder().createdBefore(parseDate("2014-09-19").toInstant()));
     // Upper bound is excluded
-    assertThatSearchReturnsEmpty(IssueQuery.builder().createdBefore(parseDate("2014-09-20")));
-    assertThatSearchReturnsOnly(IssueQuery.builder().createdBefore(parseDate("2014-09-21")), "I1");
-    assertThatSearchReturnsOnly(IssueQuery.builder().createdBefore(parseDate("2014-09-25")), "I1", "I2");
+    assertThatSearchReturnsEmpty(IssueQuery.builder().createdBefore(parseDate("2014-09-20").toInstant()));
+    assertThatSearchReturnsOnly(IssueQuery.builder().createdBefore(parseDate("2014-09-21").toInstant()), "I1");
+    assertThatSearchReturnsOnly(IssueQuery.builder().createdBefore(parseDate("2014-09-25").toInstant()), "I1", "I2");
   }
 
   @Test
@@ -723,32 +724,32 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
       newDoc("I2", project.uuid(), file).setFuncCreationDate(parseDate("2014-09-23")));
 
     // 19 < createdAt < 25
-    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDate("2014-09-19")).createdBefore(parseDate("2014-09-25")),
+    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDate("2014-09-19").toInstant()).createdBefore(parseDate("2014-09-25").toInstant()),
       "I1", "I2");
 
     // 20 < createdAt < 25: excludes first issue
     assertThatSearchReturnsOnly(IssueQuery.builder()
-      .createdAfter(parseDate("2014-09-20")).createdBefore(parseDate("2014-09-25")), "I1", "I2");
+      .createdAfter(parseDate("2014-09-20").toInstant()).createdBefore(parseDate("2014-09-25").toInstant()), "I1", "I2");
 
     // 21 < createdAt < 25
     assertThatSearchReturnsOnly(IssueQuery.builder()
-      .createdAfter(parseDate("2014-09-21")).createdBefore(parseDate("2014-09-25")), "I2");
+      .createdAfter(parseDate("2014-09-21").toInstant()).createdBefore(parseDate("2014-09-25").toInstant()), "I2");
 
     // 21 < createdAt < 24
     assertThatSearchReturnsOnly(IssueQuery.builder()
-      .createdAfter(parseDate("2014-09-21")).createdBefore(parseDate("2014-09-24")), "I2");
+      .createdAfter(parseDate("2014-09-21").toInstant()).createdBefore(parseDate("2014-09-24").toInstant()), "I2");
 
     // 21 < createdAt < 23: excludes second issue
     assertThatSearchReturnsEmpty(IssueQuery.builder()
-      .createdAfter(parseDate("2014-09-21")).createdBefore(parseDate("2014-09-23")));
+      .createdAfter(parseDate("2014-09-21").toInstant()).createdBefore(parseDate("2014-09-23").toInstant()));
 
     // 19 < createdAt < 21: only first issue
     assertThatSearchReturnsOnly(IssueQuery.builder()
-      .createdAfter(parseDate("2014-09-19")).createdBefore(parseDate("2014-09-21")), "I1");
+      .createdAfter(parseDate("2014-09-19").toInstant()).createdBefore(parseDate("2014-09-21").toInstant()), "I1");
 
     // 20 < createdAt < 20: exception
     assertThatThrownBy(() -> underTest.search(IssueQuery.builder()
-      .createdAfter(parseDate("2014-09-20")).createdBefore(parseDate("2014-09-20"))
+      .createdAfter(parseDate("2014-09-20").toInstant()).createdBefore(parseDate("2014-09-20").toInstant())
       .build(), new SearchOptions()))
         .isInstanceOf(IllegalArgumentException.class);
   }
@@ -762,16 +763,16 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
       newDoc("I1", project.uuid(), file).setFuncCreationDate(parseDateTime("2014-09-20T00:00:00+0100")),
       newDoc("I2", project.uuid(), file).setFuncCreationDate(parseDateTime("2014-09-23T00:00:00+0100")));
 
-    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDateTime("2014-09-19T23:00:00+0000")).createdBefore(parseDateTime("2014-09-22T23:00:01+0000")),
+    assertThatSearchReturnsOnly(IssueQuery.builder().createdAfter(parseDateTime("2014-09-19T23:00:00+0000").toInstant()).createdBefore(parseDateTime("2014-09-22T23:00:01+0000").toInstant()),
       "I1", "I2");
 
-    assertThatSearchReturnsEmpty(IssueQuery.builder().createdAfter(parseDateTime("2014-09-19T23:00:01+0000")).createdBefore(parseDateTime("2014-09-22T23:00:00+0000")));
+    assertThatSearchReturnsEmpty(IssueQuery.builder().createdAfter(parseDateTime("2014-09-19T23:00:01+0000").toInstant()).createdBefore(parseDateTime("2014-09-22T23:00:00+0000").toInstant()));
   }
 
   @Test
   void filter_by_created_before_must_be_lower_than_after() {
     try {
-      underTest.search(IssueQuery.builder().createdAfter(parseDate("2014-09-20")).createdBefore(parseDate("2014-09-19")).build(),
+      underTest.search(IssueQuery.builder().createdAfter(parseDate("2014-09-20").toInstant()).createdBefore(parseDate("2014-09-19").toInstant()).build(),
         new SearchOptions());
       Fail.failBecauseExceptionWasNotThrown(IllegalArgumentException.class);
     } catch (IllegalArgumentException exception) {
@@ -781,8 +782,8 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
 
   @Test
   void fail_if_created_before_equals_created_after() {
-    assertThatThrownBy(() -> underTest.search(IssueQuery.builder().createdAfter(parseDate("2014-09-20"))
-      .createdBefore(parseDate("2014-09-20")).build(), new SearchOptions()))
+    assertThatThrownBy(() -> underTest.search(IssueQuery.builder().createdAfter(parseDate("2014-09-20").toInstant())
+      .createdBefore(parseDate("2014-09-20").toInstant()).build(), new SearchOptions()))
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("Start bound cannot be larger or equal to end bound");
   }
@@ -790,7 +791,7 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
   @Test
   void filter_by_created_after_must_not_be_in_future() {
     try {
-      underTest.search(IssueQuery.builder().createdAfter(new Date(Long.MAX_VALUE)).build(), new SearchOptions());
+      underTest.search(IssueQuery.builder().createdAfter(Instant.ofEpochMilli(Long.MAX_VALUE)).build(), new SearchOptions());
       Fail.failBecauseExceptionWasNotThrown(IllegalArgumentException.class);
     } catch (IllegalArgumentException exception) {
       assertThat(exception.getMessage()).isEqualTo("Start bound cannot be in the future");
@@ -804,8 +805,8 @@ class IssueIndexFiltersTest extends IssueIndexTestCommon {
 
     indexIssues(newDoc("I1", project.uuid(), file).setFuncCreationDate(parseDate("2014-09-20")));
 
-    assertThatSearchReturnsOnly(IssueQuery.builder().createdAt(parseDate("2014-09-20")), "I1");
-    assertThatSearchReturnsEmpty(IssueQuery.builder().createdAt(parseDate("2014-09-21")));
+    assertThatSearchReturnsOnly(IssueQuery.builder().createdAt(parseDate("2014-09-20").toInstant()), "I1");
+    assertThatSearchReturnsEmpty(IssueQuery.builder().createdAt(parseDate("2014-09-21").toInstant()));
   }
 
   @Test

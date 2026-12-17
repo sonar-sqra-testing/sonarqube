@@ -33,6 +33,7 @@ import co.elastic.clients.util.ObjectBuilder;
 import jakarta.json.spi.JsonProvider;
 import jakarta.json.stream.JsonGenerator;
 import java.io.StringWriter;
+import java.time.Instant;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
@@ -128,7 +129,7 @@ class IssueIndexUnitTest {
   void search_throwsIllegalArgument_whenCreatedAfterIsInTheFuture() {
     when(system2.now()).thenReturn(1_000_000L);
     IssueQuery query = IssueQuery.builder()
-      .createdAfter(new Date(Long.MAX_VALUE))
+      .createdAfter(Instant.ofEpochMilli(Long.MAX_VALUE))
       .build();
     SearchOptions options = new SearchOptions();
 
@@ -142,8 +143,8 @@ class IssueIndexUnitTest {
     long now = System.currentTimeMillis();
     when(system2.now()).thenReturn(now + Duration.standardDays(365).getMillis());
     IssueQuery query = IssueQuery.builder()
-      .createdAfter(new Date(now + Duration.standardDays(10).getMillis()))
-      .createdBefore(new Date(now))
+      .createdAfter(new Date(now + Duration.standardDays(10).getMillis()).toInstant())
+      .createdBefore(new Date(now).toInstant())
       .build();
     SearchOptions options = new SearchOptions();
 
@@ -780,9 +781,9 @@ class IssueIndexUnitTest {
     SearchResponse<Object> mockResponse = mockEmptySearchResponse();
     long now = System.currentTimeMillis();
     IssueQuery query = IssueQuery.builder()
-      .createdAfter(new Date(now - Duration.standardDays(10).getMillis()), true)
-      .createdBefore(new Date(now))
-      .createdAt(new Date(now - Duration.standardDays(5).getMillis()))
+      .createdAfter(new Date(now - Duration.standardDays(10).getMillis()).toInstant(), true)
+      .createdBefore(new Date(now).toInstant())
+      .createdAt(new Date(now - Duration.standardDays(5).getMillis()).toInstant())
       .build();
 
     assertThat(underTest.search(query, new SearchOptions())).isSameAs(mockResponse);
@@ -793,7 +794,7 @@ class IssueIndexUnitTest {
     SearchResponse<Object> mockResponse = mockEmptySearchResponse();
     long now = System.currentTimeMillis();
     IssueQuery query = IssueQuery.builder()
-      .createdAfter(new Date(now - Duration.standardDays(10).getMillis()), false)
+      .createdAfter(new Date(now - Duration.standardDays(10).getMillis()).toInstant(), false)
       .build();
 
     assertThat(underTest.search(query, new SearchOptions())).isSameAs(mockResponse);
@@ -813,7 +814,7 @@ class IssueIndexUnitTest {
     long now = System.currentTimeMillis();
     IssueQuery query = IssueQuery.builder()
       .createdAfterByProjectUuids(Map.of(
-        "project-1", new IssueQuery.PeriodStart(new Date(now - Duration.standardDays(7).getMillis()), true)))
+        "project-1", new IssueQuery.PeriodStart(new Date(now - Duration.standardDays(7).getMillis()).toInstant(), true)))
       .build();
 
     assertThat(underTest.search(query, new SearchOptions())).isSameAs(mockResponse);
@@ -956,8 +957,8 @@ class IssueIndexUnitTest {
     long now = System.currentTimeMillis();
     SearchOptions options = new SearchOptions().addFacets("createdAt");
     IssueQuery query = IssueQuery.builder()
-      .createdAfter(new Date(now - Duration.standardDays(30).getMillis()), true)
-      .createdBefore(new Date(now))
+      .createdAfter(new Date(now - Duration.standardDays(30).getMillis()).toInstant(), true)
+      .createdBefore(new Date(now).toInstant())
       .build();
 
     assertThat(underTest.search(query, options)).isSameAs(mockResponse);
