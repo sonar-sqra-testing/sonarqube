@@ -54,27 +54,27 @@ class MeasureTest {
   private static final Metric BOOLEAN_METRIC = new MetricImpl("42", "boolean", "name", Metric.MetricType.BOOL);
   private static final Metric LEVEL_METRIC = new MetricImpl("42", "level", "name", Metric.MetricType.LEVEL);
 
-  private static Object[][] all_but_INT_MEASURE() {
+  private static Object[][] allButIntMeasure() {
     return getMeasuresExcept(ValueType.INT);
   }
 
-  private static Object[][] all_but_LONG_MEASURE() {
+  private static Object[][] allButLongMeasure() {
     return getMeasuresExcept(ValueType.LONG);
   }
 
-  private static Object[][] all_but_DOUBLE_MEASURE() {
+  private static Object[][] allButDoubleMeasure() {
     return getMeasuresExcept(ValueType.DOUBLE);
   }
 
-  private static Object[][] all_but_BOOLEAN_MEASURE() {
+  private static Object[][] allButBooleanMeasure() {
     return getMeasuresExcept(ValueType.BOOLEAN);
   }
 
-  private static Object[][] all_but_STRING_MEASURE() {
+  private static Object[][] allButStringMeasure() {
     return getMeasuresExcept(ValueType.STRING);
   }
 
-  private static Object[][] all_but_LEVEL_MEASURE() {
+  private static Object[][] allButLevelMeasure() {
     return getMeasuresExcept(ValueType.LEVEL);
   }
 
@@ -90,131 +90,131 @@ class MeasureTest {
   }
 
   @Test
-  void create_from_String_throws_NPE_if_arg_is_null() {
+  void createFromStringThrowsNpeIfArgIsNull() {
     assertThatThrownBy(() -> newMeasureBuilder().create((String) null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  void create_from_int_has_INT_value_type() {
+  void createFromIntHasIntValueType() {
     assertThat(INT_MEASURE.getValueType()).isEqualTo(ValueType.INT);
   }
 
   @Test
-  void create_from_long_has_LONG_value_type() {
+  void createFromLongHasLongValueType() {
     assertThat(LONG_MEASURE.getValueType()).isEqualTo(ValueType.LONG);
   }
 
   @Test
-  void create_from_double_has_DOUBLE_value_type() {
+  void createFromDoubleHasDoubleValueType() {
     assertThat(DOUBLE_MEASURE.getValueType()).isEqualTo(ValueType.DOUBLE);
   }
 
   @Test
-  void create_from_boolean_has_BOOLEAN_value_type() {
+  void createFromBooleanHasBooleanValueType() {
     assertThat(TRUE_MEASURE.getValueType()).isEqualTo(ValueType.BOOLEAN);
     assertThat(FALSE_MEASURE.getValueType()).isEqualTo(ValueType.BOOLEAN);
   }
 
   @Test
-  void create_from_String_has_STRING_value_type() {
+  void createFromStringHasStringValueType() {
     assertThat(STRING_MEASURE.getValueType()).isEqualTo(ValueType.STRING);
   }
 
   @ParameterizedTest
-  @MethodSource("all_but_INT_MEASURE")
-  void getIntValue_throws_ISE_for_all_value_types_except_INT(Measure measure) {
+  @MethodSource("allButIntMeasure")
+  void getIntValueThrowsIseForAllValueTypesExceptInt(Measure measure) {
     assertThatThrownBy(measure::getIntValue)
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  void getIntValue_returns_value_for_INT_value_type() {
+  void getIntValueReturnsValueForIntValueType() {
     assertThat(INT_MEASURE.getIntValue()).isOne();
   }
 
   @ParameterizedTest
-  @MethodSource("all_but_LONG_MEASURE")
-  void getLongValue_throws_ISE_for_all_value_types_except_LONG(Measure measure) {
+  @MethodSource("allButLongMeasure")
+  void getLongValueThrowsIseForAllValueTypesExceptLong(Measure measure) {
     assertThatThrownBy(measure::getLongValue)
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  void getLongValue_returns_value_for_LONG_value_type() {
+  void getLongValueReturnsValueForLongValueType() {
     assertThat(LONG_MEASURE.getLongValue()).isOne();
   }
 
   @ParameterizedTest
-  @MethodSource("all_but_DOUBLE_MEASURE")
-  void getDoubleValue_throws_ISE_for_all_value_types_except_DOUBLE(Measure measure) {
+  @MethodSource("allButDoubleMeasure")
+  void getDoubleValueThrowsIseForAllValueTypesExceptDouble(Measure measure) {
     assertThatThrownBy(measure::getDoubleValue)
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  void getDoubleValue_returns_value_for_DOUBLE_value_type() {
+  void getDoubleValueReturnsValueForDoubleValueType() {
     assertThat(DOUBLE_MEASURE.getDoubleValue()).isEqualTo(1d);
   }
 
   @ParameterizedTest
-  @MethodSource("all_but_BOOLEAN_MEASURE")
-  void getBooleanValue_throws_ISE_for_all_value_types_except_BOOLEAN(Measure measure) {
+  @MethodSource("allButBooleanMeasure")
+  void getBooleanValueThrowsIseForAllValueTypesExceptBoolean(Measure measure) {
     assertThatThrownBy(measure::getBooleanValue)
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  void getBooleanValue_returns_value_for_BOOLEAN_value_type() {
+  void getBooleanValueReturnsValueForBooleanValueType() {
     assertThat(TRUE_MEASURE.getBooleanValue()).isTrue();
     assertThat(FALSE_MEASURE.getBooleanValue()).isFalse();
   }
 
   @ParameterizedTest
-  @MethodSource("all_but_STRING_MEASURE")
-  void getStringValue_throws_ISE_for_all_value_types_except_STRING(Measure measure) {
+  @MethodSource("allButStringMeasure")
+  void getStringValueThrowsIseForAllValueTypesExceptString(Measure measure) {
     assertThatThrownBy(measure::getStringValue)
       .isInstanceOf(IllegalStateException.class);
   }
 
   @ParameterizedTest
-  @MethodSource("all_but_LEVEL_MEASURE")
-  void getLevelValue_throws_ISE_for_all_value_types_except_LEVEL(Measure measure) {
+  @MethodSource("allButLevelMeasure")
+  void getLevelValueThrowsIseForAllValueTypesExceptLevel(Measure measure) {
     assertThatThrownBy(measure::getLevelValue)
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  void getData_returns_null_for_NO_VALUE_value_type() {
+  void getDataReturnsNullForNoValueValueType() {
     assertThat(NO_VALUE_MEASURE.getData()).isNull();
   }
 
   @ParameterizedTest
-  @MethodSource("all_but_STRING_MEASURE")
-  void getData_returns_null_for_all_value_types_but_STRING_when_not_set(Measure measure) {
+  @MethodSource("allButStringMeasure")
+  void getDataReturnsNullForAllValueTypesButStringWhenNotSet(Measure measure) {
     assertThat(measure.getData()).isNull();
   }
 
   @Test
-  void getData_returns_value_for_STRING_value_type() {
+  void getDataReturnsValueForStringValueType() {
     assertThat(STRING_MEASURE.getData()).isEqualTo(STRING_MEASURE.getStringValue());
   }
 
   @ParameterizedTest
   @MethodSource("all")
-  void hasAlertStatus_returns_false_for_all_value_types_when_not_set(Measure measure) {
+  void hasAlertStatusReturnsFalseForAllValueTypesWhenNotSet(Measure measure) {
     assertThat(measure.hasQualityGateStatus()).isFalse();
   }
 
   @ParameterizedTest
   @MethodSource("all")
-  void getAlertStatus_throws_ISE_for_all_value_types_when_not_set(Measure measure) {
+  void getAlertStatusThrowsIseForAllValueTypesWhenNotSet(Measure measure) {
     assertThatThrownBy(measure::getQualityGateStatus)
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  void getAlertStatus_returns_argument_from_setQualityGateStatus() {
+  void getAlertStatusReturnsArgumentFromSetQualityGateStatus() {
     QualityGateStatus someStatus = new QualityGateStatus(Measure.Level.OK);
 
     assertThat(newMeasureBuilder().setQualityGateStatus(someStatus).create(true, null).getQualityGateStatus()).isEqualTo(someStatus);
@@ -227,13 +227,13 @@ class MeasureTest {
   }
 
   @Test
-  void newMeasureBuilder_setQualityGateStatus_throws_NPE_if_arg_is_null() {
+  void newMeasureBuilderSetQualityGateStatusThrowsNpeIfArgIsNull() {
     assertThatThrownBy(() -> newMeasureBuilder().setQualityGateStatus(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  void updateMeasureBuilder_setQualityGateStatus_throws_NPE_if_arg_is_null() {
+  void updateMeasureBuilderSetQualityGateStatusThrowsNpeIfArgIsNull() {
     assertThatThrownBy(() -> {
       Measure.updatedMeasureBuilder(newMeasureBuilder().createNoValue()).setQualityGateStatus(null);
     })
@@ -241,7 +241,7 @@ class MeasureTest {
   }
 
   @Test
-  void updateMeasureBuilder_setQualityGateStatus_throws_USO_if_measure_already_has_a_QualityGateStatus() {
+  void updateMeasureBuilderSetQualityGateStatusThrowsUsoIfMeasureAlreadyHasAQualityGateStatus() {
     assertThatThrownBy(() -> {
       QualityGateStatus qualityGateStatus = new QualityGateStatus(Measure.Level.ERROR);
       Measure.updatedMeasureBuilder(newMeasureBuilder().setQualityGateStatus(qualityGateStatus).createNoValue()).setQualityGateStatus(qualityGateStatus);
@@ -251,7 +251,7 @@ class MeasureTest {
 
   @ParameterizedTest
   @MethodSource("all")
-  void updateMeasureBuilder_creates_Measure_with_same_immutable_properties(Measure measure) {
+  void updateMeasureBuilderCreatesMeasureWithSameImmutableProperties(Measure measure) {
     Measure newMeasure = Measure.updatedMeasureBuilder(measure).create();
 
     assertThat(newMeasure.getValueType()).isEqualTo(measure.getValueType());
@@ -259,7 +259,7 @@ class MeasureTest {
   }
 
   @Test
-  void getData_returns_argument_from_factory_method() {
+  void getDataReturnsArgumentFromFactoryMethod() {
     String someData = "lololool";
 
     assertThat(newMeasureBuilder().create(true, someData).getData()).isEqualTo(someData);
@@ -270,12 +270,12 @@ class MeasureTest {
   }
 
   @Test
-  void measure_of_value_type_LEVEL_has_no_data() {
+  void measureOfValueTypeLevelHasNoData() {
     assertThat(LEVEL_MEASURE.getData()).isNull();
   }
 
   @Test
-  void double_values_are_scaled_to_1_digit_and_round() {
+  void doubleValuesAreScaledTo1DigitAndRound() {
     assertThat(newMeasureBuilder().create(30.27777d, 1).getDoubleValue()).isEqualTo(30.3d);
     assertThat(newMeasureBuilder().create(30d, 1).getDoubleValue()).isEqualTo(30d);
     assertThat(newMeasureBuilder().create(30.01d, 1).getDoubleValue()).isEqualTo(30d);
@@ -283,21 +283,21 @@ class MeasureTest {
   }
 
   @Test
-  void create_with_double_value_throws_IAE_if_value_is_NaN() {
+  void createWithDoubleValueThrowsIaeIfValueIsNaN() {
     assertThatThrownBy(() -> newMeasureBuilder().create(Double.NaN, 1))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("NaN is not allowed as a Measure value");
   }
 
   @Test
-  void create_with_double_value_data_throws_IAE_if_value_is_NaN() {
+  void createWithDoubleValueDataThrowsIaeIfValueIsNaN() {
     assertThatThrownBy(() -> newMeasureBuilder().create(Double.NaN, 1, "some data"))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("NaN is not allowed as a Measure value");
   }
 
   @Test
-  void valueMeasureImplEquals_instanceNotEqualToNull() {
+  void valueMeasureImplEqualsInstanceNotEqualToNull() {
     Measure.ValueMeasureImpl valueMeasureImpl = (Measure.ValueMeasureImpl) new Measure.NewMeasureBuilder().create(0, null);
 
     boolean equal = valueMeasureImpl.equals(null);
@@ -306,7 +306,7 @@ class MeasureTest {
   }
 
   @Test
-  void valueMeasureImplEquals_sameInstance_returnTrue() {
+  void valueMeasureImplEqualsSameInstanceReturnTrue() {
     Measure.ValueMeasureImpl valueMeasureImpl = (Measure.ValueMeasureImpl) new Measure.NewMeasureBuilder().create(0, null);
 
     boolean equal = valueMeasureImpl.equals(valueMeasureImpl);
@@ -315,24 +315,24 @@ class MeasureTest {
   }
 
   @Test
-  void create_with_metric_and_no_value_returns_no_value_measure() {
+  void createWithMetricAndNoValueReturnsNoValueMeasure() {
     assertThat(new Measure.NewMeasureBuilder().create(INT_METRIC, null).getValueType()).isEqualTo(ValueType.NO_VALUE);
   }
 
   @Test
-  void create_with_metric_and_invalid_level_returns_no_value_measure() {
+  void createWithMetricAndInvalidLevelReturnsNoValueMeasure() {
     assertThat(new Measure.NewMeasureBuilder().create(LEVEL_METRIC, "invalid_level").getValueType()).isEqualTo(ValueType.NO_VALUE);
   }
 
   @Test
-  void create_with_level_metric_returns_level_measure() {
+  void createWithLevelMetricReturnsLevelMeasure() {
     Measure measure = new Measure.NewMeasureBuilder().create(LEVEL_METRIC, "OK");
     assertThat(measure.getValueType()).isEqualTo(ValueType.LEVEL);
     assertThat(measure.getLevelValue()).isEqualTo(Measure.Level.OK);
   }
 
   @Test
-  void create_with_string_metric_returns_string_measure() {
+  void createWithStringMetricReturnsStringMeasure() {
     Measure measure = new Measure.NewMeasureBuilder().create(STRING_METRIC, "sample");
     assertThat(measure.getValueType()).isEqualTo(ValueType.STRING);
     assertThat(measure.getStringValue()).isEqualTo("sample");
@@ -340,35 +340,35 @@ class MeasureTest {
   }
 
   @Test
-  void create_with_int_metric_returns_int_measure() {
+  void createWithIntMetricReturnsIntMeasure() {
     Measure measure = new Measure.NewMeasureBuilder().create(INT_METRIC, 1.5d);
     assertThat(measure.getValueType()).isEqualTo(ValueType.INT);
     assertThat(measure.getIntValue()).isEqualTo(1);
   }
 
   @Test
-  void create_with_long_metric_returns_long_measure() {
+  void createWithLongMetricReturnsLongMeasure() {
     Measure measure = new Measure.NewMeasureBuilder().create(LONG_METRIC, 1.5d);
     assertThat(measure.getValueType()).isEqualTo(ValueType.LONG);
     assertThat(measure.getLongValue()).isEqualTo(1L);
   }
 
   @Test
-  void create_with_double_metric_returns_long_measure() {
+  void createWithDoubleMetricReturnsLongMeasure() {
     Measure measure = new Measure.NewMeasureBuilder().create(DOUBLE_METRIC, 0.12345);
     assertThat(measure.getValueType()).isEqualTo(ValueType.DOUBLE);
     assertThat(measure.getDoubleValue()).isEqualTo(0.12345);
   }
 
   @ParameterizedTest
-  @MethodSource("boolean_measure_values")
-  void create_with_boolean_metric_returns_boolean_measure(Double value, boolean expected) {
+  @MethodSource("booleanMeasureValues")
+  void createWithBooleanMetricReturnsBooleanMeasure(Double value, boolean expected) {
     Measure measure = new Measure.NewMeasureBuilder().create(BOOLEAN_METRIC, value);
     assertThat(measure.getValueType()).isEqualTo(ValueType.BOOLEAN);
     assertThat(measure.getBooleanValue()).isEqualTo(expected);
   }
 
-  private static Stream<Arguments> boolean_measure_values() {
+  private static Stream<Arguments> booleanMeasureValues() {
     return Stream.of(
       Arguments.of(1.0, true),
       Arguments.of(0.0, false),

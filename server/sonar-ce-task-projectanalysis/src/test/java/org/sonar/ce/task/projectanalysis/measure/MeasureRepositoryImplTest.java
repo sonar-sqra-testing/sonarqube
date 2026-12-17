@@ -85,7 +85,7 @@ public class MeasureRepositoryImplTest {
   }
 
   @Test
-  public void should_filter_ncloc_from_test_files() {
+  public void shouldFilterNclocFromTestFiles() {
     Component testFile = createTestFile(TEST_FILE_REF);
     reportReader.putMeasures(TEST_FILE_REF, List.of(
       createMeasure(CoreMetrics.NCLOC_KEY, 22),
@@ -100,7 +100,7 @@ public class MeasureRepositoryImplTest {
   }
 
   @Test
-  public void should_not_filter_ncloc_from_main_files() {
+  public void shouldNotFilterNclocFromMainFiles() {
     Component mainFile = createMainFile(FILE_REF);
     reportReader.putMeasures(FILE_REF, List.of(
       createMeasure(CoreMetrics.NCLOC_KEY, 13)
@@ -113,7 +113,7 @@ public class MeasureRepositoryImplTest {
   }
 
   @Test
-  public void should_not_filter_lines_from_test_files() {
+  public void shouldNotFilterLinesFromTestFiles() {
     Component testFile = createTestFile(TEST_FILE_REF);
     reportReader.putMeasures(TEST_FILE_REF, List.of(
       createMeasure(CoreMetrics.LINES_KEY, 30),
@@ -127,7 +127,7 @@ public class MeasureRepositoryImplTest {
   }
 
   @Test
-  public void should_not_filter_other_metrics_from_test_files() {
+  public void shouldNotFilterOtherMetricsFromTestFiles() {
     Component testFile = createTestFile(TEST_FILE_REF);
     reportReader.putMeasures(TEST_FILE_REF, List.of(
       createMeasure(CoreMetrics.COVERAGE_KEY, 80.5),
@@ -145,7 +145,7 @@ public class MeasureRepositoryImplTest {
   }
 
   @Test
-  public void should_not_filter_measures_from_directory_components() {
+  public void shouldNotFilterMeasuresFromDirectoryComponents() {
     Component directory = ReportComponent.builder(DIRECTORY, DIRECTORY_REF)
       .build();
     reportReader.putMeasures(DIRECTORY_REF, List.of(
@@ -159,7 +159,7 @@ public class MeasureRepositoryImplTest {
   }
 
   @Test
-  public void getRawMeasures_should_return_filtered_map_for_test_files() {
+  public void getRawMeasuresShouldReturnFilteredMapForTestFiles() {
     Component testFile = createTestFile(TEST_FILE_REF);
     reportReader.putMeasures(TEST_FILE_REF, List.of(
       createMeasure(CoreMetrics.NCLOC_KEY, 22),
@@ -175,7 +175,7 @@ public class MeasureRepositoryImplTest {
   }
 
   @Test
-  public void getRawMeasures_should_not_filter_for_main_files() {
+  public void getRawMeasuresShouldNotFilterForMainFiles() {
     Component mainFile = createMainFile(FILE_REF);
     reportReader.putMeasures(FILE_REF, List.of(
       createMeasure(CoreMetrics.NCLOC_KEY, 13),
