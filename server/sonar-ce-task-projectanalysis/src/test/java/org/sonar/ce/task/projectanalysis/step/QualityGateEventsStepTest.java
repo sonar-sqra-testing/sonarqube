@@ -101,7 +101,7 @@ class QualityGateEventsStepTest {
   }
 
   @Test
-  void no_event_if_no_raw_ALERT_STATUS_measure() {
+  void noEventIfNoRawAlertStatusMeasure() {
     when(measureRepository.getRawMeasure(PROJECT_COMPONENT, alertStatusMetric)).thenReturn(Optional.empty());
 
     underTest.execute(new TestComputationStepContext());
@@ -111,7 +111,7 @@ class QualityGateEventsStepTest {
   }
 
   @Test
-  void no_event_created_if_raw_ALERT_STATUS_measure_is_null() {
+  void noEventCreatedIfRawAlertStatusMeasureIsNull() {
     when(measureRepository.getRawMeasure(PROJECT_COMPONENT, alertStatusMetric)).thenReturn(of(Measure.newMeasureBuilder().createNoValue()));
 
     underTest.execute(new TestComputationStepContext());
@@ -125,7 +125,7 @@ class QualityGateEventsStepTest {
   }
 
   @Test
-  void no_event_created_if_raw_ALERT_STATUS_measure_is_unsupported_value() {
+  void noEventCreatedIfRawAlertStatusMeasureIsUnsupportedValue() {
     when(measureRepository.getRawMeasure(PROJECT_COMPONENT, alertStatusMetric)).thenReturn(of(Measure.newMeasureBuilder().create(INVALID_ALERT_STATUS)));
 
     underTest.execute(new TestComputationStepContext());
@@ -135,7 +135,7 @@ class QualityGateEventsStepTest {
   }
 
   @Test
-  void no_event_created_if_no_base_ALERT_STATUS_and_raw_is_OK() {
+  void noEventCreatedIfNoBaseAlertStatusAndRawIsOk() {
     QualityGateStatus someQGStatus = new QualityGateStatus(Measure.Level.OK);
 
     when(measureRepository.getRawMeasure(PROJECT_COMPONENT, alertStatusMetric)).thenReturn(of(Measure.newMeasureBuilder().setQualityGateStatus(someQGStatus).createNoValue()));
@@ -149,16 +149,16 @@ class QualityGateEventsStepTest {
   }
 
   @Test
-  void event_created_if_base_ALERT_STATUS_has_no_alertStatus_and_raw_is_ERROR() {
-    verify_event_created_if_no_base_ALERT_STATUS_measure(ERROR, "Failed");
+  void eventCreatedIfBaseAlertStatusHasNoAlertStatusAndRawIsError() {
+    verifyEventCreatedIfNoBaseAlertStatusMeasure(ERROR, "Failed");
   }
 
   @Test
-  void event_created_if_base_ALERT_STATUS_has_invalid_alertStatus_and_raw_is_ERROR() {
-    verify_event_created_if_no_base_ALERT_STATUS_measure(ERROR, "Failed");
+  void eventCreatedIfBaseAlertStatusHasInvalidAlertStatusAndRawIsError() {
+    verifyEventCreatedIfNoBaseAlertStatusMeasure(ERROR, "Failed");
   }
 
-  private void verify_event_created_if_no_base_ALERT_STATUS_measure(Measure.Level rawAlterStatus, String expectedLabel) {
+  private void verifyEventCreatedIfNoBaseAlertStatusMeasure(Measure.Level rawAlterStatus, String expectedLabel) {
     QualityGateStatus someQGStatus = new QualityGateStatus(rawAlterStatus, ALERT_TEXT);
 
     when(measureRepository.getRawMeasure(PROJECT_COMPONENT, alertStatusMetric)).thenReturn(of(Measure.newMeasureBuilder().setQualityGateStatus(someQGStatus).createNoValue()));
@@ -195,7 +195,7 @@ class QualityGateEventsStepTest {
   }
 
   @Test
-  void no_event_created_if_base_ALERT_STATUS_measure_but_status_is_the_same() {
+  void noEventCreatedIfBaseAlertStatusMeasureButStatusIsTheSame() {
     when(measureRepository.getRawMeasure(PROJECT_COMPONENT, alertStatusMetric))
       .thenReturn(of(Measure.newMeasureBuilder().setQualityGateStatus(OK_QUALITY_GATE_STATUS).createNoValue()));
     when(measureRepository.getCurrentLiveMeasure(PROJECT_COMPONENT, alertStatusMetric))
@@ -209,12 +209,12 @@ class QualityGateEventsStepTest {
   }
 
   @Test
-  void event_created_if_base_ALERT_STATUS_measure_exists_and_status_has_changed() {
-    verify_event_created_if_base_ALERT_STATUS_measure_exists_and_status_has_changed(OK, ERROR_QUALITY_GATE_STATUS, "Failed");
-    verify_event_created_if_base_ALERT_STATUS_measure_exists_and_status_has_changed(ERROR, OK_QUALITY_GATE_STATUS, "Passed");
+  void eventCreatedIfBaseAlertStatusMeasureExistsAndStatusHasChanged() {
+    verifyEventCreatedIfBaseAlertStatusMeasureExistsAndStatusHasChanged(OK, ERROR_QUALITY_GATE_STATUS, "Failed");
+    verifyEventCreatedIfBaseAlertStatusMeasureExistsAndStatusHasChanged(ERROR, OK_QUALITY_GATE_STATUS, "Passed");
   }
 
-  private void verify_event_created_if_base_ALERT_STATUS_measure_exists_and_status_has_changed(Measure.Level previousAlertStatus,
+  private void verifyEventCreatedIfBaseAlertStatusMeasureExistsAndStatusHasChanged(Measure.Level previousAlertStatus,
     QualityGateStatus newQualityGateStatus, String expectedLabel) {
     when(measureRepository.getRawMeasure(PROJECT_COMPONENT, alertStatusMetric))
       .thenReturn(of(Measure.newMeasureBuilder().setQualityGateStatus(newQualityGateStatus).createNoValue()));
@@ -248,7 +248,7 @@ class QualityGateEventsStepTest {
   }
 
   @Test
-  void no_alert_on_pull_request_branches() {
+  void noAlertOnPullRequestBranches() {
     Branch pr = mock(Branch.class);
     when(pr.getType()).thenReturn(BranchType.PULL_REQUEST);
     analysisMetadataHolder.setBranch(pr);

@@ -114,7 +114,7 @@ public class NewSizeMeasuresStepTest {
   private NewSizeMeasuresStep underTest = new NewSizeMeasuresStep(treeRootHolder, metricRepository, measureRepository, newLinesRepository, duplicationRepository);
 
   @Test
-  public void compute_new_lines() {
+  public void computeNewLines() {
     setNewLines(FILE_1, FILE_2, FILE_4);
     underTest.execute(new TestComputationStepContext());
 
@@ -128,7 +128,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_new_lines_with_only_some_lines_having_changesets() {
+  public void computeNewLinesWithOnlySomeLinesHavingChangesets() {
     setFirstTwoLinesAsNew(FILE_1, FILE_2, FILE_4);
 
     underTest.execute(new TestComputationStepContext());
@@ -143,14 +143,14 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void does_not_compute_new_lines_when_no_changeset() {
+  public void doesNotComputeNewLinesWhenNoChangeset() {
     underTest.execute(new TestComputationStepContext());
 
     assertNoRawMeasures(NEW_LINES_KEY);
   }
 
   @Test
-  public void compute_and_aggregate_new_ncloc_treating_files_without_ncloc_as_non_code() {
+  public void computeAndAggregateNewNclocTreatingFilesWithoutNclocAsNonCode() {
     setNewLines(FILE_1, FILE_2, FILE_4);
     // ncloc_data marks which physical lines are code, mirroring what the analyzers report
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_DATA_KEY, createNclocDataMeasure(1, 3, 5));
@@ -174,7 +174,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void new_ncloc_is_not_computed_when_a_code_file_has_no_ncloc_data() {
+  public void newNclocIsNotComputedWhenACodeFileHasNoNclocData() {
     setNewLines(FILE_1, FILE_2);
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_DATA_KEY, createNclocDataMeasure(1, 3, 5));
     measureRepository.addRawMeasure(FILE_2_REF, NCLOC_KEY, newMeasureBuilder().create(3));
@@ -188,7 +188,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void new_ncloc_equals_ncloc_when_all_code_is_new() {
+  public void newNclocEqualsNclocWhenAllCodeIsNew() {
     Set<Integer> allLines = ImmutableSet.of(1, 2, 3, 4, 5);
     when(newLinesRepository.getNewLines(FILE_1)).thenReturn(Optional.of(allLines));
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_DATA_KEY, createNclocDataMeasure(1, 2, 4, 5));
@@ -201,7 +201,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void new_ncloc_is_zero_when_changed_lines_are_empty_even_without_ncloc_data() {
+  public void newNclocIsZeroWhenChangedLinesAreEmptyEvenWithoutNclocData() {
     when(newLinesRepository.getNewLines(FILE_1)).thenReturn(Optional.of(Set.of()));
 
     underTest.execute(new TestComputationStepContext());
@@ -212,7 +212,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void does_not_compute_new_ncloc_when_no_changeset() {
+  public void doesNotComputeNewNclocWhenNoChangeset() {
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_DATA_KEY, createNclocDataMeasure(1, 2, 3));
 
     underTest.execute(new TestComputationStepContext());
@@ -221,7 +221,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_InnerDuplicate_of_a_single_line() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndInnerDuplicateOfASingleLine() {
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(1, 1), new TextBlock(2, 2));
     setNewLines(FILE_1);
 
@@ -231,7 +231,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_ignores_InProjectDuplicate() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndIgnoresInProjectDuplicate() {
     TextBlock original = new TextBlock(1, 1);
     duplicationRepository.addDuplication(FILE_1_REF, original, FILE_2_REF, new TextBlock(2, 2));
     setNewLines(FILE_1);
@@ -242,7 +242,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_ignores_CrossProjectDuplicate() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndIgnoresCrossProjectDuplicate() {
     TextBlock original = new TextBlock(1, 1);
     duplicationRepository.addCrossProjectDuplication(FILE_1_REF, original, SOME_FILE_KEY, new TextBlock(2, 2));
     setNewLines(FILE_1);
@@ -253,7 +253,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_InnerDuplicate() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndInnerDuplicate() {
     TextBlock original = new TextBlock(1, 5);
     duplicationRepository.addDuplication(FILE_1_REF, original, new TextBlock(10, 11));
     setNewLines(FILE_1);
@@ -264,7 +264,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_duplicated_lines_counts_lines_from_original_and_InnerDuplicate_only_once() {
+  public void computeDuplicatedLinesCountsLinesFromOriginalAndInnerDuplicateOnlyOnce() {
     TextBlock original = new TextBlock(1, 10);
     duplicationRepository.addDuplication(FILE_1_REF, original, new TextBlock(10, 11), new TextBlock(11, 12));
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(2, 2), new TextBlock(4, 4));
@@ -276,7 +276,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_lines() {
+  public void computeAndAggregateDuplicatedLines() {
     addDuplicatedBlock(FILE_1_REF, 2);
     addDuplicatedBlock(FILE_3_REF, 10);
     addDuplicatedBlock(FILE_4_REF, 12);
@@ -294,7 +294,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_lines_when_only_some_lines_have_changesets() {
+  public void computeAndAggregateDuplicatedLinesWhenOnlySomeLinesHaveChangesets() {
     // 2 new duplicated lines in each, since only the first 2 lines are new
     addDuplicatedBlock(FILE_1_REF, 2);
     addDuplicatedBlock(FILE_3_REF, 10);
@@ -313,7 +313,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_and_aggregate_zero_duplicated_line_when_no_duplication() {
+  public void computeAndAggregateZeroDuplicatedLineWhenNoDuplication() {
     setNewLines(FILE_1, FILE_2, FILE_3, FILE_4);
 
     underTest.execute(new TestComputationStepContext());
@@ -322,7 +322,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_duplicated_blocks_one_for_original_one_for_each_InnerDuplicate() {
+  public void computeDuplicatedBlocksOneForOriginalOneForEachInnerDuplicate() {
     TextBlock original = new TextBlock(1, 1);
     duplicationRepository.addDuplication(FILE_1_REF, original, new TextBlock(2, 2), new TextBlock(4, 4), new TextBlock(3, 4));
     setNewLines(FILE_1);
@@ -333,7 +333,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_duplicated_blocks_does_not_count_blocks_only_once_it_assumes_consistency_from_duplication_data() {
+  public void computeDuplicatedBlocksDoesNotCountBlocksOnlyOnceItAssumesConsistencyFromDuplicationData() {
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(1, 1), new TextBlock(4, 4));
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(2, 2), new TextBlock(4, 4));
     setNewLines(FILE_1);
@@ -344,7 +344,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_duplicated_blocks_one_for_original_and_ignores_InProjectDuplicate() {
+  public void computeDuplicatedBlocksOneForOriginalAndIgnoresInProjectDuplicate() {
     duplicationRepository.addDuplication(FILE_1_REF, new TextBlock(1, 1), FILE_2_REF, new TextBlock(2, 2));
     setNewLines(FILE_1);
 
@@ -354,7 +354,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_duplicated_blocks_one_for_original_and_ignores_CrossProjectDuplicate() {
+  public void computeDuplicatedBlocksOneForOriginalAndIgnoresCrossProjectDuplicate() {
     duplicationRepository.addCrossProjectDuplication(FILE_1_REF, new TextBlock(1, 1), SOME_FILE_KEY, new TextBlock(2, 2));
     setNewLines(FILE_1);
 
@@ -364,7 +364,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_blocks_from_single_duplication() {
+  public void computeAndAggregateDuplicatedBlocksFromSingleDuplication() {
     addDuplicatedBlock(FILE_1_REF, 11);
     addDuplicatedBlock(FILE_2_REF, 2);
     addDuplicatedBlock(FILE_4_REF, 7);
@@ -381,7 +381,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_and_aggregate_duplicated_blocks_to_zero_when_no_duplication() {
+  public void computeAndAggregateDuplicatedBlocksToZeroWhenNoDuplication() {
     setNewLines(FILE_1, FILE_2, FILE_3, FILE_4);
 
     underTest.execute(new TestComputationStepContext());
@@ -390,7 +390,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_new_duplicated_lines_density() {
+  public void computeNewDuplicatedLinesDensity() {
     setNewLines(FILE_1, FILE_2, FILE_4);
     addDuplicatedBlock(FILE_1_REF, 2);
     addDuplicatedBlock(FILE_3_REF, 10);
@@ -408,7 +408,7 @@ public class NewSizeMeasuresStepTest {
   }
 
   @Test
-  public void compute_no_new_duplicated_lines_density_when_no_lines() {
+  public void computeNoNewDuplicatedLinesDensityWhenNoLines() {
     underTest.execute(new TestComputationStepContext());
 
     assertNoRawMeasures(NEW_DUPLICATED_LINES_DENSITY_KEY);

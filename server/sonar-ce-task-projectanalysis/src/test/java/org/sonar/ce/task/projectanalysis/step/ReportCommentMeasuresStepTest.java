@@ -85,7 +85,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void aggregate_comment_lines() {
+  public void aggregateCommentLines() {
     measureRepository.addRawMeasure(FILE_1_REF, COMMENT_LINES_KEY, newMeasureBuilder().create(100));
     measureRepository.addRawMeasure(FILE_2_REF, COMMENT_LINES_KEY, newMeasureBuilder().create(400));
 
@@ -98,7 +98,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_comment_density() {
+  public void computeCommentDensity() {
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(100));
     measureRepository.addRawMeasure(FILE_1_REF, COMMENT_LINES_KEY, newMeasureBuilder().create(150));
     measureRepository.addRawMeasure(FILE_2_REF, NCLOC_KEY, newMeasureBuilder().create(200));
@@ -116,7 +116,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_zero_comment_density_when_zero_comment() {
+  public void computeZeroCommentDensityWhenZeroComment() {
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(100));
     measureRepository.addRawMeasure(FILE_1_REF, COMMENT_LINES_KEY, newMeasureBuilder().create(0));
     measureRepository.addRawMeasure(FILE_2_REF, NCLOC_KEY, newMeasureBuilder().create(200));
@@ -134,7 +134,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_comment_density_when_zero_ncloc_and_zero_comment() {
+  public void notComputeCommentDensityWhenZeroNclocAndZeroComment() {
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(0));
     measureRepository.addRawMeasure(FILE_1_REF, COMMENT_LINES_KEY, newMeasureBuilder().create(0));
     measureRepository.addRawMeasure(FILE_2_REF, NCLOC_KEY, newMeasureBuilder().create(0));
@@ -149,7 +149,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_comment_density_when_no_ncloc() {
+  public void notComputeCommentDensityWhenNoNcloc() {
     measureRepository.addRawMeasure(FILE_1_REF, COMMENT_LINES_KEY, newMeasureBuilder().create(150));
     measureRepository.addRawMeasure(FILE_2_REF, COMMENT_LINES_KEY, newMeasureBuilder().create(50));
 
@@ -159,7 +159,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_comment_density_when_no_comment() {
+  public void notComputeCommentDensityWhenNoComment() {
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(100));
     measureRepository.addRawMeasure(FILE_2_REF, NCLOC_KEY, newMeasureBuilder().create(100));
     measureRepository.addRawMeasure(DIRECTORY_REF, NCLOC_KEY, newMeasureBuilder().create(200));
@@ -171,7 +171,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void aggregate_public_api() {
+  public void aggregatePublicApi() {
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_API_KEY, newMeasureBuilder().create(100));
     measureRepository.addRawMeasure(FILE_2_REF, PUBLIC_API_KEY, newMeasureBuilder().create(400));
 
@@ -184,7 +184,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void aggregate_public_undocumented_api() {
+  public void aggregatePublicUndocumentedApi() {
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, newMeasureBuilder().create(100));
     measureRepository.addRawMeasure(FILE_2_REF, PUBLIC_UNDOCUMENTED_API_KEY, newMeasureBuilder().create(400));
 
@@ -198,7 +198,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_public_documented_api_density() {
+  public void computePublicDocumentedApiDensity() {
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_API_KEY, newMeasureBuilder().create(100));
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, newMeasureBuilder().create(50));
 
@@ -214,7 +214,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_public_documented_api_density_when_no_public_api() {
+  public void notComputePublicDocumentedApiDensityWhenNoPublicApi() {
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, newMeasureBuilder().create(50));
     measureRepository.addRawMeasure(FILE_2_REF, PUBLIC_UNDOCUMENTED_API_KEY, newMeasureBuilder().create(100));
 
@@ -224,7 +224,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_public_documented_api_density_when_no_public_undocumented_api() {
+  public void notComputePublicDocumentedApiDensityWhenNoPublicUndocumentedApi() {
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_API_KEY, newMeasureBuilder().create(50));
     measureRepository.addRawMeasure(FILE_2_REF, PUBLIC_API_KEY, newMeasureBuilder().create(100));
 
@@ -234,7 +234,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void not_compute_public_documented_api_density_when_public_api_is_zero() {
+  public void notComputePublicDocumentedApiDensityWhenPublicApiIsZero() {
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_API_KEY, newMeasureBuilder().create(0));
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, newMeasureBuilder().create(50));
 
@@ -247,7 +247,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_100_percent_public_documented_api_density_when_public_undocumented_api_is_zero() {
+  public void compute100PercentPublicDocumentedApiDensityWhenPublicUndocumentedApiIsZero() {
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_API_KEY, newMeasureBuilder().create(100));
     measureRepository.addRawMeasure(FILE_1_REF, PUBLIC_UNDOCUMENTED_API_KEY, newMeasureBuilder().create(0));
 
@@ -263,7 +263,7 @@ public class ReportCommentMeasuresStepTest {
   }
 
   @Test
-  public void compute_nothing_when_no_data() {
+  public void computeNothingWhenNoData() {
     underTest.execute(new TestComputationStepContext());
 
     assertThat(measureRepository.getAddedRawMeasures(FILE_1_REF)).isEmpty();

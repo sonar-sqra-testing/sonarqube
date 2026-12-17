@@ -106,19 +106,19 @@ class PersistReferenceBranchPeriodStepTest {
   }
 
   @Test
-  void execute_shouldDoNothing_whenNotABranch() {
+  void executeShouldDoNothingWhenNotABranch() {
     when(analysisMetadataHolder.isBranch()).thenReturn(false);
     verifyExecuteNotCalled();
   }
 
   @Test
-  void execute_shouldDoNothing_whenNoPeriods() {
+  void executeShouldDoNothingWhenNoPeriods() {
     when(periodHolder.hasPeriod()).thenReturn(false);
     verifyExecuteNotCalled();
   }
 
   @Test
-  void execute_shouldDoNothing_whenNotReferenceBranchPeriod() {
+  void executeShouldDoNothingWhenNotReferenceBranchPeriod() {
     Period period = new Period("not-ref-branch", MAIN_BRANCH, null);
     when(periodHolder.getPeriod()).thenReturn(period);
     when(periodHolder.getPeriodOrigin()).thenReturn(PeriodOrigin.SETTINGS);
@@ -134,7 +134,7 @@ class PersistReferenceBranchPeriodStepTest {
   }
 
   @Test
-  void execute_shouldCreateNewCodePeriod_whenItDoesNotExists() {
+  void executeShouldCreateNewCodePeriodWhenItDoesNotExists() {
     NewCodePeriodDto expectedNewCodePeriod = new NewCodePeriodDto()
       .setBranchUuid(BRANCH_UUID)
       .setProjectUuid(PROJECT_UUID)
@@ -152,7 +152,7 @@ class PersistReferenceBranchPeriodStepTest {
   }
 
   @Test
-  void execute_shouldUpdateNewCodePeriod_whenItExistsAndItChanged() {
+  void executeShouldUpdateNewCodePeriodWhenItExistsAndItChanged() {
     NewCodePeriodDto expectedNewCodePeriod = new NewCodePeriodDto()
       .setBranchUuid(BRANCH_UUID)
       .setProjectUuid(PROJECT_UUID)
@@ -176,7 +176,7 @@ class PersistReferenceBranchPeriodStepTest {
   }
 
   @Test
-  void execute_shouldDoNothing_whenItExistsAndItDidNotChanged() {
+  void executeShouldDoNothingWhenItExistsAndItDidNotChanged() {
     NewCodePeriodDto expectedNewCodePeriod = new NewCodePeriodDto()
       .setBranchUuid(BRANCH_UUID)
       .setProjectUuid(PROJECT_UUID)
