@@ -74,14 +74,14 @@ public class PurgeDatastoresStepTest extends BaseStepTest {
   }
 
   @Test
-  public void call_purge_method_of_the_purge_task_for_project() {
+  public void callPurgeMethodOfThePurgeTaskForProject() {
     Component project = ReportComponent.builder(Component.Type.PROJECT, 1).setUuid(PROJECT_UUID).setKey(PROJECT_KEY).build();
 
     verifyCallPurgeMethodOfThePurgeTask(project);
   }
 
   @Test
-  public void call_purge_method_of_the_purge_task_for_view() {
+  public void callPurgeMethodOfThePurgeTaskForView() {
     Component project = ViewsComponent.builder(Component.Type.VIEW, PROJECT_KEY).setUuid(PROJECT_UUID).build();
 
     verifyCallPurgeMethodOfThePurgeTask(project);
