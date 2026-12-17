@@ -34,14 +34,14 @@ public class ExecuteStatelessInitExtensionsStepTest {
 
 
   @Test
-  public void test_getDescription() {
+  public void getDescriptionReturnsInitialize() {
     ExecuteStatelessInitExtensionsStep underTest = new ExecuteStatelessInitExtensionsStep();
 
     assertThat(underTest.getDescription()).isEqualTo("Initialize");
   }
 
   @Test
-  public void do_nothing_if_no_extensions() {
+  public void doNothingIfNoExtensions() {
     ExecuteStatelessInitExtensionsStep underTest = new ExecuteStatelessInitExtensionsStep();
 
     // no failure
@@ -49,7 +49,7 @@ public class ExecuteStatelessInitExtensionsStepTest {
   }
 
   @Test
-  public void execute_extensions() {
+  public void executeExtensions() {
     StatelessInitExtension ext1 = mock(StatelessInitExtension.class);
     StatelessInitExtension ext2 = mock(StatelessInitExtension.class);
 
@@ -63,7 +63,7 @@ public class ExecuteStatelessInitExtensionsStepTest {
   }
 
   @Test
-  public void fail_if_an_extension_throws_an_exception() {
+  public void failIfAnExtensionThrowsAnException() {
     StatelessInitExtension ext1 = mock(StatelessInitExtension.class);
     StatelessInitExtension ext2 = mock(StatelessInitExtension.class);
     doThrow(new IllegalStateException("BOOM")).when(ext2).onInit();

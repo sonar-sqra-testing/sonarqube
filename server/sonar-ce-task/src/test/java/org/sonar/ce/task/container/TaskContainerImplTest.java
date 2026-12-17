@@ -40,27 +40,27 @@ public class TaskContainerImplTest {
   }
 
   @Test
-  public void constructor_fails_fast_on_null_container() {
+  public void constructorFailsFastOnNullContainer() {
     assertThatThrownBy(() -> new TaskContainerImpl(null, populator))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void constructor_fails_fast_on_null_item() {
+  public void constructorFailsFastOnNullItem() {
     SpringComponentContainer c = new SpringComponentContainer();
     assertThatThrownBy(() -> new TaskContainerImpl(c, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void calls_method_populateContainer_of_passed_in_populator() {
+  public void callsMethodPopulateContainerOfPassedInPopulator() {
     TaskContainerImpl ceContainer = new TaskContainerImpl(parent, populator);
 
     verify(populator).populateContainer(ceContainer);
   }
 
   @Test
-  public void bootup_starts_components_lazily_unless_they_are_annotated_with_EagerStart() {
+  public void bootupStartsComponentsLazilyUnlessTheyAreAnnotatedWithEagerStart() {
     DefaultStartable defaultStartable = new DefaultStartable();
     EagerStartable eagerStartable = new EagerStartable();
     TaskContainerImpl ceContainer = new TaskContainerImpl(parent, container -> {
@@ -76,7 +76,7 @@ public class TaskContainerImplTest {
   }
 
   @Test
-  public void close_stops_started_components() {
+  public void closeStopsStartedComponents() {
     final DefaultStartable defaultStartable = new DefaultStartable();
     final EagerStartable eagerStartable = new EagerStartable();
     TaskContainerImpl ceContainer = new TaskContainerImpl(parent, container -> {

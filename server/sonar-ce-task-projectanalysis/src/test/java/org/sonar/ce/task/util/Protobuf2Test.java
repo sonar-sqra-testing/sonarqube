@@ -45,7 +45,7 @@ public class Protobuf2Test {
   Protobuf2 underTest = Protobuf2.PROTOBUF2;
 
   @Test
-  public void write_to_and_parse_from_file() throws Exception {
+  public void writeToAndParseFromFile() throws Exception {
     File file = temp.newFile();
     try (FileOutputStream output = FILES2.openOutputStream(file, false)) {
       underTest.writeTo(newMetadata(PROJECT_KEY_1), output);
@@ -57,7 +57,7 @@ public class Protobuf2Test {
   }
 
   @Test
-  public void write_to_and_parse_delimited_from_file() throws Exception {
+  public void writeToAndParseDelimitedFromFile() throws Exception {
     File file = temp.newFile();
     try (FileOutputStream output = FILES2.openOutputStream(file, false)) {
       underTest.writeDelimitedTo(newMetadata(PROJECT_KEY_1), output);
@@ -71,7 +71,7 @@ public class Protobuf2Test {
   }
 
   @Test
-  public void writeTo_throws_ISE_on_error() throws Exception {
+  public void writeToThrowsIseOnError() throws Exception {
     try (FailureOutputStream output = new FailureOutputStream()) {
       assertThatThrownBy(() -> underTest.writeTo(newMetadata(PROJECT_KEY_1), output))
         .isInstanceOf(IllegalStateException.class)
@@ -80,7 +80,7 @@ public class Protobuf2Test {
   }
 
   @Test
-  public void writeDelimitedTo_throws_ISE_on_error() throws Exception {
+  public void writeDelimitedToThrowsIseOnError() throws Exception {
     try (FailureOutputStream output = new FailureOutputStream()) {
       assertThatThrownBy(() -> underTest.writeDelimitedTo(newMetadata(PROJECT_KEY_1), output))
         .isInstanceOf(IllegalStateException.class)
@@ -89,7 +89,7 @@ public class Protobuf2Test {
   }
 
   @Test
-  public void parseFrom_throws_ISE_on_error() throws Exception {
+  public void parseFromThrowsIseOnError() throws Exception {
     try (FailureInputStream input = new FailureInputStream()) {
       assertThatThrownBy(() -> underTest.parseFrom(Metadata.parser(), input))
         .isInstanceOf(IllegalStateException.class)
@@ -98,7 +98,7 @@ public class Protobuf2Test {
   }
 
   @Test
-  public void parseDelimitedFrom_throws_ISE_on_error() throws Exception {
+  public void parseDelimitedFromThrowsIseOnError() throws Exception {
     try (FailureInputStream input = new FailureInputStream()) {
       assertThatThrownBy(() -> underTest.parseDelimitedFrom(Metadata.parser(), input))
         .isInstanceOf(IllegalStateException.class)

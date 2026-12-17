@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class CeTaskCanceledExceptionTest {
   @Test
-  public void message_is_based_on_specified_thread_name() {
+  public void messageIsBasedOnSpecifiedThreadName() {
     Thread t = new Thread();
     t.setName(secure().nextAlphabetic(29));
 
@@ -37,7 +37,7 @@ public class CeTaskCanceledExceptionTest {
   }
 
   @Test
-  public void getStatus_returns_CANCELED() {
+  public void getStatusReturnsCanceled() {
     CeTaskCanceledException underTest = new CeTaskCanceledException(new Thread());
 
     assertThat(underTest.getStatus()).isEqualTo(CeActivityDto.Status.CANCELED);

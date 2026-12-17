@@ -34,7 +34,7 @@ public class CeTaskComponentTest {
 
   @Test
   @UseDataProvider("nullOrEmpty")
-  public void constructor_fails_with_NPE_if_uuid_is_null_or_empty(String str) {
+  public void constructorFailsWithNPEIfUuidIsNullOrEmpty(String str) {
     assertThatThrownBy(() -> new CeTask.Component(str, "foo", "bar"))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("uuid can't be null nor empty");
@@ -42,7 +42,7 @@ public class CeTaskComponentTest {
 
   @Test
   @UseDataProvider("nullOrEmpty")
-  public void constructor_considers_empty_as_null_and_accept_it_for_key(String str) {
+  public void constructorConsidersEmptyAsNullAndAcceptItForKey(String str) {
     CeTask.Component underTest = new CeTask.Component("foo", str, "bar");
 
     assertThat(underTest.getKey()).isEmpty();
@@ -50,14 +50,14 @@ public class CeTaskComponentTest {
 
   @Test
   @UseDataProvider("nullOrEmpty")
-  public void constructor_considers_empty_as_null_and_accept_it_for_name(String str) {
+  public void constructorConsidersEmptyAsNullAndAcceptItForName(String str) {
     CeTask.Component underTest = new CeTask.Component("foo", "bar", str);
 
     assertThat(underTest.getName()).isEmpty();
   }
 
   @Test
-  public void equals_is_based_on_all_fields() {
+  public void equalsIsBasedOnAllFields() {
     String uuid = secure().nextAlphabetic(2);
     String key = secure().nextAlphabetic(3);
     String name = secure().nextAlphabetic(4);
@@ -76,7 +76,7 @@ public class CeTaskComponentTest {
   }
 
   @Test
-  public void hashcode_is_based_on_all_fields() {
+  public void hashcodeIsBasedOnAllFields() {
     String uuid = secure().nextAlphabetic(2);
     String key = secure().nextAlphabetic(3);
     String name = secure().nextAlphabetic(4);

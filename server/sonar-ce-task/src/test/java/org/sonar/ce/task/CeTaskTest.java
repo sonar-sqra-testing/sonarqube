@@ -36,7 +36,7 @@ public class CeTaskTest {
 
   @Test
   @UseDataProvider("oneAndOnlyOneOfComponentAndEntity")
-  public void build_fails_with_IAE_if_only_one_of_component_and_main_component_is_non_null(CeTask.Component component, CeTask.Component entity) {
+  public void buildFailsWithIAEIfOnlyOneOfComponentAndMainComponentIsNonNull(CeTask.Component component, CeTask.Component entity) {
     underTest.setType("TYPE_1");
     underTest.setUuid("UUID_1");
     underTest.setComponent(component);
@@ -57,7 +57,7 @@ public class CeTaskTest {
   }
 
   @Test
-  public void verify_getters() {
+  public void verifyGetters() {
     CeTask.Component component = new CeTask.Component("COMPONENT_UUID_1", "COMPONENT_KEY_1", "The component");
     CeTask.Component entity = new CeTask.Component("ENTITY_UUID_1", "ENTITY_KEY_1", "The entity");
     CeTask.User submitter = new CeTask.User("UUID_USER_1", "LOGIN_1");
@@ -82,7 +82,7 @@ public class CeTaskTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     CeTask.Component component = new CeTask.Component("COMPONENT_UUID_1", "COMPONENT_KEY_1", "The component");
     CeTask.Component entity = new CeTask.Component("ENTITY_UUID_1", "ENTITY_KEY_1", "The entity");
     underTest.setType("TYPE_1");
@@ -105,7 +105,7 @@ public class CeTaskTest {
   }
 
   @Test
-  public void empty_in_submitterLogin_is_considered_as_null() {
+  public void emptyInSubmitterLoginIsConsideredAsNull() {
     CeTask ceTask = underTest.setUuid("uuid").setType("type")
       .setSubmitter(new CeTask.User("USER_ID", ""))
       .build();
@@ -114,7 +114,7 @@ public class CeTaskTest {
   }
 
   @Test
-  public void equals_and_hashCode_on_uuid() {
+  public void equalsAndHashCodeOnUuid() {
     underTest.setType("TYPE_1").setUuid("UUID_1");
     CeTask task1 = underTest.build();
     CeTask task1bis = underTest.build();
@@ -129,7 +129,7 @@ public class CeTaskTest {
   }
 
   @Test
-  public void setCharacteristics_null_is_considered_as_empty() {
+  public void setCharacteristicsNullIsConsideredAsEmpty() {
     CeTask task = underTest.setType("TYPE_1").setUuid("UUID_1")
       .setCharacteristics(null)
       .build();
@@ -137,7 +137,7 @@ public class CeTaskTest {
   }
 
   @Test
-  public void verify_submitter_getters() {
+  public void verifySubmitterGetters() {
     CeTask.User user = new CeTask.User("UUID", "LOGIN");
 
     assertThat(user.uuid()).isEqualTo("UUID");
@@ -145,7 +145,7 @@ public class CeTaskTest {
   }
 
   @Test
-  public void submitter_equals_and_hashCode_on_uuid() {
+  public void submitterEqualsAndHashCodeOnUuid() {
     CeTask.User user1 = new CeTask.User("UUID_1", null);
     CeTask.User user1bis = new CeTask.User("UUID_1", null);
     CeTask.User user2 = new CeTask.User("UUID_2", null);

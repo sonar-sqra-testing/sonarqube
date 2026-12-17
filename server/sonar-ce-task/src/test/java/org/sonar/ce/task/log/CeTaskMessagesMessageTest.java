@@ -29,28 +29,28 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class CeTaskMessagesMessageTest {
 
   @Test
-  public void constructor_throws_IAE_if_text_is_null() {
+  public void constructorThrowsIaeIfTextIsNull() {
     assertThatThrownBy(() -> new Message(null, 12L))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Text can't be null");
   }
 
   @Test
-  public void constructor_throws_IAE_if_text_is_empty() {
+  public void constructorThrowsIaeIfTextIsEmpty() {
     assertThatThrownBy(() -> new Message("", 12L))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Text can't be empty");
   }
 
   @Test
-  public void constructor_throws_IAE_if_timestamp_is_less_than_0() {
+  public void constructorThrowsIaeIfTimestampIsLessThan0() {
     assertThatThrownBy(() -> new Message("bar", -1))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Timestamp can't be less than 0");
   }
 
   @Test
-  public void equals_is_based_on_text_and_timestamp() {
+  public void equalsIsBasedOnTextAndTimestamp() {
     long timestamp = 10_000_000_000L;
     String text = secure().nextAlphabetic(23);
     Message underTest = new Message(text, timestamp);
@@ -65,7 +65,7 @@ public class CeTaskMessagesMessageTest {
   }
 
   @Test
-  public void hashsode_is_based_on_text_and_timestamp() {
+  public void hashcodeIsBasedOnTextAndTimestamp() {
     long timestamp = 10_000_000_000L;
     String text = secure().nextAlphabetic(23);
     Message underTest = new Message(text, timestamp);

@@ -31,14 +31,14 @@ public class MutableTaskResultHolderImplTest {
   private MutableTaskResultHolder underTest = new MutableTaskResultHolderImpl();
 
   @Test
-  public void getResult_throws_ISE_if_no_CeTaskResult_is_set() {
+  public void getResultThrowsIseIfNoCeTaskResultIsSet() {
     assertThatThrownBy(() -> underTest.getResult())
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("No CeTaskResult has been set in the holder");
   }
 
   @Test
-  public void getResult_returns_object_set_with_setResult() {
+  public void getResultReturnsObjectSetWithSetResult() {
     CeTaskResult taskResult = mock(CeTaskResult.class);
 
     underTest.setResult(taskResult);
@@ -47,14 +47,14 @@ public class MutableTaskResultHolderImplTest {
   }
 
   @Test
-  public void setResult_throws_NPE_if_CeTaskResult_argument_is_null() {
+  public void setResultThrowsNpeIfCeTaskResultArgumentIsNull() {
     assertThatThrownBy(() -> underTest.setResult(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("taskResult can not be null");
   }
 
   @Test
-  public void setResult_throws_ISE_if_called_twice() {
+  public void setResultThrowsIseIfCalledTwice() {
     underTest.setResult(mock(CeTaskResult.class));
 
     assertThatThrownBy(() -> underTest.setResult(mock(CeTaskResult.class)))

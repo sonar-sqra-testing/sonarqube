@@ -32,13 +32,13 @@ public class CeTaskTimeoutExceptionTest {
   private CeTaskTimeoutException underTest = new CeTaskTimeoutException(message);
 
   @Test
-  public void verify_message_and_type() {
+  public void verifyMessageAndType() {
     assertThat(underTest.getMessage()).isEqualTo(message);
     assertThat(underTest.getType()).isEqualTo("TIMEOUT");
   }
 
   @Test
-  public void getStatus_returns_FAILED() {
+  public void getStatusReturnsFailed() {
     assertThat(underTest.getStatus()).isEqualTo(CeActivityDto.Status.FAILED);
   }
 

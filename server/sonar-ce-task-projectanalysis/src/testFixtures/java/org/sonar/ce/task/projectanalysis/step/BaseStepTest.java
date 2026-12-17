@@ -33,7 +33,7 @@ public abstract class BaseStepTest {
   protected abstract ComputationStep step();
 
   @Test
-  public void test_metadata() {
+  public void testMetadata() {
     assertThat(step().toString()).isNotEmpty();
     assertThat(step().getDescription()).isNotEmpty();
   }
