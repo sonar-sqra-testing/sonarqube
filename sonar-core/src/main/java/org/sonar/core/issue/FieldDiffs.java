@@ -23,7 +23,6 @@ import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Base64;
-import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -55,7 +54,7 @@ public class FieldDiffs implements Serializable {
 
   private String issueKey = null;
   private String userUuid = null;
-  private Date creationDate = null;
+  private java.util.Date creationDate = null;
   private String externalUser = null;
   private String webhookSource = null;
 
@@ -84,11 +83,11 @@ public class FieldDiffs implements Serializable {
     return this;
   }
 
-  public Date creationDate() {
+  public java.util.Date creationDate() {
     return creationDate;
   }
 
-  public FieldDiffs setCreationDate(Date creationDate) {
+  public FieldDiffs setCreationDate(java.util.Date creationDate) {
     this.creationDate = creationDate;
     return this;
   }

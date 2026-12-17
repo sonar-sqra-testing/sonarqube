@@ -20,7 +20,6 @@
 package org.sonar.core.issue;
 
 import java.io.Serializable;
-import java.util.Date;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
 import javax.annotation.Nullable;
@@ -30,13 +29,13 @@ import static java.util.Objects.requireNonNull;
 public class IssueChangeContext implements Serializable {
 
   private final String userUuid;
-  private final Date date;
+  private final java.util.Date date;
   private final boolean scan;
   private final boolean refreshMeasures;
   private final String externalUser;
   private final String webhookSource;
 
-  private IssueChangeContext(Date date, boolean scan, boolean refreshMeasures, @Nullable String userUuid, @Nullable String externalUser,
+  private IssueChangeContext(java.util.Date date, boolean scan, boolean refreshMeasures, @Nullable String userUuid, @Nullable String externalUser,
     @Nullable String webhookSource) {
     this.userUuid = userUuid;
     this.date = requireNonNull(date);
@@ -51,7 +50,7 @@ public class IssueChangeContext implements Serializable {
     return userUuid;
   }
 
-  public Date date() {
+  public java.util.Date date() {
     return date;
   }
 
@@ -95,17 +94,17 @@ public class IssueChangeContext implements Serializable {
     return new IssueChangeContextBuilder();
   }
 
-  public static IssueChangeContextBuilder issueChangeContextByScanBuilder(Date date) {
+  public static IssueChangeContextBuilder issueChangeContextByScanBuilder(java.util.Date date) {
     return newBuilder().withScan().setUserUuid(null).setDate(date);
   }
 
-  public static IssueChangeContextBuilder issueChangeContextByUserBuilder(Date date, @Nullable String userUuid) {
+  public static IssueChangeContextBuilder issueChangeContextByUserBuilder(java.util.Date date, @Nullable String userUuid) {
     return newBuilder().setUserUuid(userUuid).setDate(date);
   }
 
   public static final class IssueChangeContextBuilder {
     private String userUuid;
-    private Date date;
+    private java.util.Date date;
     private boolean scan = false;
     private boolean refreshMeasures = false;
     private String externalUser;
@@ -119,7 +118,7 @@ public class IssueChangeContext implements Serializable {
       return this;
     }
 
-    public IssueChangeContextBuilder setDate(Date date) {
+    public IssueChangeContextBuilder setDate(java.util.Date date) {
       this.date = date;
       return this;
     }

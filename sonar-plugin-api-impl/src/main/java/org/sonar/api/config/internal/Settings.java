@@ -21,7 +21,6 @@ package org.sonar.api.config.internal;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -42,6 +41,8 @@ import static org.apache.commons.lang3.Strings.CS;
 /**
  * Implementation of the deprecated Settings interface
  */
+// NOTE java.util.Date is used fully qualified (not imported) below because this class overrides methods of the
+// public plugin API that still return that type; switching to java.time would be a breaking change for plugins
 @SuppressWarnings("java:S2176") // part of the public plugin API: renaming would be a breaking change for plugins
 public abstract class Settings extends org.sonar.api.config.Settings {
 
@@ -197,14 +198,14 @@ public abstract class Settings extends org.sonar.api.config.Settings {
   }
 
   /**
-   * Effective value as {@link Date}, without time fields. Format is {@link DateUtils#DATE_FORMAT}.
+   * Effective value as {@link java.util.Date}, without time fields. Format is {@link DateUtils#DATE_FORMAT}.
    *
-   * @return the value as a {@link Date}. If the property does not have value nor default value, then {@code null} is returned.
+   * @return the value as a {@link java.util.Date}. If the property does not have value nor default value, then {@code null} is returned.
    * @throws RuntimeException if value is not empty and is not in accordance with {@link DateUtils#DATE_FORMAT}.
    */
   @CheckForNull
   @Override
-  public Date getDate(String key) {
+  public java.util.Date getDate(String key) {
     String value = getString(key);
     if (StringUtils.isNotEmpty(value)) {
       return DateUtils.parseDate(value);
@@ -213,14 +214,14 @@ public abstract class Settings extends org.sonar.api.config.Settings {
   }
 
   /**
-   * Effective value as {@link Date}, with time fields. Format is {@link DateUtils#DATETIME_FORMAT}.
+   * Effective value as {@link java.util.Date}, with time fields. Format is {@link DateUtils#DATETIME_FORMAT}.
    *
-   * @return the value as a {@link Date}. If the property does not have value nor default value, then {@code null} is returned.
+   * @return the value as a {@link java.util.Date}. If the property does not have value nor default value, then {@code null} is returned.
    * @throws RuntimeException if value is not empty and is not in accordance with {@link DateUtils#DATETIME_FORMAT}.
    */
   @CheckForNull
   @Override
-  public Date getDateTime(String key) {
+  public java.util.Date getDateTime(String key) {
     String value = getString(key);
     if (StringUtils.isNotEmpty(value)) {
       return DateUtils.parseDateTime(value);
@@ -422,7 +423,7 @@ public abstract class Settings extends org.sonar.api.config.Settings {
   /**
    * @see #setProperty(String, String)
    */
-  public Settings setProperty(String key, @Nullable Date date) {
+  public Settings setProperty(String key, @Nullable java.util.Date date) {
     return setProperty(key, date, false);
   }
 
@@ -443,7 +444,7 @@ public abstract class Settings extends org.sonar.api.config.Settings {
   /**
    * @see #setProperty(String, String)
    */
-  public Settings setProperty(String key, @Nullable Date date, boolean includeTime) {
+  public Settings setProperty(String key, @Nullable java.util.Date date, boolean includeTime) {
     if (date == null) {
       return removeProperty(key);
     }

@@ -27,7 +27,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -94,11 +93,11 @@ public class DefaultIssue implements Issue, Trackable {
   private boolean isFromExternalRuleEngine = false;
 
   // FUNCTIONAL DATES
-  private Date creationDate = null;
-  private Date updateDate = null;
-  private Date closeDate = null;
+  private java.util.Date creationDate = null;
+  private java.util.Date updateDate = null;
+  private java.util.Date closeDate = null;
   // The date the issue was first inserted into the DB, i.e., the analysis date when it was first discovered (regardless of any SCM backdating).
-  private Date detectionDate = null;
+  private java.util.Date detectionDate = null;
 
   // Current changes
   private FieldDiffs currentChange = null;
@@ -432,43 +431,43 @@ public class DefaultIssue implements Issue, Trackable {
   }
 
   @Override
-  public Date creationDate() {
+  public java.util.Date creationDate() {
     return creationDate;
   }
 
-  public DefaultIssue setCreationDate(Date d) {
+  public DefaultIssue setCreationDate(java.util.Date d) {
     this.creationDate = truncateToSeconds(d);
     return this;
   }
 
   @CheckForNull
-  public Date detectionDate() {
+  public java.util.Date detectionDate() {
     return detectionDate;
   }
 
-  public DefaultIssue setDetectionDate(@Nullable Date d) {
+  public DefaultIssue setDetectionDate(@Nullable java.util.Date d) {
     this.detectionDate = truncateToSeconds(d);
     return this;
   }
 
   @Override
   @CheckForNull
-  public Date updateDate() {
+  public java.util.Date updateDate() {
     return updateDate;
   }
 
-  public DefaultIssue setUpdateDate(@Nullable Date d) {
+  public DefaultIssue setUpdateDate(@Nullable java.util.Date d) {
     this.updateDate = truncateToSeconds(d);
     return this;
   }
 
   @Override
   @CheckForNull
-  public Date closeDate() {
+  public java.util.Date closeDate() {
     return closeDate;
   }
 
-  public DefaultIssue setCloseDate(@Nullable Date d) {
+  public DefaultIssue setCloseDate(@Nullable java.util.Date d) {
     this.closeDate = truncateToSeconds(d);
     return this;
   }
@@ -840,7 +839,7 @@ public class DefaultIssue implements Issue, Trackable {
   }
 
   @Override
-  public Date getUpdateDate() {
+  public java.util.Date getUpdateDate() {
     return updateDate;
   }
 }

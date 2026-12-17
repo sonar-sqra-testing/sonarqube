@@ -19,9 +19,9 @@
  */
 package org.sonar.server.qualityprofile;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -84,7 +84,7 @@ public class QProfileFactoryImpl implements QProfileFactory {
       throw BadRequestException.create("quality_profiles.profile_name_cant_be_blank");
     }
     checkRequest(!QualityProfileDisplayNames.isReservedName(name.getName()), "Name '%s' is reserved", name.getName());
-    Date now = new Date(system2.now());
+    java.util.Date now = java.util.Date.from(Instant.ofEpochMilli(system2.now()));
     QProfileDto dto = new QProfileDto()
       .setKee(uuidFactory.create())
       .setRulesProfileUuid(uuidFactory.create())

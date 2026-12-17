@@ -19,7 +19,6 @@
  */
 package org.sonar.core.i18n;
 
-import java.util.Date;
 import java.util.Locale;
 import javax.annotation.Nullable;
 import org.sonar.api.ce.ComputeEngineSide;
@@ -69,7 +68,7 @@ public interface I18n {
    * @see I18n#age(java.util.Locale, long durationInMillis)
    * @since 4.2
    */
-  String age(Locale locale, Date fromDate, Date toDate);
+  String age(Locale locale, java.util.Date fromDate, java.util.Date toDate);
 
   /**
    * Reports the distance in time a date and now.
@@ -77,7 +76,7 @@ public interface I18n {
    * @see I18n#age(java.util.Locale, java.util.Date, java.util.Date)
    * @since 4.2
    */
-  String ageFromNow(Locale locale, Date date);
+  String ageFromNow(Locale locale, java.util.Date date);
 
   /**
    * Return the formatted datetime.
@@ -88,7 +87,7 @@ public interface I18n {
    *
    * @since 4.2
    */
-  String formatDateTime(Locale locale, Date date);
+  String formatDateTime(Locale locale, java.util.Date date);
 
   /**
    * Return the formatted date.
@@ -98,7 +97,7 @@ public interface I18n {
    *
    * @since 4.2
    */
-  String formatDate(Locale locale, Date date);
+  String formatDate(Locale locale, java.util.Date date);
 
   /**
    * Return the formatted decimal, with always one fraction digit.

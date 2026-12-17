@@ -21,8 +21,8 @@ package org.sonar.server.qualityprofile.builtin;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.time.Instant;
 import java.util.Comparator;
-import java.util.Date;
 import javax.annotation.CheckForNull;
 import org.sonar.api.notifications.Notification;
 import org.sonar.api.platform.Server;
@@ -67,9 +67,9 @@ public class BuiltInQPChangeNotificationTemplate implements EmailTemplate {
           .append("&name=")
           .append(encode(profileName))
           .append("&since=")
-          .append(formatDate(new Date(profile.getStartDate())))
+          .append(formatDate(java.util.Date.from(Instant.ofEpochMilli(profile.getStartDate()))))
           .append("&to=")
-          .append(formatDate(new Date(profile.getEndDate())))
+          .append(formatDate(java.util.Date.from(Instant.ofEpochMilli(profile.getEndDate()))))
           .append("\n");
         int newRules = profile.getNewRules();
         if (newRules > 0) {

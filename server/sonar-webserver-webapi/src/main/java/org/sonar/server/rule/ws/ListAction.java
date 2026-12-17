@@ -20,7 +20,7 @@
 package org.sonar.server.rule.ws;
 
 import com.google.common.collect.Maps;
-import java.util.Date;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -121,7 +121,12 @@ public class ListAction implements RulesWsAction {
       .setQProfile(getQProfile(dbSession, request))
       .setPage(request.mandatoryParamAsInt(PAGE))
       .setPageSize(request.mandatoryParamAsInt(PAGE_SIZE))
-      .setAvailableSince(request.paramAsDate(PARAM_AVAILABLE_SINCE));
+      .setAvailableSince(toInstant(request.paramAsDate(PARAM_AVAILABLE_SINCE)));
+  }
+
+  @Nullable
+  private static Instant toInstant(@Nullable java.util.Date date) {
+    return date == null ? null : date.toInstant();
   }
 
   @Nullable
@@ -159,7 +164,7 @@ public class ListAction implements RulesWsAction {
   private static RuleListQuery buildRuleListQuery(WsRequest wsRequest) {
     return newRuleListQueryBuilder()
       .profileUuid(wsRequest.qProfile != null ? wsRequest.qProfile.getRulesProfileUuid() : null)
-      .createdAt(wsRequest.availableSince != null ? wsRequest.availableSince.getTime() : null)
+      .createdAt(wsRequest.availableSince != null ? wsRequest.availableSince.toEpochMilli() : null)
       .sortField(wsRequest.sortField)
       .sortDirection(wsRequest.ascendingSort ? "asc" : "desc")
       .build();
@@ -193,7 +198,7 @@ public class ListAction implements RulesWsAction {
     private QProfileDto qProfile = null;
     private int page = 1;
     private int pageSize = 100;
-    private Date availableSince = null;
+    private Instant availableSince = null;
 
     public WsRequest setSortField(String sortField) {
       this.sortField = sortField;
@@ -220,7 +225,7 @@ public class ListAction implements RulesWsAction {
       return this;
     }
 
-    public WsRequest setAvailableSince(@Nullable Date availableSince) {
+    public WsRequest setAvailableSince(@Nullable Instant availableSince) {
       this.availableSince = availableSince;
       return this;
     }
