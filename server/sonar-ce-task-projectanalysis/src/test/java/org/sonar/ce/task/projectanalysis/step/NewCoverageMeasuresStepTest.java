@@ -102,7 +102,7 @@ public class NewCoverageMeasuresStepTest {
     .setFileAttributes(new FileAttributes(false, null, 1)).build();
 
   @Test
-  public void no_measure_for_PROJECT_component() {
+  public void noMeasureForProjectComponent() {
     treeRootHolder.setRoot(ReportComponent.builder(Component.Type.PROJECT, ROOT_REF).build());
 
     underTest.execute(new TestComputationStepContext());
@@ -111,7 +111,7 @@ public class NewCoverageMeasuresStepTest {
   }
 
   @Test
-  public void no_measure_for_DIRECTORY_component() {
+  public void noMeasureForDirectoryComponent() {
     treeRootHolder.setRoot(ReportComponent.builder(Component.Type.DIRECTORY, DIRECTORY_1_REF).build());
 
     underTest.execute(new TestComputationStepContext());
@@ -120,7 +120,7 @@ public class NewCoverageMeasuresStepTest {
   }
 
   @Test
-  public void no_measure_for_unit_test_FILE_component() {
+  public void noMeasureForUnitTestFileComponent() {
     treeRootHolder.setRoot(ReportComponent.builder(Component.Type.FILE, FILE_1_REF).setFileAttributes(new FileAttributes(true, null, 1)).build());
 
     underTest.execute(new TestComputationStepContext());
@@ -129,7 +129,7 @@ public class NewCoverageMeasuresStepTest {
   }
 
   @Test
-  public void no_measures_for_FILE_component_without_code() {
+  public void noMeasuresForFileComponentWithoutCode() {
     treeRootHolder.setRoot(ReportComponent.builder(Component.Type.FILE, FILE_1_REF).setFileAttributes(new FileAttributes(false, null, 1)).build());
 
     underTest.execute(new TestComputationStepContext());
@@ -138,7 +138,7 @@ public class NewCoverageMeasuresStepTest {
   }
 
   @Test
-  public void zero_measures_when_nothing_has_changed() {
+  public void zeroMeasuresWhenNothingHasChanged() {
     treeRootHolder.setRoot(FILE_COMPONENT);
     when(newLinesRepository.newLinesAvailable()).thenReturn(true);
     when(newLinesRepository.getNewLines(FILE_COMPONENT)).thenReturn(Optional.of(Collections.emptySet()));
@@ -150,21 +150,21 @@ public class NewCoverageMeasuresStepTest {
 
     underTest.execute(new TestComputationStepContext());
 
-    verify_only_zero_measures_on_new_lines_and_conditions_measures(FILE_COMPONENT);
+    verifyOnlyZeroMeasuresOnNewLinesAndConditionsMeasures(FILE_COMPONENT);
   }
 
   @Test
-  public void zero_measures_for_FILE_component_without_CoverageData() {
+  public void zeroMeasuresForFileComponentWithoutCoverageData() {
     treeRootHolder.setRoot(FILE_1);
     setNewLines(FILE_1);
 
     underTest.execute(new TestComputationStepContext());
 
-    verify_only_zero_measures_on_new_lines_and_conditions_measures(FILE_1);
+    verifyOnlyZeroMeasuresOnNewLinesAndConditionsMeasures(FILE_1);
   }
 
   @Test
-  public void verify_computation_of_measures_for_new_lines_for_FILE() {
+  public void verifyComputationOfMeasuresForNewLinesForFile() {
     when(newLinesRepository.newLinesAvailable()).thenReturn(true);
 
     treeRootHolder.setRoot(FILE_COMPONENT);
@@ -186,13 +186,13 @@ public class NewCoverageMeasuresStepTest {
   }
 
   @Test
-  public void verify_computation_of_measures_for_new_conditions_for_FILE() {
+  public void verifyComputationOfMeasuresForNewConditionsForFile() {
     when(newLinesRepository.newLinesAvailable()).thenReturn(true);
-    verify_computation_of_measures_for_new_conditions();
+    verifyComputationOfMeasuresForNewConditions();
   }
 
   @Test
-  public void verify_aggregation_of_measures_for_new_conditions() {
+  public void verifyAggregationOfMeasuresForNewConditions() {
     when(newLinesRepository.newLinesAvailable()).thenReturn(true);
 
     treeRootHolder.setRoot(MULTIPLE_FILES_TREE);
@@ -252,7 +252,7 @@ public class NewCoverageMeasuresStepTest {
   }
 
   @Test
-  public void verify_aggregates_variations_for_new_code_line_and_branch_Coverage() {
+  public void verifyAggregatesVariationsForNewCodeLineAndBranchCoverage() {
     LinesAndConditionsWithUncoveredMetricKeys metricKeys = new LinesAndConditionsWithUncoveredMetricKeys(
       CoreMetrics.NEW_LINES_TO_COVER_KEY, CoreMetrics.NEW_CONDITIONS_TO_COVER_KEY,
       CoreMetrics.NEW_UNCOVERED_LINES_KEY, CoreMetrics.NEW_UNCOVERED_CONDITIONS_KEY);
@@ -260,10 +260,10 @@ public class NewCoverageMeasuresStepTest {
     String lineCoverageKey = CoreMetrics.NEW_LINE_COVERAGE_KEY;
     String branchCoverageKey = CoreMetrics.NEW_BRANCH_COVERAGE_KEY;
 
-    verify_aggregates_variations(metricKeys, codeCoverageKey, lineCoverageKey, branchCoverageKey);
+    verifyAggregatesVariations(metricKeys, codeCoverageKey, lineCoverageKey, branchCoverageKey);
   }
 
-  private void verify_aggregates_variations(LinesAndConditionsWithUncoveredMetricKeys metricKeys, String codeCoverageKey, String lineCoverageKey, String branchCoverageKey) {
+  private void verifyAggregatesVariations(LinesAndConditionsWithUncoveredMetricKeys metricKeys, String codeCoverageKey, String lineCoverageKey, String branchCoverageKey) {
     treeRootHolder.setRoot(MULTIPLE_FILES_TREE);
     measureRepository
       .addRawMeasure(FILE_1_REF, metricKeys.lines(), createMeasure(3000))
@@ -307,7 +307,7 @@ public class NewCoverageMeasuresStepTest {
     assertThat(toEntries(measureRepository.getAddedRawMeasures(ROOT_REF))).containsOnly(modulesAndProjectEntries);
   }
 
-  private void verify_only_zero_measures_on_new_lines_and_conditions_measures(Component component) {
+  private void verifyOnlyZeroMeasuresOnNewLinesAndConditionsMeasures(Component component) {
     assertThat(toEntries(measureRepository.getAddedRawMeasures(component.getReportAttributes().getRef()))).containsOnly(
       entryOf(NEW_LINES_TO_COVER_KEY, createMeasure(0)),
       entryOf(NEW_UNCOVERED_LINES_KEY, createMeasure(0)),
@@ -327,7 +327,7 @@ public class NewCoverageMeasuresStepTest {
     }
   }
 
-  private void verify_computation_of_measures_for_new_conditions() {
+  private void verifyComputationOfMeasuresForNewConditions() {
     treeRootHolder.setRoot(FILE_COMPONENT);
     defineNewLinesAndLineCoverage(FILE_COMPONENT, new LineCoverageValues(3, 4, 1), new LineCoverageValues(0, 3, 2));
 

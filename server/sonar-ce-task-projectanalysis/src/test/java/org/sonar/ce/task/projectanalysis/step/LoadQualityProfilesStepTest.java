@@ -50,7 +50,7 @@ class LoadQualityProfilesStepTest {
   private final LoadQualityProfilesStep underTest = new LoadQualityProfilesStep(batchReportReader, activeRulesHolder, ruleRepository);
 
   @Test
-  void feed_active_rules() {
+  void feedActiveRules() {
     ruleRepository.add(XOO_X1)
       .setPluginKey("xoo");
     ruleRepository.add(XOO_X2)
@@ -95,7 +95,7 @@ class LoadQualityProfilesStepTest {
   }
 
   @Test
-  void ignore_rules_with_status_REMOVED() {
+  void ignoreRulesWithStatusRemoved() {
     ruleRepository.add(new DumbRule(XOO_X1).setStatus(RuleStatus.REMOVED));
 
     ScannerReport.ActiveRule.Builder batch1 = ScannerReport.ActiveRule.newBuilder()
@@ -109,7 +109,7 @@ class LoadQualityProfilesStepTest {
   }
 
   @Test
-  void ignore_not_found_rules() {
+  void ignoreNotFoundRules() {
     ScannerReport.ActiveRule.Builder batch1 = ScannerReport.ActiveRule.newBuilder()
       .setRuleRepository(XOO_X1.repository()).setRuleKey(XOO_X1.rule())
       .setSeverity(Constants.Severity.BLOCKER);

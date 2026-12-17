@@ -63,12 +63,12 @@ public class LoadChangedIssuesStepTest {
   }
 
   @Test
-  public void getDescription_shouldReturnDescription() {
+  public void getDescriptionShouldReturnDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Load changed issues for indexing");
   }
 
   @Test
-  public void execute_whenIssueIsNew_shouldLoadIssue() {
+  public void executeWhenIssueIsNewShouldLoadIssue() {
     protoIssueCache.newAppender()
       .append(newDefaultIssue().setNew(true))
       .close();
@@ -79,7 +79,7 @@ public class LoadChangedIssuesStepTest {
   }
 
   @Test
-  public void execute_whenIssueIssCopied_shouldLoadIssue() {
+  public void executeWhenIssueIssCopiedShouldLoadIssue() {
     protoIssueCache.newAppender()
       .append(newDefaultIssue().setCopied(true))
       .close();
@@ -90,7 +90,7 @@ public class LoadChangedIssuesStepTest {
   }
 
   @Test
-  public void execute_whenIssueIsChanged_shouldLoadIssue() {
+  public void executeWhenIssueIsChangedShouldLoadIssue() {
     protoIssueCache.newAppender()
       .append(newDefaultIssue().setChanged(true))
       .close();
@@ -101,7 +101,7 @@ public class LoadChangedIssuesStepTest {
   }
 
   @Test
-  public void execute_whenIssueIsNoLongerNewCodeReferenceIssue_shouldLoadIssue() {
+  public void executeWhenIssueIsNoLongerNewCodeReferenceIssueShouldLoadIssue() {
     when(periodHolder.hasPeriod()).thenReturn(true);
     when(periodHolder.getPeriod()).thenReturn(new Period("REFERENCE_BRANCH", null, null));
 
@@ -119,7 +119,7 @@ public class LoadChangedIssuesStepTest {
   }
 
   @Test
-  public void execute_whenIssueIsToBeMigratedAsNewCodeReferenceIssue_shouldLoadIssue() {
+  public void executeWhenIssueIsToBeMigratedAsNewCodeReferenceIssueShouldLoadIssue() {
     when(periodHolder.hasPeriod()).thenReturn(true);
     when(periodHolder.getPeriod()).thenReturn(new Period("REFERENCE_BRANCH", null, null));
 

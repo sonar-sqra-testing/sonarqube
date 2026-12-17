@@ -74,12 +74,12 @@ public class LoadDuplicationsFromReportStepTest {
     reportReader, duplicationRepository);
 
   @Test
-  public void verify_description() {
+  public void verifyDescription() {
     assertThat(underTest.getDescription()).isEqualTo("Load duplications");
   }
 
   @Test
-  public void loads_duplication_without_otherFileRef_as_inner_duplication() {
+  public void loadsDuplicationWithoutOtherFileRefAsInnerDuplication() {
     reportReader.putDuplications(FILE_2_REF, createDuplication(singleLineTextRange(LINE), createInnerDuplicate(LINE + 1)));
 
     TestComputationStepContext context = new TestComputationStepContext();
@@ -91,7 +91,7 @@ public class LoadDuplicationsFromReportStepTest {
   }
 
   @Test
-  public void loads_duplication_with_otherFileRef_as_inProject_duplication() {
+  public void loadsDuplicationWithOtherFileRefAsInProjectDuplication() {
     reportReader.putDuplications(FILE_1_REF, createDuplication(singleLineTextRange(LINE), createInProjectDuplicate(FILE_2_REF, LINE + 1)));
 
     TestComputationStepContext context = new TestComputationStepContext();
@@ -103,7 +103,7 @@ public class LoadDuplicationsFromReportStepTest {
   }
 
   @Test
-  public void loads_duplication_with_otherFileRef_as_InExtendedProject_duplication() {
+  public void loadsDuplicationWithOtherFileRefAsInExtendedProjectDuplication() {
     Branch branch = mock(Branch.class);
     when(branch.getType()).thenReturn(BranchType.PULL_REQUEST);
     analysisMetadataHolder.setBranch(branch);
@@ -120,7 +120,7 @@ public class LoadDuplicationsFromReportStepTest {
   }
 
   @Test
-  public void loads_multiple_duplications_with_multiple_duplicates() {
+  public void loadsMultipleDuplicationsWithMultipleDuplicates() {
     reportReader.putDuplications(
       FILE_2_REF,
       createDuplication(
@@ -152,7 +152,7 @@ public class LoadDuplicationsFromReportStepTest {
   }
 
   @Test
-  public void loads_never_consider_originals_from_batch_on_same_lines_as_the_equals() {
+  public void loadsNeverConsiderOriginalsFromBatchOnSameLinesAsTheEquals() {
     reportReader.putDuplications(
       FILE_2_REF,
       createDuplication(
@@ -180,7 +180,7 @@ public class LoadDuplicationsFromReportStepTest {
   }
 
   @Test
-  public void loads_duplication_with_otherFileRef_throws_IAE_if_component_does_not_exist() {
+  public void loadsDuplicationWithOtherFileRefThrowsIaeIfComponentDoesNotExist() {
     int line = 2;
     reportReader.putDuplications(FILE_1_REF, createDuplication(singleLineTextRange(line), createInProjectDuplicate(666, line + 1)));
 
@@ -191,7 +191,7 @@ public class LoadDuplicationsFromReportStepTest {
   }
 
   @Test
-  public void loads_duplication_with_otherFileRef_throws_IAE_if_references_itself() {
+  public void loadsDuplicationWithOtherFileRefThrowsIaeIfReferencesItself() {
     int line = 2;
     reportReader.putDuplications(FILE_1_REF, createDuplication(singleLineTextRange(line), createInProjectDuplicate(FILE_1_REF, line + 1)));
 

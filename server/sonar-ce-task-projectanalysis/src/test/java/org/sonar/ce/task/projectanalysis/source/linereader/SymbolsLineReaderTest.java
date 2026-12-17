@@ -70,7 +70,7 @@ public class SymbolsLineReaderTest {
   private DbFileSources.Line.Builder line4 = sourceData.addLinesBuilder().setSource("line4").setLine(4);
 
   @Test
-  public void read_nothing() {
+  public void readNothing() {
     SymbolsLineReader symbolsLineReader = newReader();
 
     assertThat(symbolsLineReader.read(line1)).isEmpty();
@@ -79,7 +79,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void read_symbols() {
+  public void readSymbols() {
     SymbolsLineReader symbolsLineReader = newReader(newSymbol(
       newSingleLineTextRangeWithExpectedLabel(LINE_1, OFFSET_2, OFFSET_4, RANGE_LABEL_1),
       newSingleLineTextRangeWithExpectedLabel(LINE_3, OFFSET_1, OFFSET_3, RANGE_LABEL_2)));
@@ -94,7 +94,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void read_symbols_with_reference_on_same_line() {
+  public void readSymbolsWithReferenceOnSameLine() {
     SymbolsLineReader symbolsLineReader = newReader(newSymbol(
       newSingleLineTextRangeWithExpectedLabel(LINE_1, OFFSET_0, OFFSET_1, RANGE_LABEL_1),
       newSingleLineTextRangeWithExpectedLabel(LINE_1, OFFSET_2, OFFSET_3, RANGE_LABEL_2)));
@@ -105,7 +105,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void read_symbols_with_two_references() {
+  public void readSymbolsWithTwoReferences() {
     SymbolsLineReader symbolsLineReader = newReader(newSymbol(
       newSingleLineTextRangeWithExpectedLabel(LINE_1, OFFSET_2, OFFSET_4, RANGE_LABEL_1),
       newSingleLineTextRangeWithExpectedLabel(LINE_3, OFFSET_1, OFFSET_3, RANGE_LABEL_2),
@@ -121,7 +121,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void read_symbols_with_two_references_on_the_same_line() {
+  public void readSymbolsWithTwoReferencesOnTheSameLine() {
     SymbolsLineReader symbolsLineReader = newReader(newSymbol(
       newSingleLineTextRangeWithExpectedLabel(LINE_1, OFFSET_2, OFFSET_3, RANGE_LABEL_1),
       newSingleLineTextRangeWithExpectedLabel(LINE_2, OFFSET_0, OFFSET_1, RANGE_LABEL_2),
@@ -135,7 +135,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void read_symbols_when_reference_line_is_before_declaration_line() {
+  public void readSymbolsWhenReferenceLineIsBeforeDeclarationLine() {
     SymbolsLineReader symbolsLineReader = newReader(newSymbol(
       newSingleLineTextRangeWithExpectedLabel(LINE_2, OFFSET_3, OFFSET_4, RANGE_LABEL_1),
       newSingleLineTextRangeWithExpectedLabel(LINE_1, OFFSET_1, OFFSET_2, RANGE_LABEL_2)));
@@ -148,7 +148,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void read_many_symbols_on_lines() {
+  public void readManySymbolsOnLines() {
     SymbolsLineReader symbolsLineReader = newReader(
       newSymbol(
         newSingleLineTextRangeWithExpectedLabel(LINE_1, OFFSET_1, OFFSET_2, RANGE_LABEL_1),
@@ -167,7 +167,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void symbol_declaration_should_be_sorted_by_offset() {
+  public void symbolDeclarationShouldBeSortedByOffset() {
     SymbolsLineReader symbolsLineReader = newReader(
       newSymbol(
         // This symbol begins after the second symbol, it should appear in second place
@@ -187,7 +187,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void symbol_declaration_should_be_sorted_by_line() {
+  public void symbolDeclarationShouldBeSortedByLine() {
     SymbolsLineReader symbolsLineReader = newReader(
       newSymbol(
         newSingleLineTextRangeWithExpectedLabel(LINE_2, OFFSET_0, OFFSET_1, RANGE_LABEL_1),
@@ -206,7 +206,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void read_symbols_defined_on_many_lines() {
+  public void readSymbolsDefinedOnManyLines() {
     TextRange declaration = newTextRange(LINE_1, LINE_2, OFFSET_1, OFFSET_3);
     when(rangeOffsetConverter.offsetToString(declaration, LINE_1, DEFAULT_LINE_LENGTH)).thenReturn(RANGE_LABEL_1);
     when(rangeOffsetConverter.offsetToString(declaration, LINE_2, DEFAULT_LINE_LENGTH)).thenReturn(RANGE_LABEL_2);
@@ -229,7 +229,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void read_symbols_declared_on_a_whole_line() {
+  public void readSymbolsDeclaredOnAWholeLine() {
     TextRange declaration = newTextRange(LINE_1, LINE_2, OFFSET_0, OFFSET_0);
     when(rangeOffsetConverter.offsetToString(declaration, LINE_1, DEFAULT_LINE_LENGTH)).thenReturn(RANGE_LABEL_1);
     when(rangeOffsetConverter.offsetToString(declaration, LINE_2, DEFAULT_LINE_LENGTH)).thenReturn("");
@@ -249,7 +249,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void not_fail_and_stop_processing_when_range_offset_converter_throw_RangeOffsetConverterException() {
+  public void notFailAndStopProcessingWhenRangeOffsetConverterThrowRangeOffsetConverterException() {
     TextRange declaration = newTextRange(LINE_1, LINE_1, OFFSET_1, OFFSET_3);
     doThrow(RangeOffsetConverter.RangeOffsetConverterException.class).when(rangeOffsetConverter).offsetToString(declaration, LINE_1, DEFAULT_LINE_LENGTH);
 
@@ -266,7 +266,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void keep_existing_processed_symbols_when_range_offset_converter_throw_RangeOffsetConverterException() {
+  public void keepExistingProcessedSymbolsWhenRangeOffsetConverterThrowRangeOffsetConverterException() {
     TextRange declaration = newSingleLineTextRangeWithExpectedLabel(LINE_1, OFFSET_1, OFFSET_3, RANGE_LABEL_2);
 
     TextRange reference = newTextRange(LINE_2, LINE_2, OFFSET_1, OFFSET_3);
@@ -283,7 +283,7 @@ public class SymbolsLineReaderTest {
   }
 
   @Test
-  public void display_file_key_in_warning_when_range_offset_converter_throw_RangeOffsetConverterException() {
+  public void displayFileKeyInWarningWhenRangeOffsetConverterThrowRangeOffsetConverterException() {
     TextRange declaration = newTextRange(LINE_1, LINE_1, OFFSET_1, OFFSET_3);
     doThrow(RangeOffsetConverter.RangeOffsetConverterException.class).when(rangeOffsetConverter).offsetToString(declaration, LINE_1, DEFAULT_LINE_LENGTH);
     SymbolsLineReader symbolsLineReader = newReader(newSymbol(declaration, newSingleLineTextRangeWithExpectedLabel(LINE_2, OFFSET_1, OFFSET_3, RANGE_LABEL_2)));

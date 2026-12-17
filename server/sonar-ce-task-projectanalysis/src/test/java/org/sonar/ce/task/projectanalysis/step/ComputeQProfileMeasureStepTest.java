@@ -89,7 +89,7 @@ public class ComputeQProfileMeasureStepTest {
   private ComputeQProfileMeasureStep underTest = new ComputeQProfileMeasureStep(treeRootHolder, measureRepository, metricRepository, analysisMetadataHolder);
 
   @Test
-  public void add_quality_profile_measure_on_project() {
+  public void addQualityProfileMeasureOnProject() {
     treeRootHolder.setRoot(MULTI_MODULE_PROJECT);
     QualityProfile qpJava = createQProfile(QP_NAME_1, LANGUAGE_KEY_1);
     QualityProfile qpPhp = createQProfile(QP_NAME_2, LANGUAGE_KEY_2);
@@ -102,7 +102,7 @@ public class ComputeQProfileMeasureStepTest {
   }
 
   @Test
-  public void nothing_to_add_when_no_files() {
+  public void nothingToAddWhenNoFiles() {
     ReportComponent project = ReportComponent.builder(PROJECT, PROJECT_REF).build();
     treeRootHolder.setRoot(project);
 
@@ -112,7 +112,7 @@ public class ComputeQProfileMeasureStepTest {
   }
 
   @Test
-  public void fail_if_report_inconsistent() {
+  public void failIfReportInconsistent() {
     treeRootHolder.setRoot(MULTI_MODULE_PROJECT);
     QualityProfile qpJava = createQProfile(QP_NAME_1, LANGUAGE_KEY_1);
     analysisMetadataHolder.setQProfilesByLanguage(ImmutableMap.of(LANGUAGE_KEY_1, qpJava));

@@ -30,7 +30,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class ScmLineReaderTest {
 
   @Test
-  public void set_scm() {
+  public void setScm() {
     ScmInfo scmInfo = new ScmInfoImpl(new Changeset[] {
       Changeset.newChangesetBuilder()
         .setAuthor("john")
@@ -49,7 +49,7 @@ public class ScmLineReaderTest {
   }
 
   @Test
-  public void set_scm_with_minim_fields() {
+  public void setScmWithMinimFields() {
     ScmInfo scmInfo = new ScmInfoImpl(new Changeset[] {
       Changeset.newChangesetBuilder()
         .setDate(123456789L)
@@ -67,7 +67,7 @@ public class ScmLineReaderTest {
   }
 
   @Test
-  public void getLatestChange_returns_changeset_with_highest_date_of_read_lines() {
+  public void getLatestChangeReturnsChangesetWithHighestDateOfReadLines() {
     long refDate = 123_456_789L;
     Changeset changeset0 = Changeset.newChangesetBuilder().setDate(refDate - 636).setRevision("rev-1").build();
     Changeset changeset1 = Changeset.newChangesetBuilder().setDate(refDate + 1).setRevision("rev-2").build();

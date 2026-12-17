@@ -42,7 +42,7 @@ class LoadPrioritizedRulesStepTest {
   LoadPrioritizedRulesStep underTest = new LoadPrioritizedRulesStep(analysisMetadataHolder, prioritizedRulesHolder, dbClient);
 
   @Test
-  void execute_whenNoPrioritizedRules_shouldHaveEmptyHolder() {
+  void executeWhenNoPrioritizedRulesShouldHaveEmptyHolder() {
     when(dbClient.activeRuleDao()).thenReturn(mock());
     when(dbClient.activeRuleDao().selectPrioritizedRules(any(), any())).thenReturn(new HashSet<>());
     underTest.execute(mock());
@@ -50,7 +50,7 @@ class LoadPrioritizedRulesStepTest {
   }
 
   @Test
-  void execute_whenPrioritizedRules_shouldHaveNonEmptyHolder() {
+  void executeWhenPrioritizedRulesShouldHaveNonEmptyHolder() {
     when(dbClient.activeRuleDao()).thenReturn(mock());
     when(dbClient.activeRuleDao().selectPrioritizedRules(any(), any())).thenReturn(Set.of(RuleKey.of("repositoryKey", "ruleKey")));
     underTest.execute(mock());
@@ -58,7 +58,7 @@ class LoadPrioritizedRulesStepTest {
   }
 
   @Test
-  void execute_whenDBError_shouldThrow() {
+  void executeWhenDBErrorShouldThrow() {
     when(dbClient.activeRuleDao()).thenReturn(mock());
     when(dbClient.activeRuleDao().selectPrioritizedRules(any(), any())).thenThrow(new RuntimeException());
 
@@ -67,7 +67,7 @@ class LoadPrioritizedRulesStepTest {
   }
 
   @Test
-  void getDescription_shouldReturnValue() {
+  void getDescriptionShouldReturnValue() {
     assertThat(underTest.getDescription()).isEqualTo("Load prioritized rules");
   }
 }

@@ -85,7 +85,7 @@ public class ExecuteVisitorsStepTest {
   }
 
   @Test
-  public void execute_with_type_aware_visitor() {
+  public void executeWithTypeAwareVisitor() {
     ExecuteVisitorsStep underStep = new ExecuteVisitorsStep(treeRootHolder, singletonList(new TestTypeAwareVisitor()));
 
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(1));
@@ -102,7 +102,7 @@ public class ExecuteVisitorsStepTest {
   }
 
   @Test
-  public void execute_with_path_aware_visitor() {
+  public void executeWithPathAwareVisitor() {
     ExecuteVisitorsStep underTest = new ExecuteVisitorsStep(treeRootHolder, singletonList(new TestPathAwareVisitor()));
 
     measureRepository.addRawMeasure(FILE_1_REF, NCLOC_KEY, newMeasureBuilder().create(1));
@@ -117,7 +117,7 @@ public class ExecuteVisitorsStepTest {
   }
 
   @Test
-  public void execute_logs_at_info_level_all_execution_duration_of_all_visitors() {
+  public void executeLogsAtInfoLevelAllExecutionDurationOfAllVisitors() {
     try (ChangeLogLevel executor = new ChangeLogLevel(ExecuteVisitorsStep.class, LoggerLevel.DEBUG);
       ChangeLogLevel step1 = new ChangeLogLevel(VisitorA.class, LoggerLevel.DEBUG);
       ChangeLogLevel step2 = new ChangeLogLevel(VisitorB.class, LoggerLevel.DEBUG);
