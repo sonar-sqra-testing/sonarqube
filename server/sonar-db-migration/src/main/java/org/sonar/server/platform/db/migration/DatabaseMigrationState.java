@@ -65,7 +65,7 @@ public interface DatabaseMigrationState {
    * If no migration was ever started, the returned date is empty.
    * </p>
    *
-   * @return a {@link java.util.Date} if present
+   * @return an {@link Instant} if present
    */
   Optional<Instant> getStartedAt();
 
