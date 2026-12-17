@@ -51,7 +51,7 @@ public class SourceLinesHashCacheTest {
   }
 
   @Test
-  public void should_computeIfAbsent() {
+  public void shouldComputeIfAbsent() {
     Component component = createComponent(1);
     Function<Component, List<String>> f = mock(Function.class);
     List<String> list = Collections.singletonList("hash1");
@@ -68,7 +68,7 @@ public class SourceLinesHashCacheTest {
   }
 
   @Test
-  public void get_throws_ISE_if_not_cached() {
+  public void getThrowsIseIfNotCached() {
     Component component = createComponent(1);
 
     assertThatThrownBy(() -> underTest.get(component))
@@ -77,7 +77,7 @@ public class SourceLinesHashCacheTest {
   }
 
   @Test
-  public void get_returns_value_if_cached() {
+  public void getReturnsValueIfCached() {
     List<String> list = Collections.singletonList("hash1");
     Component component = createComponent(1);
     underTest.computeIfAbsent(component, c -> list);

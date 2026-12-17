@@ -56,7 +56,7 @@ public class NewLinesRepositoryTest {
   private final NewLinesRepository repository = new NewLinesRepository(reader, analysisMetadataHolder, periodHolder, scmInfoRepository);
 
   @Test
-  public void load_new_lines_from_report_when_available_and_pullrequest() {
+  public void loadNewLinesFromReportWhenAvailableAndPullrequest() {
     setPullRequest();
     createChangedLinesInReport(1, 2, 5);
 
@@ -68,7 +68,7 @@ public class NewLinesRepositoryTest {
   }
 
   @Test
-  public void load_new_lines_from_report_when_available_and_using_reference_branch() {
+  public void loadNewLinesFromReportWhenAvailableAndUsingReferenceBranch() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), null, null));
     createChangedLinesInReport(1, 2, 5);
 
@@ -80,7 +80,7 @@ public class NewLinesRepositoryTest {
   }
 
   @Test
-  public void compute_new_lines_using_scm_info_for_period() {
+  public void computeNewLinesUsingScmInfoForPeriod() {
     periodHolder.setPeriod(new Period("", null, 1000L));
     scmInfoRepository.setScmInfo(FILE.getReportAttributes().getRef(), createChangesets(1100L, 900L, 1000L, 800L));
 
@@ -92,7 +92,7 @@ public class NewLinesRepositoryTest {
   }
 
   @Test
-  public void compute_new_lines_using_scm_info_for_period_with_missing_line() {
+  public void computeNewLinesUsingScmInfoForPeriodWithMissingLine() {
     periodHolder.setPeriod(new Period("", null, 1000L));
     scmInfoRepository.setScmInfo(FILE.getReportAttributes().getRef(), createChangesets(1100L, 900L, null, 800L));
 
@@ -104,7 +104,7 @@ public class NewLinesRepositoryTest {
   }
 
   @Test
-  public void compute_new_lines_using_scm_info_for_pullrequest() {
+  public void computeNewLinesUsingScmInfoForPullrequest() {
     periodHolder.setPeriod(null);
     setPullRequest();
     analysisMetadataHolder.setAnalysisDate(1000L);
@@ -118,7 +118,7 @@ public class NewLinesRepositoryTest {
   }
 
   @Test
-  public void return_empty_if_no_period_no_pullrequest_and_no_reference_branch() {
+  public void returnEmptyIfNoPeriodNoPullrequestAndNoReferenceBranch() {
     periodHolder.setPeriod(null);
 
     // even though we have lines in the report and scm data, nothing should be returned since we have no period
@@ -132,7 +132,7 @@ public class NewLinesRepositoryTest {
   }
 
   @Test
-  public void return_empty_if_no_report_and_no_scm_info() {
+  public void returnEmptyIfNoReportAndNoScmInfo() {
     periodHolder.setPeriod(new Period("", null, 1000L));
 
     Optional<Set<Integer>> newLines = repository.getNewLines(FILE);

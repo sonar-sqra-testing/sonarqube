@@ -85,7 +85,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void nothing_to_read() {
+  public void nothingToRead() {
     HighlightingLineReader highlightingLineReader = newReader(Collections.emptyMap());
 
     DbFileSources.Line.Builder lineBuilder = newBuilder().addLinesBuilder().setLine(1);
@@ -95,7 +95,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void read_one_line() {
+  public void readOneLine() {
     HighlightingLineReader highlightingLineReader = newReader(of(
       newSingleLineTextRangeWithExpectingLabel(LINE_1, RANGE_LABEL_1), ANNOTATION));
 
@@ -105,7 +105,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void read_many_lines() {
+  public void readManyLines() {
     HighlightingLineReader highlightingLineReader = newReader(of(
       newSingleLineTextRangeWithExpectingLabel(LINE_1, RANGE_LABEL_1), ANNOTATION,
       newSingleLineTextRangeWithExpectingLabel(LINE_2, RANGE_LABEL_2), COMMENT,
@@ -122,7 +122,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void supports_highlighting_over_multiple_lines_including_an_empty_one() {
+  public void supportsHighlightingOverMultipleLinesIncludingAnEmptyOne() {
     List<ScannerReport.SyntaxHighlightingRule> syntaxHighlightingList = new ArrayList<>();
     addHighlighting(syntaxHighlightingList, 1, 0, 1, 7, KEYWORD); // package
     addHighlighting(syntaxHighlightingList, 2, 0, 4, 6, COMMENT); // comment over 3 lines
@@ -172,7 +172,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void read_many_syntax_highlighting_on_same_line() {
+  public void readManySyntaxHighlightingOnSameLine() {
     HighlightingLineReader highlightingLineReader = newReader(of(
       newSingleLineTextRangeWithExpectingLabel(LINE_1, RANGE_LABEL_1), ANNOTATION,
       newSingleLineTextRangeWithExpectingLabel(LINE_1, RANGE_LABEL_2), COMMENT));
@@ -183,7 +183,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void read_one_syntax_highlighting_on_many_lines() {
+  public void readOneSyntaxHighlightingOnManyLines() {
     // This highlighting begin on line 1 and finish on line 3
     TextRange textRange = newTextRange(LINE_1, LINE_3);
     when(rangeOffsetConverter.offsetToString(textRange, LINE_1, DEFAULT_LINE_LENGTH)).thenReturn(RANGE_LABEL_1);
@@ -203,7 +203,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void read_many_syntax_highlighting_on_many_lines() {
+  public void readManySyntaxHighlightingOnManyLines() {
     TextRange textRange1 = newTextRange(LINE_1, LINE_3);
     when(rangeOffsetConverter.offsetToString(textRange1, LINE_1, DEFAULT_LINE_LENGTH)).thenReturn(RANGE_LABEL_1);
     when(rangeOffsetConverter.offsetToString(textRange1, LINE_2, DEFAULT_LINE_LENGTH)).thenReturn(RANGE_LABEL_2);
@@ -234,7 +234,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void read_highlighting_declared_on_a_whole_line() {
+  public void readHighlightingDeclaredOnAWholeLine() {
     TextRange textRange = newTextRange(LINE_1, LINE_2);
     when(rangeOffsetConverter.offsetToString(textRange, LINE_1, DEFAULT_LINE_LENGTH)).thenReturn(RANGE_LABEL_1);
     when(rangeOffsetConverter.offsetToString(textRange, LINE_2, DEFAULT_LINE_LENGTH)).thenReturn("");
@@ -252,7 +252,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void not_fail_and_stop_processing_when_range_offset_converter_throw_RangeOffsetConverterException() {
+  public void notFailAndStopProcessingWhenRangeOffsetConverterThrowRangeOffsetConverterException() {
     TextRange textRange1 = newTextRange(LINE_1, LINE_1);
     doThrow(RangeOffsetConverterException.class).when(rangeOffsetConverter).offsetToString(textRange1, LINE_1, DEFAULT_LINE_LENGTH);
 
@@ -269,7 +269,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void keep_existing_processed_highlighting_when_range_offset_converter_throw_RangeOffsetConverterException() {
+  public void keepExistingProcessedHighlightingWhenRangeOffsetConverterThrowRangeOffsetConverterException() {
     TextRange textRange2 = newTextRange(LINE_2, LINE_2);
     doThrow(RangeOffsetConverterException.class).when(rangeOffsetConverter).offsetToString(textRange2, LINE_2, DEFAULT_LINE_LENGTH);
     TextRange textRange3 = newTextRange(LINE_3, LINE_3);
@@ -291,7 +291,7 @@ public class HighlightingLineReaderTest {
   }
 
   @Test
-  public void display_file_key_in_debug_when_range_offset_converter_throw_RangeOffsetConverterException() {
+  public void displayFileKeyInDebugWhenRangeOffsetConverterThrowRangeOffsetConverterException() {
     TextRange textRange1 = newTextRange(LINE_1, LINE_1);
     doThrow(RangeOffsetConverterException.class).when(rangeOffsetConverter).offsetToString(textRange1, LINE_1, DEFAULT_LINE_LENGTH);
     HighlightingLineReader highlightingLineReader = newReader(of(textRange1, ANNOTATION));

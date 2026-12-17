@@ -50,7 +50,7 @@ public class LineReadersImplTest {
   };
 
   @Test
-  public void close_closes_all_closeables() {
+  public void closeClosesAllCloseables() {
     LineReader r1 = mock(LineReader.class);
     LineReader r2 = mock(LineReader.class);
     CloseableIterator<Object> c1 = newCloseableIteratorMock();
@@ -66,7 +66,7 @@ public class LineReadersImplTest {
   }
 
   @Test
-  public void read_calls_all_readers() {
+  public void readCallsAllReaders() {
     LineReader r1 = mock(LineReader.class);
     LineReader r2 = mock(LineReader.class);
     CloseableIterator<Object> c1 = newCloseableIteratorMock();
@@ -83,7 +83,7 @@ public class LineReadersImplTest {
   }
 
   @Test
-  public void read_calls_ReaderError_consumer_with_each_read_error_returned_by_all_readers() {
+  public void readCallsReaderErrorConsumerWithEachReadErrorReturnedByAllReaders() {
     int readErrorCount = 2 + 2 * new Random().nextInt(10);
     int halfCount = readErrorCount / 2;
     ReadError[] expectedReadErrors = IntStream.range(0, readErrorCount)
@@ -120,7 +120,7 @@ public class LineReadersImplTest {
   }
 
   @Test
-  public void getLatestChangeWithRevision_delegates_to_ScmLineReader_if_non_null() {
+  public void getLatestChangeWithRevisionDelegatesToScmLineReaderIfNonNull() {
     ScmLineReader scmLineReader = mock(ScmLineReader.class);
     Changeset changeset = Changeset.newChangesetBuilder().setDate(0L).build();
     when(scmLineReader.getLatestChangeWithRevision()).thenReturn(changeset);
@@ -133,7 +133,7 @@ public class LineReadersImplTest {
   }
 
   @Test
-  public void getLatestChangeWithRevision_returns_null_if_ScmLineReader_is_null() {
+  public void getLatestChangeWithRevisionReturnsNullIfScmLineReaderIsNull() {
     SourceLineReadersFactory.LineReaders lineReaders = new SourceLineReadersFactory.LineReadersImpl(Collections.emptyList(), null, Collections.emptyList());
     assertThat(lineReaders.getLatestChangeWithRevision()).isNull();
   }

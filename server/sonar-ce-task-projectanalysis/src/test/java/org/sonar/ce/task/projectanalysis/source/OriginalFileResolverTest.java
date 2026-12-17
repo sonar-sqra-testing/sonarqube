@@ -56,7 +56,7 @@ class OriginalFileResolverTest {
   private final Component file = builder(FILE, 1).setKey(FILE_KEY).setUuid(FILE_UUID).build();
 
   @Test
-  void pr_mode_returns_delegate_uuid() {
+  void prModeReturnsDelegateUuid() {
     periodHolder.setPeriod(null);
     when(analysisMetadataHolder.isPullRequest()).thenReturn(true);
     when(branchComponentUuidsDelegate.getComponentUuid(FILE_KEY)).thenReturn(DELEGATE_UUID);
@@ -65,7 +65,7 @@ class OriginalFileResolverTest {
   }
 
   @Test
-  void pr_mode_returns_empty_when_delegate_returns_null() {
+  void prModeReturnsEmptyWhenDelegateReturnsNull() {
     periodHolder.setPeriod(null);
     when(analysisMetadataHolder.isPullRequest()).thenReturn(true);
     when(branchComponentUuidsDelegate.getComponentUuid(FILE_KEY)).thenReturn(null);
@@ -74,7 +74,7 @@ class OriginalFileResolverTest {
   }
 
   @Test
-  void reference_branch_ncd_first_analysis_returns_delegate_uuid() {
+  void referenceBranchNcdFirstAnalysisReturnsDelegateUuid() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "main", null));
     when(analysisMetadataHolder.isPullRequest()).thenReturn(false);
     when(analysisMetadataHolder.isFirstAnalysis()).thenReturn(true);
@@ -84,7 +84,7 @@ class OriginalFileResolverTest {
   }
 
   @Test
-  void reference_branch_ncd_subsequent_analysis_returns_own_uuid() {
+  void referenceBranchNcdSubsequentAnalysisReturnsOwnUuid() {
     // OriginalFileResolver does not special-case REFERENCE_BRANCH NCD; that logic lives in ScmInfoRepositoryImpl
     // and is plumbed via a flag into ScmInfoDbLoader / SourceLinesDiff. On subsequent analyses the resolver
     // falls through to the file's own UUID.
@@ -97,7 +97,7 @@ class OriginalFileResolverTest {
   }
 
   @Test
-  void number_of_days_ncd_first_analysis_returns_delegate_uuid() {
+  void numberOfDaysNcdFirstAnalysisReturnsDelegateUuid() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.NUMBER_OF_DAYS.name(), "30", null));
     when(analysisMetadataHolder.isPullRequest()).thenReturn(false);
     when(analysisMetadataHolder.isFirstAnalysis()).thenReturn(true);
@@ -107,7 +107,7 @@ class OriginalFileResolverTest {
   }
 
   @Test
-  void number_of_days_ncd_subsequent_analysis_falls_back_to_own_uuid() {
+  void numberOfDaysNcdSubsequentAnalysisFallsBackToOwnUuid() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.NUMBER_OF_DAYS.name(), "30", null));
     when(analysisMetadataHolder.isPullRequest()).thenReturn(false);
     when(analysisMetadataHolder.isFirstAnalysis()).thenReturn(false);
@@ -117,7 +117,7 @@ class OriginalFileResolverTest {
   }
 
   @Test
-  void no_period_falls_back_to_own_uuid() {
+  void noPeriodFallsBackToOwnUuid() {
     periodHolder.setPeriod(null);
     when(analysisMetadataHolder.isPullRequest()).thenReturn(false);
     when(analysisMetadataHolder.isFirstAnalysis()).thenReturn(false);
@@ -127,7 +127,7 @@ class OriginalFileResolverTest {
   }
 
   @Test
-  void returns_moved_file_uuid_when_file_was_moved() {
+  void returnsMovedFileUuidWhenFileWasMoved() {
     periodHolder.setPeriod(null);
     movedFiles.setOriginalFile(file, new MovedFilesRepository.OriginalFile("original-uuid", "original:key"));
 
@@ -139,7 +139,7 @@ class OriginalFileResolverTest {
   }
 
   @Test
-  void useReferenceBranchForNcd_flag_returns_delegate_uuid_regardless_of_analysis_state() {
+  void useReferenceBranchForNcdFlagReturnsDelegateUuidRegardlessOfAnalysisState() {
     // SONAR-27766: when the caller passes useReferenceBranchForNcd=true, the resolver returns the
     // reference-branch counterpart unconditionally — bypassing isFirstAnalysis / move-detection logic.
     when(analysisMetadataHolder.isPullRequest()).thenReturn(false);
@@ -150,7 +150,7 @@ class OriginalFileResolverTest {
   }
 
   @Test
-  void useReferenceBranchForNcd_flag_returns_empty_when_reference_branch_does_not_have_the_file() {
+  void useReferenceBranchForNcdFlagReturnsEmptyWhenReferenceBranchDoesNotHaveTheFile() {
     when(branchComponentUuidsDelegate.getComponentUuid(FILE_KEY)).thenReturn(null);
 
     assertThat(underTest.getFileUuid(file, true)).isEmpty();
