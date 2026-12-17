@@ -20,7 +20,7 @@
 package org.sonar.core.issue;
 
 import java.io.Serializable;
-import java.time.Instant;
+import java.util.Date;
 import javax.annotation.CheckForNull;
 import javax.annotation.Nullable;
 import org.sonar.core.util.Uuids;
@@ -34,8 +34,8 @@ public class DefaultIssueComment implements Serializable {
 
   private String issueKey;
   private String userUuid;
-  private java.util.Date createdAt;
-  private java.util.Date updatedAt;
+  private Date createdAt;
+  private Date updatedAt;
   private String key;
   private String markdownText;
   private boolean isNew;
@@ -48,7 +48,7 @@ public class DefaultIssueComment implements Serializable {
     DefaultIssueComment comment = new DefaultIssueComment();
     comment.setIssueKey(issueKey);
     comment.setKey(Uuids.create());
-    java.util.Date now = java.util.Date.from(Instant.now());
+    Date now = new Date();
     comment.setUserUuid(userUuid);
     comment.setMarkdownText(markdownText);
     comment.setCreatedAt(now).setUpdatedAt(now);
@@ -96,20 +96,20 @@ public class DefaultIssueComment implements Serializable {
     return this;
   }
 
-  public java.util.Date createdAt() {
+  public Date createdAt() {
     return createdAt;
   }
 
-  public DefaultIssueComment setCreatedAt(java.util.Date createdAt) {
+  public DefaultIssueComment setCreatedAt(Date createdAt) {
     this.createdAt = createdAt;
     return this;
   }
 
-  public java.util.Date updatedAt() {
+  public Date updatedAt() {
     return updatedAt;
   }
 
-  public DefaultIssueComment setUpdatedAt(@Nullable java.util.Date updatedAt) {
+  public DefaultIssueComment setUpdatedAt(@Nullable Date updatedAt) {
     this.updatedAt = updatedAt;
     return this;
   }

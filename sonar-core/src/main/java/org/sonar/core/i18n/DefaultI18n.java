@@ -29,6 +29,7 @@ import java.text.DecimalFormat;
 import java.text.MessageFormat;
 import java.text.NumberFormat;
 import java.util.Collection;
+import java.util.Date;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Locale;
@@ -149,12 +150,12 @@ public class DefaultI18n implements I18n, Startable {
   }
 
   @Override
-  public String age(Locale locale, java.util.Date fromDate, java.util.Date toDate) {
+  public String age(Locale locale, Date fromDate, Date toDate) {
     return age(locale, toDate.getTime() - fromDate.getTime());
   }
 
   @Override
-  public String ageFromNow(Locale locale, java.util.Date date) {
+  public String ageFromNow(Locale locale, Date date) {
     return age(locale, system2.now() - date.getTime());
   }
 
@@ -162,12 +163,12 @@ public class DefaultI18n implements I18n, Startable {
    * Format date for the given locale. JVM timezone is used.
    */
   @Override
-  public String formatDateTime(Locale locale, java.util.Date date) {
+  public String formatDateTime(Locale locale, Date date) {
     return DateFormat.getDateTimeInstance(DateFormat.DEFAULT, DateFormat.SHORT, locale).format(date);
   }
 
   @Override
-  public String formatDate(Locale locale, java.util.Date date) {
+  public String formatDate(Locale locale, Date date) {
     return DateFormat.getDateInstance(DateFormat.DEFAULT, locale).format(date);
   }
 

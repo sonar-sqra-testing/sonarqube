@@ -23,10 +23,9 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.Date;
 import org.sonar.api.utils.DateUtils;
 
-// NOTE this utility intentionally bridges to java.util.Date, fully qualified instead of imported, to stay
-// compatible with the many existing call sites that still require that type
 public class UtcDateUtils {
 
   private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern(DateUtils.DATETIME_FORMAT).withZone(ZoneOffset.UTC);
@@ -35,13 +34,13 @@ public class UtcDateUtils {
     // only static stuff
   }
 
-  public static String formatDateTime(java.util.Date date) {
+  public static String formatDateTime(Date date) {
     return formatter.format(date.toInstant());
   }
 
-  public static java.util.Date parseDateTime(String s) {
+  public static Date parseDateTime(String s) {
     try {
-      return java.util.Date.from(OffsetDateTime.parse(s, formatter).toInstant());
+      return Date.from(OffsetDateTime.parse(s, formatter).toInstant());
     } catch (DateTimeParseException e) {
       throw new IllegalArgumentException("Fail to parse date: " + s, e);
     }

@@ -20,6 +20,7 @@
 package org.sonar.server.qualityprofile.ws;
 
 import com.google.common.collect.Lists;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -122,11 +123,11 @@ public class ChangelogAction implements QProfileWsAction {
       QProfileDto profile = wsSupport.getProfile(dbSession, reference);
 
       QProfileChangeQuery query = new QProfileChangeQuery(profile.getKee());
-      java.util.Date since = parseStartingDateOrDateTime(request.param(PARAM_SINCE));
+      Date since = parseStartingDateOrDateTime(request.param(PARAM_SINCE));
       if (since != null) {
         query.setFromIncluded(since.getTime());
       }
-      java.util.Date to = parseEndingDateOrDateTime(request.param(PARAM_TO));
+      Date to = parseEndingDateOrDateTime(request.param(PARAM_TO));
       if (to != null) {
         query.setToExcluded(to.getTime());
       }
