@@ -82,7 +82,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
     notificationService, dbClient, serializer, system2);
 
   @Test
-  public void onStart_has_no_effect() {
+  public void onStartHasNoEffect() {
     CeTask mockedCeTask = mock(CeTask.class);
 
     fullMockedUnderTest.onStart(mockedCeTask);
@@ -91,14 +91,14 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_has_no_effect_if_status_is_SUCCESS() {
+  public void onEndHasNoEffectIfStatusIsSuccess() {
     fullMockedUnderTest.onEnd(ceTaskMock, CeActivityDto.Status.SUCCESS, randomDuration(), ceTaskResultMock, throwableMock);
 
     verifyNoInteractions(ceTaskMock, ceTaskResultMock, throwableMock, notificationService, dbClientMock, serializer, system2);
   }
 
   @Test
-  public void onEnd_has_no_effect_if_CeTask_type_is_not_report() {
+  public void onEndHasNoEffectIfCeTaskTypeIsNotReport() {
     when(ceTaskMock.getType()).thenReturn(secure().nextAlphanumeric(12));
 
     fullMockedUnderTest.onEnd(ceTaskMock, CeActivityDto.Status.FAILED, randomDuration(), ceTaskResultMock, throwableMock);
@@ -107,7 +107,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_has_no_effect_if_CeTask_has_no_component_uuid() {
+  public void onEndHasNoEffectIfCeTaskHasNoComponentUuid() {
     when(ceTaskMock.getType()).thenReturn(CeTaskTypes.REPORT);
 
     fullMockedUnderTest.onEnd(ceTaskMock, CeActivityDto.Status.FAILED, randomDuration(), ceTaskResultMock, throwableMock);
@@ -116,7 +116,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_has_no_effect_if_there_is_no_subscriber_for_ReportAnalysisFailureNotification_type() {
+  public void onEndHasNoEffectIfThereIsNoSubscriberForReportAnalysisFailureNotificationType() {
     ProjectData projectData = dbTester.components().insertPrivateProject();
     when(ceTaskMock.getType()).thenReturn(CeTaskTypes.REPORT);
     when(ceTaskMock.getComponent()).thenReturn(Optional.of(new CeTask.Component(projectData.getMainBranchDto().getUuid(), null, null)));
@@ -129,7 +129,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_fails_with_ISE_if_project_does_not_exist_in_DB() {
+  public void onEndFailsWithIseIfProjectDoesNotExistInDb() {
     BranchDto branchDto = dbTester.components().insertProjectBranch(new ProjectDto().setUuid("uuid").setKee("kee").setName("name"));
     String componentUuid = branchDto.getUuid();
     when(ceTaskMock.getType()).thenReturn(CeTaskTypes.REPORT);
@@ -144,7 +144,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_fails_with_ISE_if_branch_does_not_exist_in_DB() {
+  public void onEndFailsWithIseIfBranchDoesNotExistInDb() {
     String componentUuid = secure().nextAlphanumeric(6);
     ProjectDto project = new ProjectDto().setUuid(componentUuid).setKey(secure().nextAlphanumeric(5)).setQualifier(ComponentQualifiers.PROJECT).setCreationMethod(CreationMethod.LOCAL_API);
     dbTester.getDbClient().projectDao().insert(dbTester.getSession(), project);
@@ -161,7 +161,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_fails_with_IAE_if_component_is_not_a_branch() {
+  public void onEndFailsWithIaeIfComponentIsNotABranch() {
     when(ceTaskMock.getType()).thenReturn(CeTaskTypes.REPORT);
     ComponentDto mainBranch = dbTester.components().insertPrivateProject().getMainBranchComponent();
     ComponentDto directory = dbTester.components().insertComponent(newDirectory(mainBranch, secure().nextAlphanumeric(12)));
@@ -190,7 +190,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_fails_with_RowNotFoundException_if_activity_for_task_does_not_exist_in_DB() {
+  public void onEndFailsWithRowNotFoundExceptionIfActivityForTaskDoesNotExistInDb() {
     ProjectData projectData = dbTester.components().insertPrivateProject();
     ComponentDto mainBranch = projectData.getMainBranchComponent();
     String taskUuid = secure().nextAlphanumeric(6);
@@ -207,7 +207,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_creates_notification_with_data_from_activity_and_project_and_deliver_it() {
+  public void onEndCreatesNotificationWithDataFromActivityAndProjectAndDeliverIt() {
     String taskUuid = secure().nextAlphanumeric(12);
     int createdAt = random.nextInt(999_999);
     long executedAt = random.nextInt(999_999);
@@ -233,7 +233,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_shouldCreateNotificationWithDataFromActivity_whenNonMainBranchIsFailing() {
+  public void onEndShouldCreateNotificationWithDataFromActivityWhenNonMainBranchIsFailing() {
     String taskUuid = secure().nextAlphanumeric(12);
     int createdAt = random.nextInt(999_999);
     long executedAt = random.nextInt(999_999);
@@ -263,7 +263,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_creates_notification_with_error_message_from_Throwable_argument_message() {
+  public void onEndCreatesNotificationWithErrorMessageFromThrowableArgumentMessage() {
     initMocksToPassConditions(secure().nextAlphanumeric(12), random.nextInt(999_999), (long) random.nextInt(999_999));
     String message = secure().nextAlphanumeric(66);
     when(throwableMock.getMessage()).thenReturn(message);
@@ -277,7 +277,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_creates_notification_with_null_error_message_if_Throwable_is_null() {
+  public void onEndCreatesNotificationWithNullErrorMessageIfThrowableIsNull() {
     String taskUuid = secure().nextAlphanumeric(12);
     initMocksToPassConditions(taskUuid, random.nextInt(999_999), (long) random.nextInt(999_999));
     Notification notificationMock = mockSerializer();
@@ -292,7 +292,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_ignores_null_CeTaskResult_argument() {
+  public void onEndIgnoresNullCeTaskResultArgument() {
     String taskUuid = secure().nextAlphanumeric(12);
     initMocksToPassConditions(taskUuid, random.nextInt(999_999), (long) random.nextInt(999_999));
     Notification notificationMock = mockSerializer();
@@ -303,7 +303,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_ignores_CeTaskResult_argument() {
+  public void onEndIgnoresCeTaskResultArgument() {
     String taskUuid = secure().nextAlphanumeric(12);
     initMocksToPassConditions(taskUuid, random.nextInt(999_999), (long) random.nextInt(999_999));
     Notification notificationMock = mockSerializer();
@@ -315,7 +315,7 @@ public class ReportAnalysisFailureNotificationExecutionListenerIT {
   }
 
   @Test
-  public void onEnd_uses_system_data_as_failedAt_if_task_has_no_executedAt() {
+  public void onEndUsesSystemDataAsFailedAtIfTaskHasNoExecutedAt() {
     String taskUuid = secure().nextAlphanumeric(12);
     initMocksToPassConditions(taskUuid, random.nextInt(999_999), null);
     long now = random.nextInt(999_999);
