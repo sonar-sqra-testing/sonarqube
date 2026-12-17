@@ -44,12 +44,12 @@ public class SystemInfoHttpActionTest {
   }
 
   @Test
-  public void serves_METHOD_NOT_ALLOWED_error_when_method_is_not_GET() throws HttpException, IOException {
+  public void servesMethodNotAllowedErrorWhenMethodIsNotGet() throws HttpException, IOException {
     CeHttpUtils.testHandlerForPostWithoutResponseBody(underTest, List.of(), List.of(), HttpStatus.SC_METHOD_NOT_ALLOWED);
   }
 
   @Test
-  public void serves_data_from_SystemInfoSections() throws Exception {
+  public void servesDataFromSystemInfoSections() throws Exception {
     byte[] responsePayload = CeHttpUtils.testHandlerForGetWithResponseBody(underTest, HttpStatus.SC_OK);
 
     ProtobufSystemInfo.SystemInfo systemInfo = ProtobufSystemInfo.SystemInfo.parseFrom(responsePayload);

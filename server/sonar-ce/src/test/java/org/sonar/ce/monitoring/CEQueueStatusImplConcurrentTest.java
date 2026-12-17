@@ -51,7 +51,7 @@ public class CEQueueStatusImplConcurrentTest {
   }
 
   @Test
-  public void test_concurrent_modifications_in_any_order() throws InterruptedException {
+  public void testConcurrentModificationsInAnyOrder() throws InterruptedException {
     for (Runnable runnable : buildShuffleCallsToUnderTest()) {
       executorService.submit(runnable);
     }

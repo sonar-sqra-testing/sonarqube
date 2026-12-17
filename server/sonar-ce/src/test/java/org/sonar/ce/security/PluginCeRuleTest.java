@@ -33,13 +33,13 @@ public class PluginCeRuleTest {
   private final Permission deniedSecurity = new SecurityPermission("setPolicy");
 
   @Test
-  public void rule_restricts_denied_permissions() {
+  public void ruleRestrictsDeniedPermissions() {
     assertThat(rule.implies(deniedSecurity)).isFalse();
     assertThat(rule.implies(deniedRuntime)).isFalse();
   }
 
   @Test
-  public void rule_allows_permissions() {
+  public void ruleAllowsPermissions() {
     assertThat(rule.implies(allowedSecurity)).isTrue();
     assertThat(rule.implies(allowedRuntime)).isTrue();
   }

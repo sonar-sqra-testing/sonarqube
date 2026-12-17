@@ -47,7 +47,7 @@ public abstract class CommonCEQueueStatusImplTest {
   protected abstract CEQueueStatusImpl getUnderTest();
 
   @Test
-  public void verify_just_created_instance_metrics() {
+  public void verifyJustCreatedInstanceMetrics() {
     assertThat(getUnderTest().getInProgressCount()).isZero();
     assertThat(getUnderTest().getErrorCount()).isZero();
     assertThat(getUnderTest().getSuccessCount()).isZero();
@@ -55,7 +55,7 @@ public abstract class CommonCEQueueStatusImplTest {
   }
 
   @Test
-  public void addInProgress_increases_InProgress() {
+  public void addInProgressIncreasesInProgress() {
     getUnderTest().addInProgress();
 
     assertThat(getUnderTest().getInProgressCount()).isOne();
@@ -65,7 +65,7 @@ public abstract class CommonCEQueueStatusImplTest {
   }
 
   @Test
-  public void addInProgress_any_number_of_call_change_by_1_per_call() {
+  public void addInProgressAnyNumberOfCallChangeBy1PerCall() {
     int calls = new Random().nextInt(SOME_RANDOM_MAX);
     for (int i = 0; i < calls; i++) {
       getUnderTest().addInProgress();
@@ -76,14 +76,14 @@ public abstract class CommonCEQueueStatusImplTest {
   }
 
   @Test
-  public void addError_throws_IAE_if_time_is_less_than_0() {
+  public void addErrorThrowsIAEIfTimeIsLessThan0() {
     assertThatThrownBy(() -> getUnderTest().addError(-1))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Processing time can not be < 0");
   }
 
   @Test
-  public void addError_increases_Error_and_decreases_InProgress_by_1_without_check_on_InProgress() {
+  public void addErrorIncreasesErrorAndDecreasesInProgressBy1WithoutCheckOnInProgress() {
     getUnderTest().addError(SOME_PROCESSING_TIME);
 
     assertThat(getUnderTest().getInProgressCount()).isEqualTo(-1);
@@ -93,7 +93,7 @@ public abstract class CommonCEQueueStatusImplTest {
   }
 
   @Test
-  public void addError_any_number_of_call_change_by_1_per_call() {
+  public void addErrorAnyNumberOfCallChangeBy1PerCall() {
     int calls = new Random().nextInt(SOME_RANDOM_MAX);
     for (int i = 0; i < calls; i++) {
       getUnderTest().addError(1);
@@ -105,14 +105,14 @@ public abstract class CommonCEQueueStatusImplTest {
   }
 
   @Test
-  public void addSuccess_throws_IAE_if_time_is_less_than_0() {
+  public void addSuccessThrowsIAEIfTimeIsLessThan0() {
     assertThatThrownBy(() -> getUnderTest().addSuccess(-1))
       .isInstanceOf(IllegalArgumentException.class)
       .hasMessage("Processing time can not be < 0");
   }
 
   @Test
-  public void addSuccess_increases_Error_and_decreases_InProgress_by_1_without_check_on_InProgress() {
+  public void addSuccessIncreasesErrorAndDecreasesInProgressBy1WithoutCheckOnInProgress() {
     getUnderTest().addSuccess(SOME_PROCESSING_TIME);
 
     assertThat(getUnderTest().getInProgressCount()).isEqualTo(-1);
@@ -122,7 +122,7 @@ public abstract class CommonCEQueueStatusImplTest {
   }
 
   @Test
-  public void addSuccess_any_number_of_call_change_by_1_per_call() {
+  public void addSuccessAnyNumberOfCallChangeBy1PerCall() {
     int calls = new Random().nextInt(SOME_RANDOM_MAX);
     for (int i = 0; i < calls; i++) {
       getUnderTest().addSuccess(1);
@@ -134,14 +134,14 @@ public abstract class CommonCEQueueStatusImplTest {
   }
 
   @Test
-  public void workers_pause_is_loaded_from_db() {
+  public void workersPauseIsLoadedFromDb() {
     when(dbClient.internalPropertiesDao().selectByKey(any(), eq(InternalProperties.COMPUTE_ENGINE_PAUSE))).thenReturn(Optional.of("true"));
 
     assertThat(getUnderTest().areWorkersPaused()).isTrue();
   }
 
   @Test
-  public void workers_pause_is_false_by_default() {
+  public void workersPauseIsFalseByDefault() {
     assertThat(getUnderTest().areWorkersPaused()).isFalse();
   }
 }

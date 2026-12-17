@@ -40,7 +40,7 @@ public class CeQueueInitializerTest {
   private CeQueueInitializer underTest = new CeQueueInitializer(processingScheduler, cleaningScheduler, ceActivitiesPurgeScheduler, mock(CeDistributedInformation.class));
 
   @Test
-  public void clean_queue_then_start_scheduler_of_workers() {
+  public void cleanQueueThenStartSchedulerOfWorkers() {
     underTest.onServerStart(server);
 
     verify(processingScheduler).startScheduling();
@@ -49,7 +49,7 @@ public class CeQueueInitializerTest {
   }
 
   @Test
-  public void onServerStart_has_no_effect_if_called_twice_to_support_medium_test_doing_startup_tasks_multiple_times() {
+  public void onServerStartHasNoEffectIfCalledTwiceToSupportMediumTestDoingStartupTasksMultipleTimes() {
     underTest.onServerStart(server);
     reset(processingScheduler, cleaningScheduler, ceActivitiesPurgeScheduler);
 

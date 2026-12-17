@@ -44,7 +44,7 @@ public class DatabaseCompatibilityTest {
 
   @Test
   @UseDataProvider("anyStatusButUpToDateOrFreshInstall")
-  public void start_throws_ISE_if_status_is_not_UP_TO_DATE_nor_FRESH_INSTALL(DatabaseVersion.Status status) {
+  public void startThrowsISEIfStatusIsNotUpToDateNorFreshInstall(DatabaseVersion.Status status) {
     when(databaseVersion.getStatus()).thenReturn(status);
 
     assertThatThrownBy(() -> underTest.start())
@@ -61,7 +61,7 @@ public class DatabaseCompatibilityTest {
   }
 
   @Test
-  public void start_has_no_effect_if_status_is_UP_TO_DATE() {
+  public void startHasNoEffectIfStatusIsUpToDate() {
     when(databaseVersion.getStatus()).thenReturn(UP_TO_DATE);
 
     underTest.start();
@@ -71,7 +71,7 @@ public class DatabaseCompatibilityTest {
   }
 
   @Test
-  public void start_has_no_effect_if_status_is_FRESH_INSTALL() {
+  public void startHasNoEffectIfStatusIsFreshInstall() {
     when(databaseVersion.getStatus()).thenReturn(DatabaseVersion.Status.FRESH_INSTALL);
 
     underTest.start();
@@ -81,7 +81,7 @@ public class DatabaseCompatibilityTest {
   }
 
   @Test
-  public void stop_has_no_effect() {
+  public void stopHasNoEffect() {
     underTest.stop();
 
     verifyNoInteractions(databaseVersion);

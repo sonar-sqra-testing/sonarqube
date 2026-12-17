@@ -66,7 +66,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void do_not_log_to_console() {
+  public void doNotLogToConsole() {
     LoggerContext ctx = underTest.configure(props);
 
     Logger root = ctx.getLogger(Logger.ROOT_LOGGER_NAME);
@@ -75,7 +75,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void startup_logger_prints_to_only_to_system_out() {
+  public void startupLoggerPrintsToOnlyToSystemOut() {
     LoggerContext ctx = underTest.configure(props);
 
     Logger startup = ctx.getLogger("startup");
@@ -90,7 +90,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void log_to_ce_file() {
+  public void logToCeFile() {
     LoggerContext ctx = underTest.configure(props);
 
     Logger root = ctx.getLogger(Logger.ROOT_LOGGER_NAME);
@@ -104,14 +104,14 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void default_level_for_root_logger_is_INFO() {
+  public void defaultLevelForRootLoggerIsInfo() {
     LoggerContext ctx = underTest.configure(props);
 
     verifyRootLogLevel(ctx, Level.INFO);
   }
 
   @Test
-  public void root_logger_level_changes_with_global_property() {
+  public void rootLoggerLevelChangesWithGlobalProperty() {
     props.set("sonar.log.level", "TRACE");
 
     LoggerContext ctx = underTest.configure(props);
@@ -120,7 +120,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void root_logger_level_changes_with_ce_property() {
+  public void rootLoggerLevelChangesWithCeProperty() {
     props.set("sonar.log.level.ce", "TRACE");
 
     LoggerContext ctx = underTest.configure(props);
@@ -129,7 +129,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void root_logger_level_is_configured_from_ce_property_over_global_property() {
+  public void rootLoggerLevelIsConfiguredFromCePropertyOverGlobalProperty() {
     props.set("sonar.log.level", "TRACE");
     props.set("sonar.log.level.ce", "DEBUG");
 
@@ -139,7 +139,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void root_logger_level_changes_with_ce_property_and_is_case_insensitive() {
+  public void rootLoggerLevelChangesWithCePropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level.ce", "debug");
 
     LoggerContext ctx = underTest.configure(props);
@@ -148,7 +148,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void sql_logger_level_changes_with_global_property_and_is_case_insensitive() {
+  public void sqlLoggerLevelChangesWithGlobalPropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level", "InFO");
 
     LoggerContext ctx = underTest.configure(props);
@@ -157,7 +157,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void sql_logger_level_changes_with_ce_property_and_is_case_insensitive() {
+  public void sqlLoggerLevelChangesWithCePropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level.ce", "TrACe");
 
     LoggerContext ctx = underTest.configure(props);
@@ -166,7 +166,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void sql_logger_level_changes_with_ce_sql_property_and_is_case_insensitive() {
+  public void sqlLoggerLevelChangesWithCeSqlPropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level.ce.sql", "debug");
 
     LoggerContext ctx = underTest.configure(props);
@@ -175,7 +175,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void sql_logger_level_is_configured_from_ce_sql_property_over_ce_property() {
+  public void sqlLoggerLevelIsConfiguredFromCeSqlPropertyOverCeProperty() {
     props.set("sonar.log.level.ce.sql", "debug");
     props.set("sonar.log.level.ce", "TRACE");
 
@@ -185,7 +185,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void sql_logger_level_is_configured_from_ce_sql_property_over_global_property() {
+  public void sqlLoggerLevelIsConfiguredFromCeSqlPropertyOverGlobalProperty() {
     props.set("sonar.log.level.ce.sql", "debug");
     props.set("sonar.log.level", "TRACE");
 
@@ -195,7 +195,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void sql_logger_level_is_configured_from_ce_property_over_global_property() {
+  public void sqlLoggerLevelIsConfiguredFromCePropertyOverGlobalProperty() {
     props.set("sonar.log.level.ce", "debug");
     props.set("sonar.log.level", "TRACE");
 
@@ -205,7 +205,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void es_logger_level_changes_with_global_property_and_is_case_insensitive() {
+  public void esLoggerLevelChangesWithGlobalPropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level", "InFO");
 
     LoggerContext ctx = underTest.configure(props);
@@ -214,7 +214,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void es_logger_level_changes_with_ce_property_and_is_case_insensitive() {
+  public void esLoggerLevelChangesWithCePropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level.ce", "TrACe");
 
     LoggerContext ctx = underTest.configure(props);
@@ -223,7 +223,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void es_logger_level_changes_with_ce_es_property_and_is_case_insensitive() {
+  public void esLoggerLevelChangesWithCeEsPropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level.ce.es", "debug");
 
     LoggerContext ctx = underTest.configure(props);
@@ -232,7 +232,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void es_logger_level_is_configured_from_ce_es_property_over_ce_property() {
+  public void esLoggerLevelIsConfiguredFromCeEsPropertyOverCeProperty() {
     props.set("sonar.log.level.ce.es", "debug");
     props.set("sonar.log.level.ce", "TRACE");
 
@@ -242,7 +242,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void es_logger_level_is_configured_from_ce_es_property_over_global_property() {
+  public void esLoggerLevelIsConfiguredFromCeEsPropertyOverGlobalProperty() {
     props.set("sonar.log.level.ce.es", "debug");
     props.set("sonar.log.level", "TRACE");
 
@@ -252,7 +252,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void es_logger_level_is_configured_from_ce_property_over_global_property() {
+  public void esLoggerLevelIsConfiguredFromCePropertyOverGlobalProperty() {
     props.set("sonar.log.level.ce", "debug");
     props.set("sonar.log.level", "TRACE");
 
@@ -262,7 +262,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void jmx_logger_level_changes_with_global_property_and_is_case_insensitive() {
+  public void jmxLoggerLevelChangesWithGlobalPropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level", "InFO");
 
     LoggerContext ctx = underTest.configure(props);
@@ -271,7 +271,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void jmx_logger_level_changes_with_jmx_property_and_is_case_insensitive() {
+  public void jmxLoggerLevelChangesWithJmxPropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level.ce", "TrACe");
 
     LoggerContext ctx = underTest.configure(props);
@@ -280,7 +280,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void jmx_logger_level_changes_with_ce_jmx_property_and_is_case_insensitive() {
+  public void jmxLoggerLevelChangesWithCeJmxPropertyAndIsCaseInsensitive() {
     props.set("sonar.log.level.ce.jmx", "debug");
 
     LoggerContext ctx = underTest.configure(props);
@@ -289,7 +289,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void jmx_logger_level_is_configured_from_ce_jmx_property_over_ce_property() {
+  public void jmxLoggerLevelIsConfiguredFromCeJmxPropertyOverCeProperty() {
     props.set("sonar.log.level.ce.jmx", "debug");
     props.set("sonar.log.level.ce", "TRACE");
 
@@ -299,7 +299,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void jmx_logger_level_is_configured_from_ce_jmx_property_over_global_property() {
+  public void jmxLoggerLevelIsConfiguredFromCeJmxPropertyOverGlobalProperty() {
     props.set("sonar.log.level.ce.jmx", "debug");
     props.set("sonar.log.level", "TRACE");
 
@@ -309,7 +309,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void jmx_logger_level_is_configured_from_ce_property_over_global_property() {
+  public void jmxLoggerLevelIsConfiguredFromCePropertyOverGlobalProperty() {
     props.set("sonar.log.level.ce", "debug");
     props.set("sonar.log.level", "TRACE");
 
@@ -319,7 +319,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void root_logger_level_defaults_to_INFO_if_ce_property_has_invalid_value() {
+  public void rootLoggerLevelDefaultsToInfoIfCePropertyHasInvalidValue() {
     props.set("sonar.log.level.ce", "DodoDouh!");
 
     LoggerContext ctx = underTest.configure(props);
@@ -327,7 +327,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void sql_logger_level_defaults_to_INFO_if_ce_sql_property_has_invalid_value() {
+  public void sqlLoggerLevelDefaultsToInfoIfCeSqlPropertyHasInvalidValue() {
     props.set("sonar.log.level.ce.sql", "DodoDouh!");
 
     LoggerContext ctx = underTest.configure(props);
@@ -335,7 +335,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void es_logger_level_defaults_to_INFO_if_ce_es_property_has_invalid_value() {
+  public void esLoggerLevelDefaultsToInfoIfCeEsPropertyHasInvalidValue() {
     props.set("sonar.log.level.ce.es", "DodoDouh!");
 
     LoggerContext ctx = underTest.configure(props);
@@ -343,7 +343,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void jmx_loggers_level_defaults_to_INFO_if_ce_jmx_property_has_invalid_value() {
+  public void jmxLoggersLevelDefaultsToInfoIfCeJmxPropertyHasInvalidValue() {
     props.set("sonar.log.level.ce.jmx", "DodoDouh!");
 
     LoggerContext ctx = underTest.configure(props);
@@ -351,7 +351,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void fail_with_IAE_if_global_property_unsupported_level() {
+  public void failWithIaeIfGlobalPropertyUnsupportedLevel() {
     props.set("sonar.log.level", "ERROR");
 
     assertThatThrownBy(() -> underTest.configure(props))
@@ -360,7 +360,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void fail_with_IAE_if_ce_property_unsupported_level() {
+  public void failWithIaeIfCePropertyUnsupportedLevel() {
     props.set("sonar.log.level.ce", "ERROR");
 
     assertThatThrownBy(() -> underTest.configure(props))
@@ -369,7 +369,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void fail_with_IAE_if_ce_sql_property_unsupported_level() {
+  public void failWithIaeIfCeSqlPropertyUnsupportedLevel() {
     props.set("sonar.log.level.ce.sql", "ERROR");
 
     assertThatThrownBy(() -> underTest.configure(props))
@@ -378,7 +378,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void fail_with_IAE_if_ce_es_property_unsupported_level() {
+  public void failWithIaeIfCeEsPropertyUnsupportedLevel() {
     props.set("sonar.log.level.ce.es", "ERROR");
 
     assertThatThrownBy(() -> underTest.configure(props))
@@ -387,7 +387,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void fail_with_IAE_if_ce_jmx_property_unsupported_level() {
+  public void failWithIaeIfCeJmxPropertyUnsupportedLevel() {
     props.set("sonar.log.level.ce.jmx", "ERROR");
 
     assertThatThrownBy(() -> underTest.configure(props))
@@ -396,7 +396,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void unified_prefixes_default_to_WARN_when_root_level_is_INFO() {
+  public void unifiedPrefixesDefaultToWarnWhenRootLevelIsInfo() {
     LoggerContext ctx = underTest.configure(props);
 
     assertThat(ctx.getLogger("com.sonarsource").getLevel()).isEqualTo(Level.WARN);
@@ -404,7 +404,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void unified_prefixes_follow_root_level_when_started_at_DEBUG() {
+  public void unifiedPrefixesFollowRootLevelWhenStartedAtDebug() {
     props.set("sonar.log.level.ce", "DEBUG");
 
     LoggerContext ctx = underTest.configure(props);
@@ -414,7 +414,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void unified_prefixes_follow_root_level_when_started_at_TRACE() {
+  public void unifiedPrefixesFollowRootLevelWhenStartedAtTrace() {
     props.set("sonar.log.level.ce", "TRACE");
 
     LoggerContext ctx = underTest.configure(props);
@@ -424,7 +424,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void unified_prefixes_use_sonar_log_level_unified_override() {
+  public void unifiedPrefixesUseSonarLogLevelUnifiedOverride() {
     props.set("sonar.log.level.unified", "INFO");
 
     LoggerContext ctx = underTest.configure(props);
@@ -434,7 +434,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void unified_prefixes_ignore_invalid_sonar_log_level_unified_value() {
+  public void unifiedPrefixesIgnoreInvalidSonarLogLevelUnifiedValue() {
     props.set("sonar.log.level.unified", "not_a_level");
 
     LoggerContext ctx = underTest.configure(props);
@@ -444,14 +444,14 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void configure_defines_hardcoded_levels() {
+  public void configureDefinesHardcodedLevels() {
     LoggerContext context = underTest.configure(props);
 
     verifyImmutableLogLevels(context);
   }
 
   @Test
-  public void configure_defines_hardcoded_levels_unchanged_by_global_property() {
+  public void configureDefinesHardcodedLevelsUnchangedByGlobalProperty() {
     props.set("sonar.log.level", "TRACE");
 
     LoggerContext context = underTest.configure(props);
@@ -460,7 +460,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void configure_defines_hardcoded_levels_unchanged_by_ce_property() {
+  public void configureDefinesHardcodedLevelsUnchangedByCeProperty() {
     props.set("sonar.log.level.ce", "TRACE");
 
     LoggerContext context = underTest.configure(props);
@@ -469,7 +469,7 @@ public class CeProcessLoggingTest {
   }
 
   @Test
-  public void configure_turns_off_some_MsSQL_driver_logger() {
+  public void configureTurnsOffSomeMsSqlDriverLogger() {
     LoggerContext context = underTest.configure(props);
 
     Stream.of("com.microsoft.sqlserver.jdbc.internals",

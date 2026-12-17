@@ -39,25 +39,25 @@ public class ChangeLogLevelHttpActionTest {
   private ChangeLogLevelHttpAction underTest = new ChangeLogLevelHttpAction(serverLogging);
 
   @Test
-  public void serves_METHOD_NOT_ALLOWED_error_when_method_is_not_POST() throws HttpException, IOException {
+  public void servesMethodNotAllowedErrorWhenMethodIsNotPost() throws HttpException, IOException {
     CeHttpUtils.testHandlerForGetWithoutResponseBody(underTest, HttpStatus.SC_METHOD_NOT_ALLOWED);
   }
 
   @Test
-  public void serves_BAD_REQUEST_error_when_parameter_level_is_missing() throws IOException, HttpException {
+  public void servesBadRequestErrorWhenParameterLevelIsMissing() throws IOException, HttpException {
     byte[] responseBody = CeHttpUtils.testHandlerForPostWithResponseBody(underTest, List.of(), List.of(), HttpStatus.SC_BAD_REQUEST);
     assertThat(new String(responseBody, StandardCharsets.UTF_8)).isEqualTo("Parameter 'level' is missing");
   }
 
   @Test
-  public void serves_BAD_REQUEST_error_when_value_of_parameter_level_is_not_LEVEL_in_uppercase() throws IOException, HttpException {
+  public void servesBadRequestErrorWhenValueOfParameterLevelIsNotLevelInUppercase() throws IOException, HttpException {
     byte[] responseBody = CeHttpUtils.testHandlerForPostWithResponseBody(
       underTest, List.of(new BasicNameValuePair("level", "info")), List.of(), HttpStatus.SC_BAD_REQUEST);
     assertThat(new String(responseBody, StandardCharsets.UTF_8)).isEqualTo("Value 'info' for parameter 'level' is invalid");
   }
 
   @Test
-  public void changes_server_logging_if_level_is_ERROR() throws HttpException, IOException {
+  public void changesServerLoggingIfLevelIsError() throws HttpException, IOException {
     CeHttpUtils.testHandlerForPostWithoutResponseBody(
       underTest, List.of(new BasicNameValuePair("level", "ERROR")), List.of(), HttpStatus.SC_OK);
 
@@ -65,7 +65,7 @@ public class ChangeLogLevelHttpActionTest {
   }
 
   @Test
-  public void changes_server_logging_if_level_is_INFO() throws HttpException, IOException {
+  public void changesServerLoggingIfLevelIsInfo() throws HttpException, IOException {
     CeHttpUtils.testHandlerForPostWithoutResponseBody(
       underTest, List.of(new BasicNameValuePair("level", "INFO")), List.of(), HttpStatus.SC_OK);
 
@@ -73,7 +73,7 @@ public class ChangeLogLevelHttpActionTest {
   }
 
   @Test
-  public void changes_server_logging_if_level_is_DEBUG() throws HttpException, IOException {
+  public void changesServerLoggingIfLevelIsDebug() throws HttpException, IOException {
     CeHttpUtils.testHandlerForPostWithoutResponseBody(
       underTest, List.of(new BasicNameValuePair("level", "DEBUG")), List.of(), HttpStatus.SC_OK);
 
@@ -81,7 +81,7 @@ public class ChangeLogLevelHttpActionTest {
   }
 
   @Test
-  public void changes_server_logging_if_level_is_TRACE() throws HttpException, IOException {
+  public void changesServerLoggingIfLevelIsTrace() throws HttpException, IOException {
     CeHttpUtils.testHandlerForPostWithoutResponseBody(
       underTest, List.of(new BasicNameValuePair("level", "TRACE")), List.of(), HttpStatus.SC_OK);
 
