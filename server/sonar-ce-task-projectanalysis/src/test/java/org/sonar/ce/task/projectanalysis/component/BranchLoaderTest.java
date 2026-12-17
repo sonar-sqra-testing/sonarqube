@@ -41,7 +41,7 @@ public class BranchLoaderTest {
   public AnalysisMetadataHolderRule metadataHolder = new AnalysisMetadataHolderRule();
 
   @Test
-  public void throw_ME_if_both_delegate_absent_and_has_branch_parameters() {
+  public void throwMeIfBothDelegateAbsentAndHasBranchParameters() {
     ScannerReport.Metadata metadata = ScannerReport.Metadata.newBuilder()
       .setBranchName("bar")
       .build();
@@ -52,7 +52,7 @@ public class BranchLoaderTest {
   }
 
   @Test
-  public void regular_analysis_of_project_is_enabled_if_delegate_is_absent() {
+  public void regularAnalysisOfProjectIsEnabledIfDelegateIsAbsent() {
     ScannerReport.Metadata metadata = ScannerReport.Metadata.newBuilder()
       .build();
     DefaultBranchNameResolver branchNameResolver = mock(DefaultBranchNameResolver.class);
@@ -68,7 +68,7 @@ public class BranchLoaderTest {
   }
 
   @Test
-  public void default_support_of_branches_is_enabled_if_delegate_is_present_for_main_branch() {
+  public void defaultSupportOfBranchesIsEnabledIfDelegateIsPresentForMainBranch() {
     ScannerReport.Metadata metadata = ScannerReport.Metadata.newBuilder()
       .build();
     BranchLoaderDelegate delegate = mock(BranchLoaderDelegate.class);

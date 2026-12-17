@@ -31,28 +31,28 @@ public class ProjectImplTest {
 
 
   @Test
-  public void constructor_throws_NPE_if_uuid_is_null() {
+  public void constructorThrowsNpeIfUuidIsNull() {
     assertThatThrownBy(() -> new ProjectImpl(null, SOME_KEY, SOME_NAME))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("uuid can not be null");
   }
 
   @Test
-  public void constructor_throws_NPE_if_key_is_null() {
+  public void constructorThrowsNpeIfKeyIsNull() {
     assertThatThrownBy(() ->  new ProjectImpl(SOME_UUID, null, SOME_NAME))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("key can not be null");
   }
 
   @Test
-  public void constructor_throws_NPE_if_name_is_null() {
+  public void constructorThrowsNpeIfNameIsNull() {
     assertThatThrownBy(() ->  new ProjectImpl(SOME_UUID, SOME_KEY, null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("name can not be null");
   }
 
   @Test
-  public void verify_getters() {
+  public void verifyGetters() {
     ProjectImpl underTest = new ProjectImpl(SOME_UUID, SOME_KEY, SOME_NAME);
 
     assertThat(underTest.getUuid()).isEqualTo(SOME_UUID);
@@ -61,7 +61,7 @@ public class ProjectImplTest {
   }
 
   @Test
-  public void verify_toString() {
+  public void verifyToString() {
     assertThat(new ProjectImpl(SOME_UUID, SOME_KEY, SOME_NAME))
       .hasToString("ProjectImpl{uuid='some uuid', key='some key', name='some name'}");
 

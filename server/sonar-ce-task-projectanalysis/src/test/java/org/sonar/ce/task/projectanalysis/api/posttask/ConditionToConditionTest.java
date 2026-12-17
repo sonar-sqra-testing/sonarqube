@@ -47,7 +47,7 @@ public class ConditionToConditionTest {
   private static final Condition SOME_CONDITION = new Condition(newMetric(METRIC_KEY), Condition.Operator.LESS_THAN.getDbValue(), ERROR_THRESHOLD);
 
   @Test
-  public void apply_throws_NPE_if_Condition_argument_is_null() {
+  public void applyThrowsNpeIfConditionArgumentIsNull() {
     ConditionToCondition underTest = new ConditionToCondition(NO_STATUS_PER_CONDITIONS);
 
     assertThatThrownBy(() -> underTest.apply(null))
@@ -55,7 +55,7 @@ public class ConditionToConditionTest {
   }
 
   @Test
-  public void apply_throws_ISE_if_there_is_no_ConditionStatus_for_Condition_argument() {
+  public void applyThrowsIseIfThereIsNoConditionStatusForConditionArgument() {
     ConditionToCondition underTest = new ConditionToCondition(NO_STATUS_PER_CONDITIONS);
 
     assertThatThrownBy(() -> underTest.apply(SOME_CONDITION))
@@ -65,7 +65,7 @@ public class ConditionToConditionTest {
 
   @Test
   @UseDataProvider("allEvaluationStatuses")
-  public void apply_converts_all_values_of_status(ConditionStatus.EvaluationStatus status) {
+  public void applyConvertsAllValuesOfStatus(ConditionStatus.EvaluationStatus status) {
     ConditionToCondition underTest = new ConditionToCondition(of(
       SOME_CONDITION,
       status == ConditionStatus.EvaluationStatus.NO_VALUE ? ConditionStatus.NO_VALUE_STATUS : ConditionStatus.create(status, SOME_VALUE)));
@@ -74,14 +74,14 @@ public class ConditionToConditionTest {
   }
 
   @Test
-  public void apply_converts_key_from_metric() {
+  public void applyConvertsKeyFromMetric() {
     ConditionToCondition underTest = new ConditionToCondition(of(SOME_CONDITION, SOME_CONDITION_STATUS));
 
     assertThat(underTest.apply(SOME_CONDITION).getMetricKey()).isEqualTo(METRIC_KEY);
   }
 
   @Test
-  public void apply_copies_thresholds() {
+  public void applyCopiesThresholds() {
     ConditionToCondition underTest = new ConditionToCondition(of(SOME_CONDITION, SOME_CONDITION_STATUS));
 
     assertThat(underTest.apply(SOME_CONDITION).getErrorThreshold()).isEqualTo(ERROR_THRESHOLD);
@@ -89,7 +89,7 @@ public class ConditionToConditionTest {
 
   @Test
   @UseDataProvider("allOperatorValues")
-  public void apply_converts_all_values_of_operator(Condition.Operator operator) {
+  public void applyConvertsAllValuesOfOperator(Condition.Operator operator) {
     Condition condition = new Condition(newMetric(METRIC_KEY), operator.getDbValue(), ERROR_THRESHOLD);
     ConditionToCondition underTest = new ConditionToCondition(of(condition, SOME_CONDITION_STATUS));
 
@@ -97,7 +97,7 @@ public class ConditionToConditionTest {
   }
 
   @Test
-  public void apply_copies_value() {
+  public void applyCopiesValue() {
     Condition otherCondition = new Condition(newMetric(METRIC_KEY), Condition.Operator.LESS_THAN.getDbValue(), ERROR_THRESHOLD);
     ConditionToCondition underTest = new ConditionToCondition(of(
       SOME_CONDITION, SOME_CONDITION_STATUS,

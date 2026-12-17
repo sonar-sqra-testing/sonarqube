@@ -56,7 +56,7 @@ class BranchComponentUuidsDelegateTest {
   }
 
   @Test
-  void getComponentUuid_returns_referenceBranchComponentUuid_for_pull_request() {
+  void getComponentUuidReturnsReferenceBranchComponentUuidForPullRequest() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(true);
     when(referenceBranchComponentUuids.getComponentUuid("key")).thenReturn("referenceUuid");
 
@@ -66,7 +66,7 @@ class BranchComponentUuidsDelegateTest {
   }
 
   @Test
-  void getComponentUuid_returns_newCodeReferenceBranchComponentUuid_for_new_code_period_reference_branch() {
+  void getComponentUuidReturnsNewCodeReferenceBranchComponentUuidForNewCodePeriodReferenceBranch() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(false);
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "newCodeReferenceBranchName", null));
     when(newCodeReferenceBranchComponentUuids.getComponentUuid("key")).thenReturn("newCodeReferenceUuid");
@@ -77,7 +77,7 @@ class BranchComponentUuidsDelegateTest {
   }
 
   @Test
-  void getComponentUuid_returns_referenceBranchComponentUuid_for_non_main_branch() {
+  void getComponentUuidReturnsReferenceBranchComponentUuidForNonMainBranch() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(false);
     when(analysisMetadataHolder.getBranch()).thenReturn(branch);
     when(branch.isMain()).thenReturn(false);
@@ -89,7 +89,7 @@ class BranchComponentUuidsDelegateTest {
   }
 
   @Test
-  void getComponentUuid_returns_null_for_main_branch() {
+  void getComponentUuidReturnsNullForMainBranch() {
     when(analysisMetadataHolder.isPullRequest()).thenReturn(false);
     when(analysisMetadataHolder.getBranch()).thenReturn(branch);
     when(branch.isMain()).thenReturn(true);
@@ -100,7 +100,7 @@ class BranchComponentUuidsDelegateTest {
   }
 
   @Test
-  void getReferenceBranchName_returns_newCodePeriodReferenceBranchName() {
+  void getReferenceBranchNameReturnsNewCodePeriodReferenceBranchName() {
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "newCodeReferenceBranchName", null));
 
     String result = underTest.getReferenceBranchName();
@@ -109,7 +109,7 @@ class BranchComponentUuidsDelegateTest {
   }
 
   @Test
-  void getReferenceBranchName_returns_referenceBranchName_for_non_main_branch() {
+  void getReferenceBranchNameReturnsReferenceBranchNameForNonMainBranch() {
     when(analysisMetadataHolder.getBranch()).thenReturn(branch);
     when(branch.isMain()).thenReturn(false);
     when(referenceBranchComponentUuids.getReferenceBranchName()).thenReturn("referenceBranchName");
@@ -120,7 +120,7 @@ class BranchComponentUuidsDelegateTest {
   }
 
   @Test
-  void getReferenceBranchName_returns_main_branch_name() {
+  void getReferenceBranchNameReturnsMainBranchName() {
     when(analysisMetadataHolder.getBranch()).thenReturn(branch);
     when(branch.isMain()).thenReturn(true);
     when(analysisMetadataHolder.getBranch().getName()).thenReturn("mainBranchName");

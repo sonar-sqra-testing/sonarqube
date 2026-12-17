@@ -116,14 +116,14 @@ public class PostProjectAnalysisTasksExecutorTest {
 
   @Test
   @UseDataProvider("booleanValues")
-  public void does_not_fail_when_there_is_no_PostProjectAnalysisTasksExecutor(boolean allStepsExecuted) {
+  public void doesNotFailWhenThereIsNoPostProjectAnalysisTasksExecutor(boolean allStepsExecuted) {
     new PostProjectAnalysisTasksExecutor(ceTask, analysisMetadataHolder, qualityGateHolder, qualityGateStatusHolder, reportReader, null)
       .finished(allStepsExecuted);
   }
 
   @Test
   @UseDataProvider("booleanValues")
-  public void finished_calls_all_PostProjectAnalysisTask_in_order_of_the_array_and_passes_the_same_object_to_all(boolean allStepsExecuted) {
+  public void finishedCallsAllPostProjectAnalysisTaskInOrderOfTheArrayAndPassesTheSameObjectToAll(boolean allStepsExecuted) {
     PostProjectAnalysisTask postProjectAnalysisTask1 = newPostProjectAnalysisTask("PT1");
     PostProjectAnalysisTask postProjectAnalysisTask2 = newPostProjectAnalysisTask("PT2");
     InOrder inOrder = inOrder(postProjectAnalysisTask1, postProjectAnalysisTask2);
@@ -153,7 +153,7 @@ public class PostProjectAnalysisTasksExecutorTest {
 
   @Test
   @UseDataProvider("booleanValues")
-  public void organization_is_null(boolean allStepsExecuted) {
+  public void organizationIsNull(boolean allStepsExecuted) {
     underTest.finished(allStepsExecuted);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -163,7 +163,7 @@ public class PostProjectAnalysisTasksExecutorTest {
 
   @Test
   @UseDataProvider("booleanValues")
-  public void CeTask_status_depends_on_finished_method_argument_is_true_or_false(boolean allStepsExecuted) {
+  public void ceTaskStatusDependsOnFinishedMethodArgumentIsTrueOrFalse(boolean allStepsExecuted) {
     underTest.finished(allStepsExecuted);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -174,7 +174,7 @@ public class PostProjectAnalysisTasksExecutorTest {
   }
 
   @Test
-  public void ceTask_uuid_is_UUID_of_CeTask() {
+  public void ceTaskUuidIsUuidOfCeTask() {
     underTest.finished(true);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -184,7 +184,7 @@ public class PostProjectAnalysisTasksExecutorTest {
   }
 
   @Test
-  public void project_uuid_key_and_name_come_from_CeTask() {
+  public void projectUuidKeyAndNameComeFromCeTask() {
     underTest.finished(true);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -196,7 +196,7 @@ public class PostProjectAnalysisTasksExecutorTest {
   }
 
   @Test
-  public void date_comes_from_AnalysisMetadataHolder() {
+  public void dateComesFromAnalysisMetadataHolder() {
     analysisMetadataHolder.setAnalysisDate(8_465_132_498L);
     analysisMetadataHolder.setUuid(RandomStringUtils.secure().nextAlphanumeric(40));
 
@@ -209,7 +209,7 @@ public class PostProjectAnalysisTasksExecutorTest {
   }
 
   @Test
-  public void analysisDate_and_analysisUuid_comes_from_AnalysisMetadataHolder_when_set() {
+  public void analysisDateAndAnalysisUuidComesFromAnalysisMetadataHolderWhenSet() {
     analysisMetadataHolder.setAnalysisDate(8465132498L);
     analysisMetadataHolder.setUuid(RandomStringUtils.secure().nextAlphanumeric(40));
 
@@ -224,7 +224,7 @@ public class PostProjectAnalysisTasksExecutorTest {
   }
 
   @Test
-  public void analysis_is_empty_when_not_set_in_AnalysisMetadataHolder() {
+  public void analysisIsEmptyWhenNotSetInAnalysisMetadataHolder() {
     underTest.finished(false);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -233,7 +233,7 @@ public class PostProjectAnalysisTasksExecutorTest {
   }
 
   @Test
-  public void branch_comes_from_AnalysisMetadataHolder_when_set() {
+  public void branchComesFromAnalysisMetadataHolderWhenSet() {
     analysisMetadataHolder.setBranch(new Branch() {
       @Override
       public BranchType getType() {
@@ -287,7 +287,7 @@ public class PostProjectAnalysisTasksExecutorTest {
   }
 
   @Test
-  public void qualityGate_is_null_when_finished_method_argument_is_false() {
+  public void qualityGateIsNullWhenFinishedMethodArgumentIsFalse() {
     underTest.finished(false);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -296,7 +296,7 @@ public class PostProjectAnalysisTasksExecutorTest {
   }
 
   @Test
-  public void qualityGate_is_populated_when_finished_method_argument_is_true() {
+  public void qualityGateIsPopulatedWhenFinishedMethodArgumentIsTrue() {
     underTest.finished(true);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -309,7 +309,7 @@ public class PostProjectAnalysisTasksExecutorTest {
   }
 
   @Test
-  public void scannerContext_loads_properties_from_scanner_report() {
+  public void scannerContextLoadsPropertiesFromScannerReport() {
     reportReader.putContextProperties(asList(ScannerReport.ContextProperty.newBuilder().setKey("foo").setValue("bar").build()));
     underTest.finished(true);
 
@@ -321,7 +321,7 @@ public class PostProjectAnalysisTasksExecutorTest {
 
   @Test
   @UseDataProvider("booleanValues")
-  public void logStatistics_add_fails_when_NPE_if_key_or_value_is_null(boolean allStepsExecuted) {
+  public void logStatisticsAddFailsWhenNpeIfKeyOrValueIsNull(boolean allStepsExecuted) {
     underTest.finished(allStepsExecuted);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -340,7 +340,7 @@ public class PostProjectAnalysisTasksExecutorTest {
 
   @Test
   @UseDataProvider("booleanValues")
-  public void logStatistics_add_fails_with_IAE_if_key_is_time_or_status_ignoring_case(boolean allStepsExecuted) {
+  public void logStatisticsAddFailsWithIaeIfKeyIsTimeOrStatusIgnoringCase(boolean allStepsExecuted) {
     underTest.finished(allStepsExecuted);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -355,7 +355,7 @@ public class PostProjectAnalysisTasksExecutorTest {
 
   @Test
   @UseDataProvider("booleanValues")
-  public void logStatistics_add_fails_with_IAE_if_same_key_with_exact_case_added_twice(boolean allStepsExecuted) {
+  public void logStatisticsAddFailsWithIaeIfSameKeyWithExactCaseAddedTwice(boolean allStepsExecuted) {
     underTest.finished(allStepsExecuted);
 
     verify(postProjectAnalysisTask).finished(taskContextCaptor.capture());
@@ -370,7 +370,7 @@ public class PostProjectAnalysisTasksExecutorTest {
 
   @Test
   @UseDataProvider("booleanValues")
-  public void logStatistics_adds_statistics_to_end_of_task_log(boolean allStepsExecuted) {
+  public void logStatisticsAddsStatisticsToEndOfTaskLog(boolean allStepsExecuted) {
     Map<String, Object> stats = new HashMap<>();
     for (int i = 0; i <= new Random().nextInt(10); i++) {
       stats.put("statKey_" + i, "statVal_" + i);
@@ -401,7 +401,7 @@ public class PostProjectAnalysisTasksExecutorTest {
 
   @Test
   @UseDataProvider("booleanValues")
-  public void finished_does_not_fail_if_listener_throws_exception_and_execute_subsequent_listeners(boolean allStepsExecuted) {
+  public void finishedDoesNotFailIfListenerThrowsExceptionAndExecuteSubsequentListeners(boolean allStepsExecuted) {
     PostProjectAnalysisTask postProjectAnalysisTask1 = newPostProjectAnalysisTask("PT1");
     PostProjectAnalysisTask postProjectAnalysisTask2 = newPostProjectAnalysisTask("PT2");
     PostProjectAnalysisTask postProjectAnalysisTask3 = newPostProjectAnalysisTask("PT3");

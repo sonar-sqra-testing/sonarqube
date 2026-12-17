@@ -40,7 +40,7 @@ public class ComponentImplTest {
 
 
   @Test
-  public void verify_key_uuid_and_name() {
+  public void verifyKeyUuidAndName() {
     ComponentImpl component = buildSimpleComponent(FILE, KEY).setUuid(UUID).setName("name").build();
 
     assertThat(component.getKey()).isEqualTo(KEY);
@@ -49,19 +49,19 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void builder_throws_NPE_if_component_arg_is_Null() {
+  public void builderThrowsNPEIfComponentArgIsNull() {
     assertThatThrownBy(() -> builder(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void builder_throws_NPE_if_status_arg_is_Null() {
+  public void builderThrowsNPEIfStatusArgIsNull() {
     assertThatThrownBy(() -> builder(FILE).setStatus(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void builder_throws_NPE_if_status_is_Null() {
+  public void builderThrowsNPEIfStatusIsNull() {
     assertThatThrownBy(() -> {
       builder(Component.Type.DIRECTORY)
         .setName("DIR")
@@ -74,38 +74,38 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void set_key_throws_NPE_if_component_arg_is_Null() {
+  public void setKeyThrowsNPEIfComponentArgIsNull() {
     assertThatThrownBy(() -> builder(FILE).setUuid(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void set_uuid_throws_NPE_if_component_arg_is_Null() {
+  public void setUuidThrowsNPEIfComponentArgIsNull() {
     assertThatThrownBy(() -> builder(FILE).setKey(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void build_without_key_throws_NPE_if_component_arg_is_Null() {
+  public void buildWithoutKeyThrowsNPEIfComponentArgIsNull() {
     assertThatThrownBy(() -> builder(FILE).setUuid("ABCD").build())
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void build_without_uuid_throws_NPE_if_component_arg_is_Null() {
+  public void buildWithoutUuidThrowsNPEIfComponentArgIsNull() {
     assertThatThrownBy(() -> builder(FILE).setKey(KEY).build())
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void get_name_from_batch_component() {
+  public void getNameFromBatchComponent() {
     String name = "project";
     ComponentImpl component = buildSimpleComponent(FILE, "file").setName(name).build();
     assertThat(component.getName()).isEqualTo(name);
   }
 
   @Test
-  public void getFileAttributes_throws_ISE_if_BatchComponent_does_not_have_type_FILE() {
+  public void getFileAttributesThrowsISEIfBatchComponentDoesNotHaveTypeFILE() {
     Arrays.stream(Component.Type.values())
       .filter(type -> type != FILE)
       .forEach((componentType) -> {
@@ -120,7 +120,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void getSubViewAttributes_throws_ISE_if_component_is_not_have_type_SUBVIEW() {
+  public void getSubViewAttributesThrowsISEIfComponentIsNotHaveTypeSUBVIEW() {
     Arrays.stream(Component.Type.values())
       .filter(type -> type != FILE)
       .forEach((componentType) -> {
@@ -135,7 +135,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void getViewAttributes_throws_ISE_if_component_is_not_have_type_VIEW() {
+  public void getViewAttributesThrowsISEIfComponentIsNotHaveTypeVIEW() {
     Arrays.stream(Component.Type.values())
       .filter(type -> type != FILE)
       .forEach((componentType) -> {
@@ -150,14 +150,14 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void isUnitTest_returns_true_if_IsTest_is_set_in_BatchComponent() {
+  public void isUnitTestReturnsTrueIfIsTestIsSetInBatchComponent() {
     ComponentImpl component = buildSimpleComponent(FILE, "file").setFileAttributes(new FileAttributes(true, null, 1)).build();
 
     assertThat(component.getFileAttributes().isUnitTest()).isTrue();
   }
 
   @Test
-  public void isUnitTest_returns_value_of_language_of_BatchComponent() {
+  public void isUnitTestReturnsValueOfLanguageOfBatchComponent() {
     String languageKey = "some language key";
     ComponentImpl component = buildSimpleComponent(FILE, "file").setFileAttributes(new FileAttributes(false, languageKey, 1)).build();
 
@@ -165,7 +165,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void keep_500_first_characters_of_name() {
+  public void keep500FirstCharactersOfName() {
     String veryLongString = repeat("a", 3_000);
 
     ComponentImpl underTest = buildSimpleComponent(FILE, "file")
@@ -177,7 +177,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void keep_2000_first_characters_of_description() {
+  public void keep2000FirstCharactersOfDescription() {
     String veryLongString = repeat("a", 3_000);
 
     ComponentImpl underTest = buildSimpleComponent(FILE, "file")
@@ -189,7 +189,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void build_with_child() {
+  public void buildWithChild() {
     ComponentImpl child = builder(FILE)
       .setName("CHILD_NAME")
       .setKey("CHILD_KEY")
@@ -214,7 +214,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void equals_compares_on_uuid_only() {
+  public void equalsComparesOnUuidOnly() {
     ComponentImpl.Builder builder = buildSimpleComponent(FILE, "1").setUuid(UUID);
 
     assertThat(builder.build()).isEqualTo(builder.build());
@@ -223,7 +223,7 @@ public class ComponentImplTest {
   }
 
   @Test
-  public void hashCode_is_hashcode_of_uuid() {
+  public void hashCodeIsHashcodeOfUuid() {
     ComponentImpl.Builder builder = buildSimpleComponent(FILE, "1").setUuid(UUID);
 
     assertThat(builder.build()).hasSameHashCodeAs(builder.build().hashCode());
