@@ -57,7 +57,7 @@ public class FileSourceDataWarningsTest {
   private FileSourceDataWarnings underTest = new FileSourceDataWarnings(taskMessages, system2);
 
   @Test
-  public void addWarning_fails_with_NPE_if_file_is_null() {
+  public void addWarningFailsWithNpeIfFileIsNull() {
     LineReader.ReadError readError = new LineReader.ReadError(HIGHLIGHTING, 2);
 
     assertThatThrownBy(() -> underTest.addWarning(null, readError))
@@ -66,7 +66,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void addWarning_fails_with_NPE_if_readError_is_null() {
+  public void addWarningFailsWithNpeIfReadErrorIsNull() {
     Component component = mock(Component.class);
 
     assertThatThrownBy(() -> underTest.addWarning(component, null))
@@ -75,7 +75,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void addWarnings_fails_with_ISE_if_called_after_commitWarnings() {
+  public void addWarningsFailsWithIseIfCalledAfterCommitWarnings() {
     underTest.commitWarnings();
 
     assertThatThrownBy(() -> underTest.addWarning(null /*doesn't matter*/, null /*doesn't matter*/))
@@ -84,7 +84,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void commitWarnings_fails_with_ISE_if_called_after_commitWarnings() {
+  public void commitWarningsFailsWithIseIfCalledAfterCommitWarnings() {
     underTest.commitWarnings();
 
     assertThatThrownBy(() -> underTest.commitWarnings())
@@ -93,7 +93,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void create_highlighting_warning_when_one_file_HIGHLIGHT_read_error() {
+  public void createHighlightingWarningWhenOneFileHighlightReadError() {
     ReportComponent file = ReportComponent.builder(Component.Type.FILE, 1)
       .setUuid("uuid")
       .setName(path)
@@ -113,7 +113,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void create_highlighting_warning_when_any_number_of_read_error_for_one_file() {
+  public void createHighlightingWarningWhenAnyNumberOfReadErrorForOneFile() {
     ReportComponent file = ReportComponent.builder(Component.Type.FILE, 1)
       .setUuid("uuid")
       .setName(path)
@@ -135,7 +135,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void create_highlighting_warning_when_any_number_of_read_error_for_less_than_5_files() {
+  public void createHighlightingWarningWhenAnyNumberOfReadErrorForLessThan5Files() {
     int fileCount = 2 + random.nextInt(3);
     Component[] files = IntStream.range(0, fileCount)
       .mapToObj(i -> ReportComponent.builder(Component.Type.FILE, i)
@@ -160,7 +160,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void create_highlighting_warning_when_any_number_of_read_error_for_more_than_5_files_only_the_5_first_by_ref() {
+  public void createHighlightingWarningWhenAnyNumberOfReadErrorForMoreThan5FilesOnlyThe5FirstByRef() {
     int fileCount = 6 + random.nextInt(4);
     Component[] files = IntStream.range(0, fileCount)
       .mapToObj(i -> ReportComponent.builder(Component.Type.FILE, i)
@@ -185,7 +185,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void create_symbol_warning_when_one_file_HIGHLIGHT_read_error() {
+  public void createSymbolWarningWhenOneFileHighlightReadError() {
     ReportComponent file = ReportComponent.builder(Component.Type.FILE, 1)
       .setUuid("uuid")
       .setName(path)
@@ -205,7 +205,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void create_symbol_warning_when_any_number_of_read_error_for_one_file() {
+  public void createSymbolWarningWhenAnyNumberOfReadErrorForOneFile() {
     ReportComponent file = ReportComponent.builder(Component.Type.FILE, 1)
       .setUuid("uuid")
       .setName(path)
@@ -227,7 +227,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void create_symbol_warning_when_any_number_of_read_error_for_less_than_5_files() {
+  public void createSymbolWarningWhenAnyNumberOfReadErrorForLessThan5Files() {
     int fileCount = 2 + random.nextInt(3);
     Component[] files = IntStream.range(0, fileCount)
       .mapToObj(i -> ReportComponent.builder(Component.Type.FILE, i)
@@ -252,7 +252,7 @@ public class FileSourceDataWarningsTest {
   }
 
   @Test
-  public void create_symbol_warning_when_any_number_of_read_error_for_more_than_5_files_only_the_5_first_by_ref() {
+  public void createSymbolWarningWhenAnyNumberOfReadErrorForMoreThan5FilesOnlyThe5FirstByRef() {
     int fileCount = 6 + random.nextInt(4);
     Component[] files = IntStream.range(0, fileCount)
       .mapToObj(i -> ReportComponent.builder(Component.Type.FILE, i)
@@ -278,7 +278,7 @@ public class FileSourceDataWarningsTest {
 
   @Test
   @UseDataProvider("anyDataButHighlightAndSymbols")
-  public void creates_no_warning_when_read_error_for_anything_but_highlighting_and_symbols(LineReader.Data data) {
+  public void createsNoWarningWhenReadErrorForAnythingButHighlightingAndSymbols(LineReader.Data data) {
     ReportComponent file = ReportComponent.builder(Component.Type.FILE, 1)
       .setUuid("uuid")
       .setName(path)

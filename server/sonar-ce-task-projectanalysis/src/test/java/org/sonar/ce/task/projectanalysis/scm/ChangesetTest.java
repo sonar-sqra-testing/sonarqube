@@ -27,7 +27,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 public class ChangesetTest {
 
   @Test
-  public void create_changeset() {
+  public void createChangeset() {
     Changeset underTest = Changeset.newChangesetBuilder()
       .setAuthor("john")
       .setDate(123456789L)
@@ -40,7 +40,7 @@ public class ChangesetTest {
   }
 
   @Test
-  public void create_changeset_with_minimum_fields() {
+  public void createChangesetWithMinimumFields() {
     Changeset underTest = Changeset.newChangesetBuilder()
       .setDate(123456789L)
       .build();
@@ -51,14 +51,14 @@ public class ChangesetTest {
   }
 
   @Test
-  public void fail_with_NPE_when_setting_null_date() {
+  public void failWithNpeWhenSettingNullDate() {
     assertThatThrownBy(() -> Changeset.newChangesetBuilder().setDate(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Date cannot be null");
   }
 
   @Test
-  public void fail_with_NPE_when_building_without_date() {
+  public void failWithNpeWhenBuildingWithoutDate() {
     assertThatThrownBy(() -> {
       Changeset.newChangesetBuilder()
         .setAuthor("john")
@@ -70,7 +70,7 @@ public class ChangesetTest {
   }
 
   @Test
-  public void test_to_string() {
+  public void testToString() {
     Changeset underTest = Changeset.newChangesetBuilder()
       .setAuthor("john")
       .setDate(123456789L)
@@ -81,7 +81,7 @@ public class ChangesetTest {
   }
 
   @Test
-  public void equals_and_hashcode_are_based_on_all_fields() {
+  public void equalsAndHashcodeAreBasedOnAllFields() {
     Changeset.Builder changesetBuilder = Changeset.newChangesetBuilder()
       .setAuthor("john")
       .setDate(123456789L)

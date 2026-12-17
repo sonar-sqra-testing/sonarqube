@@ -30,7 +30,7 @@ public class ReportScmInfoTest {
   static final int FILE_REF = 1;
 
   @Test
-  public void create_scm_info_with_some_changesets() {
+  public void createScmInfoWithSomeChangesets() {
     ScmInfo scmInfo = ReportScmInfo.create(ScannerReport.Changesets.newBuilder()
       .setComponentRef(FILE_REF)
       .addChangeset(ScannerReport.Changesets.Changeset.newBuilder()
@@ -53,7 +53,7 @@ public class ReportScmInfoTest {
   }
 
   @Test
-  public void return_changeset_for_a_given_line() {
+  public void returnChangesetForAGivenLine() {
     ScmInfo scmInfo = ReportScmInfo.create(ScannerReport.Changesets.newBuilder()
       .setComponentRef(FILE_REF)
       .addChangeset(ScannerReport.Changesets.Changeset.newBuilder()
@@ -81,7 +81,7 @@ public class ReportScmInfoTest {
   }
 
   @Test
-  public void return_latest_changeset() {
+  public void returnLatestChangeset() {
     ScmInfo scmInfo = ReportScmInfo.create(ScannerReport.Changesets.newBuilder()
       .setComponentRef(FILE_REF)
       .addChangeset(ScannerReport.Changesets.Changeset.newBuilder()
@@ -107,20 +107,20 @@ public class ReportScmInfoTest {
   }
 
   @Test
-  public void fail_with_ISE_when_no_changeset() {
+  public void failWithIseWhenNoChangeset() {
     assertThatThrownBy(() -> ReportScmInfo.create(ScannerReport.Changesets.newBuilder().build()))
       .isInstanceOf(IllegalStateException.class)
       .hasMessageContaining("ScmInfo cannot be empty");
   }
 
   @Test
-  public void fail_with_NPE_when_report_is_null() {
+  public void failWithNpeWhenReportIsNull() {
     assertThatThrownBy(() -> ReportScmInfo.create(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void fail_with_ISE_when_changeset_has_no_revision() {
+  public void failWithIseWhenChangesetHasNoRevision() {
     assertThatThrownBy(() -> {
       ReportScmInfo.create(ScannerReport.Changesets.newBuilder()
         .setComponentRef(FILE_REF)
@@ -136,7 +136,7 @@ public class ReportScmInfoTest {
   }
 
   @Test
-  public void fail_with_ISE_when_changeset_has_no_date() {
+  public void failWithIseWhenChangesetHasNoDate() {
     assertThatThrownBy(() -> {
       ReportScmInfo.create(ScannerReport.Changesets.newBuilder()
         .setComponentRef(FILE_REF)

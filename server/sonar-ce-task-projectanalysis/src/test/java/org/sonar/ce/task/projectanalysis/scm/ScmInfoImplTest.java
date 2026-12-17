@@ -40,21 +40,21 @@ public class ScmInfoImplTest {
     .build();
 
   @Test
-  public void get_all_changesets() {
+  public void getAllChangesets() {
     ScmInfo scmInfo = createScmInfoWithTwoChangestOnFourLines();
 
     assertThat(scmInfo.getAllChangesets()).contains(CHANGESET_1, CHANGESET_2, CHANGESET_1, CHANGESET_1);
   }
 
   @Test
-  public void get_latest_changeset() {
+  public void getLatestChangeset() {
     ScmInfo scmInfo = createScmInfoWithTwoChangestOnFourLines();
 
     assertThat(scmInfo.getLatestChangeset()).isEqualTo(CHANGESET_2);
   }
 
   @Test
-  public void get_changeset_for_given_line() {
+  public void getChangesetForGivenLine() {
     ScmInfo scmInfo = createScmInfoWithTwoChangestOnFourLines();
 
     assertThat(scmInfo.getChangesetForLine(1)).isEqualTo(CHANGESET_1);
@@ -64,7 +64,7 @@ public class ScmInfoImplTest {
   }
 
   @Test
-  public void exists_for_given_line() {
+  public void existsForGivenLine() {
     ScmInfo scmInfo = createScmInfoWithTwoChangestOnFourLines();
 
     assertThat(scmInfo.hasChangesetForLine(1)).isTrue();
@@ -72,14 +72,14 @@ public class ScmInfoImplTest {
   }
 
   @Test
-  public void fail_with_ISE_on_empty_changeset() {
+  public void failWithIseOnEmptyChangeset() {
     assertThatThrownBy(() -> new ScmInfoImpl(new Changeset[0]))
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("ScmInfo cannot be empty");
   }
 
   @Test
-  public void fail_with_IAE_when_line_is_smaller_than_one() {
+  public void failWithIaeWhenLineIsSmallerThanOne() {
     assertThatThrownBy(() -> {
       ScmInfo scmInfo = createScmInfoWithTwoChangestOnFourLines();
       scmInfo.getChangesetForLine(0);
@@ -89,7 +89,7 @@ public class ScmInfoImplTest {
   }
 
   @Test
-  public void fail_with_IAE_when_line_is_bigger_than_changetset_size() {
+  public void failWithIaeWhenLineIsBiggerThanChangetsetSize() {
     assertThatThrownBy(() -> {
       ScmInfo scmInfo = createScmInfoWithTwoChangestOnFourLines();
       scmInfo.getChangesetForLine(5);
@@ -99,7 +99,7 @@ public class ScmInfoImplTest {
   }
 
   @Test
-  public void test_to_string() {
+  public void testToString() {
     ScmInfo scmInfo = createScmInfoWithTwoChangestOnFourLines();
 
     assertThat(scmInfo).hasToString("ScmInfoImpl{" +
