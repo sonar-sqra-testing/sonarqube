@@ -86,21 +86,21 @@ public class NotificationFactoryTest {
   private NotificationFactory underTest = new NotificationFactory(treeRootHolder, analysisMetadata, ruleRepository, issuesChangesSerializer);
 
   @Test
-  public void newMyNewIssuesNotification_throws_NPE_if_assigneesByUuid_is_null() {
+  public void newMyNewIssuesNotificationThrowsNPEIfAssigneesByUuidIsNull() {
     assertThatThrownBy(() -> underTest.newMyNewIssuesNotification(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("assigneesByUuid can't be null");
   }
 
   @Test
-  public void newNewIssuesNotification_throws_NPE_if_assigneesByUuid_is_null() {
+  public void newNewIssuesNotificationThrowsNPEIfAssigneesByUuidIsNull() {
     assertThatThrownBy(() -> underTest.newNewIssuesNotification(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("assigneesByUuid can't be null");
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getUserNameByUuid_fails_with_NPE_if_uuid_is_null() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetUserNameByUuidFailsWithNPEIfUuidIsNull() {
     MyNewIssuesNotification underTest = this.underTest.newMyNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -111,7 +111,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getUserNameByUuid_always_returns_empty_if_map_argument_is_empty() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetUserNameByUuidAlwaysReturnsEmptyIfMapArgumentIsEmpty() {
     MyNewIssuesNotification underTest = this.underTest.newMyNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -119,7 +119,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getUserNameByUuid_returns_name_of_user_from_map_argument() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetUserNameByUuidReturnsNameOfUserFromMapArgument() {
     Set<UserDto> users = IntStream.range(0, 1 + new Random().nextInt(10))
       .mapToObj(i -> UserTesting.newUserDto().setLogin("user" + i))
       .collect(Collectors.toSet());
@@ -134,7 +134,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getUserNameByUuid_returns_empty_if_user_has_null_name() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetUserNameByUuidReturnsEmptyIfUserHasNullName() {
     UserDto user = UserTesting.newUserDto().setLogin("user_noname").setName(null);
 
     MyNewIssuesNotification underTest = this.underTest.newMyNewIssuesNotification(ImmutableMap.of(user.getUuid(), user));
@@ -144,7 +144,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getUserNameByUuid_fails_with_NPE_if_uuid_is_null() {
+  public void newNewIssuesNotificationDetailsSupplierGetUserNameByUuidFailsWithNPEIfUuidIsNull() {
     NewIssuesNotification underTest = this.underTest.newNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -155,7 +155,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getUserNameByUuid_always_returns_empty_if_map_argument_is_empty() {
+  public void newNewIssuesNotificationDetailsSupplierGetUserNameByUuidAlwaysReturnsEmptyIfMapArgumentIsEmpty() {
     NewIssuesNotification underTest = this.underTest.newNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -163,7 +163,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getUserNameByUuid_returns_name_of_user_from_map_argument() {
+  public void newNewIssuesNotificationDetailsSupplierGetUserNameByUuidReturnsNameOfUserFromMapArgument() {
     Set<UserDto> users = IntStream.range(0, 1 + new Random().nextInt(10))
       .mapToObj(i -> UserTesting.newUserDto().setLogin("user" + i))
       .collect(Collectors.toSet());
@@ -178,7 +178,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getUserNameByUuid_returns_empty_if_user_has_null_name() {
+  public void newNewIssuesNotificationDetailsSupplierGetUserNameByUuidReturnsEmptyIfUserHasNullName() {
     UserDto user = UserTesting.newUserDto().setLogin("user_noname").setName(null);
 
     NewIssuesNotification underTest = this.underTest.newNewIssuesNotification(ImmutableMap.of(user.getUuid(), user));
@@ -188,7 +188,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getComponentNameByUuid_fails_with_ISE_if_TreeRootHolder_is_not_initialized() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetComponentNameByUuidFailsWithISEIfTreeRootHolderIsNotInitialized() {
     MyNewIssuesNotification underTest = this.underTest.newMyNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -199,7 +199,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getComponentNameByUuid_fails_with_NPE_if_uuid_is_null() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetComponentNameByUuidFailsWithNPEIfUuidIsNull() {
     treeRootHolder.setRoot(ReportComponent.builder(PROJECT, 1).setUuid("rootUuid").setName("root").build());
 
     MyNewIssuesNotification underTest = this.underTest.newMyNewIssuesNotification(emptyMap());
@@ -212,7 +212,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getComponentNameByUuid_returns_name_of_project_in_TreeRootHolder() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetComponentNameByUuidReturnsNameOfProjectInTreeRootHolder() {
     treeRootHolder.setRoot(ReportComponent.builder(PROJECT, 1).setUuid("rootUuid").setName("root").build());
 
     MyNewIssuesNotification underTest = this.underTest.newMyNewIssuesNotification(emptyMap());
@@ -224,7 +224,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getComponentNameByUuid_returns_shortName_of_dir_and_file_in_TreeRootHolder() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetComponentNameByUuidReturnsShortNameOfDirAndFileInTreeRootHolder() {
     treeRootHolder.setRoot(ReportComponent.builder(PROJECT, 1).setUuid("rootUuid").setName("root")
       .addChildren(ReportComponent.builder(DIRECTORY, 2).setUuid("dir1Uuid").setName("dir1").setShortName("dir1_short")
         .addChildren(ReportComponent.builder(FILE, 21).setUuid("file21Uuid").setName("file21").setShortName("file21_short").build())
@@ -247,7 +247,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getComponentNameByUuid_fails_with_ISE_if_TreeRootHolder_is_not_initialized() {
+  public void newNewIssuesNotificationDetailsSupplierGetComponentNameByUuidFailsWithISEIfTreeRootHolderIsNotInitialized() {
     NewIssuesNotification underTest = this.underTest.newNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -258,7 +258,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getComponentNameByUuid_fails_with_NPE_if_uuid_is_null() {
+  public void newNewIssuesNotificationDetailsSupplierGetComponentNameByUuidFailsWithNPEIfUuidIsNull() {
     treeRootHolder.setRoot(ReportComponent.builder(PROJECT, 1).setUuid("rootUuid").setName("root").build());
     NewIssuesNotification underTest = this.underTest.newNewIssuesNotification(emptyMap());
 
@@ -270,7 +270,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getComponentNameByUuid_returns_name_of_project_in_TreeRootHolder() {
+  public void newNewIssuesNotificationDetailsSupplierGetComponentNameByUuidReturnsNameOfProjectInTreeRootHolder() {
     treeRootHolder.setRoot(ReportComponent.builder(PROJECT, 1).setUuid("rootUuid").setName("root").build());
 
     NewIssuesNotification underTest = this.underTest.newNewIssuesNotification(emptyMap());
@@ -282,7 +282,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getComponentNameByUuid_returns_shortName_of_dir_and_file_in_TreeRootHolder() {
+  public void newNewIssuesNotificationDetailsSupplierGetComponentNameByUuidReturnsShortNameOfDirAndFileInTreeRootHolder() {
     treeRootHolder.setRoot(ReportComponent.builder(PROJECT, 1).setUuid("rootUuid").setName("root")
       .addChildren(ReportComponent.builder(DIRECTORY, 2).setUuid("dir1Uuid").setName("dir1").setShortName("dir1_short")
         .addChildren(ReportComponent.builder(FILE, 21).setUuid("file21Uuid").setName("file21").setShortName("file21_short").build())
@@ -306,7 +306,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getRuleDefinitionByRuleKey_fails_with_NPE_if_ruleKey_is_null() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetRuleDefinitionByRuleKeyFailsWithNPEIfRuleKeyIsNull() {
     MyNewIssuesNotification underTest = this.underTest.newMyNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -317,7 +317,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getRuleDefinitionByRuleKey_always_returns_empty_if_RuleRepository_is_empty() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetRuleDefinitionByRuleKeyAlwaysReturnsEmptyIfRuleRepositoryIsEmpty() {
     MyNewIssuesNotification underTest = this.underTest.newMyNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -327,7 +327,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newMyNewIssuesNotification_DetailsSupplier_getRuleDefinitionByRuleKey_returns_name_and_language_from_RuleRepository() {
+  public void newMyNewIssuesNotificationDetailsSupplierGetRuleDefinitionByRuleKeyReturnsNameAndLanguageFromRuleRepository() {
     RuleKey rulekey1 = RuleKey.of("foo", "bar");
     RuleKey rulekey2 = RuleKey.of("foo", "donut");
     RuleKey rulekey3 = RuleKey.of("no", "language");
@@ -350,7 +350,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getRuleDefinitionByRuleKey_fails_with_NPE_if_ruleKey_is_null() {
+  public void newNewIssuesNotificationDetailsSupplierGetRuleDefinitionByRuleKeyFailsWithNPEIfRuleKeyIsNull() {
     NewIssuesNotification underTest = this.underTest.newNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -361,7 +361,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getRuleDefinitionByRuleKey_always_returns_empty_if_RuleRepository_is_empty() {
+  public void newNewIssuesNotificationDetailsSupplierGetRuleDefinitionByRuleKeyAlwaysReturnsEmptyIfRuleRepositoryIsEmpty() {
     NewIssuesNotification underTest = this.underTest.newNewIssuesNotification(emptyMap());
 
     DetailsSupplier detailsSupplier = readDetailsSupplier(underTest);
@@ -371,7 +371,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newNewIssuesNotification_DetailsSupplier_getRuleDefinitionByRuleKey_returns_name_and_language_from_RuleRepository() {
+  public void newNewIssuesNotificationDetailsSupplierGetRuleDefinitionByRuleKeyReturnsNameAndLanguageFromRuleRepository() {
     RuleKey rulekey1 = RuleKey.of("foo", "bar");
     RuleKey rulekey2 = RuleKey.of("foo", "donut");
     RuleKey rulekey3 = RuleKey.of("no", "language");
@@ -394,7 +394,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_fails_with_ISE_if_analysis_date_has_not_been_set() {
+  public void newIssuesChangesNotificationFailsWithISEIfAnalysisDateHasNotBeenSet() {
     Set<DefaultIssue> issues = IntStream.range(0, 1 + new Random().nextInt(2))
       .mapToObj(i -> new DefaultIssue())
       .collect(Collectors.toSet());
@@ -406,7 +406,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_fails_with_IAE_if_issues_is_empty() {
+  public void newIssuesChangesNotificationFailsWithIAEIfIssuesIsEmpty() {
     analysisMetadata.setAnalysisDate(new Random().nextLong());
     Map<String, UserDto> assigneesByUuid = nonEmptyAssigneesByUuid();
 
@@ -416,7 +416,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_fails_with_NPE_if_issue_has_no_rule() {
+  public void newIssuesChangesNotificationFailsWithNPEIfIssueHasNoRule() {
     DefaultIssue issue = new DefaultIssue();
     Map<String, UserDto> assigneesByUuid = nonEmptyAssigneesByUuid();
     analysisMetadata.setAnalysisDate(new Random().nextLong());
@@ -426,7 +426,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_fails_with_ISE_if_rule_of_issue_does_not_exist_in_repository() {
+  public void newIssuesChangesNotificationFailsWithISEIfRuleOfIssueDoesNotExistInRepository() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     DefaultIssue issue = new DefaultIssue()
       .setRuleKey(ruleKey);
@@ -439,7 +439,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_fails_with_ISE_if_treeRootHolder_is_empty() {
+  public void newIssuesChangesNotificationFailsWithISEIfTreeRootHolderIsEmpty() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     DefaultIssue issue = new DefaultIssue()
       .setRuleKey(ruleKey);
@@ -453,7 +453,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_fails_with_ISE_if_branch_has_not_been_set() {
+  public void newIssuesChangesNotificationFailsWithISEIfBranchHasNotBeenSet() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     DefaultIssue issue = new DefaultIssue()
       .setRuleKey(ruleKey);
@@ -468,7 +468,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_fails_with_NPE_if_issue_has_no_key() {
+  public void newIssuesChangesNotificationFailsWithNPEIfIssueHasNoKey() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     DefaultIssue issue = new DefaultIssue()
       .setRuleKey(ruleKey);
@@ -484,7 +484,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_fails_with_NPE_if_issue_has_no_status() {
+  public void newIssuesChangesNotificationFailsWithNPEIfIssueHasNoStatus() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     DefaultIssue issue = new DefaultIssue()
       .setRuleKey(ruleKey)
@@ -502,7 +502,7 @@ public class NotificationFactoryTest {
 
   @Test
   @UseDataProvider("noBranchNameBranches")
-  public void newIssuesChangesNotification_creates_project_from_TreeRootHolder_and_branch_name_only_on_non_main_branches(Branch branch) {
+  public void newIssuesChangesNotificationCreatesProjectFromTreeRootHolderAndBranchNameOnlyOnNonMainBranches(Branch branch) {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     DefaultIssue issue = new DefaultIssue()
       .setRuleKey(ruleKey)
@@ -545,7 +545,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_creates_project_from_TreeRootHolder_and_branch_name_from_branch() {
+  public void newIssuesChangesNotificationCreatesProjectFromTreeRootHolderAndBranchNameFromBranch() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     DefaultIssue issue = new DefaultIssue()
       .setRuleKey(ruleKey)
@@ -575,7 +575,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_creates_rule_from_RuleRepository() {
+  public void newIssuesChangesNotificationCreatesRuleFromRuleRepository() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     DefaultIssue issue = new DefaultIssue()
       .setRuleKey(ruleKey)
@@ -602,7 +602,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_fails_with_ISE_if_issue_has_assignee_not_in_assigneesByUuid() {
+  public void newIssuesChangesNotificationFailsWithISEIfIssueHasAssigneeNotInAssigneesByUuid() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     String assigneeUuid = secure().nextAlphabetic(40);
     DefaultIssue issue = new DefaultIssue()
@@ -623,7 +623,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_creates_assignee_from_UserDto() {
+  public void newIssuesChangesNotificationCreatesAssigneeFromUserDto() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     String assigneeUuid = secure().nextAlphabetic(40);
     DefaultIssue issue = new DefaultIssue()
@@ -655,7 +655,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_creates_AnalysisChange_with_analysis_date() {
+  public void newIssuesChangesNotificationCreatesAnalysisChangeWithAnalysisDate() {
     RuleKey ruleKey = RuleKey.of("foo", "bar");
     DefaultIssue issue = new DefaultIssue()
       .setRuleKey(ruleKey)
@@ -683,7 +683,7 @@ public class NotificationFactoryTest {
   }
 
   @Test
-  public void newIssuesChangesNotification_maps_all_issues() {
+  public void newIssuesChangesNotificationMapsAllIssues() {
     Set<DefaultIssue> issues = IntStream.range(0, 3 + new Random().nextInt(5))
       .mapToObj(i -> new DefaultIssue()
         .setRuleKey(RuleKey.of("repo_" + i, "rule_" + i))

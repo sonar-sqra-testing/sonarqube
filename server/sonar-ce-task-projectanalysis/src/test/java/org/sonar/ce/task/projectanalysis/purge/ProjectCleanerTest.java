@@ -75,7 +75,7 @@ public class ProjectCleanerTest {
   }
 
   @Test
-  public void call_period_cleaner_index_client_and_purge_dao() {
+  public void callPeriodCleanerIndexClientAndPurgeDao() {
     settings.setProperty(PurgeConstants.DAYS_BEFORE_DELETING_CLOSED_ISSUES, 5);
 
     underTest.purge(mock(DbSession.class), ROOT_UUID, PROJECT_UUID, settings.asConfig(), emptySet());
@@ -85,7 +85,7 @@ public class ProjectCleanerTest {
   }
 
   @Test
-  public void no_profiling_when_property_is_false() {
+  public void noProfilingWhenPropertyIsFalse() {
     settings.setProperty(CoreProperties.PROFILING_LOG_PROPERTY, false);
 
     underTest.purge(mock(DbSession.class), ROOT_UUID, PROJECT_UUID, settings.asConfig(), emptySet());
@@ -98,7 +98,7 @@ public class ProjectCleanerTest {
   }
 
   @Test
-  public void profiling_when_property_is_true() {
+  public void profilingWhenPropertyIsTrue() {
     settings.setProperty(CoreProperties.PROFILING_LOG_PROPERTY, true);
     when(profiler.getProfilingResult(anyLong())).thenReturn(List.of(DUMMY_PROFILE_CONTENT));
 
@@ -113,7 +113,7 @@ public class ProjectCleanerTest {
   }
 
   @Test
-  public void composite_listener_dispatches_onBranchDeleted_to_all_listeners() {
+  public void compositeListenerDispatchesOnBranchDeletedToAllListeners() {
     PurgeListener listener1 = mock(PurgeListener.class);
     PurgeListener listener2 = mock(PurgeListener.class);
 
@@ -125,7 +125,7 @@ public class ProjectCleanerTest {
   }
 
   @Test
-  public void composite_listener_continues_onBranchDeleted_when_one_listener_throws() {
+  public void compositeListenerContinuesOnBranchDeletedWhenOneListenerThrows() {
     PurgeListener listener1 = mock(PurgeListener.class);
     PurgeListener listener2 = mock(PurgeListener.class);
     doThrow(new RuntimeException("simulated failure")).when(listener1).onBranchDeleted(any());
@@ -140,7 +140,7 @@ public class ProjectCleanerTest {
   }
 
   @Test
-  public void composite_listener_rethrows_first_exception_onBranchDeleted_when_multiple_listeners_throw() {
+  public void compositeListenerRethrowsFirstExceptionOnBranchDeletedWhenMultipleListenersThrow() {
     PurgeListener listener1 = mock(PurgeListener.class);
     PurgeListener listener2 = mock(PurgeListener.class);
     RuntimeException firstEx = new RuntimeException("first failure");
@@ -156,7 +156,7 @@ public class ProjectCleanerTest {
   }
 
   @Test
-  public void composite_listener_dispatches_onIssuesRemoval_to_all_listeners() {
+  public void compositeListenerDispatchesOnIssuesRemovalToAllListeners() {
     PurgeListener listener1 = mock(PurgeListener.class);
     PurgeListener listener2 = mock(PurgeListener.class);
     List<String> issueKeys = List.of("issue-1", "issue-2");
@@ -169,7 +169,7 @@ public class ProjectCleanerTest {
   }
 
   @Test
-  public void composite_listener_continues_onIssuesRemoval_when_one_listener_throws() {
+  public void compositeListenerContinuesOnIssuesRemovalWhenOneListenerThrows() {
     PurgeListener listener1 = mock(PurgeListener.class);
     PurgeListener listener2 = mock(PurgeListener.class);
     doThrow(new RuntimeException("simulated failure")).when(listener1).onIssuesRemoval(any(), any());
@@ -185,7 +185,7 @@ public class ProjectCleanerTest {
   }
 
   @Test
-  public void composite_listener_rethrows_first_exception_onIssuesRemoval_when_multiple_listeners_throw() {
+  public void compositeListenerRethrowsFirstExceptionOnIssuesRemovalWhenMultipleListenersThrow() {
     PurgeListener listener1 = mock(PurgeListener.class);
     PurgeListener listener2 = mock(PurgeListener.class);
     RuntimeException firstEx = new RuntimeException("first failure");

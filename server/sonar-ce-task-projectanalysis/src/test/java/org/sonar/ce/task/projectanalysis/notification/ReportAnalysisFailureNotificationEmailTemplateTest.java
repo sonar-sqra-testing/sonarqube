@@ -34,12 +34,12 @@ public class ReportAnalysisFailureNotificationEmailTemplateTest {
   ReportAnalysisFailureNotificationEmailTemplate underTest = new ReportAnalysisFailureNotificationEmailTemplate(serializer, server);
 
   @Test
-  public void should_not_format_other_than_analysis_failure() {
+  public void shouldNotFormatOtherThanAnalysisFailure() {
     assertThat(underTest.format(new QGChangeNotification())).isNull();
   }
 
   @Test
-  public void check_formatting() {
+  public void checkFormatting() {
     ReportAnalysisFailureNotification notification = mock(ReportAnalysisFailureNotification.class);
 
     when(notification.getFieldValue("project.uuid")).thenReturn("uuid");

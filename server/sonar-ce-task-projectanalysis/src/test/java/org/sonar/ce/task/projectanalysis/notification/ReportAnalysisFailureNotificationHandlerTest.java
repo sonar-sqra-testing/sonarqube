@@ -56,38 +56,38 @@ public class ReportAnalysisFailureNotificationHandlerTest {
   private ReportAnalysisFailureNotificationHandler underTest = new ReportAnalysisFailureNotificationHandler(notificationManager, emailNotificationChannel);
 
   @Test
-  public void getMetadata_returns_same_instance_as_static_method() {
+  public void getMetadataReturnsSameInstanceAsStaticMethod() {
     assertThat(underTest.getMetadata()).containsSame(ReportAnalysisFailureNotificationHandler.newMetadata());
   }
 
   @Test
-  public void verify_reportFailures_notification_dispatcher_key() {
+  public void verifyReportFailuresNotificationDispatcherKey() {
     NotificationDispatcherMetadata metadata = ReportAnalysisFailureNotificationHandler.newMetadata();
 
     assertThat(metadata.getDispatcherKey()).isEqualTo(REPORT_FAILURE_DISPATCHER_KEY);
   }
 
   @Test
-  public void reportFailures_notification_is_enable_at_global_level() {
+  public void reportFailuresNotificationIsEnableAtGlobalLevel() {
     NotificationDispatcherMetadata metadata = ReportAnalysisFailureNotificationHandler.newMetadata();
 
     assertThat(metadata.getProperty(GLOBAL_NOTIFICATION)).isEqualTo("true");
   }
 
   @Test
-  public void reportFailures_notification_is_enable_at_project_level() {
+  public void reportFailuresNotificationIsEnableAtProjectLevel() {
     NotificationDispatcherMetadata metadata = ReportAnalysisFailureNotificationHandler.newMetadata();
 
     assertThat(metadata.getProperty(PER_PROJECT_NOTIFICATION)).isEqualTo("true");
   }
 
   @Test
-  public void getNotificationClass_is_ReportAnalysisFailureNotification() {
+  public void getNotificationClassIsReportAnalysisFailureNotification() {
     assertThat(underTest.getNotificationClass()).isEqualTo(ReportAnalysisFailureNotification.class);
   }
 
   @Test
-  public void deliver_has_no_effect_if_notifications_is_empty() {
+  public void deliverHasNoEffectIfNotificationsIsEmpty() {
     when(emailNotificationChannel.isActivated()).thenReturn(true);
     int deliver = underTest.deliver(Collections.emptyList());
 
@@ -96,7 +96,7 @@ public class ReportAnalysisFailureNotificationHandlerTest {
   }
 
   @Test
-  public void deliver_has_no_effect_if_emailNotificationChannel_is_disabled() {
+  public void deliverHasNoEffectIfEmailNotificationChannelIsDisabled() {
     when(emailNotificationChannel.isActivated()).thenReturn(false);
     Set<ReportAnalysisFailureNotification> notifications = IntStream.range(0, 1 + new Random().nextInt(10))
       .mapToObj(i -> mock(ReportAnalysisFailureNotification.class))
@@ -112,7 +112,7 @@ public class ReportAnalysisFailureNotificationHandlerTest {
   }
 
   @Test
-  public void deliver_has_no_effect_if_no_notification_has_projectKey() {
+  public void deliverHasNoEffectIfNoNotificationHasProjectKey() {
     when(emailNotificationChannel.isActivated()).thenReturn(true);
     Set<ReportAnalysisFailureNotification> notifications = IntStream.range(0, 1 + new Random().nextInt(10))
       .mapToObj(i -> newNotification(null))
@@ -131,7 +131,7 @@ public class ReportAnalysisFailureNotificationHandlerTest {
   }
 
   @Test
-  public void deliver_has_no_effect_if_no_notification_has_subscribed_recipients_to_ReportFailure_notifications() {
+  public void deliverHasNoEffectIfNoNotificationHasSubscribedRecipientsToReportFailureNotifications() {
     String projectKey = secure().nextAlphabetic(12);
     ReportAnalysisFailureNotification notification = newNotification(projectKey);
     when(emailNotificationChannel.isActivated()).thenReturn(true);
@@ -148,7 +148,7 @@ public class ReportAnalysisFailureNotificationHandlerTest {
   }
 
   @Test
-  public void deliver_ignores_notification_without_projectKey() {
+  public void deliverIgnoresNotificationWithoutProjectKey() {
     String projectKey = secure().nextAlphabetic(10);
     Set<ReportAnalysisFailureNotification> withProjectKey = IntStream.range(0, 1 + new Random().nextInt(5))
       .mapToObj(i -> newNotification(projectKey))
@@ -181,7 +181,7 @@ public class ReportAnalysisFailureNotificationHandlerTest {
   }
 
   @Test
-  public void deliver_checks_by_projectKey_if_notifications_have_subscribed_assignee_to_ReportFailure_notifications() {
+  public void deliverChecksByProjectKeyIfNotificationsHaveSubscribedAssigneeToReportFailureNotifications() {
     String projectKey1 = secure().nextAlphabetic(10);
     String projectKey2 = secure().nextAlphabetic(11);
     Set<ReportAnalysisFailureNotification> notifications1 = randomSetOfNotifications(projectKey1);
@@ -219,7 +219,7 @@ public class ReportAnalysisFailureNotificationHandlerTest {
   }
 
   @Test
-  public void deliver_send_notifications_to_all_subscribers_of_all_projects() {
+  public void deliverSendNotificationsToAllSubscribersOfAllProjects() {
     String projectKey1 = secure().nextAlphabetic(10);
     String projectKey2 = secure().nextAlphabetic(11);
     Set<ReportAnalysisFailureNotification> notifications1 = randomSetOfNotifications(projectKey1);

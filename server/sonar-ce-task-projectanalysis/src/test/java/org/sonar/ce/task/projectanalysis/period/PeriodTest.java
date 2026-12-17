@@ -31,7 +31,7 @@ public class PeriodTest {
 
 
   @Test
-  public void test_some_setters_and_getters() {
+  public void testSomeSettersAndGetters() {
     Period period = new Period(NewCodePeriodType.PREVIOUS_VERSION.name(), SOME_MODE_PARAM, SOME_SNAPSHOT_DATE);
 
     assertThat(period.getMode()).isEqualTo(NewCodePeriodType.PREVIOUS_VERSION.name());
@@ -40,13 +40,13 @@ public class PeriodTest {
   }
 
   @Test
-  public void verify_to_string() {
+  public void verifyToString() {
     assertThat(new Period(NewCodePeriodType.PREVIOUS_VERSION.name(), "2.3", 1420034400000L))
       .hasToString("Period{mode=PREVIOUS_VERSION, modeParameter=2.3, date=1420034400000}");
   }
 
   @Test
-  public void equals_is_done_on_all_fields() {
+  public void equalsIsDoneOnAllFields() {
     Period period = new Period(NewCodePeriodType.NUMBER_OF_DAYS.name(), "2.3", 1420034400000L);
 
     assertThat(period)
