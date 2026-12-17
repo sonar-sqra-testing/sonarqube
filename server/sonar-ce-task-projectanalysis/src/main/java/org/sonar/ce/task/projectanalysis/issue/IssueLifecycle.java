@@ -21,7 +21,7 @@ package org.sonar.ce.task.projectanalysis.issue;
 
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
-import java.util.Date;
+import java.time.Instant;
 import java.util.Optional;
 import jakarta.inject.Inject;
 import org.jetbrains.annotations.NotNull;
@@ -64,7 +64,7 @@ public class IssueLifecycle {
   @Inject
   public IssueLifecycle(AnalysisMetadataHolder analysisMetadataHolder, IssueWorkflow workflow, IssueFieldsSetter updater, DebtCalculator debtCalculator,
     RuleRepository ruleRepository) {
-    this(analysisMetadataHolder, issueChangeContextByScanBuilder(new Date(analysisMetadataHolder.getAnalysisDate())).build(), workflow, updater, debtCalculator, ruleRepository);
+    this(analysisMetadataHolder, issueChangeContextByScanBuilder(java.util.Date.from(Instant.ofEpochMilli(analysisMetadataHolder.getAnalysisDate()))).build(), workflow, updater, debtCalculator, ruleRepository);
   }
 
   @VisibleForTesting

@@ -20,7 +20,6 @@
 package org.sonar.server.platform.db.migration.step;
 
 import java.sql.SQLException;
-import java.util.Date;
 import javax.annotation.Nullable;
 
 public interface SqlStatement<CHILD extends SqlStatement> extends AutoCloseable {
@@ -28,7 +27,7 @@ public interface SqlStatement<CHILD extends SqlStatement> extends AutoCloseable 
 
   CHILD setBytes(int columnIndex, @Nullable byte[] value) throws SQLException;
 
-  CHILD setDate(int columnIndex, @Nullable Date value) throws SQLException;
+  CHILD setDate(int columnIndex, @Nullable java.util.Date value) throws SQLException;
 
   CHILD setDouble(int columnIndex, @Nullable Double value) throws SQLException;
 

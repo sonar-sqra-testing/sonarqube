@@ -19,8 +19,8 @@
  */
 package org.sonar.ce.task.projectanalysis.issue;
 
+import java.time.Instant;
 import java.util.Comparator;
-import java.util.Date;
 import java.util.Optional;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -63,7 +63,7 @@ public class IssueAssigner extends IssueVisitor {
     this.scmAccountToUser = scmAccountToUser;
     this.defaultAssignee = defaultAssignee;
     this.issueUpdater = issueUpdater;
-    this.changeContext = issueChangeContextByScanBuilder(new Date(analysisMetadataHolder.getAnalysisDate())).build();
+    this.changeContext = issueChangeContextByScanBuilder(java.util.Date.from(Instant.ofEpochMilli(analysisMetadataHolder.getAnalysisDate()))).build();
   }
 
   @Override

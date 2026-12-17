@@ -19,7 +19,6 @@
  */
 package org.sonar.ce.task.projectanalysis.analysis;
 
-import java.util.Date;
 import java.util.Map;
 import java.util.Optional;
 import javax.annotation.CheckForNull;
@@ -64,7 +63,7 @@ public class AnalysisMetadataHolderRule extends ExternalResource implements Muta
     return this.uuid.getProperty();
   }
 
-  public AnalysisMetadataHolderRule setAnalysisDate(Date date) {
+  public AnalysisMetadataHolderRule setAnalysisDate(java.util.Date date) {
     checkNotNull(date, "Date must not be null");
     this.analysisDate.setProperty(date.getTime());
     return this;

@@ -19,7 +19,7 @@
  */
 package org.sonar.server.common.component;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -213,7 +213,7 @@ public class ComponentUpdater {
       .setScope(ComponentScopes.PROJECT)
       .setQualifier(newComponent.qualifier())
       .setPrivate(newComponent.isPrivate())
-      .setCreatedAt(new Date(now));
+      .setCreatedAt(java.util.Date.from(Instant.ofEpochMilli(now)));
 
     dbClient.componentDao().insert(session, component, true);
     return component;

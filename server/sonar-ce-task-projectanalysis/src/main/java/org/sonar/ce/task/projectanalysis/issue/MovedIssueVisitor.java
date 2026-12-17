@@ -19,7 +19,7 @@
  */
 package org.sonar.ce.task.projectanalysis.issue;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.Optional;
 import org.sonar.ce.task.projectanalysis.analysis.AnalysisMetadataHolder;
 import org.sonar.ce.task.projectanalysis.component.Component;
@@ -57,6 +57,7 @@ public class MovedIssueVisitor extends IssueVisitor {
       issue, fileUuid, component);
 
     // changes the issue's component uuid, and set issue as changed, to enforce it is persisted to DB
-    issueUpdater.setIssueComponent(issue, component.getUuid(), component.getKey(), new Date(analysisMetadataHolder.getAnalysisDate()));
+    issueUpdater.setIssueComponent(issue, component.getUuid(), component.getKey(),
+      java.util.Date.from(Instant.ofEpochMilli(analysisMetadataHolder.getAnalysisDate())));
   }
 }

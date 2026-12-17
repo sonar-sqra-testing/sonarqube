@@ -19,7 +19,6 @@
  */
 package org.sonar.ce.task.projectanalysis.period;
 
-import java.util.Date;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
 import javax.annotation.Nullable;
@@ -68,7 +67,7 @@ public class Period {
     return Objects.equals(date, period.date) && Objects.equals(mode, period.mode) && Objects.equals(modeParameter, period.modeParameter);
   }
 
-  public boolean isOnPeriod(Date date) {
+  public boolean isOnPeriod(java.util.Date date) {
     if (this.date == null) {
       return false;
     }

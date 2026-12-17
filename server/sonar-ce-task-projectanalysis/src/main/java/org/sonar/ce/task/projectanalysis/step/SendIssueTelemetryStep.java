@@ -20,8 +20,8 @@
 package org.sonar.ce.task.projectanalysis.step;
 
 import java.time.Duration;
+import java.time.Instant;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -155,7 +155,7 @@ public class SendIssueTelemetryStep implements ComputationStep {
     long analysisDate = analysisMetadataHolder.getAnalysisDate();
     try (CloseableIterator<DefaultIssue> issues = protoIssueCache.traverse()) {
       while (issues.hasNext()) {
-        accumulateDelta(counts, issues.next(), new Date(analysisDate));
+        accumulateDelta(counts, issues.next(), java.util.Date.from(Instant.ofEpochMilli(analysisDate)));
       }
     }
     if (counts.isEmpty()) {
@@ -178,10 +178,10 @@ public class SendIssueTelemetryStep implements ComputationStep {
   }
 
 
-  private static void accumulateDelta(Map<RuleKey, DeltaCounts> counts, DefaultIssue issue, Date analysisDate) {
+  private static void accumulateDelta(Map<RuleKey, DeltaCounts> counts, DefaultIssue issue, java.util.Date analysisDate) {
     if (issue.isBeingClosed()) {
       if (Issue.RESOLUTION_FIXED.equals(issue.resolution())) {
-        Date closeDate = issue.closeDate() != null ? issue.closeDate() : analysisDate;
+        java.util.Date closeDate = issue.closeDate() != null ? issue.closeDate() : analysisDate;
         long fixDurationDays = Duration.between(getDetectionDate(issue).toInstant(), closeDate.toInstant()).toDays();
         counts.computeIfAbsent(issue.ruleKey(), k -> new DeltaCounts()).incrementFixed(fixDurationDays);
       }
@@ -203,8 +203,8 @@ public class SendIssueTelemetryStep implements ComputationStep {
    * Hunter Agent TTR history feature: {@code detectionDate} reflects when the issue was actually
    * first seen, falling back to {@code creationDate} when unset.
    */
-  private static Date getDetectionDate(DefaultIssue issue) {
-    Date detectionDate = issue.detectionDate();
+  private static java.util.Date getDetectionDate(DefaultIssue issue) {
+    java.util.Date detectionDate = issue.detectionDate();
     return detectionDate != null ? detectionDate : issue.creationDate();
   }
 

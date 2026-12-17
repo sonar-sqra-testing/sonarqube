@@ -20,9 +20,9 @@
 package org.sonar.server.rule;
 
 import com.google.common.collect.Ordering;
+import java.time.Instant;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -150,8 +150,8 @@ public class CachingRuleFinder implements ServerRuleFinder {
       .setKey(ruleDto.getRuleKey())
       .setConfigKey(ruleDto.getConfigKey())
       .setIsTemplate(ruleDto.isTemplate())
-      .setCreatedAt(new Date(ruleDto.getCreatedAt()))
-      .setUpdatedAt(new Date(ruleDto.getUpdatedAt()))
+      .setCreatedAt(java.util.Date.from(Instant.ofEpochMilli(ruleDto.getCreatedAt())))
+      .setUpdatedAt(java.util.Date.from(Instant.ofEpochMilli(ruleDto.getUpdatedAt())))
       .setRepositoryKey(ruleDto.getRepositoryKey())
       .setSeverity(severity != null ? RulePriority.valueOf(severity) : null)
       .setStatus(ruleDto.getStatus().name())

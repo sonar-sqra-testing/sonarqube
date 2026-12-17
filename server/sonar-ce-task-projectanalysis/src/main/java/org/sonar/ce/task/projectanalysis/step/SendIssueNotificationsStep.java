@@ -22,7 +22,6 @@ package org.sonar.ce.task.projectanalysis.step;
 import com.google.common.collect.ImmutableSet;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -124,12 +123,10 @@ public class SendIssueNotificationsStep implements ComputationStep {
 
   /**
    * Truncated the analysis date to seconds before comparing it to {@link Issue#creationDate()} is required because
-   * {@link DefaultIssue#setCreationDate(Date)} does it.
+   * {@link DefaultIssue#setCreationDate(java.util.Date)} does it.
    */
   private static long truncateToSeconds(long analysisDate) {
-    Instant instant = new Date(analysisDate).toInstant();
-    instant = instant.truncatedTo(ChronoUnit.SECONDS);
-    return Date.from(instant).getTime();
+    return Instant.ofEpochMilli(analysisDate).truncatedTo(ChronoUnit.SECONDS).toEpochMilli();
   }
 
   private void processIssues(NewIssuesStatistics newIssuesStats, CloseableIterator<DefaultIssue> issues,
@@ -174,7 +171,7 @@ public class SendIssueNotificationsStep implements ComputationStep {
       .newNewIssuesNotification(assigneesByUuid)
       .setProject(project.getKey(), project.getName(), getBranchName(), getPullRequest())
       .setProjectVersion(project.getProjectAttributes().getProjectVersion())
-      .setAnalysisDate(new Date(analysisDate))
+      .setAnalysisDate(java.util.Date.from(Instant.ofEpochMilli(analysisDate)))
       .setStatistics(project.getName(), globalStatistics);
     notificationStatistics.newIssuesDeliveries += service.deliverEmails(singleton(notification));
     notificationStatistics.newIssues++;
@@ -198,7 +195,7 @@ public class SendIssueNotificationsStep implements ComputationStep {
         myNewIssuesNotification
           .setProject(project.getKey(), project.getName(), getBranchName(), getPullRequest())
           .setProjectVersion(project.getProjectAttributes().getProjectVersion())
-          .setAnalysisDate(new Date(analysisDate))
+          .setAnalysisDate(java.util.Date.from(Instant.ofEpochMilli(analysisDate)))
           .setStatistics(project.getName(), assigneeStatistics);
 
         return myNewIssuesNotification;

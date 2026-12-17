@@ -19,8 +19,8 @@
  */
 package org.sonar.ce.task.projectanalysis.api.posttask;
 
+import java.time.Instant;
 import java.util.Collection;
-import java.util.Date;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -314,8 +314,8 @@ public class PostProjectAnalysisTasksExecutor implements ComputationStepExecutor
     }
 
     @Override
-    public Date getDate() {
-      return new Date(date);
+    public java.util.Date getDate() {
+      return java.util.Date.from(Instant.ofEpochMilli(date));
     }
 
     @Override

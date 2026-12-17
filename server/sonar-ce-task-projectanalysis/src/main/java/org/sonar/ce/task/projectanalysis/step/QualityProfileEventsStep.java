@@ -21,7 +21,6 @@ package org.sonar.ce.task.projectanalysis.step;
 
 import com.google.common.collect.ImmutableSortedMap;
 import java.util.Collections;
-import java.util.Date;
 import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -183,7 +182,7 @@ public class QualityProfileEventsStep implements ComputationStep {
   /**
    * This hack must be done because date precision is millisecond in db/es and date format is select only
    */
-  private static Date fixDate(Date date) {
+  private static java.util.Date fixDate(java.util.Date date) {
     return DateUtils.addSeconds(date, 1);
   }
 

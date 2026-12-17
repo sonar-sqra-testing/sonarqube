@@ -19,7 +19,6 @@
  */
 package org.sonar.ce.task.projectanalysis.issue;
 
-import java.util.Date;
 import javax.annotation.CheckForNull;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.Immutable;
@@ -37,10 +36,10 @@ public class SiblingIssue implements Trackable {
   private final String status;
   private final String prKey;
   private final BranchType branchType;
-  private final Date updateDate;
+  private final java.util.Date updateDate;
 
   SiblingIssue(String key, @Nullable Integer line, @Nullable String message, @Nullable String lineHash, RuleKey ruleKey, String status, String prKey, BranchType branchType,
-    Date updateDate) {
+    java.util.Date updateDate) {
     this.key = key;
     this.line = line;
     this.message = message;
@@ -93,7 +92,7 @@ public class SiblingIssue implements Trackable {
   }
 
   @Override
-  public Date getUpdateDate() {
+  public java.util.Date getUpdateDate() {
     return updateDate;
   }
 
