@@ -20,8 +20,8 @@
 package org.sonar.ce.task.projectanalysis.step;
 
 import com.google.common.base.Joiner;
+import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import org.sonar.api.utils.MessageException;
@@ -111,7 +111,8 @@ public class ValidateProjectStep implements ComputationStep {
       if (lastAnalysisDate != null && currentAnalysisDate <= lastAnalysisDate) {
         validationMessages.add(format("Date of analysis cannot be older than the date of the last known analysis on this project. Value: \"%s\". " +
             "Latest analysis: \"%s\". It's only possible to rebuild the past in a chronological order.",
-          formatDateTime(new Date(currentAnalysisDate)), formatDateTime(new Date(lastAnalysisDate))));
+          formatDateTime(java.util.Date.from(Instant.ofEpochMilli(currentAnalysisDate))),
+          formatDateTime(java.util.Date.from(Instant.ofEpochMilli(lastAnalysisDate)))));
       }
     }
 

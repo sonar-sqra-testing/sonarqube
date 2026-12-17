@@ -28,8 +28,8 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.Collections;
-import java.util.Date;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 import org.sonar.api.issue.impact.Severity;
@@ -126,10 +126,10 @@ public class ProtobufIssueDiskCache implements DiskCache<DefaultIssue> {
     defaultIssue.setRuleDescriptionContextKey(next.hasRuleDescriptionContextKey() ? next.getRuleDescriptionContextKey() : null);
     defaultIssue.setLocations(next.hasLocations() ? next.getLocations() : null);
     defaultIssue.setIsFromExternalRuleEngine(next.getIsFromExternalRuleEngine());
-    defaultIssue.setCreationDate(new Date(next.getCreationDate()));
-    defaultIssue.setUpdateDate(next.hasUpdateDate() ? new Date(next.getUpdateDate()) : null);
-    defaultIssue.setCloseDate(next.hasCloseDate() ? new Date(next.getCloseDate()) : null);
-    defaultIssue.setDetectionDate(next.hasDetectionDate() ? new Date(next.getDetectionDate()) : null);
+    defaultIssue.setCreationDate(java.util.Date.from(Instant.ofEpochMilli(next.getCreationDate())));
+    defaultIssue.setUpdateDate(next.hasUpdateDate() ? java.util.Date.from(Instant.ofEpochMilli(next.getUpdateDate())) : null);
+    defaultIssue.setCloseDate(next.hasCloseDate() ? java.util.Date.from(Instant.ofEpochMilli(next.getCloseDate())) : null);
+    defaultIssue.setDetectionDate(next.hasDetectionDate() ? java.util.Date.from(Instant.ofEpochMilli(next.getDetectionDate())) : null);
     defaultIssue.setCurrentChangeWithoutAddChange(next.hasCurrentChanges() ? toDefaultIssueChanges(next.getCurrentChanges()) : null);
     defaultIssue.setNew(next.getIsNew());
     defaultIssue.setIsOnChangedLine(next.getIsOnChangedLine());
@@ -192,9 +192,9 @@ public class ProtobufIssueDiskCache implements DiskCache<DefaultIssue> {
     defaultIssue.getRuleDescriptionContextKey().ifPresent(builder::setRuleDescriptionContextKey);
     builder.setIsFromExternalRuleEngine(defaultIssue.isFromExternalRuleEngine());
     builder.setCreationDate(defaultIssue.creationDate().getTime());
-    ofNullable(defaultIssue.updateDate()).map(Date::getTime).ifPresent(builder::setUpdateDate);
-    ofNullable(defaultIssue.closeDate()).map(Date::getTime).ifPresent(builder::setCloseDate);
-    ofNullable(defaultIssue.detectionDate()).map(Date::getTime).ifPresent(builder::setDetectionDate);
+    ofNullable(defaultIssue.updateDate()).map(java.util.Date::getTime).ifPresent(builder::setUpdateDate);
+    ofNullable(defaultIssue.closeDate()).map(java.util.Date::getTime).ifPresent(builder::setCloseDate);
+    ofNullable(defaultIssue.detectionDate()).map(java.util.Date::getTime).ifPresent(builder::setDetectionDate);
     ofNullable(defaultIssue.currentChange()).ifPresent(c -> builder.setCurrentChanges(toProtoIssueChanges(c)));
     builder.setIsNew(defaultIssue.isNew());
     builder.setIsOnChangedLine(defaultIssue.isOnChangedLine());
@@ -227,8 +227,8 @@ public class ProtobufIssueDiskCache implements DiskCache<DefaultIssue> {
 
   private static DefaultIssueComment toDefaultIssueComment(IssueCache.Comment comment) {
     DefaultIssueComment issueComment = new DefaultIssueComment()
-      .setCreatedAt(new Date(comment.getCreatedAt()))
-      .setUpdatedAt(new Date(comment.getUpdatedAt()))
+      .setCreatedAt(java.util.Date.from(Instant.ofEpochMilli(comment.getCreatedAt())))
+      .setUpdatedAt(java.util.Date.from(Instant.ofEpochMilli(comment.getUpdatedAt())))
       .setNew(comment.getIsNew())
       .setKey(comment.getKey())
       .setIssueKey(comment.getIssueKey())
@@ -258,7 +258,7 @@ public class ProtobufIssueDiskCache implements DiskCache<DefaultIssue> {
   private static FieldDiffs toDefaultIssueChanges(IssueCache.FieldDiffs fieldDiffs) {
     FieldDiffs defaultIssueFieldDiffs = new FieldDiffs()
       .setUserUuid(fieldDiffs.getUserUuid())
-      .setCreationDate(new Date(fieldDiffs.getCreationDate()));
+      .setCreationDate(java.util.Date.from(Instant.ofEpochMilli(fieldDiffs.getCreationDate())));
 
     if (fieldDiffs.hasIssueKey()) {
       defaultIssueFieldDiffs.setIssueKey(fieldDiffs.getIssueKey());

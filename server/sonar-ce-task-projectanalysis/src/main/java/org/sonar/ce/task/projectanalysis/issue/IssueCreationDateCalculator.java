@@ -19,8 +19,8 @@
  */
 package org.sonar.ce.task.projectanalysis.issue;
 
+import java.time.Instant;
 import java.util.Comparator;
-import java.util.Date;
 import java.util.Optional;
 import org.sonar.api.utils.DateUtils;
 import org.sonar.ce.task.projectanalysis.analysis.AnalysisMetadataHolder;
@@ -49,7 +49,7 @@ public class IssueCreationDateCalculator extends IssueVisitor {
     IssueFieldsSetter issueUpdater) {
     this.scmInfoRepository = scmInfoRepository;
     this.issueUpdater = issueUpdater;
-    this.changeContext = issueChangeContextByScanBuilder(new Date(analysisMetadataHolder.getAnalysisDate())).build();
+    this.changeContext = issueChangeContextByScanBuilder(java.util.Date.from(Instant.ofEpochMilli(analysisMetadataHolder.getAnalysisDate()))).build();
   }
 
   @Override
@@ -61,7 +61,7 @@ public class IssueCreationDateCalculator extends IssueVisitor {
     getDateOfLatestChange(component, issue).ifPresent(changeDate -> updateDate(issue, changeDate));
   }
 
-  private Optional<Date> getDateOfLatestChange(Component component, DefaultIssue issue) {
+  private Optional<java.util.Date> getDateOfLatestChange(Component component, DefaultIssue issue) {
     return getScmInfo(component)
       .flatMap(scmInfo -> getLatestChangeset(component, scmInfo, issue))
       .map(IssueCreationDateCalculator::getChangeDate);
@@ -82,11 +82,11 @@ public class IssueCreationDateCalculator extends IssueVisitor {
     return Optional.of(scmInfo.getLatestChangeset());
   }
 
-  private static Date getChangeDate(Changeset changesetForLine) {
+  private static java.util.Date getChangeDate(Changeset changesetForLine) {
     return DateUtils.longToDate(changesetForLine.getDate());
   }
 
-  private void updateDate(DefaultIssue issue, Date scmDate) {
+  private void updateDate(DefaultIssue issue, java.util.Date scmDate) {
     issueUpdater.setCreationDate(issue, scmDate, changeContext);
   }
 }

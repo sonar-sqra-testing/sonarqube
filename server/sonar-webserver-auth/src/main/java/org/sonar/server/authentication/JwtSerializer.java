@@ -26,9 +26,9 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.security.MacAlgorithm;
 import io.jsonwebtoken.security.SignatureException;
+import java.time.Instant;
 import java.util.Base64;
 import java.util.Collections;
-import java.util.Date;
 import java.util.Map;
 import java.util.Optional;
 import javax.annotation.concurrent.Immutable;
@@ -86,8 +86,8 @@ public class JwtSerializer implements Startable {
       .claim(LAST_REFRESH_TIME_PARAM, system2.now())
       .id(jwtSession.getSessionTokenUuid())
       .subject(jwtSession.getUserLogin())
-      .issuedAt(new Date(system2.now()))
-      .expiration(new Date(jwtSession.getExpirationTime()))
+      .issuedAt(java.util.Date.from(Instant.ofEpochMilli(system2.now())))
+      .expiration(java.util.Date.from(Instant.ofEpochMilli(jwtSession.getExpirationTime())))
       .signWith(secretKey, SIGNATURE_ALGORITHM)
       .compact();
   }
@@ -97,7 +97,7 @@ public class JwtSerializer implements Startable {
     Claims claims = null;
     try {
       claims = Jwts.parser()
-        .clock(() -> new Date(system2.now()))
+        .clock(() -> java.util.Date.from(Instant.ofEpochMilli(system2.now())))
         .verifyWith(secretKey)
         .build()
         .parseSignedClaims(token)
@@ -123,7 +123,7 @@ public class JwtSerializer implements Startable {
     return Jwts.builder()
       .claims(token)
       .claim(LAST_REFRESH_TIME_PARAM, system2.now())
-      .expiration(new Date(expirationTime))
+      .expiration(java.util.Date.from(Instant.ofEpochMilli(expirationTime)))
       .signWith(secretKey, SIGNATURE_ALGORITHM)
       .compact();
   }

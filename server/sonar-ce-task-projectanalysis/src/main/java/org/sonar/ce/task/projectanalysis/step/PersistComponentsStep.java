@@ -19,8 +19,8 @@
  */
 package org.sonar.ce.task.projectanalysis.step;
 
+import java.time.Instant;
 import java.util.Collection;
-import java.util.Date;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -332,7 +332,7 @@ public class PersistComponentsStep implements ComputationStep {
       componentDto.setUuid(componentUuid);
       componentDto.setKey(componentKey);
       componentDto.setEnabled(true);
-      componentDto.setCreatedAt(new Date(system2.now()));
+      componentDto.setCreatedAt(java.util.Date.from(Instant.ofEpochMilli(system2.now())));
 
       return componentDto;
     }

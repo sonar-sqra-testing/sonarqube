@@ -23,7 +23,7 @@ import com.google.common.annotations.VisibleForTesting;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.Date;
+import java.time.Instant;
 import java.util.List;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
@@ -64,7 +64,7 @@ public class XooBlameCommand extends BlameCommand {
   }
 
   private static List<BlameLine> readFile(File inputStream) throws IOException {
-    Date now = new Date();
+    java.util.Date now = java.util.Date.from(Instant.now());
     try (CSVParser csvParser = CSVFormat.RFC4180
       .withIgnoreEmptyLines()
       .withIgnoreSurroundingSpaces()
@@ -76,7 +76,7 @@ public class XooBlameCommand extends BlameCommand {
     }
   }
 
-  private static BlameLine convertToBlameLine(Date now, CSVRecord csvRecord) {
+  private static BlameLine convertToBlameLine(java.util.Date now, CSVRecord csvRecord) {
     checkState(csvRecord.size() >= 3, "Not enough fields on line %s", csvRecord);
     String revision = trimToNull(csvRecord.get(0));
     String author = trimToNull(csvRecord.get(1));
@@ -88,7 +88,7 @@ public class XooBlameCommand extends BlameCommand {
         int days = Integer.parseInt(dateStr);
         blameLine.date(DateUtils.addDays(now, days));
       } catch (NumberFormatException e) {
-        Date dateTime = DateUtils.parseDateTimeQuietly(dateStr);
+        java.util.Date dateTime = DateUtils.parseDateTimeQuietly(dateStr);
         if (dateTime != null) {
           blameLine.date(dateTime);
         } else {

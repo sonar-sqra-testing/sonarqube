@@ -23,7 +23,7 @@ import java.io.InputStream;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
-import java.util.Date;
+import java.time.Instant;
 import java.util.Optional;
 import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
@@ -77,7 +77,7 @@ public final class UpdateCenterClient {
   private final UriReader uriReader;
   private final boolean isActivated;
   private UpdateCenter pluginCenter = null;
-  private long lastRefreshDate = 0;
+  private Instant lastRefreshDate = null;
 
   public UpdateCenterClient(UriReader uriReader, Configuration config) throws URISyntaxException {
     this.uriReader = uriReader;
@@ -102,17 +102,17 @@ public final class UpdateCenterClient {
 
     if (pluginCenter == null || forceRefresh || needsRefresh()) {
       pluginCenter = init();
-      lastRefreshDate = System.currentTimeMillis();
+      lastRefreshDate = Instant.now();
     }
     return Optional.ofNullable(pluginCenter);
   }
 
-  public Date getLastRefreshDate() {
-    return lastRefreshDate > 0 ? new Date(lastRefreshDate) : null;
+  public java.util.Date getLastRefreshDate() {
+    return lastRefreshDate != null ? java.util.Date.from(lastRefreshDate) : null;
   }
 
   private boolean needsRefresh() {
-    return lastRefreshDate + periodInMilliseconds < System.currentTimeMillis();
+    return lastRefreshDate == null || lastRefreshDate.plusMillis(periodInMilliseconds).isBefore(Instant.now());
   }
 
   private UpdateCenter init() {
