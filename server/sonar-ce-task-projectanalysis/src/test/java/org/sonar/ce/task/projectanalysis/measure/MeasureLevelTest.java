@@ -25,26 +25,26 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class MeasureLevelTest {
   @Test
-  public void toLevel_return_absent_for_null_arg() {
+  public void toLevelReturnAbsentForNullArg() {
     assertThat(Measure.Level.toLevel(null)).isNotPresent();
   }
 
   @Test
-  public void verify_toLevel_supports_all_Level_values() {
+  public void verifyToLevelSupportsAllLevelValues() {
     for (Measure.Level level : Measure.Level.values()) {
       assertThat(Measure.Level.toLevel(level.name())).contains(level);
     }
   }
 
   @Test
-  public void toLevel_is_case_sensitive_and_returns_absent() {
+  public void toLevelIsCaseSensitiveAndReturnsAbsent() {
     for (Measure.Level level : Measure.Level.values()) {
       assertThat(Measure.Level.toLevel(level.name().toLowerCase())).isNotPresent();
     }
   }
 
   @Test
-  public void toLevel_returns_absent_when_value_is_unknown() {
+  public void toLevelReturnsAbsentWhenValueIsUnknown() {
     assertThat(Measure.Level.toLevel("trololo")).isNotPresent();
   }
 }

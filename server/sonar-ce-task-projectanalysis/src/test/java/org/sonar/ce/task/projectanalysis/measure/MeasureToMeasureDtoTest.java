@@ -62,20 +62,20 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  public void toProjectMeasureDto_throws_NPE_if_Measure_arg_is_null() {
+  public void toProjectMeasureDtoThrowsNPEIfMeasureArgIsNull() {
     assertThatThrownBy(() -> underTest.toProjectMeasureDto(null, SOME_METRIC, SOME_COMPONENT))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void toProjectMeasureDto_throws_NPE_if_Metric_arg_is_null() {
+  public void toProjectMeasureDtoThrowsNPEIfMetricArgIsNull() {
     Measure measure = Measure.newMeasureBuilder().createNoValue();
     assertThatThrownBy(() -> underTest.toProjectMeasureDto(measure, null, SOME_COMPONENT))
       .isInstanceOf(NullPointerException.class);
   }
 
   @DataProvider
-  public static Object[][] all_types_Measures() {
+  public static Object[][] allTypesMeasures() {
     return new Object[][] {
       {Measure.newMeasureBuilder().create(true, SOME_DATA), SOME_BOOLEAN_METRIC},
       {Measure.newMeasureBuilder().create(1, SOME_DATA), SOME_INT_METRIC},
@@ -87,8 +87,8 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  @UseDataProvider("all_types_Measures")
-  public void toProjectMeasureDto_returns_Dto_without_alertStatus_nor_alertText_if_Measure_has_no_QualityGateStatus(Measure measure, Metric metric) {
+  @UseDataProvider("allTypesMeasures")
+  public void toProjectMeasureDtoReturnsDtoWithoutAlertStatusNorAlertTextIfMeasureHasNoQualityGateStatus(Measure measure, Metric metric) {
     ProjectMeasureDto projectMeasureDto = underTest.toProjectMeasureDto(measure, metric, SOME_COMPONENT);
 
     assertThat(projectMeasureDto.getAlertStatus()).isNull();
@@ -96,7 +96,7 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  public void toProjectMeasureDto_returns_Dto_with_alertStatus_and_alertText_if_Measure_has_QualityGateStatus() {
+  public void toProjectMeasureDtoReturnsDtoWithAlertStatusAndAlertTextIfMeasureHasQualityGateStatus() {
     String alertText = "some error";
     ProjectMeasureDto projectMeasureDto = underTest.toProjectMeasureDto(Measure.newMeasureBuilder().setQualityGateStatus(new QualityGateStatus(Measure.Level.ERROR, alertText)).create(SOME_STRING),
       SOME_STRING_METRIC, SOME_COMPONENT);
@@ -106,15 +106,15 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  @UseDataProvider("all_types_Measures")
-  public void toProjectMeasureDto_set_componentId_and_snapshotId_from_method_arguments(Measure measure, Metric metric) {
+  @UseDataProvider("allTypesMeasures")
+  public void toProjectMeasureDtoSetComponentIdAndSnapshotIdFromMethodArguments(Measure measure, Metric metric) {
     ProjectMeasureDto projectMeasureDto = underTest.toProjectMeasureDto(measure, metric, SOME_COMPONENT);
 
     assertThat(projectMeasureDto.getComponentUuid()).isEqualTo(SOME_COMPONENT.getUuid());
   }
 
   @Test
-  public void toProjectMeasureDto_maps_value_to_Project_1_or_0_and_data_from_data_field_for_BOOLEAN_metric() {
+  public void toProjectMeasureDtoMapsValueToProject1Or0AndDataFromDataFieldForBOOLEANMetric() {
     ProjectMeasureDto trueMeasureDto = underTest.toProjectMeasureDto(Measure.newMeasureBuilder().create(true, SOME_DATA), SOME_BOOLEAN_METRIC, SOME_COMPONENT);
 
     assertThat(trueMeasureDto.getValue()).isEqualTo(1d);
@@ -127,7 +127,7 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  public void toProjectMeasureDto_maps_value_and_data_from_data_field_for_INT_metric() {
+  public void toProjectMeasureDtoMapsValueAndDataFromDataFieldForINTMetric() {
     ProjectMeasureDto trueMeasureDto = underTest.toProjectMeasureDto(Measure.newMeasureBuilder().create(123, SOME_DATA), SOME_INT_METRIC, SOME_COMPONENT);
 
     assertThat(trueMeasureDto.getValue()).isEqualTo(123);
@@ -135,7 +135,7 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  public void toProjectMeasureDto_maps_value_and_data_from_data_field_for_LONG_metric() {
+  public void toProjectMeasureDtoMapsValueAndDataFromDataFieldForLONGMetric() {
     ProjectMeasureDto trueMeasureDto = underTest.toProjectMeasureDto(Measure.newMeasureBuilder().create((long) 456, SOME_DATA), SOME_LONG_METRIC, SOME_COMPONENT);
 
     assertThat(trueMeasureDto.getValue()).isEqualTo(456);
@@ -143,7 +143,7 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  public void toProjectMeasureDto_maps_value_and_data_from_data_field_for_DOUBLE_metric() {
+  public void toProjectMeasureDtoMapsValueAndDataFromDataFieldForDOUBLEMetric() {
     ProjectMeasureDto trueMeasureDto = underTest.toProjectMeasureDto(Measure.newMeasureBuilder().create(789, 1, SOME_DATA), SOME_DOUBLE_METRIC, SOME_COMPONENT);
 
     assertThat(trueMeasureDto.getValue()).isEqualTo(789);
@@ -151,7 +151,7 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  public void toProjectMeasureDto_maps_to_Project_only_data_for_STRING_metric() {
+  public void toProjectMeasureDtoMapsToProjectOnlyDataForSTRINGMetric() {
     ProjectMeasureDto trueMeasureDto = underTest.toProjectMeasureDto(Measure.newMeasureBuilder().create(SOME_STRING), SOME_STRING_METRIC, SOME_COMPONENT);
 
     assertThat(trueMeasureDto.getValue()).isNull();
@@ -159,7 +159,7 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  public void toProjectMeasureDto_maps_name_of_Level_to_Project_data_and_has_no_value_for_LEVEL_metric() {
+  public void toProjectMeasureDtoMapsNameOfLevelToProjectDataAndHasNoValueForLEVELMetric() {
     ProjectMeasureDto trueMeasureDto = underTest.toProjectMeasureDto(Measure.newMeasureBuilder().create(Measure.Level.OK), SOME_LEVEL_METRIC, SOME_COMPONENT);
 
     assertThat(trueMeasureDto.getValue()).isNull();
@@ -167,39 +167,39 @@ public class MeasureToMeasureDtoTest {
   }
 
   @Test
-  public void getMeasureValue_returns_null_if_measure_is_empty() {
+  public void getMeasureValueReturnsNullIfMeasureIsEmpty() {
     assertThat(getMeasureValue(Measure.newMeasureBuilder().createNoValue())).isNull();
   }
 
   @Test
-  public void getMeasureValue_maps_value_to_1_or_0_and_data_from_data_field_for_BOOLEAN_metric() {
+  public void getMeasureValueMapsValueTo1Or0AndDataFromDataFieldForBOOLEANMetric() {
     assertThat(getMeasureValue(Measure.newMeasureBuilder().create(true, SOME_DATA))).isEqualTo(1d);
     assertThat(getMeasureValue(Measure.newMeasureBuilder().create(false, SOME_DATA))).isEqualTo(0d);
   }
 
   @Test
-  public void getMeasureValue_maps_value_and_data_from_data_field_for_INT_metric() {
+  public void getMeasureValueMapsValueAndDataFromDataFieldForINTMetric() {
     assertThat(getMeasureValue(Measure.newMeasureBuilder().create(123, SOME_DATA))).isEqualTo(123.0);
   }
 
   @Test
-  public void getMeasureValue_maps_value_and_data_from_data_field_for_LONG_metric() {
+  public void getMeasureValueMapsValueAndDataFromDataFieldForLONGMetric() {
     assertThat(getMeasureValue(Measure.newMeasureBuilder().create((long) 456, SOME_DATA))).isEqualTo(456.0);
   }
 
   @Test
-  public void getMeasureValue_maps_value_and_data_from_data_field_for_DOUBLE_metric() {
+  public void getMeasureValueMapsValueAndDataFromDataFieldForDOUBLEMetric() {
     assertThat(getMeasureValue(Measure.newMeasureBuilder().create(789, 1, SOME_DATA))).isEqualTo(789.0);
   }
 
   @Test
-  public void getMeasureValue_maps_to_only_data_for_STRING_metric() {
+  public void getMeasureValueMapsToOnlyDataForSTRINGMetric() {
     assertThat(getMeasureValue(
       Measure.newMeasureBuilder().create(SOME_STRING))).isEqualTo(SOME_STRING);
   }
 
   @Test
-  public void getMeasureValue_maps_name_of_Level_to_data_and_has_no_value_for_LEVEL_metric() {
+  public void getMeasureValueMapsNameOfLevelToDataAndHasNoValueForLEVELMetric() {
     assertThat(getMeasureValue(
       Measure.newMeasureBuilder().create(Measure.Level.OK))).isEqualTo(Measure.Level.OK.name());
   }

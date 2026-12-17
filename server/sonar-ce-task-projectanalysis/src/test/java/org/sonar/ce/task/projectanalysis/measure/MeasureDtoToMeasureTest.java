@@ -46,18 +46,18 @@ class MeasureDtoToMeasureTest {
   private static final MeasureDto EMPTY_MEASURE_DTO = new MeasureDto();
 
   @Test
-  void toMeasure_returns_absent_for_null_argument() {
+  void toMeasureReturnsAbsentForNullArgument() {
     assertThat(toMeasure(null, SOME_INT_METRIC)).isNotPresent();
   }
 
   @Test
-  void toMeasure_throws_NPE_if_metric_argument_is_null() {
+  void toMeasureThrowsNpeIfMetricArgumentIsNull() {
     assertThatThrownBy(() -> toMeasure(EMPTY_MEASURE_DTO, null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  void toMeasure_throws_NPE_if_both_arguments_are_null() {
+  void toMeasureThrowsNpeIfBothArgumentsAreNull() {
     assertThatThrownBy(() -> toMeasure(null, null))
       .isInstanceOf(NullPointerException.class);
   }
@@ -74,7 +74,7 @@ class MeasureDtoToMeasureTest {
 
   @ParameterizedTest
   @MethodSource("allMetricTypes")
-  void toMeasure_returns_empty_if_dto_has_no_data_for_metric(Metric metric) {
+  void toMeasureReturnsEmptyIfDtoHasNoDataForMetric(Metric metric) {
     Optional<Measure> measure = toMeasure(EMPTY_MEASURE_DTO, metric);
 
     assertThat(measure).isNotPresent();
@@ -89,7 +89,7 @@ class MeasureDtoToMeasureTest {
 
   @ParameterizedTest
   @MethodSource("numericMetricsWithValues")
-  void toMeasure_returns_numeric_value_from_json_map(Metric metric, String metricKey, Object value,
+  void toMeasureReturnsNumericValueFromJsonMap(Metric metric, String metricKey, Object value,
     ValueType expectedType, Object expectedValue) {
     MeasureDto dto = new MeasureDto().addValue(metricKey, value);
 
@@ -113,7 +113,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_returns_empty_for_missing_key_in_json_map() {
+  void toMeasureReturnsEmptyForMissingKeyInJsonMap() {
     MeasureDto dto = new MeasureDto().addValue("other_metric", 42);
 
     Optional<Measure> measure = toMeasure(dto, SOME_INT_METRIC);
@@ -122,7 +122,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_returns_true_for_BOOLEAN_metric_when_value_is_1() {
+  void toMeasureReturnsTrueForBooleanMetricWhenValueIs1() {
     MeasureDto dto = new MeasureDto().addValue("boolean_metric", 1.0);
 
     Optional<Measure> measure = toMeasure(dto, SOME_BOOLEAN_METRIC);
@@ -133,7 +133,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_returns_false_for_BOOLEAN_metric_when_value_is_0() {
+  void toMeasureReturnsFalseForBooleanMetricWhenValueIs0() {
     MeasureDto dto = new MeasureDto().addValue("boolean_metric", 0.0);
 
     Optional<Measure> measure = toMeasure(dto, SOME_BOOLEAN_METRIC);
@@ -144,7 +144,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_returns_string_value_from_json_map() {
+  void toMeasureReturnsStringValueFromJsonMap() {
     MeasureDto dto = new MeasureDto().addValue("string_metric", "test_value");
 
     Optional<Measure> measure = toMeasure(dto, SOME_STRING_METRIC);
@@ -155,7 +155,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_returns_empty_if_dto_has_invalid_data_for_LEVEL_metric() {
+  void toMeasureReturnsEmptyIfDtoHasInvalidDataForLevelMetric() {
     MeasureDto dto = new MeasureDto().addValue("level_metric", "INVALID_LEVEL");
 
     Optional<Measure> measure = toMeasure(dto, SOME_LEVEL_METRIC);
@@ -164,7 +164,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_returns_empty_if_dto_has_wrong_case_for_LEVEL_metric() {
+  void toMeasureReturnsEmptyIfDtoHasWrongCaseForLevelMetric() {
     MeasureDto dto = new MeasureDto().addValue("level_metric", "oK");
 
     Optional<Measure> measure = toMeasure(dto, SOME_LEVEL_METRIC);
@@ -178,7 +178,7 @@ class MeasureDtoToMeasureTest {
 
   @ParameterizedTest
   @MethodSource("allLevelValues")
-  void toMeasure_returns_level_value_for_all_level_types(Level level) {
+  void toMeasureReturnsLevelValueForAllLevelTypes(Level level) {
     MeasureDto dto = new MeasureDto().addValue("level_metric", level.name());
 
     Optional<Measure> measure = toMeasure(dto, SOME_LEVEL_METRIC);
@@ -189,7 +189,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_does_not_include_quality_gate_status() {
+  void toMeasureDoesNotIncludeQualityGateStatus() {
     // MeasureDto doesn't store QG status separately - it's just another metric value
     MeasureDto dto = new MeasureDto()
       .addValue("int_metric", 42)
@@ -202,7 +202,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_does_not_include_data_field() {
+  void toMeasureDoesNotIncludeDataField() {
     // MeasureDto doesn't support additional data field
     MeasureDto dto = new MeasureDto().addValue("int_metric", 42);
 
@@ -213,7 +213,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_handles_multiple_metrics_in_same_dto() {
+  void toMeasureHandlesMultipleMetricsInSameDto() {
     MeasureDto dto = new MeasureDto()
       .addValue("int_metric", 42)
       .addValue("string_metric", "test")
@@ -234,7 +234,7 @@ class MeasureDtoToMeasureTest {
   }
 
   @Test
-  void toMeasure_converts_numeric_values_correctly() {
+  void toMeasureConvertsNumericValuesCorrectly() {
     // JSON deserialization might store integers as doubles
     MeasureDto dto = new MeasureDto().addValue("int_metric", 42.0);
 
