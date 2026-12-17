@@ -33,7 +33,7 @@ public class ComputeEngineImplTest {
   private final ComputeEngine underTest = new ComputeEngineImpl(new Props(new Properties()), computeEngineContainer);
 
   @Test
-  public void startup_throws_ISE_when_called_twice() {
+  public void startupThrowsISEWhenCalledTwice() {
     underTest.startup();
 
     assertThatThrownBy(underTest::startup)
@@ -42,14 +42,14 @@ public class ComputeEngineImplTest {
   }
 
   @Test
-  public void stopProcessing_throws_ISE_if_startup_was_not_called_before() {
+  public void stopProcessingThrowsISEIfStartupWasNotCalledBefore() {
     assertThatThrownBy(underTest::stopProcessing)
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("stopProcessing() must not be called before startup()");
   }
 
   @Test
-  public void stopProcessing_throws_ISE_if_called_after_shutdown() {
+  public void stopProcessingThrowsISEIfCalledAfterShutdown() {
     underTest.startup();
     underTest.shutdown();
 
@@ -59,7 +59,7 @@ public class ComputeEngineImplTest {
   }
 
   @Test
-  public void stopProcessing_throws_ISE_if_called_twice() {
+  public void stopProcessingThrowsISEIfCalledTwice() {
     underTest.startup();
     underTest.stopProcessing();
 
@@ -69,14 +69,14 @@ public class ComputeEngineImplTest {
   }
 
   @Test
-  public void shutdown_throws_ISE_if_startup_was_not_called_before() {
+  public void shutdownThrowsISEIfStartupWasNotCalledBefore() {
     assertThatThrownBy(underTest::shutdown)
       .isInstanceOf(IllegalStateException.class)
       .hasMessage("shutdown() must not be called before startup()");
   }
 
   @Test
-  public void shutdown_throws_ISE_if_called_twice() {
+  public void shutdownThrowsISEIfCalledTwice() {
     underTest.startup();
     underTest.shutdown();
 

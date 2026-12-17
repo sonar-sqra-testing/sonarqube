@@ -38,14 +38,14 @@ public class CeWorkerCountSettingWarningTest {
   private CeWorkerCountSettingWarning underTest = new CeWorkerCountSettingWarning(settings.asConfig());
 
   @Test
-  public void start_does_not_log_anything_if_there_is_no_settings() {
+  public void startDoesNotLogAnythingIfThereIsNoSettings() {
     underTest.start();
 
     assertThat(logTester.logs()).isEmpty();
   }
 
   @Test
-  public void start_logs_a_warning_if_property_workerCount_exists_and_empty() {
+  public void startLogsAWarningIfPropertyWorkerCountExistsAndEmpty() {
     settings.setProperty(PROPERTY_SONAR_CE_WORKER_COUNT, "");
 
     underTest.start();
@@ -54,7 +54,7 @@ public class CeWorkerCountSettingWarningTest {
   }
 
   @Test
-  public void start_logs_a_warning_if_property_ceWorkerCount_exists_with_a_value() {
+  public void startLogsAWarningIfPropertyCeWorkerCountExistsWithAValue() {
     settings.setProperty(PROPERTY_SONAR_CE_WORKER_COUNT, secure().nextAlphabetic(12));
 
     underTest.start();

@@ -45,7 +45,7 @@ public class CeCleaningSchedulerImplTest {
   private Lock jobLock = mock(Lock.class);
 
   @Test
-  public void startScheduling_does_not_fail_if_cleaning_methods_send_even_an_Exception() {
+  public void startSchedulingDoesNotFailIfCleaningMethodsSendEvenAnException() {
     InternalCeQueue mockedInternalCeQueue = mock(InternalCeQueue.class);
     CeDistributedInformation mockedCeDistributedInformation = mockCeDistributedInformation(jobLock);
     CeCleaningSchedulerImpl underTest = mockCeCleaningSchedulerImpl(mockedInternalCeQueue, mockedCeDistributedInformation);
@@ -58,7 +58,7 @@ public class CeCleaningSchedulerImplTest {
   }
 
   @Test
-  public void startScheduling_fails_if_resetTasksWithUnknownWorkerUUIDs_send_an_Error() {
+  public void startSchedulingFailsIfResetTasksWithUnknownWorkerUUIDsSendAnError() {
     InternalCeQueue mockedInternalCeQueue = mock(InternalCeQueue.class);
     CeDistributedInformation mockedCeDistributedInformation = mockCeDistributedInformation(jobLock);
     CeCleaningSchedulerImpl underTest = mockCeCleaningSchedulerImpl(mockedInternalCeQueue, mockedCeDistributedInformation);
@@ -75,7 +75,7 @@ public class CeCleaningSchedulerImplTest {
   }
 
   @Test
-  public void startScheduling_must_call_the_lock_methods() {
+  public void startSchedulingMustCallTheLockMethods() {
     InternalCeQueue mockedInternalCeQueue = mock(InternalCeQueue.class);
     CeDistributedInformation mockedCeDistributedInformation = mockCeDistributedInformation(jobLock);
     CeCleaningSchedulerImpl underTest = mockCeCleaningSchedulerImpl(mockedInternalCeQueue, mockedCeDistributedInformation);
@@ -87,7 +87,7 @@ public class CeCleaningSchedulerImplTest {
   }
 
   @Test
-  public void startScheduling_must_not_execute_method_if_lock_is_already_acquired() {
+  public void startSchedulingMustNotExecuteMethodIfLockIsAlreadyAcquired() {
     InternalCeQueue mockedInternalCeQueue = mock(InternalCeQueue.class);
     CeDistributedInformation mockedCeDistributedInformation = mockCeDistributedInformation(jobLock);
     when(jobLock.tryLock()).thenReturn(false);
@@ -104,7 +104,7 @@ public class CeCleaningSchedulerImplTest {
   }
 
   @Test
-  public void startScheduling_calls_cleaning_methods_of_internalCeQueue_at_fixed_rate_with_value_from_CeConfiguration() {
+  public void startSchedulingCallsCleaningMethodsOfInternalCeQueueAtFixedRateWithValueFromCeConfiguration() {
     InternalCeQueue mockedInternalCeQueue = mock(InternalCeQueue.class);
     long wornOutInitialDelay = 10L;
     long wornOutDelay = 20L;

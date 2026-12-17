@@ -31,13 +31,13 @@ public class SynchronousAsyncExecutionTest {
   private SynchronousAsyncExecution underTest = new SynchronousAsyncExecution();
 
   @Test
-  public void addToQueue_fails_with_NPE_if_Runnable_is_null() {
+  public void addToQueueFailsWithNPEIfRunnableIsNull() {
     assertThatThrownBy(() -> underTest.addToQueue(null))
       .isInstanceOf(NullPointerException.class);
   }
 
   @Test
-  public void addToQueue_executes_Runnable_synchronously() {
+  public void addToQueueExecutesRunnableSynchronously() {
     Set<String> s = new HashSet<>();
 
     underTest.addToQueue(() -> s.add("done"));

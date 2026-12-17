@@ -53,7 +53,7 @@ public class CeActivitiesPurgeSchedulerImplTest {
     new CeActivitiesPurgeSchedulerImpl(executorService, ceDistributedInformation, dbClient, profiler);
 
   @Test
-  public void startScheduling_schedules_purge_with_fixed_delay_of_one_day() {
+  public void startSchedulingSchedulesPurgeWithFixedDelayOfOneDay() {
     underTest.startScheduling();
 
     ArgumentCaptor<Long> initialDelay = ArgumentCaptor.forClass(Long.class);
@@ -65,7 +65,7 @@ public class CeActivitiesPurgeSchedulerImplTest {
   }
 
   @Test
-  public void purgeCeActivities_executes_purge_when_lock_acquired() {
+  public void purgeCeActivitiesExecutesPurgeWhenLockAcquired() {
     when(ceDistributedInformation.acquireCleanJobLock()).thenReturn(jobLock);
     when(jobLock.tryLock()).thenReturn(true);
     when(dbClient.openSession(false)).thenReturn(dbSession);
@@ -80,7 +80,7 @@ public class CeActivitiesPurgeSchedulerImplTest {
   }
 
   @Test
-  public void purgeCeActivities_does_not_execute_purge_when_lock_not_acquired() {
+  public void purgeCeActivitiesDoesNotExecutePurgeWhenLockNotAcquired() {
     when(ceDistributedInformation.acquireCleanJobLock()).thenReturn(jobLock);
     when(jobLock.tryLock()).thenReturn(false);
 
@@ -91,7 +91,7 @@ public class CeActivitiesPurgeSchedulerImplTest {
   }
 
   @Test
-  public void purgeCeActivities_releases_lock_and_swallows_exception_when_purge_fails() {
+  public void purgeCeActivitiesReleasesLockAndSwallowsExceptionWhenPurgeFails() {
     when(ceDistributedInformation.acquireCleanJobLock()).thenReturn(jobLock);
     when(jobLock.tryLock()).thenReturn(true);
     when(dbClient.openSession(false)).thenReturn(dbSession);
@@ -106,7 +106,7 @@ public class CeActivitiesPurgeSchedulerImplTest {
   }
 
   @Test
-  public void purgeCeActivities_swallows_exception_when_lock_acquisition_fails() {
+  public void purgeCeActivitiesSwallowsExceptionWhenLockAcquisitionFails() {
     doThrow(new RuntimeException("cluster unavailable")).when(ceDistributedInformation).acquireCleanJobLock();
 
     // must not throw — a transient lock/cluster error must not kill future scheduled executions
