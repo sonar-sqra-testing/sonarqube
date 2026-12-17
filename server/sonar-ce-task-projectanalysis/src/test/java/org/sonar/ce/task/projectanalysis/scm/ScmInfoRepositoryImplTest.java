@@ -93,14 +93,14 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void return_empty_if_component_is_not_file() {
+  public void returnEmptyIfComponentIsNotFile() {
     Component c = mock(Component.class);
     when(c.getType()).thenReturn(Type.DIRECTORY);
     assertThat(underTest.getScmInfo(c)).isEmpty();
   }
 
   @Test
-  public void load_scm_info_from_cache_when_already_loaded() {
+  public void loadScmInfoFromCacheWhenAlreadyLoaded() {
     addChangesetInReport("john", DATE_1, "rev-1");
     ScmInfo scmInfo = underTest.getScmInfo(FILE).get();
     assertThat(scmInfo.getAllChangesets()).hasSize(1);
@@ -117,7 +117,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void read_from_report() {
+  public void readFromReport() {
     addChangesetInReport("john", DATE_1, "rev-1");
 
     ScmInfo scmInfo = underTest.getScmInfo(FILE).get();
@@ -136,7 +136,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void read_from_DB_if_no_report_and_file_unchanged() {
+  public void readFromDbIfNoReportAndFileUnchanged() {
     createDbScmInfoWithOneLine();
     when(fileStatuses.isUnchanged(FILE_SAME)).thenReturn(true);
 
@@ -154,7 +154,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void read_from_DB_with_missing_lines_if_no_report_and_file_unchanged() {
+  public void readFromDbWithMissingLinesIfNoReportAndFileUnchanged() {
     createDbScmInfoWithMissingLine();
     when(fileStatuses.isUnchanged(FILE_SAME)).thenReturn(true);
 
@@ -173,7 +173,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void read_from_DB_if_no_report_and_file_unchanged_and_copyFromPrevious_is_true() {
+  public void readFromDbIfNoReportAndFileUnchangedAndCopyFromPreviousIsTrue() {
     createDbScmInfoWithOneLine();
     when(fileStatuses.isUnchanged(FILE_SAME)).thenReturn(true);
     addFileSourceInReport(1);
@@ -192,7 +192,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void generate_scm_info_when_nothing_in_report_nor_db() {
+  public void generateScmInfoWhenNothingInReportNorDb() {
     when(dbLoader.getScmInfo(FILE, false)).thenReturn(Optional.empty());
     ScmInfo scmInfo = underTest.getScmInfo(FILE).get();
     assertThat(scmInfo.getAllChangesets()).hasSize(3);
@@ -208,7 +208,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void generate_scm_info_when_nothing_in_db_and_report_is_has_no_changesets() {
+  public void generateScmInfoWhenNothingInDbAndReportHasNoChangesets() {
     when(dbLoader.getScmInfo(FILE, false)).thenReturn(Optional.empty());
     addFileSourceInReport(3);
     ScmInfo scmInfo = underTest.getScmInfo(FILE).get();
@@ -225,7 +225,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void generate_scm_info_for_new_and_changed_lines_when_report_is_empty() {
+  public void generateScmInfoForNewAndChangedLinesWhenReportIsEmpty() {
     createDbScmInfoWithOneLine();
     when(diff.computeMatchingLines(FILE, false)).thenReturn(new int[] {1, 0, 0});
     addFileSourceInReport(3);
@@ -243,7 +243,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void reference_branch_ncd_with_no_scm_in_report_passes_useReferenceBranchForNcd_flag() {
+  public void referenceBranchNcdWithNoScmInReportPassesUseReferenceBranchForNcdFlag() {
     // SONAR-27766: when REFERENCE_BRANCH NCD is active and the scanner sent no SCM (case C),
     // both scmInfoDbLoader and sourceLinesDiff must be called with useReferenceBranchForNcd=true
     // so they consult the reference branch's file consistently.
@@ -265,7 +265,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void reference_branch_ncd_with_no_scm_skips_isUnchanged_shortcut_to_avoid_wrong_sized_scmInfo() {
+  public void referenceBranchNcdWithNoScmSkipsIsUnchangedShortcutToAvoidWrongSizedScmInfo() {
     // SONAR-27766: even when fileStatuses.isUnchanged(file) is true (file unchanged on current branch),
     // we must still run computeMatchingLines for case C. The DbScmInfo is dimensioned for the reference
     // branch's file, which may have a different line count than the current file. Returning it directly
@@ -283,7 +283,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void reference_branch_ncd_with_copyFromPrevious_keeps_useReferenceBranchForNcd_flag_off() {
+  public void referenceBranchNcdWithCopyFromPreviousKeepsUseReferenceBranchForNcdFlagOff() {
     // SONAR-27766: case B (copyFromPrevious=true) preserves author/revision, so the flag MUST NOT be set —
     // otherwise blame attribution would be wrongly redirected to the reference branch.
     periodHolder.setPeriod(new Period(NewCodePeriodType.REFERENCE_BRANCH.name(), "main", null));
@@ -312,7 +312,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void generate_scm_info_for_db_changesets_without_date_when_report_is_empty() {
+  public void generateScmInfoForDbChangesetsWithoutDateWhenReportIsEmpty() {
     // changeset for line 1 will have no date, so won't be loaded
     createDbScmInfoWithOneLineWithoutDate();
     when(diff.computeMatchingLines(FILE, false)).thenReturn(new int[] {1, 0, 0});
@@ -327,7 +327,7 @@ public class ScmInfoRepositoryImplTest {
   }
 
   @Test
-  public void fail_with_NPE_when_component_is_null() {
+  public void failWithNpeWhenComponentIsNull() {
     assertThatThrownBy(() -> underTest.getScmInfo(null))
       .isInstanceOf(NullPointerException.class)
       .hasMessage("Component cannot be null");
@@ -335,7 +335,7 @@ public class ScmInfoRepositoryImplTest {
 
   @Test
   @UseDataProvider("allTypeComponentButFile")
-  public void do_not_query_db_nor_report_if_component_type_is_not_FILE(Component component) {
+  public void doNotQueryDbNorReportIfComponentTypeIsNotFile(Component component) {
     ScannerReportReader scannerReportReader = mock(ScannerReportReader.class);
     ScmInfoRepositoryImpl underTest2 = new ScmInfoRepositoryImpl(scannerReportReader, analysisMetadata, dbLoader, diff, fileStatuses, periodHolder);
 

@@ -69,7 +69,7 @@ public class FileSourceDataComputerTest {
   }
 
   @Test
-  public void compute_calls_read_for_each_line_and_passe_read_error_to_fileSourceDataWarnings() {
+  public void computeCallsReadForEachLineAndPassesReadErrorToFileSourceDataWarnings() {
     int lineCount = 1 + new Random().nextInt(10);
     List<String> lines = IntStream.range(0, lineCount).mapToObj(i -> "line" + i).collect(toList());
     when(sourceLinesRepository.readLines(FILE)).thenReturn(CloseableIterator.from(lines.iterator()));
@@ -107,7 +107,7 @@ public class FileSourceDataComputerTest {
   }
 
   @Test
-  public void compute_builds_data_object_from_lines() {
+  public void computeBuildsDataObjectFromLines() {
     int lineCount = 1 + new Random().nextInt(10);
     int randomStartPoint = new Random().nextInt(500);
     List<String> lines = IntStream.range(0, lineCount).mapToObj(i -> "line" + i).collect(toList());

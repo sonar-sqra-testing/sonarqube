@@ -29,14 +29,14 @@ public class DbScmInfoTest {
 
 
   @Test
-  public void create_scm_info_with_some_changesets() {
+  public void createScmInfoWithSomeChangesets() {
     ScmInfo scmInfo = DbScmInfo.create(newFakeData(10).build().getLinesList(), 10, "hash").get();
 
     assertThat(scmInfo.getAllChangesets()).hasSize(10);
   }
 
   @Test
-  public void return_changeset_for_a_given_line() {
+  public void returnChangesetForAGivenLine() {
     DbFileSources.Data.Builder fileDataBuilder = DbFileSources.Data.newBuilder();
     addLine(fileDataBuilder, 1, "john", 123456789L, "rev-1");
     addLine(fileDataBuilder, 2, "henry", 1234567810L, "rev-2");
@@ -55,7 +55,7 @@ public class DbScmInfoTest {
   }
 
   @Test
-  public void return_same_changeset_objects_for_lines_with_same_fields() {
+  public void returnSameChangesetObjectsForLinesWithSameFields() {
     DbFileSources.Data.Builder fileDataBuilder = DbFileSources.Data.newBuilder();
     fileDataBuilder.addLinesBuilder().setScmRevision("rev").setScmDate(65L).setLine(1);
     fileDataBuilder.addLinesBuilder().setScmRevision("rev2").setScmDate(6541L).setLine(2);
@@ -70,7 +70,7 @@ public class DbScmInfoTest {
   }
 
   @Test
-  public void return_latest_changeset() {
+  public void returnLatestChangeset() {
     DbFileSources.Data.Builder fileDataBuilder = DbFileSources.Data.newBuilder();
     addLine(fileDataBuilder, 1, "john", 123456789L, "rev-1");
     // Older changeset
@@ -87,7 +87,7 @@ public class DbScmInfoTest {
   }
 
   @Test
-  public void return_absent_dsm_info_when_no_changeset() {
+  public void returnAbsentDsmInfoWhenNoChangeset() {
     DbFileSources.Data.Builder fileDataBuilder = DbFileSources.Data.newBuilder();
     fileDataBuilder.addLinesBuilder().setLine(1);
 
@@ -95,7 +95,7 @@ public class DbScmInfoTest {
   }
 
   @Test
-  public void should_support_some_lines_not_having_scm_info() {
+  public void shouldSupportSomeLinesNotHavingScmInfo() {
     DbFileSources.Data.Builder fileDataBuilder = DbFileSources.Data.newBuilder();
     fileDataBuilder.addLinesBuilder().setScmRevision("rev").setScmDate(543L).setLine(1);
     fileDataBuilder.addLinesBuilder().setLine(2);
@@ -107,7 +107,7 @@ public class DbScmInfoTest {
   }
 
   @Test
-  public void filter_out_entries_without_date() {
+  public void filterOutEntriesWithoutDate() {
     DbFileSources.Data.Builder fileDataBuilder = DbFileSources.Data.newBuilder();
     fileDataBuilder.addLinesBuilder().setScmRevision("rev").setScmDate(555L).setLine(1);
     fileDataBuilder.addLinesBuilder().setScmRevision("rev-1").setLine(2);
@@ -120,7 +120,7 @@ public class DbScmInfoTest {
   }
 
   @Test
-  public void should_support_having_no_author() {
+  public void shouldSupportHavingNoAuthor() {
     DbFileSources.Data.Builder fileDataBuilder = DbFileSources.Data.newBuilder();
     // gets filtered out
     fileDataBuilder.addLinesBuilder().setScmAuthor("John").setLine(1);

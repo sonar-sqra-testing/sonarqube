@@ -66,13 +66,13 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readMetadata_throws_ISE_if_no_metadata() {
+  public void readMetadataThrowsIseIfNoMetadata() {
     assertThatThrownBy(() -> underTest.readMetadata())
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  public void readMetadata_result_is_cached() {
+  public void readMetadataResultIsCached() {
     ScannerReport.Metadata metadata = ScannerReport.Metadata.newBuilder().build();
 
     writer.writeMetadata(metadata);
@@ -92,18 +92,18 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readScannerLogs_no_logs() {
+  public void readScannerLogsNoLogs() {
     CloseableIterator<String> logs = underTest.readScannerLogs();
     assertThat(logs.hasNext()).isFalse();
   }
 
   @Test
-  public void readComponentMeasures_returns_empty_list_if_there_is_no_measure() {
+  public void readComponentMeasuresReturnsEmptyListIfThereIsNoMeasure() {
     assertThat(underTest.readComponentMeasures(COMPONENT_REF)).isExhausted();
   }
 
   @Test
-  public void verify_readComponentMeasures_returns_measures() {
+  public void verifyReadComponentMeasuresReturnsMeasures() {
     writer.appendComponentMeasure(COMPONENT_REF, MEASURE);
 
     try (CloseableIterator<ScannerReport.Measure> measures = underTest.readComponentMeasures(COMPONENT_REF)) {
@@ -113,19 +113,19 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readComponentMeasures_is_not_cached() {
+  public void readComponentMeasuresIsNotCached() {
     writer.appendComponentMeasure(COMPONENT_REF, MEASURE);
 
     assertThat(underTest.readComponentMeasures(COMPONENT_REF)).isNotSameAs(underTest.readComponentMeasures(COMPONENT_REF));
   }
 
   @Test
-  public void readChangesets_returns_null_if_no_changeset() {
+  public void readChangesetsReturnsNullIfNoChangeset() {
     assertThat(underTest.readChangesets(COMPONENT_REF)).isNull();
   }
 
   @Test
-  public void verify_readChangesets_returns_changesets() {
+  public void verifyReadChangesetsReturnsChangesets() {
     writer.writeComponentChangesets(CHANGESETS);
 
     ScannerReport.Changesets res = underTest.readChangesets(COMPONENT_REF);
@@ -133,39 +133,39 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readChangesets_is_not_cached() {
+  public void readChangesetsIsNotCached() {
     writer.writeComponentChangesets(CHANGESETS);
 
     assertThat(underTest.readChangesets(COMPONENT_REF)).isNotSameAs(underTest.readChangesets(COMPONENT_REF));
   }
 
   @Test
-  public void readComponent_throws_ISE_if_file_does_not_exist() {
+  public void readComponentThrowsIseIfFileDoesNotExist() {
     assertThatThrownBy(() -> underTest.readComponent(COMPONENT_REF))
       .isInstanceOf(IllegalStateException.class);
   }
 
   @Test
-  public void verify_readComponent_returns_Component() {
+  public void verifyReadComponentReturnsComponent() {
     writer.writeComponent(COMPONENT);
 
     assertThat(underTest.readComponent(COMPONENT_REF)).isEqualTo(COMPONENT);
   }
 
   @Test
-  public void readComponent_is_not_cached() {
+  public void readComponentIsNotCached() {
     writer.writeComponent(COMPONENT);
 
     assertThat(underTest.readComponent(COMPONENT_REF)).isNotSameAs(underTest.readComponent(COMPONENT_REF));
   }
 
   @Test
-  public void readComponentIssues_returns_empty_list_if_file_does_not_exist() {
+  public void readComponentIssuesReturnsEmptyListIfFileDoesNotExist() {
     assertThat(underTest.readComponentIssues(COMPONENT_REF)).isExhausted();
   }
 
   @Test
-  public void verify_readComponentIssues_returns_Issues() {
+  public void verifyReadComponentIssuesReturnsIssues() {
     writer.writeComponentIssues(COMPONENT_REF, of(ISSUE));
 
     try (CloseableIterator<ScannerReport.Issue> res = underTest.readComponentIssues(COMPONENT_REF)) {
@@ -175,19 +175,19 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readComponentIssues_it_not_cached() {
+  public void readComponentIssuesItNotCached() {
     writer.writeComponentIssues(COMPONENT_REF, of(ISSUE));
 
     assertThat(underTest.readComponentIssues(COMPONENT_REF)).isNotSameAs(underTest.readComponentIssues(COMPONENT_REF));
   }
 
   @Test
-  public void readComponentDuplications_returns_empty_list_if_file_does_not_exist() {
+  public void readComponentDuplicationsReturnsEmptyListIfFileDoesNotExist() {
     assertThat(underTest.readComponentDuplications(COMPONENT_REF)).isExhausted();
   }
 
   @Test
-  public void verify_readComponentDuplications_returns_Issues() {
+  public void verifyReadComponentDuplicationsReturnsIssues() {
     writer.writeComponentDuplications(COMPONENT_REF, of(DUPLICATION));
 
     try (CloseableIterator<ScannerReport.Duplication> res = underTest.readComponentDuplications(COMPONENT_REF)) {
@@ -197,19 +197,19 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readComponentDuplications_it_not_cached() {
+  public void readComponentDuplicationsItNotCached() {
     writer.writeComponentDuplications(COMPONENT_REF, of(DUPLICATION));
 
     assertThat(underTest.readComponentDuplications(COMPONENT_REF)).isNotSameAs(underTest.readComponentDuplications(COMPONENT_REF));
   }
 
   @Test
-  public void readComponentDuplicationBlocks_returns_empty_list_if_file_does_not_exist() {
+  public void readComponentDuplicationBlocksReturnsEmptyListIfFileDoesNotExist() {
     assertThat(underTest.readCpdTextBlocks(COMPONENT_REF)).isExhausted();
   }
 
   @Test
-  public void verify_readComponentDuplicationBlocks_returns_Issues() {
+  public void verifyReadComponentDuplicationBlocksReturnsIssues() {
     writer.writeCpdTextBlocks(COMPONENT_REF, of(DUPLICATION_BLOCK));
 
     try (CloseableIterator<ScannerReport.CpdTextBlock> res = underTest.readCpdTextBlocks(COMPONENT_REF)) {
@@ -219,19 +219,19 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readComponentDuplicationBlocks_is_not_cached() {
+  public void readComponentDuplicationBlocksIsNotCached() {
     writer.writeCpdTextBlocks(COMPONENT_REF, of(DUPLICATION_BLOCK));
 
     assertThat(underTest.readCpdTextBlocks(COMPONENT_REF)).isNotSameAs(underTest.readCpdTextBlocks(COMPONENT_REF));
   }
 
   @Test
-  public void readComponentSymbols_returns_empty_list_if_file_does_not_exist() {
+  public void readComponentSymbolsReturnsEmptyListIfFileDoesNotExist() {
     assertThat(underTest.readComponentSymbols(COMPONENT_REF)).isExhausted();
   }
 
   @Test
-  public void verify_readComponentSymbols_returns_Issues() {
+  public void verifyReadComponentSymbolsReturnsIssues() {
     writer.writeComponentSymbols(COMPONENT_REF, of(SYMBOL));
 
     try (CloseableIterator<ScannerReport.Symbol> res = underTest.readComponentSymbols(COMPONENT_REF)) {
@@ -241,19 +241,19 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readComponentSymbols_it_not_cached() {
+  public void readComponentSymbolsItNotCached() {
     writer.writeComponentSymbols(COMPONENT_REF, of(SYMBOL));
 
     assertThat(underTest.readComponentSymbols(COMPONENT_REF)).isNotSameAs(underTest.readComponentSymbols(COMPONENT_REF));
   }
 
   @Test
-  public void readComponentSyntaxHighlighting_returns_empty_CloseableIterator_when_file_does_not_exist() {
+  public void readComponentSyntaxHighlightingReturnsEmptyCloseableIteratorWhenFileDoesNotExist() {
     assertThat(underTest.readComponentSyntaxHighlighting(COMPONENT_REF)).isExhausted();
   }
 
   @Test
-  public void verify_readComponentSyntaxHighlighting() {
+  public void verifyReadComponentSyntaxHighlighting() {
     writer.writeComponentSyntaxHighlighting(COMPONENT_REF, of(SYNTAX_HIGHLIGHTING_1, SYNTAX_HIGHLIGHTING_2));
 
     CloseableIterator<ScannerReport.SyntaxHighlightingRule> res = underTest.readComponentSyntaxHighlighting(COMPONENT_REF);
@@ -262,12 +262,12 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readComponentCoverage_returns_empty_CloseableIterator_when_file_does_not_exist() {
+  public void readComponentCoverageReturnsEmptyCloseableIteratorWhenFileDoesNotExist() {
     assertThat(underTest.readComponentCoverage(COMPONENT_REF)).isExhausted();
   }
 
   @Test
-  public void verify_readComponentCoverage() {
+  public void verifyReadComponentCoverage() {
     writer.writeComponentCoverage(COMPONENT_REF, of(COVERAGE_1, COVERAGE_2));
 
     CloseableIterator<ScannerReport.LineCoverage> res = underTest.readComponentCoverage(COMPONENT_REF);
@@ -276,12 +276,12 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readFileSource_returns_absent_optional_when_file_does_not_exist() {
+  public void readFileSourceReturnsAbsentOptionalWhenFileDoesNotExist() {
     assertThat(underTest.readFileSource(COMPONENT_REF)).isEmpty();
   }
 
   @Test
-  public void verify_readFileSource() throws IOException {
+  public void verifyReadFileSource() throws IOException {
     File file = writer.getSourceFile(COMPONENT_REF);
     FileUtils.writeLines(file, of("1", "2", "3"));
 
@@ -291,7 +291,7 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void verify_readAnalysisWarnings() {
+  public void verifyReadAnalysisWarnings() {
     ScannerReport.AnalysisWarning warning1 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 1").build();
     ScannerReport.AnalysisWarning warning2 = ScannerReport.AnalysisWarning.newBuilder().setText("warning 2").build();
     List<ScannerReport.AnalysisWarning> warnings = of(warning1, warning2);
@@ -303,12 +303,12 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void readIssueResolution_returns_empty_iterator_when_file_does_not_exist() {
+  public void readIssueResolutionReturnsEmptyIteratorWhenFileDoesNotExist() {
     assertThat(underTest.readIssueResolution(COMPONENT_REF)).isExhausted();
   }
 
   @Test
-  public void verify_readIssueResolution() {
+  public void verifyReadIssueResolution() {
     ScannerReport.IssueResolution data = ScannerReport.IssueResolution.newBuilder()
       .setTextRange(ScannerReport.TextRange.newBuilder().setStartLine(5).setEndLine(5).build())
       .addRuleKeys("java:S123")
@@ -323,7 +323,7 @@ public class ScannerReportReaderImplTest {
   }
 
   @Test
-  public void verify_readDependencyFilesArchive() throws IOException {
+  public void verifyReadDependencyFilesArchive() throws IOException {
     File tempDir = tempFolder.newDir();
     File tempFile = new File(tempDir, "dependency-files.tar.xz");
     byte[] expectedBytes = "hello world!".getBytes();

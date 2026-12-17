@@ -71,7 +71,7 @@ public class LastCommitVisitorTest {
   public ScmInfoRepositoryRule scmInfoRepository = new ScmInfoRepositoryRule();
 
   @Test
-  public void aggregate_date_of_last_commit_to_directories_and_project() {
+  public void aggregateDateOfLastCommitToDirectoriesAndProject() {
     final long FILE_1_DATE = 1_100_000_000_000L;
     // FILE_2 is the most recent file in DIR_1
     final long FILE_2_DATE = 1_200_000_000_000L;
@@ -131,7 +131,7 @@ public class LastCommitVisitorTest {
   }
 
   @Test
-  public void aggregate_date_of_last_commit_to_views() {
+  public void aggregateDateOfLastCommitToViews() {
     final int VIEW_REF = 1;
     final int SUBVIEW_1_REF = 2;
     final int SUBVIEW_2_REF = 3;
@@ -180,7 +180,7 @@ public class LastCommitVisitorTest {
   }
 
   @Test
-  public void compute_date_of_file_from_scm_repo() {
+  public void computeDateOfFileFromScmRepo() {
     VisitorsCrawler underTest = new VisitorsCrawler(Lists.newArrayList(new LastCommitVisitor(metricRepository, measureRepository, scmInfoRepository)));
 
     scmInfoRepository.setScmInfo(FILE_1_REF,
@@ -210,7 +210,7 @@ public class LastCommitVisitorTest {
   }
 
   @Test
-  public void date_is_not_computed_on_file_if_blame_is_not_in_scm_repo() {
+  public void dateIsNotComputedOnFileIfBlameIsNotInScmRepo() {
     VisitorsCrawler underTest = new VisitorsCrawler(Lists.newArrayList(new LastCommitVisitor(metricRepository, measureRepository, scmInfoRepository)));
     ReportComponent file = createFileComponent(FILE_1_REF);
     treeRootHolder.setRoot(file);
