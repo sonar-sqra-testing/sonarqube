@@ -116,7 +116,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
     Arrays.asList(fillComponentIssuesVisitorRule, new ReliabilityAndSecurityRatingMeasuresVisitor(metricRepository, measureRepository, componentIssuesRepositoryRule)));
 
   @Test
-  void measures_created_for_project_are_all_A_when_they_have_no_FILE_child() {
+  void measuresCreatedForProjectAreAllAWhenTheyHaveNoFileChild() {
     ReportComponent root = builder(PROJECT, 1).build();
     treeRootHolder.setRoot(root);
 
@@ -132,7 +132,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_reliability_rating() {
+  void computeReliabilityRating() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newBugIssue(10L, MAJOR), newBugIssue(1L, MAJOR),
       // Should not be taken into account
@@ -151,7 +151,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_software_quality_reliability_rating() {
+  void computeSoftwareQualityReliabilityRating() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       newImpactIssue(SoftwareQuality.RELIABILITY, Severity.LOW),
@@ -177,7 +177,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_security_rating() {
+  void computeSecurityRating() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newVulnerabilityIssue(10L, MAJOR), newVulnerabilityIssue(1L, MAJOR),
       // Should not be taken into account
@@ -196,7 +196,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_software_quality_security_rating() {
+  void computeSoftwareQualitySecurityRating() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       newImpactIssue(SoftwareQuality.SECURITY, Severity.INFO),
@@ -222,7 +222,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void software_quality_security_rating_ignores_security_hotspots_carrying_a_security_impact() {
+  void softwareQualitySecurityRatingIgnoresSecurityHotspotsCarryingASecurityImpact() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newSecurityHotspotWithImpact(Severity.LOW));
     fillComponentIssuesVisitorRule.setIssues(FILE_2_REF, newSecurityHotspotWithImpact(Severity.BLOCKER));
@@ -238,7 +238,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void software_quality_security_rating_still_counts_vulnerabilities_carrying_a_security_impact() {
+  void softwareQualitySecurityRatingStillCountsVulnerabilitiesCarryingASecurityImpact() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newImpactIssue(SoftwareQuality.SECURITY, Severity.LOW, VULNERABILITY));
 
@@ -250,7 +250,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_E_reliability_and_security_rating_on_blocker_issue() {
+  void computeEReliabilityAndSecurityRatingOnBlockerIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newBugIssue(10L, BLOCKER), newVulnerabilityIssue(1L, BLOCKER),
       // Should not be taken into account
@@ -263,7 +263,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_E_software_quality_reliability_and_security_rating_on_blocker_issue() {
+  void computeESoftwareQualityReliabilityAndSecurityRatingOnBlockerIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newImpactIssue(SoftwareQuality.RELIABILITY, Severity.BLOCKER), newImpactIssue(SoftwareQuality.SECURITY, Severity.BLOCKER),
       // Should not be taken into account
@@ -276,7 +276,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_D_reliability_and_security_rating_on_critical_issue() {
+  void computeDReliabilityAndSecurityRatingOnCriticalIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newBugIssue(10L, CRITICAL), newVulnerabilityIssue(15L, CRITICAL),
       // Should not be taken into account
@@ -289,7 +289,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_D_software_quality_reliability_and_security_rating_on_high_issue() {
+  void computeDSoftwareQualityReliabilityAndSecurityRatingOnHighIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newImpactIssue(SoftwareQuality.RELIABILITY, Severity.HIGH), newImpactIssue(SoftwareQuality.SECURITY, Severity.HIGH),
       // Should not be taken into account
@@ -302,7 +302,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_C_reliability_and_security_rating_on_major_issue() {
+  void computeCReliabilityAndSecurityRatingOnMajorIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newBugIssue(10L, MAJOR), newVulnerabilityIssue(15L, MAJOR),
       // Should not be taken into account
@@ -315,7 +315,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_C_software_quality_reliability_and_security_rating_on_medium_issue() {
+  void computeCSoftwareQualityReliabilityAndSecurityRatingOnMediumIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newImpactIssue(SoftwareQuality.RELIABILITY, Severity.MEDIUM), newImpactIssue(SoftwareQuality.SECURITY, Severity.MEDIUM),
       // Should not be taken into account
@@ -328,7 +328,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_B_reliability_and_security_rating_on_minor_issue() {
+  void computeBReliabilityAndSecurityRatingOnMinorIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newBugIssue(10L, MINOR), newVulnerabilityIssue(15L, MINOR),
       // Should not be taken into account
@@ -341,7 +341,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_B_software_quality_reliability_and_security_rating_on_low_issue() {
+  void computeBSoftwareQualityReliabilityAndSecurityRatingOnLowIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newImpactIssue(SoftwareQuality.RELIABILITY, Severity.LOW), newImpactIssue(SoftwareQuality.SECURITY, Severity.LOW),
       // Should not be taken into account
@@ -354,7 +354,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_A_reliability_and_security_rating_on_info_issue() {
+  void computeAReliabilityAndSecurityRatingOnInfoIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newBugIssue(10L, INFO), newVulnerabilityIssue(15L, INFO),
       // Should not be taken into account
@@ -367,7 +367,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_A_software_quality_reliability_and_security_rating_on_info_issue() {
+  void computeASoftwareQualityReliabilityAndSecurityRatingOnInfoIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF, newImpactIssue(SoftwareQuality.RELIABILITY, Severity.INFO), newImpactIssue(SoftwareQuality.SECURITY, Severity.INFO),
       // Should not be taken into account
@@ -380,7 +380,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_A_software_quality_reliability_and_security_rating_when_no_issue() {
+  void computeASoftwareQualityReliabilityAndSecurityRatingWhenNoIssue() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       // Should not be taken into account
@@ -393,7 +393,7 @@ class ReliabilityAndSecurityRatingMeasuresVisitorTest {
   }
 
   @Test
-  void compute_rating_ignoring_sandbox_issues() {
+  void computeRatingIgnoringSandboxIssues() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       // Only sandbox issues - these should be completely ignored for rating calculation

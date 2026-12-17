@@ -99,7 +99,7 @@ class SecurityReviewMeasuresVisitorTest {
     new SecurityReviewMeasuresVisitor(componentIssuesRepositoryRule, measureRepository, metricRepository)));
 
   @Test
-  void compute_rating_and_reviewed_measures_when_100_percent_hotspots_reviewed() {
+  void computeRatingAndReviewedMeasuresWhen100PercentHotspotsReviewed() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       newHotspot(STATUS_REVIEWED, RESOLUTION_FIXED),
@@ -120,7 +120,7 @@ class SecurityReviewMeasuresVisitorTest {
   }
 
   @Test
-  void compute_rating_and_reviewed__measures_when_more_than_80_percent_hotspots_reviewed() {
+  void computeRatingAndReviewedMeasuresWhenMoreThan80PercentHotspotsReviewed() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       newHotspot(STATUS_REVIEWED, RESOLUTION_FIXED),
@@ -146,7 +146,7 @@ class SecurityReviewMeasuresVisitorTest {
   }
 
   @Test
-  void compute_rating_and_reviewed__measures_when_more_than_70_percent_hotspots_reviewed() {
+  void computeRatingAndReviewedMeasuresWhenMoreThan70PercentHotspotsReviewed() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       newHotspot(STATUS_REVIEWED, RESOLUTION_FIXED),
@@ -172,7 +172,7 @@ class SecurityReviewMeasuresVisitorTest {
   }
 
   @Test
-  void compute_rating_and_reviewed__measures_when_more_than_50_percent_hotspots_reviewed() {
+  void computeRatingAndReviewedMeasuresWhenMoreThan50PercentHotspotsReviewed() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       newHotspot(STATUS_TO_REVIEW, null),
@@ -197,7 +197,7 @@ class SecurityReviewMeasuresVisitorTest {
   }
 
   @Test
-  void compute_rating_and_reviewed__measures_when_more_30_than_percent_hotspots_reviewed() {
+  void computeRatingAndReviewedMeasuresWhenMore30ThanPercentHotspotsReviewed() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       newHotspot(STATUS_TO_REVIEW, null),
@@ -223,7 +223,7 @@ class SecurityReviewMeasuresVisitorTest {
   }
 
   @Test
-  void compute_rating_and_reviewed__measures_when_less_than_30_percent_hotspots_reviewed() {
+  void computeRatingAndReviewedMeasuresWhenLessThan30PercentHotspotsReviewed() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       newHotspot(STATUS_TO_REVIEW, null),
@@ -247,7 +247,7 @@ class SecurityReviewMeasuresVisitorTest {
   }
 
   @Test
-  void compute_A_rating_and_no_reviewed_when_no_hotspot() {
+  void computeARatingAndNoReviewedWhenNoHotspot() {
     treeRootHolder.setRoot(ROOT_PROJECT);
 
     underTest.visit(ROOT_PROJECT);
@@ -256,7 +256,7 @@ class SecurityReviewMeasuresVisitorTest {
   }
 
   @Test
-  void compute_status_related_measures() {
+  void computeStatusRelatedMeasures() {
     treeRootHolder.setRoot(ROOT_PROJECT);
     fillComponentIssuesVisitorRule.setIssues(FILE_1_REF,
       newHotspot(STATUS_TO_REVIEW, null),
@@ -281,7 +281,7 @@ class SecurityReviewMeasuresVisitorTest {
   }
 
   @Test
-  void compute_0_status_related_measures_when_no_hotspot() {
+  void compute0StatusRelatedMeasuresWhenNoHotspot() {
     treeRootHolder.setRoot(ROOT_PROJECT);
 
     underTest.visit(ROOT_PROJECT);

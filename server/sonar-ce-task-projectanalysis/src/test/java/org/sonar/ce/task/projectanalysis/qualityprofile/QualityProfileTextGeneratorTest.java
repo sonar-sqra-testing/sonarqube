@@ -90,7 +90,7 @@ public class QualityProfileTextGeneratorTest {
   }
 
   @Test
-  public void givenRulesChanges_whenBuild_thenTextContainsAll() {
+  public void givenRulesChangesWhenBuildThenTextContainsAll() {
     // given when
     String updateMessage = QualityProfileTextGenerator.generateRuleChangeText(changeToNumberOfRules);
 

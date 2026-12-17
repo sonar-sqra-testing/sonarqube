@@ -210,7 +210,7 @@ public class QualityProfileRuleChangeResolverTest {
     }
 
     @Test
-    public void givenQPChanges_whenResolveText_thenResolvedTextContainsAll() {
+    public void givenQpChangesWhenResolveTextThenResolvedTextContainsAll() {
       // given
       doReturn(changes).when(qProfileChangeDao).selectByQuery(eq(dbSession), any(QProfileChangeQuery.class));
 
@@ -249,7 +249,7 @@ public class QualityProfileRuleChangeResolverTest {
     }
 
     @Test
-    public void givenNoQPChanges_whenResolveText_thenThrows() {
+    public void givenNoQpChangesWhenResolveTextThenThrows() {
       // given
       doReturn(List.of()).when(qProfileChangeDao).selectByQuery(eq(dbSession), any(QProfileChangeQuery.class));
 
@@ -260,7 +260,7 @@ public class QualityProfileRuleChangeResolverTest {
     }
 
     @Test
-    public void givenNoSnapshotFound_whenResolveText_thenThrows() {
+    public void givenNoSnapshotFoundWhenResolveTextThenThrows() {
       // given
       doReturn(Optional.empty()).when(snapshotDao).selectLastAnalysisByComponentUuid(dbSession, COMPONENT_UUID);
 
